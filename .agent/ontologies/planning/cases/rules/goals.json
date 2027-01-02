@@ -63,9 +63,7 @@
       "rule": "goal-set-goals",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "write": "example/goals/2027-01-04.ttl",
@@ -78,9 +76,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -94,7 +90,8 @@
           "also": [
             "goal-part-held-once at example/goals/2027-01-05.ttl",
             "goal-places at example/goals/2027-01-05.ttl",
-            "goal-signature-covers at example/goals/2027-01-05.ttl"
+            "goal-signature-covers at example/goals/2027-01-05.ttl",
+            "relationship-range at example/goals/2027-01-05.ttl"
           ]
         }
       ],
@@ -115,9 +112,29 @@
       "rule": "goal-set-size",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals/2027-01-05.ttl",
+              "from": "  plan:hasGoal g:01 , g:02 ;\n",
+              "to": "  plan:hasGoal g:01 , g:02 , g:03 , g:04 ;\n"
+            },
+            {
+              "in": "example/goals/2027-01-05.ttl",
+              "from": "plan:coversGoal g:01 , g:02 ;",
+              "to": "plan:coversGoal g:01 , g:02 , g:03 , g:04 ;"
+            },
+            {
+              "in": "example/goals/2027-01-05.ttl",
+              "from": "g:51 a plan:GoalSignature ;",
+              "to": "g:03 a plan:Goal ; plan:goalPlace 3 ; plan:hasGoalStatement g:31 ; plan:metWhen g:33 .\ng:31 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Goal 3.\" .\ng:33 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"It is seen 3 times.\" .\ng:04 a plan:Goal ; plan:goalPlace 4 ; plan:hasGoalStatement g:41 ; plan:metWhen g:43 .\ng:41 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Goal 4.\" .\ng:43 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"It is seen 4 times.\" .\ng:51 a plan:GoalSignature ;"
+            }
           ],
+          "asksAt": ["example/goals/2027-01-05.ttl"]
+        },
+        {
           "changes": [
             {
               "do": "goals"
@@ -135,7 +152,7 @@
             {
               "in": "example/goals/2027-01-05.ttl",
               "from": "\"2027-01-05T10:00:00Z\"^^xsd:dateTime ;",
-              "to": "\"2026-12-30T10:36:43Z\"^^xsd:dateTime ;"
+              "to": "\"2026-12-30T10:36:42Z\"^^xsd:dateTime ;"
             },
             {
               "in": "example/goals/2027-01-05.ttl",
@@ -147,7 +164,8 @@
               "from": "\"2027-01-04T10:00:00Z\"",
               "to": "\"2026-12-30T10:00:00Z\""
             }
-          ]
+          ],
+          "asksAt": ["example/goals/2027-01-05.ttl"]
         }
       ],
       "twins": [
@@ -167,48 +185,8 @@
           },
           {
             "in": "example/goals/2027-01-05.ttl",
-            "from": "\"2027-01-05T10:00:00Z\"^^xsd:dateTime ;",
-            "to": "\"2026-12-30T10:36:43Z\"^^xsd:dateTime ;"
-          },
-          {
-            "in": "example/goals/2027-01-05.ttl",
             "from": "g:51 a plan:GoalSignature ;",
             "to": "g:03 a plan:Goal ; plan:goalPlace 3 ; plan:hasGoalStatement g:31 ; plan:metWhen g:33 .\ng:31 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Goal 3.\" .\ng:33 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"It is seen 3 times.\" .\ng:51 a plan:GoalSignature ;"
-          },
-          {
-            "in": "example/goals/2027-01-04.ttl",
-            "from": "\"2027-01-04T10:00:00Z\"",
-            "to": "\"2026-12-30T10:00:00Z\""
-          }
-        ],
-        [
-          {
-            "do": "goals"
-          },
-          {
-            "in": "example/goals/2027-01-05.ttl",
-            "from": "  plan:hasGoal g:01 , g:02 ;\n",
-            "to": "  plan:hasGoal g:01 , g:02 , g:03 , g:04 ;\n"
-          },
-          {
-            "in": "example/goals/2027-01-05.ttl",
-            "from": "plan:coversGoal g:01 , g:02 ;",
-            "to": "plan:coversGoal g:01 , g:02 , g:03 , g:04 ;"
-          },
-          {
-            "in": "example/goals/2027-01-05.ttl",
-            "from": "\"2027-01-05T10:00:00Z\"^^xsd:dateTime ;",
-            "to": "\"2026-12-30T10:36:42Z\"^^xsd:dateTime ;"
-          },
-          {
-            "in": "example/goals/2027-01-05.ttl",
-            "from": "g:51 a plan:GoalSignature ;",
-            "to": "g:03 a plan:Goal ; plan:goalPlace 3 ; plan:hasGoalStatement g:31 ; plan:metWhen g:33 .\ng:31 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Goal 3.\" .\ng:33 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"It is seen 3 times.\" .\ng:04 a plan:Goal ; plan:goalPlace 4 ; plan:hasGoalStatement g:41 ; plan:metWhen g:43 .\ng:41 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Goal 4.\" .\ng:43 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"It is seen 4 times.\" .\ng:51 a plan:GoalSignature ;"
-          },
-          {
-            "in": "example/goals/2027-01-04.ttl",
-            "from": "\"2027-01-04T10:00:00Z\"",
-            "to": "\"2026-12-30T10:00:00Z\""
           }
         ]
       ]
@@ -217,9 +195,7 @@
       "rule": "goal-set-signatures",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -237,9 +213,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -257,9 +231,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -277,9 +249,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -291,7 +261,8 @@
             }
           ],
           "also": [
-            "goal-part-held-once at example/goals/2027-01-05.ttl"
+            "goal-part-held-once at example/goals/2027-01-05.ttl",
+            "relationship-range at example/goals/2027-01-05.ttl"
           ]
         }
       ],
@@ -317,9 +288,7 @@
       "rule": "goal-set-replaces",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -331,13 +300,12 @@
             }
           ],
           "also": [
-            "goal-set-replaces-earlier at example/goals/2027-01-05.ttl"
+            "goal-set-replaces-earlier at example/goals/2027-01-05.ttl",
+            "relationship-range at example/goals/2027-01-05.ttl"
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -351,7 +319,8 @@
           "also": [
             "goal-set-replaces-earlier at example/goals/2027-01-05.ttl",
             "goal-sets-in-force at example/goals/2027-01-05.ttl",
-            "goal-sets-in-force at example/goals/2027-01-04.ttl"
+            "goal-sets-in-force at example/goals/2027-01-04.ttl",
+            "relationship-range at example/goals/2027-01-05.ttl"
           ]
         }
       ],
@@ -368,9 +337,7 @@
       "rule": "goal-set-no-other",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -383,9 +350,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -410,9 +375,7 @@
       "rule": "goal-says",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -430,9 +393,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -444,7 +405,8 @@
             }
           ],
           "also": [
-            "goal-places at example/goals/2027-01-05.ttl"
+            "goal-places at example/goals/2027-01-05.ttl",
+            "relationship-range at example/goals/2027-01-05.ttl"
           ]
         }
       ],
@@ -470,9 +432,7 @@
       "rule": "goal-met-when",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -490,9 +450,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -510,7 +468,8 @@
           ],
           "also": [
             "goal-part-held-once at example/goals/2027-01-05.ttl",
-            "goal-places at example/goals/2027-01-05.ttl"
+            "goal-places at example/goals/2027-01-05.ttl",
+            "relationship-range at example/goals/2027-01-05.ttl"
           ]
         }
       ],
@@ -536,9 +495,7 @@
       "rule": "goal-carried-by",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -553,7 +510,8 @@
               "from": "g:14 a plan:GoalCarrier ; plan:carryingPlan :{strat} ; plan:carriesInPart true .\n",
               "to": ""
             }
-          ]
+          ],
+          "also": ["relationship-range at example/goals/2027-01-05.ttl"]
         }
       ],
       "twins": [
@@ -593,9 +551,7 @@
       "rule": "goal-no-other",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -608,9 +564,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -635,9 +589,7 @@
       "rule": "goal-statement-text",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -650,9 +602,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -665,9 +615,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -697,9 +645,7 @@
       "rule": "goal-statement-no-other",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -712,9 +658,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -739,9 +683,7 @@
       "rule": "goal-carrier-plan",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -754,9 +696,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -766,12 +706,11 @@
               "from": ":{strat} ;",
               "to": ":01a2d000-0000-7000-8000-00000000abcd ;"
             }
-          ]
+          ],
+          "also": ["relationship-range at example/goals/2027-01-05.ttl"]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -784,9 +723,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -796,7 +733,8 @@
               "from": ":{strat} ;",
               "to": ":{strat-c} ;"
             }
-          ]
+          ],
+          "also": ["relationship-range at example/goals/2027-01-05.ttl"]
         }
       ],
       "twins": [
@@ -816,9 +754,7 @@
       "rule": "goal-carrier-in-part",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -831,9 +767,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -863,9 +797,7 @@
       "rule": "goal-carrier-no-other",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -890,9 +822,7 @@
       "rule": "goal-signature-whole",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -905,9 +835,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -920,9 +848,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -935,9 +861,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -948,14 +872,10 @@
               "to": ""
             }
           ],
-          "also": [
-            "goal-signature-words at example/goals/2027-01-05.ttl"
-          ]
+          "also": ["goal-signature-words at example/goals/2027-01-05.ttl"]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -965,12 +885,11 @@
               "from": "plan:signedAs plan:leadCoordinator ;",
               "to": "plan:signedAs plan:leadCoordinator , plan:builder ;"
             }
-          ]
+          ],
+          "also": ["relationship-range at example/goals/2027-01-05.ttl"]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1010,9 +929,7 @@
       "rule": "goal-signature-words",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1025,9 +942,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1040,9 +955,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1055,9 +968,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1087,9 +998,7 @@
       "rule": "goal-signature-mark",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1102,9 +1011,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1115,9 +1022,7 @@
               "to": "plan:coversGoal g:01 ; plan:signedMark \"0123\" ."
             }
           ],
-          "also": [
-            "goal-signed-text at example/goals/2027-01-05.ttl"
-          ]
+          "also": ["goal-signed-text at example/goals/2027-01-05.ttl"]
         }
       ],
       "twins": [
@@ -1132,9 +1037,7 @@
       "rule": "goal-signature-no-other",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1159,9 +1062,7 @@
       "rule": "goal-ended-by",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1171,12 +1072,11 @@
               "from": "  plan:metWhen g:23 .\n",
               "to": "  plan:metWhen g:23 ;\n  plan:hasGoalAcceptance \"2027-02-05\" .\n"
             }
-          ]
+          ],
+          "also": ["relationship-range at example/goals/2027-01-05.ttl"]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1194,9 +1094,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1208,7 +1106,8 @@
             }
           ],
           "also": [
-            "goal-part-held-once at example/goals/2027-01-05.ttl"
+            "goal-part-held-once at example/goals/2027-01-05.ttl",
+            "relationship-range at example/goals/2027-01-05.ttl"
           ]
         }
       ],
@@ -1249,9 +1148,7 @@
       "rule": "goal-accepted-by",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1269,9 +1166,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1289,9 +1184,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1309,9 +1202,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1329,9 +1220,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1371,9 +1260,7 @@
       "rule": "goal-acceptance-no-other",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1391,9 +1278,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1433,9 +1318,7 @@
       "rule": "goal-places",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1448,9 +1331,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1463,9 +1344,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1478,9 +1357,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1493,9 +1370,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1530,9 +1405,7 @@
       "rule": "goal-signature-covers",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1545,9 +1418,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1557,12 +1428,11 @@
               "from": "plan:coversGoal g:01 ; plan:signedMark \"new\" .",
               "to": "plan:coversGoal g:01 , :01a2d000-0000-7000-8000-00000000abcd ; plan:signedMark \"new\" ."
             }
-          ]
+          ],
+          "also": ["relationship-range at example/goals/2027-01-05.ttl"]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1602,9 +1472,7 @@
       "rule": "goal-signed-text",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1627,9 +1495,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1652,9 +1518,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1744,9 +1608,7 @@
       "rule": "goal-signed-ahead",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1759,9 +1621,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1796,9 +1656,7 @@
       "rule": "goal-set-replaces-earlier",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1811,24 +1669,22 @@
           ],
           "also": [
             "goal-sets-in-force at example/goals/2027-01-05.ttl",
-            "goal-sets-in-force at example/goals/2027-01-04.ttl"
+            "goal-sets-in-force at example/goals/2027-01-04.ttl",
+            "relationship-range at example/goals/2027-01-05.ttl"
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "write": "example/goals/2027-01-05.ttl",
               "text": "@prefix g: <https://example.org/oce/planning/01a2d000-0000-7000-8000-0000000000> .\n@prefix h: <https://example.org/oce/planning/01a2cf00-0000-7000-8000-0000000000> .\n@prefix : <https://example.org/oce/planning/> .\n@prefix plan: <https://example.org/oce/planning#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\ng:00 a plan:GoalSet ;\n  plan:replacesGoalSet h:00 ;\n  plan:hasGoal g:01 , g:02 ;\n  plan:hasGoalSignature g:51 , g:52 .\n\ng:01 a plan:Goal ; plan:goalPlace 1 ;\n  plan:hasGoalStatement g:11 , g:12 ;\n  plan:metWhen g:13 ;\n  plan:carriedBy g:14 .\ng:11 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Anybody finds a tool by its name.\" .\ng:12 a plan:GoalStatement ; plan:goalPlace 2 ; plan:goalText \"Nobody has to ask.\" .\ng:13 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"A new visitor finds three tools alone.\" .\ng:14 a plan:GoalCarrier ; plan:carryingPlan :{strat} ; plan:carriesInPart true .\n\ng:02 a plan:Goal ; plan:goalPlace 2 ;\n  plan:hasGoalStatement g:21 ;\n  plan:metWhen g:23 .\ng:21 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Every tool comes back.\" .\ng:23 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"No tool is missing for a month.\" .\n\ng:51 a plan:GoalSignature ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-01-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"Yes, to both.\" ;\n  plan:coversGoal g:01 , g:02 ; plan:signedMark \"new\" .\ng:52 a plan:GoalSignature ; plan:signedAs plan:leadCoordinator ; plan:signedBy \"Bo\" ;\n  plan:signedAt \"2027-01-05T10:01:00Z\"^^xsd:dateTime ;\n  plan:hasObjection \"No plan carries the second goal.\" ;\n  plan:coversGoal g:01 ; plan:signedMark \"new\" .\n"
             }
-          ]
+          ],
+          "also": ["relationship-range at example/goals/2027-01-05.ttl"]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1841,9 +1697,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1882,10 +1736,7 @@
       "rule": "goal-sets-in-force",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl",
-            "example/goals/2027-01-04.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl", "example/goals/2027-01-04.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1898,10 +1749,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl",
-            "example/goals/2027-01-05-b.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl", "example/goals/2027-01-05-b.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1940,9 +1788,7 @@
       "rule": "goal-agreement-stays",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1958,9 +1804,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -1976,9 +1820,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -2025,9 +1867,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -2058,9 +1898,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -2208,9 +2046,7 @@
       "rule": "goal-part-held-once",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -2236,9 +2072,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -2264,9 +2098,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-04.ttl"
-          ],
+          "at": ["example/goals/2027-01-04.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -2278,9 +2110,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-04.ttl"
-          ],
+          "at": ["example/goals/2027-01-04.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -2298,9 +2128,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -2318,9 +2146,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -2368,9 +2194,7 @@
       "rule": "goal-accepted-after-signed",
       "refused": [
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -2388,9 +2212,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -2408,9 +2230,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -2429,9 +2249,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -2455,9 +2273,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -2481,9 +2297,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -2502,9 +2316,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -2533,9 +2345,7 @@
           ]
         },
         {
-          "at": [
-            "example/goals/2027-01-05.ttl"
-          ],
+          "at": ["example/goals/2027-01-05.ttl"],
           "changes": [
             {
               "do": "goals"
@@ -2577,6 +2387,77 @@
               "do": "the set is signed again later"
             }
           ]
+        },
+        {
+          "at": ["example/goals/2027-01-05.ttl"],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "do": "main has the whole set as accepted"
+            },
+            {
+              "do": "the set is signed again later"
+            }
+          ]
+        },
+        {
+          "at": ["example/goals/2027-01-05.ttl"],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "do": "main has the second goal as accepted"
+            },
+            {
+              "in": "example/goals/2027-01-05.ttl",
+              "from": "\"Nobody has to ask.\"",
+              "to": "\"Nobody asks.\""
+            },
+            {
+              "do": "the set is signed again later"
+            }
+          ]
+        },
+        {
+          "at": ["example/goals/2027-01-05.ttl"],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "do": "main has the second goal as accepted"
+            },
+            {
+              "in": "example/goals/2027-01-05.ttl",
+              "from": "plan:hasGoalStatement g:21 ;",
+              "to": "plan:hasGoalStatement g:25 ;"
+            },
+            {
+              "in": "example/goals/2027-01-05.ttl",
+              "from": "g:21 a plan:GoalStatement",
+              "to": "g:25 a plan:GoalStatement"
+            },
+            {
+              "do": "the set is signed again later"
+            }
+          ]
+        },
+        {
+          "at": ["example/goals/2027-01-05.ttl"],
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "do": "main has the second goal as accepted"
+            },
+            {
+              "do": "the set is signed again later"
+            }
+          ]
         }
       ],
       "twins": [
@@ -2593,65 +2474,6 @@
             "in": "example/goals/2027-01-05.ttl",
             "from": "g:51 a plan:GoalSignature ;",
             "to": "g:61 a plan:GoalAcceptance ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-01-05T10:00:00Z\"^^xsd:dateTime ; plan:signedWords \"This one is done.\" .\ng:51 a plan:GoalSignature ;"
-          }
-        ],
-        [
-          {
-            "do": "goals"
-          },
-          {
-            "do": "main has the second goal as accepted"
-          },
-          {
-            "do": "the set is signed again later"
-          }
-        ],
-        [
-          {
-            "do": "goals"
-          },
-          {
-            "do": "main has the whole set as accepted"
-          },
-          {
-            "do": "the set is signed again later"
-          }
-        ],
-        [
-          {
-            "do": "goals"
-          },
-          {
-            "do": "main has the second goal as accepted"
-          },
-          {
-            "in": "example/goals/2027-01-05.ttl",
-            "from": "\"Nobody has to ask.\"",
-            "to": "\"Nobody asks.\""
-          },
-          {
-            "do": "the set is signed again later"
-          }
-        ],
-        [
-          {
-            "do": "goals"
-          },
-          {
-            "do": "main has the second goal as accepted"
-          },
-          {
-            "in": "example/goals/2027-01-05.ttl",
-            "from": "plan:hasGoalStatement g:21 ;",
-            "to": "plan:hasGoalStatement g:25 ;"
-          },
-          {
-            "in": "example/goals/2027-01-05.ttl",
-            "from": "g:21 a plan:GoalStatement",
-            "to": "g:25 a plan:GoalStatement"
-          },
-          {
-            "do": "the set is signed again later"
           }
         ]
       ]

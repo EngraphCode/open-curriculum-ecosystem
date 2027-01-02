@@ -23,13 +23,11 @@ WHERE {
     }
   }
   FILTER(?out > ?upkeep)
-  # The upkeep may be in a repository that this run did not read. The print says so.
-  FILTER EXISTS { ?run plan:readsRepository ?read , ?another . FILTER(?read != ?another) }
   ?subject a plan:DeliveryPlan ; plan:state plan:yielded .
   FILTER NOT EXISTS {
     ?subject (plan:conflictsWith/plan:toPlan)|(^plan:toPlan/^plan:conflictsWith) ?beside .
     ?beside plan:state plan:live .
   }
-  BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("Delivery plans that have yielded, without those that conflict with a live plan: ", STR(?out), ". Live delivery plans of upkeep: ", STR(?upkeep), ". A plan yields its live place to upkeep alone, one plan for each, and takes it back when that upkeep ends. Make this one `live`, or end it. Before you mend this, open `references/when-a-plan-meets-a-limit.md` of the skill `plan` and look at the plans as a whole, since a limit that is reached is a reason to ask whether they are still the right ones. Where they cannot fit it, the human engineer decides.") AS ?message)
+  BIND(sh:Warning AS ?severity)
+  BIND(CONCAT("Delivery plans that have yielded, without those that conflict with a live plan: ", STR(?out), ". Live delivery plans of upkeep: ", STR(?upkeep), ". A plan yields its live place to upkeep, one plan for each, and takes it back when that upkeep ends. The plan is not refused. Whoever goes past the limit stops the work on it and steps back first, by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: what does it wait for, and who goes without while it waits? Then make it `live`, end it, or leave it `yielded` with a reason. Say in the pull request what came of it.") AS ?message)
 }

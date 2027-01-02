@@ -18,7 +18,8 @@ import {
   type CommandResult,
   type CouldNotRunError,
 } from '../command-result.js';
-import { readOne, readTree, type PlanFileSystem, type TextFile } from '../file-system.js';
+import { readOne, type PlanFileSystem, type TextFile } from '../file-system.js';
+import { readTree } from '../read-tree.js';
 import { onOneLine } from '../print.js';
 import { readJson } from '../read-json.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from '../read-ontology.js';
@@ -55,10 +56,13 @@ const CASES_ENDING = '.json';
 
 const USAGE = casesUsage(CASES_FOLDER);
 
-const toMap = (files: readonly TextFile[]): ReadonlyMap<string, string> =>
-  new Map(files.map((file) => [file.path, file.text]));
+/** How the name of a page of the base set ends, after the name that the page has in the set. No plan ends so, so none is read as a plan of this repository. */
+const PAGE_ENDING = '.case';
 
-const isPage = (name: string): boolean => name.endsWith('.md');
+const toMap = (files: readonly TextFile[]): ReadonlyMap<string, string> =>
+  new Map(files.map((file) => [file.path.slice(0, -PAGE_ENDING.length), file.text]));
+
+const isPage = (name: string): boolean => name.endsWith(`.md${PAGE_ENDING}`);
 
 async function readFacts(
   fileSystem: PlanFileSystem,

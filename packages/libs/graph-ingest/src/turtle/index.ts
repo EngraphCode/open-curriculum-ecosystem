@@ -31,7 +31,7 @@
  */
 
 import { createDataset, type DatasetCore } from '@oaknational/graph-core/dataset';
-import { err, ok, type Result } from '@oaknational/result';
+import { err, map, ok, type Result } from '@oaknational/result';
 import { Lexer as N3Lexer, Parser as N3Parser, type Token as N3Token } from 'n3';
 
 import { isNormalizeError, normalizeQuad, type NormalizeError } from '../normalize-rdfjs.js';
@@ -167,6 +167,27 @@ const isPlaced = (token: N3Token): token is PlacedToken =>
   typeof token.end === 'number' &&
   (!('endLine' in token) || typeof token.endLine === 'number');
 
+/** Cut a Turtle text as n3.js does, with its comments or without them. */
+function lexed(input: string, comments: boolean): Result<readonly N3Token[], TurtleTokenError> {
+  try {
+    return ok(new N3Lexer({ n3: false, comments }).tokenize(input));
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return err({ kind: 'turtle-syntax', message });
+  }
+}
+
+/**
+ * The comments of a Turtle text, in their order: of each, what stands after its `#`, to the end of
+ * its line. A `#` in an address, in a name or in a text opens none.
+ *
+ * It judges no grammar: a text of good tokens may still be no Turtle.
+ */
+export const turtleComments = (input: string): Result<readonly string[], TurtleTokenError> =>
+  map(lexed(input, true), (tokens) =>
+    tokens.filter(({ type }) => type === 'comment').map(({ value = '' }) => value),
+  );
+
 /**
  * Cut a Turtle text into the tokens that {@link parseTurtle} reads it by, each with its place, for
  * a program that changes one of them and leaves every other character as it was.
@@ -174,12 +195,9 @@ const isPlaced = (token: N3Token): token is PlacedToken =>
  * It judges no grammar: a text of good tokens may still be no Turtle.
  */
 export function turtleTokens(input: string): Result<readonly TurtleToken[], TurtleTokenError> {
-  let n3Tokens;
-  try {
-    n3Tokens = new N3Lexer({ n3: false }).tokenize(input);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    return err({ kind: 'turtle-syntax', message });
+  const n3Tokens = lexed(input, false);
+  if (!n3Tokens.ok) {
+    return n3Tokens;
   }
   const lineStarts = [
     0,
@@ -187,7 +205,7 @@ export function turtleTokens(input: string): Result<readonly TurtleToken[], Turt
   ];
   const indexOf = (line: number, column: number): number => (lineStarts[line - 1] ?? 0) + column;
   const tokens: TurtleToken[] = [];
-  for (const token of n3Tokens.filter(({ type }) => type !== 'eof')) {
+  for (const token of n3Tokens.value.filter(({ type }) => type !== 'eof')) {
     const { type, value = '', prefix = '', line } = token;
     if (!isPlaced(token)) {
       return err({

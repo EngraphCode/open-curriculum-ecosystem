@@ -3,18 +3,7 @@
     {
       "rule": "request-replaced-later",
       "refused": [
-        {
-          "at": [
-            "example/find-by-name.md"
-          ],
-          "changes": [
-            {
-              "in": "example/find-by-name.md",
-              "from": "standing: open\n",
-              "to": "standing: open\nreplaced_by: {request}\n"
-            }
-          ]
-        },
+        {"at": ["example/find-by-name.md"], "changes": [{"in": "example/find-by-name.md", "from": "standing: open\n", "to": "standing: open\nreplaced_by: {request}\n"}], "says": {"example/find-by-name.md": "A request is replaced only by one that was surely made after it, and no wording of the one in `replaced_by` is surely later than the last of this one. Give the `id` of the later request, or mend the `at` or `on` of the wording that is wrong. Where both are from one day, give the time of each in `at`, since a day alone does not say which came first. Make up no time: where none is recorded, or where this request still holds, take `replaced_by` out and, in a register in JSON, change its `state`."}},
         {
           "at": [
             "example/find-by-name.md"
@@ -116,6 +105,123 @@
               "to": "at: 2026-01-06T00:45:00+01:00"
             }
           ]
+        },
+        {
+          "at": [
+            "example/find-by-number.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-number.md",
+              "from": "at: 2026-01-02T09:00:00Z",
+              "to": "on: 2026-01-05"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-number.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-number.md",
+              "from": "at: 2026-01-02T09:00:00Z",
+              "to": "on: 2026-01-05"
+            },
+            {
+              "in": "example/find-by-name.md",
+              "from": "at: 2026-01-03T09:00:00Z",
+              "to": "at: 2026-01-05T00:00:00Z"
+            },
+            {
+              "in": "example/find-by-name.md",
+              "from": "at: 2026-01-05T10:30:00Z",
+              "to": "at: 2026-01-05T00:00:00Z"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-number.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-number.md",
+              "from": "at: 2026-01-02T09:00:00Z",
+              "to": "at: 2026-01-02T23:59:59Z"
+            },
+            {
+              "in": "example/find-by-name.md",
+              "from": "at: 2026-01-03T09:00:00Z",
+              "to": "on: 2026-01-02"
+            },
+            {
+              "in": "example/find-by-name.md",
+              "from": "at: 2026-01-05T10:30:00Z",
+              "to": "on: 2026-01-02"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-number.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-number.md",
+              "from": "at: 2026-01-02T09:00:00Z",
+              "to": "on: 2026-01-02"
+            },
+            {
+              "in": "example/find-by-name.md",
+              "from": "at: 2026-01-03T09:00:00Z",
+              "to": "on: 2026-01-02"
+            },
+            {
+              "in": "example/find-by-name.md",
+              "from": "at: 2026-01-05T10:30:00Z",
+              "to": "on: 2026-01-02"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-number.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-number.md",
+              "from": "at: 2026-01-02T09:00:00Z",
+              "to": "at: 2026-01-02T00:00:00Z"
+            },
+            {
+              "in": "example/find-by-name.md",
+              "from": "at: 2026-01-03T09:00:00Z",
+              "to": "on: 2026-01-02"
+            },
+            {
+              "in": "example/find-by-name.md",
+              "from": "at: 2026-01-05T10:30:00Z",
+              "to": "on: 2026-01-02"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-number.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-number.md",
+              "from": "at: 2026-01-02T09:00:00Z",
+              "to": "on: 2026-01-05"
+            },
+            {
+              "in": "example/find-by-name.md",
+              "from": "at: 2026-01-05T10:30:00Z",
+              "to": "at: 2026-01-05T23:59:59.999999999Z"
+            }
+          ]
         }
       ],
       "twins": [
@@ -130,41 +236,17 @@
           {
             "in": "example/find-by-number.md",
             "from": "at: 2026-01-02T09:00:00Z",
-            "to": "on: 2026-01-05"
-          }
-        ],
-        [
-          {
-            "in": "example/find-by-number.md",
-            "from": "at: 2026-01-02T09:00:00Z",
-            "to": "on: 2026-01-05"
-          },
-          {
-            "in": "example/find-by-name.md",
-            "from": "at: 2026-01-03T09:00:00Z",
-            "to": "at: 2026-01-05T00:00:00Z"
-          },
-          {
-            "in": "example/find-by-name.md",
-            "from": "at: 2026-01-05T10:30:00Z",
-            "to": "at: 2026-01-05T00:00:00Z"
-          }
-        ],
-        [
-          {
-            "in": "example/find-by-number.md",
-            "from": "at: 2026-01-02T09:00:00Z",
-            "to": "at: 2026-01-02T23:59:59Z"
-          },
-          {
-            "in": "example/find-by-name.md",
-            "from": "at: 2026-01-03T09:00:00Z",
             "to": "on: 2026-01-02"
           },
           {
             "in": "example/find-by-name.md",
+            "from": "at: 2026-01-03T09:00:00Z",
+            "to": "on: 2026-01-03"
+          },
+          {
+            "in": "example/find-by-name.md",
             "from": "at: 2026-01-05T10:30:00Z",
-            "to": "on: 2026-01-02"
+            "to": "on: 2026-01-03"
           }
         ],
         [
@@ -176,12 +258,12 @@
           {
             "in": "example/find-by-name.md",
             "from": "at: 2026-01-03T09:00:00Z",
-            "to": "on: 2026-01-02"
+            "to": "at: 2026-01-03T00:00:00Z"
           },
           {
             "in": "example/find-by-name.md",
             "from": "at: 2026-01-05T10:30:00Z",
-            "to": "on: 2026-01-02"
+            "to": "at: 2026-01-03T00:00:00Z"
           }
         ],
         [
@@ -193,12 +275,12 @@
           {
             "in": "example/find-by-name.md",
             "from": "at: 2026-01-03T09:00:00Z",
-            "to": "on: 2026-01-02"
+            "to": "on: 2026-01-03"
           },
           {
             "in": "example/find-by-name.md",
             "from": "at: 2026-01-05T10:30:00Z",
-            "to": "on: 2026-01-02"
+            "to": "on: 2026-01-03"
           }
         ]
       ]

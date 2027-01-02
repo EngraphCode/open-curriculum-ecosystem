@@ -1,6 +1,5 @@
-# Compares the kind of each proof with whether it names the file that is run. Each proof of a work plan that a program gives is in place before the rest of the work, so its file is what says which check comes first. A proof that somebody makes by looking has no command either. A job card is passed over, since `job-card-proof-kind` and `job-card-proof-command` hold its proofs. Any other plan that has ended with what it promised names the file too, where the main branch does not have it as ended already.
+# Compares the kind of each proof, in a plan of every level and in every state, with whether it names the file that is run. A proof that a program gives names it from the start. In a work plan that proof is in place before the rest of the work, so its file is what says which check comes first. A proof that somebody makes by looking has no command either.
 PREFIX plan: <https://example.org/oce/planning#>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -12,23 +11,18 @@ WHERE {
   ?proof plan:proofKind ?kind .
   ?kind rdfs:label ?word .
   BIND(?kind IN (plan:test, plan:lint, plan:tool) AS ?run)
-  BIND(EXISTS { ?proof plan:runs ?file } AS ?given)
-  BIND(EXISTS { ?proof plan:command ?line } AS ?told)
-  BIND(EXISTS { ?subject a plan:WorkPlan } AS ?isJob)
-  BIND(EXISTS { ?subject a plan:JobCard } AS ?isCard)
-  FILTER(!?isCard)
-  FILTER(((?given || ?told) && !?run) || (?run && !?given && (?isJob || EXISTS {
-    ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState .
-    FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
-    FILTER NOT EXISTS {
-      GRAPH plan:onMain { ?subject plan:state ?was }
-      ?was rdf:type/rdfs:subClassOf* plan:EndedState .
-    }
-  })))
+  # Each question is worked out once for all proofs, by `OPTIONAL`. `EXISTS` would work it out again for every proof.
+  OPTIONAL { ?proof plan:runs ?file }
+  OPTIONAL { ?proof plan:command ?line }
+  OPTIONAL { ?subject a ?job . FILTER(?job = plan:WorkPlan) }
+  BIND(BOUND(?file) AS ?given)
+  BIND(BOUND(?line) AS ?told)
+  BIND(BOUND(?job) AS ?isJob)
+  FILTER(((?given || ?told) && !?run) || (?run && !?given))
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("The criterion \"", ?text, "\" has a proof of kind `", STR(?word), "`", IF(!?run,
     CONCAT(" with `", IF(?given, "runs", "command"), "`, and somebody makes that proof by looking, so nothing is run for it. Take that field out, or where a program gives the answer, give the `kind` of that program: `test`, `lint` or `tool`."),
     IF(?isJob,
       " with no `runs`, so nobody can see which check has to be in place before the rest of the work. Give in `runs` the file that is run, and if it is still to be made, name it in `writes` too.",
-      " with no `runs`, and this plan has ended with what it promised, so nobody can see what was run to show it. Give in `runs` the file that was run. Until there is one, leave the `state` as it was."))) AS ?message)
+      " with no `runs`, so nobody can see which program gives it. Give in `runs` the file that is run. If it is still to be made, name it also in `writes` of the work plan that makes it."))) AS ?message)
 }

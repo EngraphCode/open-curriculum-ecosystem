@@ -20,47 +20,34 @@ const request = (repository: string, standing: string, isNamed: boolean): Row =>
 const live = (plan: string, open: string, done = '0', stopped = '0'): Row =>
   planRow(plan, { open, done, stopped });
 
-describe('what is ready and what is not', () => {
-  it('gives what nothing blocks in the order of the query, and each blocker under the rest', () => {
-    const { ready, notReady } = print({
-      candidates: [planRow('d'), planRow('c'), planRow('b')],
-      blocked: [beside('waits', 'c', 'a'), beside('waits', 'c', 'e')],
+describe('what waits for another, and what conflicts with one', () => {
+  it('gives each plan once, with all that it waits for, in the order of the query', () => {
+    const { blocked } = print({
+      blocked: [beside('waits', 'c', 'a'), beside('waits', 'b', 'd'), beside('waits', 'c', 'e')],
     });
 
-    expect(ready).toStrictEqual(['Ready (2)', '- The d (alpha/d.md)', '- The b (alpha/b.md)']);
-    expect(notReady).toStrictEqual([
-      'Not ready (1)',
+    expect(blocked).toStrictEqual([
+      'Waits for another, or conflicts with it (2)',
       '- The c (alpha/c.md)',
       '  - waits for The a (alpha/a.md)',
       '  - waits for The e (alpha/e.md)',
+      '- The b (alpha/b.md)',
+      '  - waits for The d (alpha/d.md)',
     ]);
   });
 
-  it('gives the first of two that conflict, and holds the other back', () => {
-    const { ready, notReady } = print({
-      candidates: [planRow('b'), planRow('a')],
+  it('gives both of two that conflict, and puts neither first', () => {
+    const { blocked } = print({
       blocked: [beside('conflicts', 'a', 'b'), beside('conflicts', 'b', 'a')],
     });
 
-    expect(ready).toStrictEqual(['Ready (1)', '- The b (alpha/b.md)']);
-    expect(notReady).toStrictEqual([
-      'Not ready (1)',
+    expect(blocked).toStrictEqual([
+      'Waits for another, or conflicts with it (2)',
       '- The a (alpha/a.md)',
       '  - cannot run beside The b (alpha/b.md)',
+      '- The b (alpha/b.md)',
+      '  - cannot run beside The a (alpha/a.md)',
     ]);
-  });
-
-  it('is not held back by a conflict with a plan that is itself not ready', () => {
-    const { ready } = print({
-      candidates: [planRow('b'), planRow('a')],
-      blocked: [
-        beside('waits', 'b', 'c'),
-        beside('conflicts', 'a', 'b'),
-        beside('conflicts', 'b', 'a'),
-      ],
-    });
-
-    expect(ready).toStrictEqual(['Ready (1)', '- The a (alpha/a.md)']);
   });
 
   it('says none where there is nothing', () => {
@@ -68,8 +55,7 @@ describe('what is ready and what is not', () => {
       requests: [],
       requestsNotLookedUp: [],
       inProgress: ['In progress (0)', 'none'],
-      ready: ['Ready (0)', 'none'],
-      notReady: ['Not ready (0)', 'none'],
+      blocked: ['Waits for another, or conflicts with it (0)', 'none'],
       nobodyActing: ['Stated with nobody acting (0)', 'none'],
       yielded: ['Yielded (0)', 'none'],
       unwrittenProofs: ['Proofs that nobody writes yet (0)', 'none'],
@@ -97,21 +83,19 @@ describe('what is ready and what is not', () => {
   });
 
   it('lets no title make a line of its own', () => {
-    const { ready } = print({
-      candidates: [rowOf({ plan: at('a'), title: 'one\nReady (9)' })],
+    const { yielded } = print({
+      yielded: [rowOf({ plan: at('a'), title: 'one\nYielded (9)' })],
     });
 
-    expect(ready[1]).toBe(String.raw`- one\nReady (9) (alpha/a.md)`);
+    expect(yielded[1]).toMatch(/^- one\\nYielded \(9\) \(alpha\/a\.md\): /u);
   });
 });
 
 describe('what is in progress, and what nobody acts on', () => {
-  it('counts the work of each live delivery plan, and names those in which nothing can be done', () => {
+  it('counts the work of each live delivery plan, and names those whose work has all ended', () => {
     const { inProgress, nobodyActing } = print({
-      candidates: [planRow('a')],
       livePlans: [live('b', '1'), live('c', '2', '1'), live('d', '0', '3', '1')],
       idle: [planRow('e')],
-      map: [planRow('a', { parent: at('b') })],
     });
 
     expect(inProgress).toStrictEqual([
@@ -121,8 +105,7 @@ describe('what is in progress, and what nobody acts on', () => {
       '- The d (alpha/d.md): 0 open, 3 done, 1 stopped',
     ]);
     expect(nobodyActing).toStrictEqual([
-      'Stated with nobody acting (3)',
-      '- The c (alpha/c.md): has open work, and none of it is ready',
+      'Stated with nobody acting (2)',
       '- The d (alpha/d.md): its work has all ended, and it is still live',
       '- The e (alpha/e.md): is active and has no live delivery plan',
     ]);
@@ -130,10 +113,10 @@ describe('what is in progress, and what nobody acts on', () => {
 });
 
 describe('the proofs that nobody writes yet', () => {
-  it('names the file that is not there, or the criterion whose proof names no file', () => {
+  it('names the criterion whose proof names no file', () => {
     const { unwrittenProofs } = print({
       unwrittenProofs: [
-        planRow('b', { kind: 'test', criterion: 'It is lent.', file: 'alpha/b.test.ts' }),
+        planRow('b', { kind: 'test', criterion: 'It is lent.' }),
         planRow('a', { kind: 'lint', criterion: 'It is found.' }),
       ],
     });
@@ -141,7 +124,7 @@ describe('the proofs that nobody writes yet', () => {
     expect(unwrittenProofs).toStrictEqual([
       'Proofs that nobody writes yet (2)',
       '- The a (alpha/a.md): the `lint` of "It is found." names no file in `runs` yet',
-      '- The b (alpha/b.md): it is proved by `alpha/b.test.ts`, which is not there',
+      '- The b (alpha/b.md): the `test` of "It is lent." names no file in `runs` yet',
     ]);
   });
 });
@@ -189,18 +172,9 @@ describe('the map', () => {
 
 describe('a row that a query has filled wrongly', () => {
   it.each<[string, Partial<AnswerRows>, string]>([
-    ['a candidate with no plan', { candidates: [rowOf({ title: 'x' })] }, 'candidates.rq'],
+    ['a row with no plan', { idle: [rowOf({ title: 'x' })] }, 'idle.rq'],
     ['a plan that is not of this run', { idle: [planRow('z')] }, 'idle.rq'],
-    [
-      'a yielded plan with no title',
-      { yielded: [rowOf({ plan: at('a'), alone: 'true' })] },
-      'yielded.rq',
-    ],
-    [
-      'a yielded plan of which it is not said how it was read',
-      { yielded: [planRow('a')] },
-      '?alone',
-    ],
+    ['a yielded plan with no title', { yielded: [rowOf({ plan: at('a') })] }, 'yielded.rq'],
     ['a reason it does not know', { blocked: [beside('odd', 'a', 'b')] }, '?reason'],
     ['a wait for nothing', { blocked: [planRow('a', { reason: 'waits' })] }, '?other'],
     ['no count', { livePlans: [planRow('d', { open: '1' })] }, 'live-plans.rq'],

@@ -7,8 +7,9 @@ import { runPlansCommand } from './command.js';
 import type { PlanFileSystem } from './file-system.js';
 import { gitOver } from './test-helpers/git.js';
 import { ontologyTree } from './test-helpers/ontology-tree.js';
-import { deliveryPlanText, NOW, workPlanText } from './test-helpers/samples.js';
-import { treeOf, withSlashes } from './test-helpers/tree.js';
+import { NOW, workPlanText } from './test-helpers/samples.js';
+import { deliveryPlanTurtle, workPlanTurtle } from './test-helpers/turtle-samples.js';
+import { treeOf, withNoDrive, withSlashes } from './test-helpers/tree.js';
 
 type Tree = Readonly<Record<string, string>>;
 
@@ -17,8 +18,8 @@ const PLANS = '/alpha/.agent/plans/tiers';
 
 const alpha: Tree = {
   ...ontologyTree,
-  [LISTS]: JSON.stringify({ read_with: ['alpha'], left_to_another_check: [], not_real: [] }),
-  [`${PLANS}/delivery-plan.md`]: deliveryPlanText,
+  [LISTS]: JSON.stringify({ read_with: ['alpha'] }),
+  [`${PLANS}/delivery-plan.ttl`]: deliveryPlanTurtle,
 };
 
 /** What a run finds beside its files. */
@@ -46,19 +47,17 @@ async function run(
     fileSystem: { ...treeOf(files, links), writeFile: async () => undefined, ...disk },
     runGit: gitOver({ tops: ['/alpha/'], files: { ...files, ...linked, ...gone }, untracked }),
   });
-  return { ...result, errors: result.errors.map(withSlashes) };
+  return { ...result, errors: result.errors.map(withNoDrive) };
 }
 
 /** A work plan with a fault, so that the print names it where it was read. */
-const faulty = workPlanText({ proofKind: 'reading' });
+const faulty = workPlanTurtle({ proofKind: 'reading' });
 
 describe('a plan', () => {
   it.each([
-    ['in a folder of records', '/alpha/records/old/a.md', 'records/old/a.md'],
-    ['in the README of the folder of plans', `${PLANS}/README.md`, '.agent/plans/tiers/README.md'],
-    ['in a README elsewhere', '/alpha/docs/README.md', 'docs/README.md'],
-    ['beside the folder of plans', '/alpha/.agent/plans/a.md', '.agent/plans/a.md'],
-    ['under another ending of Markdown', '/alpha/docs/a.MARKDOWN', 'docs/a.MARKDOWN'],
+    ['in a folder of records', '/alpha/records/old/a.ttl', 'records/old/a.ttl'],
+    ['beside the folder of plans', '/alpha/.agent/plans/a.ttl', '.agent/plans/a.ttl'],
+    ['under an ending in capitals', '/alpha/docs/a.TTL', 'docs/a.TTL'],
   ])('is read %s', async (_, file, named) => {
     const { exitCode, output } = await run({ [file]: faulty });
 
@@ -67,39 +66,37 @@ describe('a plan', () => {
   });
 
   it('is read once, where it lies in the folder of plans', async () => {
-    const { output } = await run({ [`${PLANS}/work-plan.md`]: faulty });
+    const { output } = await run({ [`${PLANS}/work-plan.ttl`]: faulty });
 
     expect(output).toContain('Errors (1)');
   });
 
   it('is read before git has been told of its file', async () => {
-    const file = '/alpha/docs/a.md';
+    const file = '/alpha/docs/a.ttl';
     const { output } = await run({ [file]: faulty }, { untracked: [file] });
 
-    expect(output.join('\n')).toContain('(alpha/docs/a.md) at ');
+    expect(output.join('\n')).toContain('(alpha/docs/a.ttl) at ');
   });
 
-  it('is read under the mark that some editors put before the first letter', async () => {
-    const { exitCode, output } = await run({ '/alpha/docs/a.md': `\uFEFF${faulty}` });
-
-    expect(exitCode).toBe(1);
-    expect(output.join('\n')).toContain('alpha/docs/a.md: ');
-  });
-
-  it('may be there and be closed to the check, which then ends and names the file', async () => {
-    const files = { '/alpha/docs/a.md': faulty };
+  it('may be there and be closed to the check, which names the file and judges the others', async () => {
+    const files = { '/alpha/docs/a.ttl': '' };
     const readFile: PlanFileSystem['readFile'] = async (file) =>
       withSlashes(file) in files
         ? Promise.reject(Object.assign(new Error('permission denied'), { code: 'EACCES' }))
-        : treeOf(alpha).readFile(file);
-    const { exitCode, output, errors } = await run(files, { disk: { readFile } });
+        : treeOf({ ...alpha, '/alpha/docs/b.ttl': faulty }).readFile(file);
+    const { exitCode, output } = await run(
+      { ...files, '/alpha/docs/b.ttl': faulty },
+      { disk: { readFile } },
+    );
 
-    expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
-    expect(errors.join('\n')).toMatch(/^unreadable: .*\/alpha\/docs\/a\.md/u);
+    expect(exitCode).toBe(1);
+    expect(output).toContain('Errors (at least 2)');
+    expect(output.join('\n')).toMatch(/^- alpha\/docs\/a\.ttl: unreadable: .*\(EACCES\)/mu);
+    expect(output.join('\n')).toContain('(alpha/docs/b.ttl) at ');
   });
 
   it('is read once where the disk and git spell a letter of its name in two ways', async () => {
-    const onDisk = `${PLANS}/caf\u00E9.md`.normalize('NFD');
+    const onDisk = `${PLANS}/caf\u00E9.ttl`.normalize('NFD');
     const inGit = onDisk.normalize('NFC');
     const disk = treeOf({ ...alpha, [onDisk]: faulty });
     const { output } = await run(
@@ -112,21 +109,70 @@ describe('a plan', () => {
   });
 
   it('that no longer is on the disk is not looked for', async () => {
-    const { exitCode } = await run({}, { gone: { '/alpha/docs/a.md': faulty } });
+    const { exitCode } = await run({}, { gone: { '/alpha/docs/a.ttl': faulty } });
 
     expect(exitCode).toBe(0);
   });
+});
 
-  it('is refused under a type that is none, by a field that only a plan has', async () => {
-    const { exitCode, output, errors } = await run({
-      '/alpha/docs/a.md': faulty.replace('WorkPlan', 'WorkPaln'),
-      '/alpha/docs/b.md': '---\ncriteria: []\n---\n',
+/** What is said of a file that is a plan in Markdown. */
+const notTurtle = (file: string): string =>
+  `- alpha/${file}: plan-not-turtle: A plan is Turtle, in a file whose name ends in .ttl, and this one is Markdown. Write it as Turtle at the same path but for the ending, and take the Markdown file out.`;
+
+/** Every line on a plan in Markdown. */
+const onMarkdown = ({ output }: CommandResult): readonly string[] =>
+  output.filter((line) => line.includes(': plan-not-turtle: '));
+
+describe('a plan in Markdown', () => {
+  const page = workPlanText();
+  const wide = Array.from(page, (letter) => `${letter}\0`).join('');
+
+  it.each<[string, string, string]>([
+    ['in the folder of plans', `${PLANS}/a.md`, page],
+    ['there under an ending in capitals', `${PLANS}/a.MD`, page],
+    ['there in the README', `${PLANS}/README.md`, page],
+    ['there with no front matter', `${PLANS}/a.md`, '# Words'],
+    ['there with a front matter that is no good YAML', `${PLANS}/a.md`, '---\nid: [\n---\n'],
+    ['there with no type', `${PLANS}/a.md`, page.replace('type: WorkPlan\n', '')],
+    ['there with the type of a record', `${PLANS}/a.md`, '---\ntype: DecisionRecord\n---\n'],
+    ['there in a README with another type', `${PLANS}/README.md`, '---\ntype: Note\n---\n'],
+    ['beside the folder of plans', '/alpha/.agent/plans/a.md', page],
+    ['elsewhere', '/alpha/docs/a.md', page],
+    ['in a README elsewhere', '/alpha/docs/README.md', page],
+    ['under another ending of Markdown', '/alpha/docs/a.MARKDOWN', page],
+    ['with a type that is none', '/alpha/docs/a.md', page.replace('WorkPlan', 'WorkPaln')],
+    ['with a field of a plan and no type', '/alpha/docs/a.md', '---\ncriteria: []\n---\n'],
+    ['under the mark that some editors put first', '/alpha/docs/a.md', `\uFEFF${page}`],
+    ['saved as UTF-16 with no mark of it', '/alpha/docs/a.md', wide],
+  ])('is refused by one error that says what to do, %s', async (_, file, text) => {
+    const result = await run({ [file]: text });
+
+    expect(result).toMatchObject({ exitCode: 1, errors: [] });
+    expect(result.output).toContain('Errors (at least 1)');
+    expect(onMarkdown(result)).toStrictEqual([
+      expect.stringContaining(notTurtle(file.slice('/alpha/'.length))),
+    ]);
+  });
+
+  it('is named with every other, beside its own Turtle too', async () => {
+    const result = await run({
+      [`${PLANS}/a.ttl`]: workPlanTurtle(),
+      [`${PLANS}/a.md`]: page,
+      '/alpha/docs/b.md': page,
     });
 
-    expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
-    expect(errors.join('\n')).toMatch(
-      /^no-known-type: alpha: .*docs\/a\.md \(`criteria`, with the type "WorkPaln"\); docs\/b\.md \(`criteria`, with no type\).*DeliveryPlan, WorkPlan.*another name.*`not_real`/u,
-    );
+    expect(onMarkdown(result)).toStrictEqual([
+      expect.stringContaining(notTurtle('.agent/plans/tiers/a.md')),
+      expect.stringContaining(notTurtle('docs/b.md')),
+    ]);
+  });
+
+  it('hides nothing that the rules find in the others', async () => {
+    const { output } = await run({ '/alpha/docs/b.md': page, [`${PLANS}/a.ttl`]: faulty });
+
+    expect(output).toContain('Errors (at least 1)');
+    expect(output).toContain('Not certain until the files above are mended (1)');
+    expect(output.join('\n')).toContain('(alpha/.agent/plans/tiers/a.ttl) at ');
   });
 });
 
@@ -143,41 +189,35 @@ describe('a plan whose front matter comes late', () => {
     ['an example in a code fence', under('```yaml\n---\ntype: Vision\n---\n```\n\n')],
     ['a code fence that is never closed', under('# How\n\n```sh\npnpm check\n\n')],
     ['a fence in a list that is never closed', '1. Run:\n\n   ~~~\n   ---\n   type: WorkPlan\n   '],
-  ])('is refused by its file and its line, under %s', async (_, text) => {
+  ])('is refused by its file, under %s', async (_, text) => {
     for (const file of [`${PLANS}/README.md`, `${PLANS}/a.md`, '/alpha/docs/a.md']) {
-      const { exitCode, errors } = await run({ [file]: text });
+      const { exitCode, output } = await run({ [file]: text });
 
-      expect(exitCode).toBe(2);
-      expect(errors.join('\n')).toMatch(
-        /^late-front-matter: alpha: .*(?:README|a)\.md \(line \d+, "WorkPlan"\).*first line.*code fence/u,
+      expect(exitCode).toBe(1);
+      expect(output.join('\n')).toMatch(
+        /^- alpha\/\S*(?:README|a)\.md: plan-not-turtle: .*code fence/mu,
       );
     }
   });
 
   it.each<[string, string, number]>([
-    ['is refused where its level is typed with an escape', String.raw`"Work\x50lan"`, 2],
+    ['is refused where its level is typed with an escape', String.raw`"Work\x50lan"`, 1],
     ['is none where another type is typed with an escape', String.raw`"\x4Eote"`, 0],
   ])('%s, outside the folder of plans', async (_, type, ends) => {
     const text = `# The work\n\n---\ntype: ${type}\n---\n`;
-    const { exitCode, errors } = await run({ '/alpha/docs/a.md': text });
+    const result = await run({ '/alpha/docs/a.md': text });
 
-    expect(exitCode).toBe(ends);
-    expect(errors.join('\n').includes('docs/a.md (line 3, "WorkPlan")')).toBe(ends === 2);
+    expect(result.exitCode).toBe(ends);
+    expect(onMarkdown(result)).toHaveLength(ends);
   });
 
   it('is refused in a README of the folder of plans under any type', async () => {
     const text = under('# The work\n\n').replace('WorkPlan', 'workplan');
-    const { errors } = await run({ [`${PLANS}/README.md`]: text });
+    const result = await run({ [`${PLANS}/README.md`]: text });
 
-    expect(errors.join('\n')).toMatch(/^late-front-matter: .*README\.md \(line 3, "workplan"\)/u);
-  });
-
-  it('is found where the file is saved as UTF-16 with no mark of it', async () => {
-    const wide = Array.from(workPlanText(), (letter) => `${letter}\0`).join('');
-    const { exitCode, output } = await run({ '/alpha/docs/a.md': wide });
-
-    expect(exitCode).toBe(1);
-    expect(output.join('\n')).toContain('docs/a.md: no-front-matter: ');
+    expect(onMarkdown(result)).toStrictEqual([
+      expect.stringContaining(notTurtle('.agent/plans/tiers/README.md')),
+    ]);
   });
 
   it.each<[string, string]>([
@@ -208,40 +248,7 @@ describe('a plan whose front matter comes late', () => {
   });
 });
 
-describe('a file in the folder of plans', () => {
-  it.each<[string, string, string, string]>([
-    ['a decision record', 'a.md', 'type: DecisionRecord', 'the type "DecisionRecord"'],
-    [
-      'a decision record in a README',
-      'README.md',
-      'type: DecisionRecord',
-      'the type "DecisionRecord"',
-    ],
-    ['a type of another kind of page', 'README.md', 'type: Note', 'the type "Note"'],
-    ['a level in other capitals', 'a.md', 'type: workplan', 'the type "workplan"'],
-    ['a level and another type', 'a.md', 'type: [WorkPlan, Note]', 'the type "WorkPlan", "Note"'],
-    ['a type that is a number', 'a.md', 'type: 3', 'the type "3"'],
-    ['no type', 'a.md', 'colour: red', 'no type'],
-  ])(
-    'is refused with %s, before any rule, by the words that it may have',
-    async (_, name, line, said) => {
-      const { exitCode, output, errors } = await run({
-        [`${PLANS}/${name}`]: workPlanText().replace('type: WorkPlan', line),
-      });
-
-      expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
-      expect(errors.join('\n')).toContain(`${name} (`);
-      expect(errors.join('\n')).toContain(`with ${said})`);
-      expect(errors.join('\n')).toMatch(/^no-known-type: alpha: .*: DeliveryPlan, WorkPlan\./u);
-    },
-  );
-
-  it('is left to be read where its front matter is no good YAML, since that is its fault', async () => {
-    const { output } = await run({ [`${PLANS}/a.md`]: '---\nid: [\n---\n' });
-
-    expect(output.join('\n')).toContain('a.md: bad-front-matter: ');
-  });
-
+describe('a page about the plans in their folder', () => {
   it('may be a README with a front matter that gives no type', async () => {
     const { exitCode } = await run({ [`${PLANS}/README.md`]: '---\ntitle: Ours\n---\n\n# Ours\n' });
 
@@ -268,11 +275,73 @@ describe('a symbolic link in a checkout', () => {
   it.each([
     ['to a folder', { '/alpha/docs/far/a.txt': '' }, '/alpha/docs/far'],
     ['to a Markdown file', {}, '/alpha/docs/a.md'],
-  ])('is refused where it leads %s', async (_, more, link) => {
-    const { exitCode, errors } = await run(more, { links: [link] });
+  ])(
+    'is one error where it leads %s, beside what is found in the others',
+    async (_, more, link) => {
+      const files = { ...more, '/alpha/docs/b.ttl': faulty };
+      const { exitCode, output } = await run(files, { links: [link] });
+
+      expect(exitCode).toBe(1);
+      expect(output).toContain('Errors (at least 2)');
+      expect(output.join('\n')).toMatch(
+        /^- alpha(\/docs\/(?:far|a\.md)): link: \/alpha\1 is a symbolic link/mu,
+      );
+      expect(output.join('\n')).toContain('(alpha/docs/b.ttl) at ');
+    },
+  );
+
+  it('is told once where it lies in the folder of plans, and is not followed', async () => {
+    const link = `${PLANS}/work-plan.ttl`;
+    const tree = treeOf(alpha, [link]);
+    const readFile: PlanFileSystem['readFile'] = async (file) =>
+      withSlashes(file) === link ? new TextEncoder().encode(faulty) : tree.readFile(file);
+    const { output } = await run({}, { links: [link], disk: { readFile } });
+
+    expect(output).toContain('Errors (at least 1)');
+    expect(output.join('\n')).toMatch(/^- alpha\/.*\/work-plan\.ttl: link: /mu);
+  });
+
+  it('stops the check where the list of repositories is one', async () => {
+    const tree = treeOf(alpha);
+    const { exitCode, errors } = await run(
+      {},
+      {
+        disk: {
+          readdir: async (folder) =>
+            (await tree.readdir(folder)).map((entry) =>
+              entry.name === 'repositories.json'
+                ? { ...entry, isFile: false, isLink: true }
+                : entry,
+            ),
+        },
+      },
+    );
 
     expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toMatch(/^link: .*\/docs\/(?:far|a\.md) is a symbolic link/u);
+    expect(errors.join('\n')).toMatch(
+      /^link: \/alpha\/\.agent\/plans\/repositories\.json is a symbolic link/u,
+    );
+  });
+
+  it('is an error where what it leads to cannot be read, and not taken for no folder', async () => {
+    const link = '/alpha/docs/closed';
+    const tree = treeOf({ ...alpha }, [link]);
+    const closed = Object.assign(new Error('permission denied'), { code: 'EACCES' });
+    const { exitCode, output } = await run(
+      {},
+      {
+        links: [link],
+        disk: {
+          readdir: async (folder) =>
+            withSlashes(folder) === link ? Promise.reject(closed) : tree.readdir(folder),
+        },
+      },
+    );
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toMatch(
+      /^- alpha\/docs\/closed: unreadable: \/alpha\/docs\/closed could not be read \(EACCES\)/mu,
+    );
   });
 
   it('is passed over where it can hold no plan', async () => {

@@ -10,9 +10,11 @@ import type { Quad } from '@oaknational/graph-core/term';
 import type { PlanOrigin, PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
+import type { Stood } from '../main-commit.js';
 import { fileOf } from '../places.js';
 import { readTurtle } from '../read-turtle.js';
 import { reach, saidIn, shown, type Said } from '../turtle-subjects.js';
+import { isIdAddress } from '../uuid-v7.js';
 import { PLAN, PLAN_BASE, RDF_TYPE, RDFS_SUB_CLASS_OF } from '../vocabulary.js';
 import { isNamedByDay } from './goal-files.js';
 import { markOfSigned, signaturesIn } from './goal-marks.js';
@@ -20,12 +22,22 @@ import { markOfSigned, signaturesIn } from './goal-marks.js';
 /** A file of goals, by its repository and its path. */
 export type GoalFile = Pick<PlanText, 'repository' | 'path' | 'text'>;
 
+/** A file of goals as main has it. */
+export interface GoalFileThen extends GoalFile {
+  /** Which main it is of. */
+  readonly stood: Stood;
+  /** True where git says that it is gone since, and was not moved. */
+  readonly isGone?: boolean;
+}
+
 /** A file that cannot be read as one set of goals, and why. */
 export interface GoalFault extends PlanOrigin {
   readonly name: 'bad-goals';
   readonly message: string;
   /** No one field is at fault. */
   readonly key?: undefined;
+  /** True where it is the file as main has it. */
+  readonly isOnMain?: true;
 }
 
 /** What the files of goals say, and the file of everything that they hold. */
@@ -37,8 +49,6 @@ export interface GoalsRead {
 const GOAL_SET = `${PLAN}GoalSet`;
 const GOAL_PART = `${PLAN}GoalPart`;
 const PRESENT_MARK = `${PLAN}presentGoalMark`;
-
-const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/u;
 
 /** The class of a set of goals, and that of each part that one may hold, as the ontology has them. */
 const classesOfGoals = (terms: readonly Quad[]): ReadonlySet<string> =>
@@ -63,8 +73,7 @@ function faultsOfSubject(own: readonly Quad[], classes: ReadonlySet<string>): re
   }
   const { subject } = first;
   const name = shown(subject);
-  const hasId =
-    subject.value.startsWith(PLAN_BASE) && ID.test(subject.value.slice(PLAN_BASE.length));
+  const hasId = isIdAddress(subject.value);
   const types = typesOf(own);
   const isOne = types.length === 1 && types.every((type) => classes.has(type));
   return [

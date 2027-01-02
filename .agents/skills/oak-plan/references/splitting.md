@@ -16,7 +16,7 @@ If only one group is left, go back to [step 3 of the page on limits](when-a-plan
 
 - **Each goal goes whole to one part,** in its own words, with its id and its proofs. So does each request and open question. Where one goal stands for a list, its lines are placed, and the goal itself stays in the part that ends last.
 - **One part stays in the old plan's file,** with that plan's id. With no part there, the plans command takes a new plan for the old one under another id.
-- **A job follows the goal that it serves, and keeps its id and its file name, though it now serves another plan.** In a part that is only `named` it is an entry of `p:intent`, and gets a file named after that part when its turn comes. One that two parts need stands once, in the part that needs it first.
+- **A job follows the goal that it serves, and keeps its id and its file name, though it now serves another plan.** It keeps its file in a part that is only `named` too. One that two parts need stands once, in the part that needs it first.
 - **What a part waits for stands in that part,** down to the job, with what can start at once.
 - **A stopping criterion stands whole in the part that it measures. Every other part that it would have stopped has a stopping criterion of its own: that it stops when that one is met, with the plan that holds it named.**
 - To release a part from a stopping criterion is the owner's to decide: one question, with your advice, and what that part would then need.
@@ -28,14 +28,14 @@ If only one group is left, go back to [step 3 of the page on limits](when-a-plan
 
 The parts count there, and so do the plans that have ended.
 
-- **A new strategic plan is a `sketch` until it starts, and a sketch has no delivery plans:** until then their goals stand whole in the sketch, and a file taken out is named by its commit.
-- **Of the delivery plans of an active one, only the next is written in full.** The later parts are `named`. A `named` part has no work plans: take out their files, name the commit, and keep each job as an entry of its `p:intent`.
+- **A new strategic plan is a `sketch` until it starts.** The delivery plans that go to it keep their files, and none of them starts before it does.
+- **Of the delivery plans of an active one, only the next is written in full.** The later parts are `named`. A `named` part has at least one work plan, and keeps those that go to it.
 
 | What is split | Its parts, and whom you ask |
 | --- | --- |
-| Job card | New cards, no two writing the same file. The old card is taken out. Ask nobody |
+| Job card | New cards, no two writing the same file. The old card is taken out where main does not have it. One that main has stays, since a card cannot be stopped yet. Ask nobody |
 | Work plan | Work plans, each with a result that can be checked by itself. Ask nobody |
-| Work plan that stands alone and `p:restores` | A delivery plan that `p:restores`. Before it starts it needs the owner's `p:hasAgreement` on its strategic plan: [the page on upkeep](upkeep.md#when-it-needs-a-yes). The owner signs its list of objectives, as in the next row |
+| Work plan that stands alone and `p:restores` | A delivery plan that `p:restores`. Before it starts it needs the owner's `p:hasAgreement` on its strategic plan. So does what is left of the answer to a critical advisory: [the page on upkeep](upkeep.md#when-it-needs-a-yes). The owner signs its list of objectives, as in the next row |
 | Delivery plan | Delivery plans of the same strategic plan. What the owner signed, its objectives included, or agreed moves only with their yes. If nothing of that moves, ask nobody for the split, unless an agreed text or the plan itself asks for a yes. Before work under a new one starts, the owner signs [its list of objectives](running-a-plan.md#the-owners-own-words). For one that `p:restores`, as in the row above |
 | Strategic plan | Strategic plans of the same initiative, each with a `p:appetite` of its own. The owner agrees to them |
 | Initiative, vision | The owner alone makes a new one. Bring the concepts, and your advice |

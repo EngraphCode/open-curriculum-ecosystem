@@ -1,12 +1,10 @@
-# Each proof by a program, of a plan that has not ended, that nobody writes yet: it names no file in `runs`, or its
-# file is not there and no plan that is still to be carried out writes it. The rules `proof-names-run` and
-# `place-not-found` refuse such a proof wherever somebody should have named or written its file by now, so what is
-# left here is the proof of a plan whose jobs are not all written, or of one under which work was stopped.
+# Each proof by a program, of a plan that has not ended, that names no file in `runs`. The rule `proof-names-run`
+# refuses each of them. A file that is named, and that is not there and nobody writes, is refused by `place-not-found`.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT DISTINCT ?plan ?title ?criterion ?kind ?file
+SELECT DISTINCT ?plan ?title ?criterion ?kind
 WHERE {
   ?plan plan:title ?title ;
     plan:hasCriterion ?holder .
@@ -14,31 +12,8 @@ WHERE {
     plan:hasProof ?proof .
   ?way rdfs:label ?kind .
   FILTER NOT EXISTS { ?plan plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
-  {
-    VALUES ?way { plan:test plan:lint plan:tool }
-    # What names the plan here keeps the question on job cards to the plan of this proof. Without it, any job card would do.
-    ?plan plan:hasCriterion/plan:hasProof ?proof .
-    ?proof plan:proofKind ?way .
-    # A proof of a job card may give its `command` alone, whose files the card names.
-    FILTER(IF(EXISTS { ?proof plan:runs ?any }, false, NOT EXISTS { ?plan a plan:JobCard . ?proof plan:command ?line }))
-  } UNION {
-    # What names the plan here, and asks who writes the file here, keeps the question to the few files that are not there.
-    ?plan plan:hasCriterion/plan:hasProof ?proof .
-    ?proof plan:proofKind ?way ;
-      plan:runs ?file .
-    ?place plan:placeName ?file .
-    # Each `IF` asks the cheap question first. Two filters side by side are asked in an order that changes by chance.
-    # The first repeats the filter above, which the engine may ask last.
-    FILTER(IF(EXISTS { ?plan plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }, false,
-      IF(EXISTS { ?place plan:foundAs ?found }, false,
-      NOT EXISTS {
-        ?plan (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
-        ?maker plan:writes ?made .
-        # A job card that is a step of a work plan is over when that work plan is. One by itself has a state of its own.
-        FILTER(IF(STRSTARTS(CONCAT(?file, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")),
-          NOT EXISTS { ?maker (plan:serves/plan:toPlan)?/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState },
-          false))
-      })))
-  }
+  VALUES ?way { plan:test plan:lint plan:tool }
+  ?proof plan:proofKind ?way .
+  FILTER NOT EXISTS { ?proof plan:runs ?any }
 }
-ORDER BY ?plan ?criterion ?file
+ORDER BY ?plan ?criterion

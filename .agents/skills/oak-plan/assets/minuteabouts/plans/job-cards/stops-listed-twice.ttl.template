@@ -7,7 +7,7 @@
 # The first comment on a term says what it is. The next is what the check answers where it is missing or wrong, and the check may call the term by the word in brackets. Where only some values are allowed, a line for each says what it means. What this example does not use stands at the end.
 # The check counts the prose, which has at most 60 lines and 4,000 characters, and apart from it all else, which has at most 5,000 characters.
 # The file lies at `job-cards/<name>.ttl` in the folder of its repository's plans. To check it, run `pnpm agent-tools:plans` with `--root <repository>=<that folder>` for its repository, and for each that its plans are read with.
-# Where a card falls short, take its file out, and write a better card with an id of its own. A card with a step that writes code or a test names the skill `write-code` in `p:hasDocument`, as `open-curriculum-ecosystem/.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md`, and that step tells the runner to read it first.
+# Where a card falls short, take its file out where the main branch does not have it, and write a better card with an id of its own. A card with a step that writes code or a test names the skill `write-code` in `p:hasDocument`, as `open-curriculum-ecosystem/.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md`, and that step tells the runner to read it first.
 
 @prefix v: <https://example.org/oce/planning/version/> .
 @prefix : <https://example.org/oce/planning/> .
@@ -19,7 +19,7 @@
   a p:JobCard ;
   # p:hasVersion (`version`): The version of the text of this file. `pnpm agent-tools:plans --stamp` writes it after each change.
   # A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
-  p:hasVersion v:01a2d0fd-6ba9-70a5-88b8-2b23c1b0d002 ;
+  p:hasVersion v:01a2d50a-2853-7124-895e-3fa3d4e2b365 ;
   # p:title: The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
   # A plan has exactly one `title`, in words.
   p:title "Find which stops are listed twice" ;
@@ -27,7 +27,7 @@
   # `serves` has one entry at most, whose `plan` is the `id` of one work plan.
   p:serves :01a2b1d5-c532-7f47-be5e-149e5d58c705 ;
   # p:estimateMinutes (`estimate_minutes`): How long the work is expected to take, from the agent's start until its own proofs pass.
-  # `estimate_minutes` is one whole number from 1 to 2, without quotes. A longer job is split into more cards, as `references/when-a-plan-meets-a-limit.md` of the skill `plan` says.
+  # `estimate_minutes` is one whole number from 1, without quotes. Over 2, the card is not refused, and the check asks for a step back.
   p:estimateMinutes 2 ;
   # p:leftEmpty: A field that the plan says is empty, by its word. Only `writes` may be one, for work that changes no file.
   p:leftEmpty "writes" ;
@@ -161,7 +161,7 @@
   # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
   p:runs "minuteabouts/scripts/pairs.awk" ;
   # p:command: The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one.
-  # Each proof of a job card has one `command`, and needs no `runs`. It is the whole line that gives the proof, as it is typed at the root of the card's own repository, with no `cd`. Each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. A file inside a folder that `documents` names counts as named. Each file in `writes`, or a folder that holds it, stands by its path in the `command` of a proof, as a word of its own and not only inside a script in quotes.
+  # Each proof of a job card has one `command`. It is the whole line that gives the proof, as it is typed at the root of the card's own repository, with no `cd`. Each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. A file inside a folder that `documents` names counts as named. Each file in `writes`, or a folder that holds it, stands by its path in the `command` of a proof, as a word of its own and not only inside a script in quotes.
   p:command "awk -f scripts/pairs.awk data/stops.csv" .
 
 # p:text: The words of the criterion or of the entry.
@@ -186,7 +186,7 @@
   p:readAs p:asProof .
 
 :01a2b1d5-c533-7d72-801f-e8c17abec539
-  # p:path: A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`.
+  # p:path: A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`, or `at_commit` beside it says at which commit it is meant.
   # A link has one `path`: the repository, `/` and the path from there.
   p:path "minuteabouts/data/stops.csv" .
 
@@ -264,7 +264,7 @@
 
 # What this example has no use for:
 # p:state: What is now intended of the plan.
-# Only a card that `restores` something has a `state`, which is one of: `open`, `done`. A card that `serves` a work plan has none: take the field out. A card that is not wanted any more is taken out.
+# Only a card that `restores` something has a `state`, which is one of: `open`, `done`. A card that `serves` a work plan has none: take the field out. A card that the main branch has cannot leave, and it cannot be stopped yet.
 # `p:open`: To be carried out.
 # `p:done`: Ended with every criterion met.
 # p:workKind (`kind`): Whether the work is new or is upkeep.
@@ -283,9 +283,15 @@
 # Such as `https://github.com/advisories/GHSA-c2qf-rxjj-qqgw`.
 # p:writes: A file or a folder that the work changes, as its repository and its path from there, with no pattern in it. What is not named is not changed. A job card names files only, and says `writes: []` where it changes none.
 # A job card has `writes`: each file that it changes, as the repository, `/` and the path from there. A card that changes no file says `writes: []`. Where the card `serves` a work plan, each file lies within the `writes` of that plan, and no other card of the plan changes it.
+# p:hasStep p:atCommit (`at_commit`): The commit at which the file or the folder beside it is meant, as all forty of its hexadecimal digits. With it, git holds the file at that commit in the repository that the path names, wherever the file is now. Without it, the file is meant as it is now.
+# Such as `9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0`.
+# p:hasCriterion p:hasProof p:atCommit (`at_commit`): The commit at which the file or the folder beside it is meant, as all forty of its hexadecimal digits. With it, git holds the file at that commit in the repository that the path names, wherever the file is now. Without it, the file is meant as it is now.
+# Such as `9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0`.
 # p:hasStoppingCriterion (`stopping_criteria`): What ends the work before its criteria are met. A delivery plan has at least one. In any other plan give one where something could show that the work is not worth finishing, and otherwise take the field out.
 # p:hasStoppingCriterion p:text: The words of the criterion or of the entry.
 # A stopping criterion has one `text`: what ends the work early.
-# p:answersRequest (`requests`): Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card.
+# p:answersRequest (`requests`): Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. The version covers it: run `--stamp`. A job card keeps its `id`.
 # p:answersRequest p:toRequest (`request`): The `id` of the request that the link leads to.
 # An entry of `requests` has one `request`: the `id` of the request, a UUIDv7 in lower case, copied from the register of requests. A plan that answers two requests has two entries.
+# p:hasDocument p:atCommit (`at_commit`): The commit at which the file or the folder beside it is meant, as all forty of its hexadecimal digits. With it, git holds the file at that commit in the repository that the path names, wherever the file is now. Without it, the file is meant as it is now.
+# Such as `9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0`.

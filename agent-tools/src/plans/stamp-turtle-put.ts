@@ -26,7 +26,8 @@ export interface Given {
   readonly plan: string;
   /** The version of its own, where it is to have another. */
   readonly own: string | undefined;
-  readonly isCard: boolean;
+  /** The id of a job card, where it is to have another. */
+  readonly id: string | undefined;
   /** The version for each agreement that asks for one, by its address. */
   readonly agreed: ReadonlyMap<string, string>;
 }
@@ -52,11 +53,7 @@ function afterType(
 }
 
 /** Where in the text each thing that is given goes. */
-function editsFor(
-  layout: Layout,
-  text: string,
-  { plan, own, isCard, agreed }: Given,
-): readonly Edit[] {
+function editsFor(layout: Layout, text: string, { plan, own, id, agreed }: Given): readonly Edit[] {
   const put = (at: Address, start: string, name: string): Edit => ({
     from: at.from,
     to: at.to,
@@ -68,19 +65,24 @@ function editsFor(
       ? [put(value, VERSION_BASE, version)]
       : [];
   });
+  const ofCard =
+    id === undefined
+      ? []
+      : layout.addresses
+          .filter(({ address }) => address === plan)
+          .map((at) => put(at, PLAN_BASE, id));
   if (own === undefined) {
-    return ofAgreements;
+    return [...ofAgreements, ...ofCard];
   }
   const versions = layout.statements.flatMap(({ subject, property, value }) =>
     subject === plan && property.address === HAS_VERSION && value !== undefined
       ? [put(value, VERSION_BASE, own)]
       : [],
   );
-  const cards = isCard ? layout.addresses.filter(({ address }) => address === plan) : [];
   return [
     ...ofAgreements,
+    ...ofCard,
     ...(versions.length > 0 ? versions : afterType(layout, text, plan, own)),
-    ...cards.map((at) => put(at, PLAN_BASE, own)),
   ];
 }
 
@@ -112,7 +114,7 @@ function spelled(quads: readonly Quad[]): readonly Spelled[] {
 
 /** What the file is to say once this is given: what it said, and nothing else that is new. */
 function withGiven(before: readonly Spelled[], given: Given): readonly Spelled[] {
-  const { plan, own, isCard, agreed } = given;
+  const { plan, own, id, agreed } = given;
   const agreements = new Map([...agreed].map(([one, version]) => [address(one), version]));
   const after = before.map(([subject, property, value]): Spelled => {
     const version = agreements.get(subject);
@@ -122,17 +124,22 @@ function withGiven(before: readonly Spelled[], given: Given): readonly Spelled[]
       ? [subject, property, address(VERSION_BASE + version)]
       : [subject, property, value];
   });
+  const moved = (one: string): string =>
+    id !== undefined && one === address(plan) ? address(PLAN_BASE + id) : one;
+  const named = ([subject, property, value]: Spelled): Spelled => [
+    moved(subject),
+    property,
+    moved(value),
+  ];
   if (own === undefined) {
-    return after;
+    return after.map(named);
   }
   const isOwnVersion = ([subject, property]: Spelled): boolean =>
     subject === address(plan) && property === address(HAS_VERSION);
-  const moved = (one: string): string =>
-    isCard && one === address(plan) ? address(PLAN_BASE + own) : one;
   return [
     ...after.filter((one) => !isOwnVersion(one)),
     [address(plan), address(HAS_VERSION), address(VERSION_BASE + own)] as const,
-  ].map(([subject, property, value]): Spelled => [moved(subject), property, moved(value)]);
+  ].map(named);
 }
 
 /** Whether two files say the same. */

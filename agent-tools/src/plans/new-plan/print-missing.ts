@@ -14,8 +14,8 @@ const FIELD = /^ {2}p:ofField (p:\S+) [;.]$/u;
 const READ_AS = /^ {2}(p:readAs p:\S+) [;.]$/u;
 const KIND = /^ {2}(p:(?:workKind|proofKind) p:\S+) [;.]$/u;
 
-const STAGES_COME =
-  'A delivery plan that is `p:named` has no checkpoints and no stages. `p:hasCheckpoint` and `p:hasStage` come, as in the template, when it is written in full.';
+const FIRST_WORK_PLAN =
+  "this plan's own first work plan, which `pnpm agent-tools:plans --new work-plan <file>` starts";
 const NO_PLAN_ABOVE = 'No plan above is missing, since a vision has none.';
 
 const OR_NOT_YET =
@@ -28,7 +28,9 @@ const fieldWords = (field: string): string =>
 /** The state that a new plan has, and what that means for a strategic plan. */
 const stateWords = ({ type, state }: Level): readonly string[] => {
   const more =
-    type === 'StrategicPlan' ? ', and has no delivery plans until it is agreed and `p:active`' : '';
+    type === 'StrategicPlan'
+      ? ', and no delivery plan of it starts until it is agreed and `p:active`'
+      : '';
   return state === undefined ? [] : ['', `It starts as \`p:state p:${state}\`${more}.`];
 };
 
@@ -41,6 +43,8 @@ const linkWords = ({ above }: Level): ReadonlyMap<string, string> =>
       'p:visionOf',
       'the repository that this is the vision of, by a new id, which `pnpm agent-tools:plans --ids 1` prints',
     ],
+    ['p:comesAfter', `in the checkpoint \`p:afterFirstWorkPlan\`, ${FIRST_WORK_PLAN}`],
+    ['p:carries', `in the pull request, ${FIRST_WORK_PLAN}`],
   ]);
 
 /** The line of each empty text, and for an entry the field that it is in and the kind that it keeps. */
@@ -89,6 +93,10 @@ export function printMissing(
     ['Paths to put in, where the plan has them', takenAs('path').map(nameOf)],
     ['Numbers to put in', takenAs('number').map(nameOf)],
     ['Kinds kept from the template, to confirm or to change', keptKinds(lines)],
+    [
+      "Missing, and only the human engineer's own answer puts it in",
+      takenAs('agreement').map(nameOf),
+    ],
   ];
   const next = ['- `pnpm agent-tools:plans --stamp`', '- `pnpm agent-tools:plans`'];
   return [
@@ -98,7 +106,6 @@ export function printMissing(
       found.length === 0 ? [] : ['', ...section(title, found)],
     ),
     ...(level.above === undefined ? ['', NO_PLAN_ABOVE] : []),
-    ...(level.type === 'DeliveryPlan' ? ['', STAGES_COME] : []),
     '',
     'Once it is filled in, run these two, each with `--root <repository>=<folder>` for the plans of another repository:',
     ...next,

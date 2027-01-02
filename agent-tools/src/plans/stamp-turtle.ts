@@ -10,6 +10,7 @@ import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { PlanningOntology } from './build-graph.js';
+import type { PlanWithEntries } from './entry-facts.js';
 import { planWordsOf } from './plan-words.js';
 import { readTurtle } from './read-turtle.js';
 import { TO_BE_GIVEN, type Fault } from './stamp-edit.js';
@@ -61,9 +62,9 @@ function faultIn(quads: readonly Quad[], plan: string): Fault | undefined {
     : undefined;
 }
 
-/** Say what a plan is due by the text of its page, or what its statements ask for that cannot be given. */
+/** Say what a plan is due by its page and by what its file says beside that, or what its statements ask for that cannot be given. */
 async function dueTo(
-  page: PlanText,
+  page: PlanWithEntries,
   quads: readonly Quad[],
   address: string,
   ontology: PlanningOntology,
@@ -76,31 +77,18 @@ async function dueTo(
   return judged.ok ? ok(judged.value.due) : judged;
 }
 
-/** Each version that the plan is due, its own and that of each agreement that asks for one. */
-function givenTo(address: string, quads: readonly Quad[], due: Due, mint: Mint): Given {
-  const asking = valuesOf(quads, address, HAS_AGREEMENT).filter((one) =>
-    valuesOf(quads, one, AGREES_TO).includes(NEW_VERSION),
-  );
-  return {
-    plan: address,
-    isCard: due.isCard,
-    agreed: new Map(asking.map((one) => [one, versionOf(due.agreed, mint)])),
-    own: due.own === undefined ? undefined : versionOf(due.own, mint),
-  };
+/** A plan as its file has it, and what it is due. */
+interface Read {
+  readonly address: string;
+  readonly quads: readonly Quad[];
+  readonly due: Due;
 }
 
-/**
- * Give a plan in Turtle the versions that its page would be given, in the text of its file. A text
- * that has its version, or that holds no plan, comes back as it was. Where a version cannot be put
- * in its place, or an id is asked for, the reason comes back in place of the text.
- *
- * @param plan - the plan with the text of its file, and not that of its page
- */
-export async function stampTurtle(
+/** Read the plan that a file holds, and what it is due. Nothing where the file holds none. */
+async function readDue(
   plan: PlanText,
-  mint: Mint,
   ontology: PlanningOntology,
-): Promise<Result<string, readonly Fault[]>> {
+): Promise<Result<Read | undefined, readonly Fault[]>> {
   const { path, text } = plan;
   const { page: terms } = planWordsOf(ontology);
   const page = await pageAsRead({ path, text }, terms, path);
@@ -114,12 +102,71 @@ export async function stampTurtle(
   // Beside its entries and its gains, a plan whose type is not known would be one of several such things, and not be found.
   const [address] = plansIn(wholePlan(quads.value, terms).quads, terms);
   if (page.value === undefined || address === undefined) {
-    return ok(text);
+    return ok(undefined);
   }
-  const due = await dueTo({ ...plan, text: page.value.text }, quads.value, address, ontology);
-  if (!due.ok) {
-    return due;
+  const due = await dueTo({ ...plan, ...page.value }, quads.value, address, ontology);
+  return due.ok ? ok({ address, quads: quads.value, due: due.value }) : due;
+}
+
+/** The version for each agreement of the plan that asks for one, and the id that a job card is due. */
+function beforeVersion({ address, quads, due }: Read, mint: Mint): Given {
+  const asking = valuesOf(quads, address, HAS_AGREEMENT).filter((one) =>
+    valuesOf(quads, one, AGREES_TO).includes(NEW_VERSION),
+  );
+  return {
+    plan: address,
+    id: due.id === undefined ? undefined : versionOf(due.id, mint),
+    agreed: new Map(asking.map((one) => [one, versionOf(due.agreed, mint)])),
+    own: undefined,
+  };
+}
+
+/** The version of its own that the plan is due. */
+const toItself = ({ address, due }: Read, mint: Mint): Given => ({
+  plan: address,
+  id: undefined,
+  agreed: new Map(),
+  own: due.own === undefined ? undefined : versionOf(due.own, mint),
+});
+
+/** Put what is given into the text of the file that was read. */
+function put(text: string, { quads }: Read, given: Given): Result<string, readonly Fault[]> {
+  const done = putInText(text, quads, given);
+  return done.ok ? done : err([done.error]);
+}
+
+/** Give a text the version of its own that its plan is due, and one that holds no plan nothing. */
+const withItself = (
+  text: string,
+  read: Read | undefined,
+  mint: Mint,
+): Result<string, readonly Fault[]> =>
+  read === undefined ? ok(text) : put(text, read, toItself(read, mint));
+
+/**
+ * Give a plan in Turtle the versions that its page would be given, in the text of its file. A text
+ * that has its version, or that holds no plan, comes back as it was. Where a version cannot be put
+ * in its place, or an id is asked for, the reason comes back in place of the text.
+ *
+ * @param plan - the plan with the text of its file, and not that of its page
+ */
+export async function stampTurtle(
+  plan: PlanText,
+  mint: Mint,
+  ontology: PlanningOntology,
+): Promise<Result<string, readonly Fault[]>> {
+  const first = await readDue(plan, ontology);
+  if (!first.ok || first.value === undefined) {
+    return first.ok ? ok(plan.text) : first;
   }
-  const put = putInText(text, quads.value, givenTo(address, quads.value, due.value, mint));
-  return put.ok ? put : err([put.error]);
+  const text = put(plan.text, first.value, beforeVersion(first.value, mint));
+  if (!text.ok) {
+    return text;
+  }
+  if (text.value === plan.text) {
+    return withItself(text.value, first.value, mint);
+  }
+  // The version covers the agreement, so it is made from the text in which that has its own.
+  const read = await readDue({ ...plan, text: text.value }, ontology);
+  return read.ok ? withItself(text.value, read.value, mint) : read;
 }

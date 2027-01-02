@@ -9,7 +9,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 3. **Did it work before?** For a bug fix, find the earlier commit or day when it did, and show that it now fails. What never worked is new work: go back to step 1 of the skill.
 4. **Did a plan that is still running break it?** Then it is a fix inside that plan, which counts against that plan's cap on fixes, and gets no plan of its own. A break comes from outside only if it also fails on the commit that the plan started from. Where that is doubtful, it is a fix.
 5. **Is it upkeep at all?** Use the test in the next section.
-6. **Place it** by the table. As long as the repository has no `planning-vision.ttl` or `.md` in `.agent/plans/tiers/`, nothing in the table passes the check, and a repair is [an older node](older-plans.md). But for ending harm, no work goes ahead without a plan (`.agent/rules/planning-and-delivery.md`).
+6. **Place it** by the table. As long as the repository has no `planning-vision.ttl` in `.agent/plans/tiers/`, nothing in the table passes the check, and a repair is [an older node](older-plans.md). But for ending harm, no work goes ahead without a plan (`.agent/rules/planning-and-delivery.md`).
 
 | The work                                           | What it points to                                                                  |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -22,7 +22,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 
 - **`p:restores` leads to one thing, by its id:** by `p:toCriterion`, one of a strategic plan that has been accepted, since the plan is `done` or a delivery plan that is `done` advanced the criterion; or by `p:toThing`, a thing in use. A thing in use is no plan. It has a page of its own in Markdown, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`. In this repository CI gives the command no such folder, and so refuses each plan that restores a thing in use, with `links-nowhere`. As long as that is so, the plan for upkeep of a thing is an older node too, small or large.
 - **A job card** for a step of a work plan that `p:restores` serves that work plan. A card that is upkeep by itself can hold no `p:hasAgreement`. For a thing in use it needs none of its own, and for a criterion it needs that of the strategic plan which holds it. The reviewer looks whether it hides new work, or is one job cut into several.
-- **A batch of maintenance** counts against the appetite of the strategic plan that it serves, with no recorded advance. It need not name a criterion in `p:advances`.
+- **A batch of maintenance** counts against the appetite of the strategic plan that it serves. It names in `p:advances` the criterion that it keeps.
 - **Upkeep bigger than one delivery plan** goes to the owner. Under `tiers/` there is no standing initiative or plan for upkeep. This repository has one among its older nodes, `.agent/plans/strategic/maintenance.plan.md`, and it holds: to fix what a code analyser finds serves it.
 
 ## What is upkeep, and what is new work
@@ -80,7 +80,7 @@ The Coordinator and the reviewer read the list, and look for new work in it, and
 Upkeep is real work, however often it comes back. **Every item takes a live place, a small one too,** until it ends. The number at which to look is four, [for a time](planning-ontology.md#a-strategic-plan-and-its-limits), and it was three before.
 
 - **An item the size of a delivery plan** takes its place by being `live`.
-- **A work plan or a job card that is upkeep by itself** takes a place that the command does not count, so the Coordinator counts it. It has two fixes and reruns of its own. Maintenance that a live plan needs is no item by itself: it is one of that plan's twelve.
+- **A work plan or a job card that is upkeep by itself** takes a place that the command does not count, so the Coordinator counts it. With `--map` the command names it, with its state, under `What serves what`. It has two fixes and reruns of its own. Maintenance that a live plan needs is no item by itself: it is one of that plan's twelve.
 - **Whether the upkeep may start beside live work** is in `.agent/rules/planning-and-delivery.md`. Where other work is paused for it, that is the lowest-priority live work, at the end of the work plan or job card in hand. For upkeep the size of a delivery plan, the paused plan becomes `yielded`. It still counts against its appetite, and takes the place back when the upkeep has ended. For a smaller item the paused plan stays `live`, since the command refuses `yielded` there, and starts no job until the item has ended. It may say so in `p:hasPause`, where a record paused it.
 - But for the batch of maintenance, upkeep counts against no initiative's limits and no strategic plan's appetite.
 

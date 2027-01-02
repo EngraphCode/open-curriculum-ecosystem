@@ -67,7 +67,7 @@ async function graphOf(
 
 describe('the entries of a plan', () => {
   it('are in the graph beside what the plan says, by the file that they stand in', async () => {
-    const entry = namedNode(`${PLAN_BASE}i1`);
+    const entry = namedNode(`${PLAN_BASE}01900000-0000-7000-8000-0000000000e1`);
     const setAside = [quad(entry, namedNode(RDF_TYPE), namedNode(`${PLAN}Entry`))];
     const plans = plansOf().map((plan) =>
       plan.path === 'work/work-plan.md' ? { ...plan, setAside } : plan,
@@ -151,8 +151,24 @@ describe('the graph', () => {
     ).toStrictEqual([
       `${PLANNING} ${PLAN}readsRepository alpha`,
       `${PLANNING} ${PLAN}readsRepository empty`,
+      `${PLANNING} ${PLAN}readsPlansIn alpha/`,
       `${PLANNING} ${PLAN}readsFilesOf alpha`,
     ]);
+  });
+
+  it('names the folder in which the plans of a repository lie, and not that of a plan elsewhere', async () => {
+    const [one, two] = SAMPLES.plans;
+    const graph = await graphOf({
+      ...SAMPLES,
+      plans: [
+        { ...one, path: '.Plans/new/work/one.md', pathInGraph: 'work/one.md' },
+        { ...two, path: 'docs/two.md', pathInGraph: '../../docs/two.md' },
+      ],
+    });
+
+    expect(
+      graph.filter((statement) => statement.startsWith(`${PLANNING} ${PLAN}readsPlansIn`)),
+    ).toStrictEqual([`${PLANNING} ${PLAN}readsPlansIn alpha/.plans/new/`]);
   });
 
   it('is refused where the ontology has no term for what the program found out', async () => {

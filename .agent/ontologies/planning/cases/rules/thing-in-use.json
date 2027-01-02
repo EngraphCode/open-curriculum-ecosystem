@@ -4,9 +4,7 @@
       "rule": "thing-in-use-title",
       "refused": [
         {
-          "at": [
-            "example/opening-hours.md"
-          ],
+          "at": ["example/opening-hours.md"],
           "changes": [
             {
               "in": "example/opening-hours.md",
@@ -35,9 +33,7 @@
       "rule": "thing-in-use-path",
       "refused": [
         {
-          "at": [
-            "example/opening-hours.md"
-          ],
+          "at": ["example/opening-hours.md"],
           "changes": [
             {
               "in": "example/opening-hours.md",
@@ -47,9 +43,7 @@
           ]
         },
         {
-          "at": [
-            "example/opening-hours.md"
-          ],
+          "at": ["example/opening-hours.md"],
           "changes": [
             {
               "in": "example/opening-hours.md",
@@ -73,9 +67,7 @@
       "rule": "thing-in-use-no-other",
       "refused": [
         {
-          "at": [
-            "example/opening-hours.md"
-          ],
+          "at": ["example/opening-hours.md"],
           "changes": [
             {
               "in": "example/opening-hours.md",

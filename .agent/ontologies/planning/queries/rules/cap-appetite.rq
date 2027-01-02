@@ -16,6 +16,6 @@ WHERE {
     GROUP BY ?subject
   }
   FILTER(?count > ?appetite)
-  BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("There are ", STR(?count), " delivery plans started here, those that have ended among them, and the `appetite` is ", STR(?appetite), ". It is never raised: end the strategic plan, or split it. A plan that was `stopped` counts, whether or not its work had begun. So one that never started is better taken out than stopped, with the reason in a decision record. Before you mend this, open `references/when-a-plan-meets-a-limit.md` of the skill `plan` and look at the plans as a whole, since a limit that is reached is a reason to ask whether they are still the right ones. Where they cannot fit it, the human engineer decides.") AS ?message)
+  BIND(sh:Warning AS ?severity)
+  BIND(CONCAT("There are ", STR(?count), " delivery plans started here, those that have ended among them, and the `appetite` is ", STR(?appetite), ". The plan is not refused. Whoever goes past the limit stops the work on it and steps back first, by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: is the outcome still worth what it now takes, and what would one more delivery plan let somebody do? A plan that was `stopped` counts, whether or not its work had begun. Say in the pull request what came of it.") AS ?message)
 }

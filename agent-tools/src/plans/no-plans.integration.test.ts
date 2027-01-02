@@ -7,21 +7,20 @@ import type { CommandResult } from './command-result.js';
 import { runPlansCommand } from './command.js';
 import { endedWith, gitOver, type GitTree } from './test-helpers/git.js';
 import { ontologyTree } from './test-helpers/ontology-tree.js';
-import { deliveryPlanText, NOW, workPlanText } from './test-helpers/samples.js';
-import { treeOf, withSlashes } from './test-helpers/tree.js';
+import { NOW } from './test-helpers/samples.js';
+import { deliveryPlanTurtle, workPlanTurtle } from './test-helpers/turtle-samples.js';
+import { treeOf, withNoDrive } from './test-helpers/tree.js';
 
 type Tree = Readonly<Record<string, string>>;
 
 const TIERS = '.agent/plans/tiers';
 const PLANS: Tree = {
-  [`${TIERS}/delivery-plan.md`]: deliveryPlanText,
-  [`${TIERS}/work-plan.md`]: workPlanText(),
+  [`${TIERS}/delivery-plan.ttl`]: deliveryPlanTurtle,
+  [`${TIERS}/work-plan.ttl`]: workPlanTurtle(),
 };
 
 const LISTS = JSON.stringify({
   read_with: ['open-curriculum-ecosystem'],
-  left_to_another_check: [],
-  not_real: [],
 });
 
 /** A rule that is broken by each plan that main has and that is gone here. */
@@ -67,11 +66,12 @@ async function run({ today = {}, says = {}, onMain = {} }: Setting): Promise<Com
     fileSystem: { ...treeOf(files), writeFile: async () => undefined },
     runGit,
   });
-  return { ...result, errors: result.errors.map(withSlashes) };
+  return { ...result, errors: result.errors.map(withNoDrive) };
 }
 
 const NOT_READ: readonly (readonly [string, NonNullable<GitTree['says']>, string])[] = [
-  ['main is not there', { 'origin/main^{commit}': endedWith(128) }, 'no-main-branch'],
+  ['main is not there', { 'for-each-ref': ok(''), remote: ok('') }, 'no-main-branch'],
+  ['main was not fetched', { 'for-each-ref': ok('') }, 'origin-main-not-fetched'],
   ['the clone is shallow', { '--is-shallow-repository': ok('true\n') }, 'shallow-clone'],
   ['nothing is in common with main', { 'merge-base': endedWith(1) }, 'no-merge-base'],
   ['the branch left main at two commits', { 'merge-base': ok('one\ntwo\n') }, 'many-merge-bases'],

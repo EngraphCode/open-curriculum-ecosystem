@@ -131,7 +131,7 @@ function refuseUnheld(
   );
   return [...gains].flatMap(([address, own]) => {
     if (own[0]?.subject.termType === 'BlankNode') {
-      return ['A gain has no address. Give each gain one of its own.'];
+      return ['A gain has no id. Give it a UUIDv7, as `:<id>`, wherever this file names it.'];
     }
     if (levelsIn(own, terms).length > 0) {
       return [

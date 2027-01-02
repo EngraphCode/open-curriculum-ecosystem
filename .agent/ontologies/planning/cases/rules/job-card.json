@@ -12,9 +12,7 @@
       "rule": "job-card-serves",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -24,9 +22,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -50,9 +46,7 @@
       "rule": "job-card-parent",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -60,14 +54,10 @@
               "to": ""
             }
           ],
-          "also": [
-            "path-to-vision at example/job-cards/which-names.md"
-          ]
+          "also": ["path-to-vision at example/job-cards/which-names.md"]
         },
         {
-          "at": [
-            "example/job-cards/ladder-line.md"
-          ],
+          "at": ["example/job-cards/ladder-line.md"],
           "changes": [
             {
               "do": "a line of the guide is put back by one job card"
@@ -77,12 +67,11 @@
               "from": "state: open\n",
               "to": ""
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/job-cards/ladder-line.md"
-          ],
+          "at": ["example/job-cards/ladder-line.md"],
           "changes": [
             {
               "do": "a line of the guide is put back by one job card"
@@ -92,12 +81,11 @@
               "from": "kind: bug fix\n",
               "to": ""
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/job-cards/ladder-line.md"
-          ],
+          "at": ["example/job-cards/ladder-line.md"],
           "changes": [
             {
               "do": "a line of the guide is put back by one job card"
@@ -109,13 +97,12 @@
             }
           ],
           "also": [
-            "path-to-vision at example/job-cards/ladder-line.md"
+            "path-to-vision at example/job-cards/ladder-line.md",
+            "ended-with-unmet at example/strategic-plans/yard.md"
           ]
         },
         {
-          "at": [
-            "example/job-cards/ladder-line.md"
-          ],
+          "at": ["example/job-cards/ladder-line.md"],
           "changes": [
             {
               "do": "a line of the guide is put back by one job card"
@@ -125,12 +112,11 @@
               "from": "restores:\n  - id: {mend-r}\n    criterion: {yard-c}\n",
               "to": "restores:\n  - id: {mend-r}\n    criterion: {yard-c}\nserves:\n  - id: {new1}\n    plan: {list}\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -140,9 +126,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -152,43 +136,46 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
               "from": "serves:\n  - id: {card-serves}\n    plan: {list}\n",
               "to": "serves:\n  - id: {card-serves}\n    plan: {list}\nrestores:\n  - id: {new1}\n    criterion: {yard-c}\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         }
       ],
       "twins": [
-        [
-          {
-            "do": "a line of the guide is put back by one job card"
-          }
-        ],
-        [
-          {
-            "do": "a line of the guide is put back by one job card"
-          },
-          {
-            "in": "example/job-cards/ladder-line.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        }
       ]
     },
     {
       "rule": "job-card-state",
       "refused": [
         {
-          "at": [
-            "example/job-cards/ladder-line.md"
-          ],
+          "at": ["example/job-cards/ladder-line.md"],
           "changes": [
             {
               "do": "a line of the guide is put back by one job card"
@@ -198,12 +185,11 @@
               "from": "state: open\n",
               "to": "state: live\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/job-cards/ladder-line.md"
-          ],
+          "at": ["example/job-cards/ladder-line.md"],
           "changes": [
             {
               "do": "a line of the guide is put back by one job card"
@@ -213,32 +199,34 @@
               "from": "state: open\n",
               "to": "state:\n  - open\n  - done\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         }
       ],
       "twins": [
-        [
-          {
-            "do": "a line of the guide is put back by one job card"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/job-cards/ladder-line.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        }
       ]
     },
     {
       "rule": "job-card-kind",
       "refused": [
         {
-          "at": [
-            "example/job-cards/ladder-line.md"
-          ],
+          "at": ["example/job-cards/ladder-line.md"],
           "changes": [
             {
               "do": "a line of the guide is put back by one job card"
@@ -248,12 +236,11 @@
               "from": "kind: bug fix\n",
               "to": "kind: new work\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/job-cards/ladder-line.md"
-          ],
+          "at": ["example/job-cards/ladder-line.md"],
           "changes": [
             {
               "do": "a line of the guide is put back by one job card"
@@ -263,59 +250,70 @@
               "from": "kind: bug fix\n",
               "to": "kind:\n  - bug fix\n  - maintenance\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         }
       ],
       "twins": [
-        [
-          {
-            "do": "a line of the guide is put back by one job card"
-          },
-          {
-            "in": "example/job-cards/ladder-line.md",
-            "from": "kind: bug fix\n",
-            "to": "kind: maintenance\n"
-          }
-        ],
-        [
-          {
-            "do": "a line of the guide is put back by one job card"
-          }
-        ],
-        [
-          {
-            "do": "a line of the guide is put back by one job card"
-          },
-          {
-            "in": "example/job-cards/ladder-line.md",
-            "from": "kind: bug fix\n",
-            "to": "kind: critical advisory\nadvisory: CVE-2022-25883\n"
-          }
-        ],
-        [
-          {
-            "do": "a line of the guide is put back by one job card"
-          },
-          {
-            "in": "example/job-cards/ladder-line.md",
-            "from": "    criterion: {yard-c}\n",
-            "to": "    thing: {thing}\n"
-          },
-          {
-            "in": "example/job-cards/ladder-line.md",
-            "from": "kind: bug fix\n",
-            "to": "kind: maintenance\n"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "kind: bug fix\n",
+              "to": "kind: maintenance\n"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "kind: bug fix\n",
+              "to": "kind: critical advisory\nadvisory: CVE-2022-25883\n"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "    criterion: {yard-c}\n",
+              "to": "    thing: {thing}\n"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "kind: bug fix\n",
+              "to": "kind: maintenance\n"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        }
       ]
     },
     {
       "rule": "job-card-restores",
       "refused": [
         {
-          "at": [
-            "example/job-cards/ladder-line.md"
-          ],
+          "at": ["example/job-cards/ladder-line.md"],
           "changes": [
             {
               "do": "a line of the guide is put back by one job card"
@@ -327,13 +325,12 @@
             }
           ],
           "also": [
-            "not-agreed at example/job-cards/ladder-line.md"
+            "not-agreed at example/job-cards/ladder-line.md",
+            "ended-with-unmet at example/strategic-plans/yard.md"
           ]
         },
         {
-          "at": [
-            "example/job-cards/ladder-line.md"
-          ],
+          "at": ["example/job-cards/ladder-line.md"],
           "changes": [
             {
               "do": "a line of the guide is put back by one job card"
@@ -343,29 +340,31 @@
               "from": "    criterion: {yard-c}\n",
               "to": "    criterion: {yard-c}\n  - id: {new1}\n    thing: {thing}\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         }
       ],
       "twins": [
-        [
-          {
-            "do": "a line of the guide is put back by one job card"
-          },
-          {
-            "in": "example/job-cards/ladder-line.md",
-            "from": "    criterion: {yard-c}\n",
-            "to": "    thing: {thing}\n"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "    criterion: {yard-c}\n",
+              "to": "    thing: {thing}\n"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        }
       ]
     },
     {
       "rule": "job-card-advisory",
       "refused": [
         {
-          "at": [
-            "example/job-cards/ladder-line.md"
-          ],
+          "at": ["example/job-cards/ladder-line.md"],
           "changes": [
             {
               "do": "a line of the guide is put back by one job card"
@@ -375,12 +374,11 @@
               "from": "kind: bug fix\n",
               "to": "kind: critical advisory\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/job-cards/ladder-line.md"
-          ],
+          "at": ["example/job-cards/ladder-line.md"],
           "changes": [
             {
               "do": "a line of the guide is put back by one job card"
@@ -390,12 +388,11 @@
               "from": "kind: bug fix\n",
               "to": "kind: bug fix\nadvisory: CVE-2022-25883\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -405,9 +402,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/ladder-line.md"
-          ],
+          "at": ["example/job-cards/ladder-line.md"],
           "changes": [
             {
               "do": "a line of the guide is put back by one job card"
@@ -417,29 +412,31 @@
               "from": "kind: bug fix\n",
               "to": "kind: critical advisory\nadvisory:\n  - CVE-2022-25883\n  - GHSA-c2qf-rxjj-qqgw\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         }
       ],
       "twins": [
-        [
-          {
-            "do": "a line of the guide is put back by one job card"
-          },
-          {
-            "in": "example/job-cards/ladder-line.md",
-            "from": "kind: bug fix\n",
-            "to": "kind: critical advisory\nadvisory: CVE-2022-25883\n"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "kind: bug fix\n",
+              "to": "kind: critical advisory\nadvisory: CVE-2022-25883\n"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        }
       ]
     },
     {
       "rule": "job-card-estimate-minutes",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -447,18 +444,30 @@
               "to": ""
             }
           ]
-        },
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "estimate_minutes: 2\n",
+            "to": "estimate_minutes: 1\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-estimate-size",
+      "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
               "from": "estimate_minutes: 2\n",
               "to": "estimate_minutes: 3\n"
             }
-          ]
+          ],
+          "asksAt": ["example/job-cards/which-names.md"]
         }
       ],
       "twins": [
@@ -475,9 +484,7 @@
       "rule": "job-card-writes",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -508,9 +515,7 @@
       "rule": "job-card-steps",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -520,9 +525,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -532,9 +535,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -544,9 +545,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -570,9 +569,7 @@
       "rule": "job-card-criteria",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -596,28 +593,26 @@
       "rule": "job-card-proof-kind",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
               "from": "        kind: tool\n",
               "to": "        kind: observation\n"
             }
-          ]
+          ],
+          "also": ["proof-names-run at example/job-cards/which-names.md"]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
               "from": "        kind: tool\n",
               "to": "        kind: human judgement\n"
             }
-          ]
+          ],
+          "also": ["proof-names-run at example/job-cards/which-names.md"]
         }
       ],
       "twins": [
@@ -648,26 +643,25 @@
       "rule": "job-card-proof-command",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
               "from": "        command: node scripts/pairs.ts --count shelf\n",
               "to": ""
             }
-          ]
+          ],
+          "says": {
+            "example/job-cards/which-names.md": "Each proof of a job card has one `command`. It is the whole line that gives the proof, as it is typed at the root of the card's own repository, with no `cd`. Each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. A file inside a folder that `documents` names counts as named. Each file in `writes`, or a folder that holds it, stands by its path in the `command` of a proof, as a word of its own and not only inside a script in quotes."
+          }
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
               "from": "        command: node scripts/pairs.ts --count shelf\n",
-              "to": "        command: node scripts/pairs.ts --count shelf\n  - id: {new1}\n    text: Each mark is one of two.\n    proofs:\n      - id: {new2}\n        kind: tool\n        shows: It is so.\n"
+              "to": "        command: node scripts/pairs.ts --count shelf\n  - id: {new1}\n    text: Each mark is one of two.\n    proofs:\n      - id: {new2}\n        kind: tool\n        shows: It is so.\n        runs: example/scripts/pairs.ts\n"
             }
           ]
         }
@@ -676,8 +670,8 @@
         [
           {
             "in": "example/job-cards/which-names.md",
-            "from": "        runs: example/scripts/pairs.ts\n",
-            "to": ""
+            "from": "        command: node scripts/pairs.ts --count shelf\n",
+            "to": "        command: node scripts/pairs.ts --count shelf\n  - id: {new1}\n    text: Each mark is one of two.\n    proofs:\n      - id: {new2}\n        kind: tool\n        shows: It is so.\n        runs: example/scripts/pairs.ts\n        command: node scripts/pairs.ts --marks shelf\n"
           }
         ]
       ]
@@ -686,9 +680,7 @@
       "rule": "job-card-section-who-gains",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -698,9 +690,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -710,9 +700,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -722,9 +710,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -734,9 +720,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -770,9 +754,7 @@
       "rule": "job-card-no-other",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -782,9 +764,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -794,21 +774,17 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
               "from": "title: Find which tools have two names\n",
-              "to": "title: Find which tools have two names\npriority: 2\n"
+              "to": "title: Find which tools have two names\nplace: 2\n"
             }
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -818,9 +794,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",

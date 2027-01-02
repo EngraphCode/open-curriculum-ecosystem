@@ -6,7 +6,7 @@
       },
       {
         "write": "another/planning-vision.md",
-        "text": "---\nid: {new1}\nversion: 01a2b941-3aee-7653-80f2-0bdd7d9760f2\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b941-3aee-7585-80f2-0bdd7d9760f2\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n\n## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n"
+        "text": "---\nid: {new1}\nversion: 01a2d504-4e74-72a7-87e4-a151424bea30\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b941-3aee-7585-80f2-0bdd7d9760f2\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n\n## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n"
       }
     ],
     "a third repository is read": [
@@ -28,11 +28,6 @@
         "in": "another/initiatives/lending.md",
         "from": "plan: {vision}",
         "to": "plan: {new1}"
-      },
-      {
-        "in": "another/initiatives/lending.md",
-        "from": "priority: 1",
-        "to": "priority: 2"
       }
     ],
     "a repair of its own stands in the other repository": [
@@ -48,22 +43,19 @@
       },
       {
         "in": "another/work-plans/alone.md",
-        "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-        "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+        "from": "b000000b-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+        "to": "b000000b-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
       },
       {
         "in": "another/work-plans/alone.md",
-        "from": "waits_for:\n  - id: b000000a-0000-7000-8000-00000000003d\n    plan: {label}\n",
+        "from": "waits_for:\n  - id: b000000b-0000-7000-8000-00000000003d\n    plan: {label}\n",
         "to": ""
       }
     ],
     "the job of the label is planned in another repository": [
       {
         "listOf": "another",
-        "readWith": [
-          "another",
-          "example"
-        ]
+        "readWith": ["another", "example"]
       },
       {
         "move": "example/work-plans/label.md",
@@ -73,19 +65,14 @@
     "main names another repository, and today's list does not": [
       {
         "listOf": "example",
-        "readWith": [
-          "example",
-          "another"
-        ]
+        "readWith": ["example", "another"]
       },
       {
         "mainHeldThis": true
       },
       {
         "listOf": "example",
-        "readWith": [
-          "example"
-        ]
+        "readWith": ["example"]
       }
     ],
     "a fourth repository is read": [
@@ -103,55 +90,39 @@
       "rule": "repository-missing",
       "refused": [
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "listOf": "example",
-              "readWith": [
-                "example",
-                "another"
-              ]
+              "readWith": ["example", "another"]
             }
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "do": "another repository is read"
             },
             {
               "listOf": "example",
-              "readWith": [
-                "example"
-              ]
+              "readWith": ["example"]
             },
             {
               "listOf": "another",
-              "readWith": [
-                "another"
-              ]
+              "readWith": ["another"]
             }
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "do": "another repository is read"
             },
             {
               "listOf": "example",
-              "readWith": [
-                "example",
-                "another"
-              ]
+              "readWith": ["example", "another"]
             },
             {
               "do": "a third repository is read"
@@ -159,9 +130,7 @@
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "do": "another repository is read"
@@ -174,24 +143,16 @@
             },
             {
               "listOf": "example",
-              "readWith": [
-                "example",
-                "another"
-              ]
+              "readWith": ["example", "another"]
             },
             {
               "listOf": "third",
-              "readWith": [
-                "third",
-                "fourth"
-              ]
+              "readWith": ["third", "fourth"]
             }
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "do": "another repository is read"
@@ -204,27 +165,18 @@
             },
             {
               "listOf": "example",
-              "readWith": [
-                "example",
-                "another"
-              ]
+              "readWith": ["example", "another"]
             },
             {
               "listOf": "third",
-              "readWith": [
-                "third",
-                "fourth"
-              ]
+              "readWith": ["third", "fourth"]
             },
             {
               "mainHeldThis": true
             },
             {
               "listOf": "example",
-              "readWith": [
-                "example",
-                "another"
-              ]
+              "readWith": ["example", "another"]
             }
           ]
         }
@@ -233,10 +185,7 @@
         [
           {
             "listOf": "example",
-            "readWith": [
-              "example",
-              "another"
-            ]
+            "readWith": ["example", "another"]
           },
           {
             "do": "another repository is read"
@@ -245,10 +194,7 @@
         [
           {
             "listOf": "another",
-            "readWith": [
-              "another",
-              "example"
-            ]
+            "readWith": ["another", "example"]
           },
           {
             "do": "another repository is read"
@@ -265,9 +211,7 @@
         [
           {
             "listOf": "example",
-            "readWith": [
-              "example"
-            ]
+            "readWith": ["example"]
           }
         ],
         [
@@ -279,17 +223,11 @@
           },
           {
             "listOf": "example",
-            "readWith": [
-              "example",
-              "another"
-            ]
+            "readWith": ["example", "another"]
           },
           {
             "listOf": "third",
-            "readWith": [
-              "third",
-              "another"
-            ]
+            "readWith": ["third", "another"]
           }
         ],
         [
@@ -301,32 +239,22 @@
           },
           {
             "listOf": "example",
-            "readWith": [
-              "example",
-              "another"
-            ]
+            "readWith": ["example", "another"]
           },
           {
             "listOf": "another",
-            "readWith": [
-              "another",
-              "third"
-            ]
+            "readWith": ["another", "third"]
           },
           {
             "mainHeldThis": true
           },
           {
             "listOf": "example",
-            "readWith": [
-              "example"
-            ]
+            "readWith": ["example"]
           },
           {
             "listOf": "another",
-            "readWith": [
-              "another"
-            ]
+            "readWith": ["another"]
           }
         ],
         [
@@ -338,20 +266,14 @@
           },
           {
             "listOf": "example",
-            "readWith": [
-              "example",
-              "another"
-            ]
+            "readWith": ["example", "another"]
           },
           {
             "mainHeldThis": true
           },
           {
             "listOf": "example",
-            "readWith": [
-              "example",
-              "third"
-            ]
+            "readWith": ["example", "third"]
           }
         ],
         [
@@ -366,34 +288,22 @@
           },
           {
             "listOf": "example",
-            "readWith": [
-              "example",
-              "another"
-            ]
+            "readWith": ["example", "another"]
           },
           {
             "listOf": "another",
-            "readWith": [
-              "another",
-              "third"
-            ]
+            "readWith": ["another", "third"]
           },
           {
             "mainHeldThis": true
           },
           {
             "listOf": "example",
-            "readWith": [
-              "example",
-              "another",
-              "fourth"
-            ]
+            "readWith": ["example", "another", "fourth"]
           },
           {
             "listOf": "another",
-            "readWith": [
-              "another"
-            ]
+            "readWith": ["another"]
           }
         ]
       ]
@@ -402,9 +312,7 @@
       "rule": "read-with-lost",
       "refused": [
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "do": "main names another repository, and today's list does not"
@@ -412,9 +320,7 @@
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "do": "another repository is read"
@@ -428,9 +334,7 @@
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "do": "another repository is read"
@@ -444,9 +348,7 @@
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "do": "another repository is read"
@@ -460,11 +362,11 @@
             {
               "in": "another/initiatives/lending.md",
               "from": "state: active\n",
-              "to": "state: retired\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\n"
+              "to": "state: retired\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {new8}\n    criterion: b000000b-0000-7000-8000-000000000006\n"
             },
             {
               "in": "another/initiatives/lending.md",
-              "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2bce5-644b-7c9c-8e75-487223590216\n",
+              "from": "  - id: b000000b-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2d349-6980-7695-8b34-38b0db34e2ff\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
             }
           ]
@@ -487,6 +389,25 @@
             "do": "main names another repository, and today's list does not"
           }
         ],
+        {
+          "changes": [
+            {
+              "do": "another repository is read"
+            },
+            {
+              "do": "another repository has an active initiative"
+            },
+            {
+              "in": "another/initiatives/lending.md",
+              "from": "state: active\n",
+              "to": "state: met\n"
+            },
+            {
+              "do": "main names another repository, and today's list does not"
+            }
+          ],
+          "also": ["enters-with-nothing at another/initiatives/lending.md"]
+        },
         [
           {
             "do": "another repository is read"
@@ -495,178 +416,11 @@
             "do": "another repository has an active initiative"
           },
           {
-            "in": "another/initiatives/lending.md",
-            "from": "state: active\n",
-            "to": "state: met\n"
-          },
-          {
-            "do": "main names another repository, and today's list does not"
-          }
-        ],
-        [
-          {
-            "do": "another repository is read"
-          },
-          {
-            "do": "another repository has an active initiative"
-          },
-          {
             "listOf": "example",
-            "readWith": [
-              "example",
-              "another"
-            ]
+            "readWith": ["example", "another"]
           },
           {
             "mainHeldThis": true
-          }
-        ]
-      ]
-    },
-    {
-      "rule": "folder-left-out",
-      "refused": [
-        {
-          "at": [
-            "all plans"
-          ],
-          "changes": [
-            {
-              "listOf": "example",
-              "readWith": [
-                "example"
-              ],
-              "leaves": [
-                "plans/old/"
-              ]
-            },
-            {
-              "mainHeldThis": true
-            },
-            {
-              "listOf": "example",
-              "readWith": [
-                "example"
-              ],
-              "leaves": [
-                "plans/old/",
-                "plans/new/"
-              ]
-            }
-          ]
-        },
-        {
-          "at": [
-            "all plans"
-          ],
-          "changes": [
-            {
-              "mainHeldThis": true
-            },
-            {
-              "listOf": "example",
-              "readWith": [
-                "example"
-              ],
-              "leaves": [
-                "plans/new/"
-              ]
-            }
-          ]
-        },
-        {
-          "at": [
-            "all plans"
-          ],
-          "changes": [
-            {
-              "listOf": "example",
-              "readWith": [
-                "example"
-              ],
-              "leaves": [
-                "plans/old/2025/"
-              ]
-            },
-            {
-              "mainHeldThis": true
-            },
-            {
-              "listOf": "example",
-              "readWith": [
-                "example"
-              ],
-              "leaves": [
-                "plans/old/"
-              ]
-            }
-          ]
-        }
-      ],
-      "twins": [
-        [
-          {
-            "listOf": "example",
-            "readWith": [
-              "example"
-            ],
-            "leaves": [
-              "plans/old/",
-              "plans/older/"
-            ]
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "listOf": "example",
-            "readWith": [
-              "example"
-            ],
-            "leaves": [
-              "plans/old/"
-            ]
-          }
-        ],
-        [
-          {
-            "listOf": "example",
-            "readWith": [
-              "example"
-            ],
-            "leaves": [
-              "plans/old/"
-            ]
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "listOf": "example",
-            "readWith": [
-              "example"
-            ],
-            "leaves": [
-              "plans/old/2025/"
-            ]
-          }
-        ],
-        [
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "another repository is read"
-          },
-          {
-            "listOf": "another",
-            "readWith": [
-              "another",
-              "example"
-            ],
-            "leaves": [
-              "plans/old/"
-            ]
           }
         ]
       ]
@@ -692,6 +446,12 @@
               "from": "criteria:\n",
               "to": "shares_interface_with:\n  - id: {new4}\n    plan: {label}\ncriteria:\n"
             }
+          ],
+          "also": [
+            "plan-not-in-folder at another/work-plans/label.md",
+            "plan-not-in-folder at example/delivery-plans/shelf.md",
+            "plan-not-in-folder at example/work-plans/list.md",
+            "plan-not-in-folder at example/work-plans/sign.md"
           ]
         },
         {
@@ -712,12 +472,16 @@
               "from": "criteria:\n",
               "to": "conflicts_with:\n  - id: {new4}\n    plan: {label}\ncriteria:\n"
             }
+          ],
+          "also": [
+            "plan-not-in-folder at another/work-plans/label.md",
+            "plan-not-in-folder at example/delivery-plans/shelf.md",
+            "plan-not-in-folder at example/work-plans/list.md",
+            "plan-not-in-folder at example/work-plans/sign.md"
           ]
         },
         {
-          "at": [
-            "another/work-plans/label.md"
-          ],
+          "at": ["another/work-plans/label.md"],
           "changes": [
             {
               "do": "another repository is read"
@@ -727,108 +491,90 @@
             },
             {
               "listOf": "example",
-              "readWith": [
-                "example",
-                "another"
-              ]
+              "readWith": ["example", "another"]
             },
             {
               "listOf": "another",
-              "readWith": [
-                "another"
-              ]
+              "readWith": ["another"]
             }
+          ],
+          "also": [
+            "plan-not-in-folder at another/work-plans/label.md",
+            "plan-not-in-folder at example/delivery-plans/shelf.md",
+            "plan-not-in-folder at example/work-plans/list.md"
           ]
         },
+        {"at": ["another/planning-vision.md"], "changes": [{"do": "another repository is read"}, {"listOf": "example", "readWith": ["example", "another"]}, {"in": "another/planning-vision.md", "from": "title: The vision of the tool library\n", "to": "title: The vision of the tool library\ndecision_records:\n  - id: {new4}\n    record: {record}\n"}], "says": {"another/planning-vision.md": "This plan has a link to \"Tools stand by name\" (example/0001-by-name.md), and `another/.agent/plans/repositories.json` does not name `example` in `read_with`. Who checks `another` by itself finds nothing at the end of the link. If `another` is public and `example` is not, take the link out. If both may name each other, add `example` to `read_with`."}},
         {
-          "at": [
-            "another/planning-vision.md"
-          ],
+          "at": ["another/work-plans/alone.md"],
           "changes": [
             {
               "do": "another repository is read"
             },
             {
               "listOf": "example",
-              "readWith": [
-                "example",
-                "another"
-              ]
-            },
-            {
-              "in": "another/planning-vision.md",
-              "from": "title: The vision of the tool library\n",
-              "to": "title: The vision of the tool library\ndecision_records:\n  - id: {new4}\n    record: {record}\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "another/work-plans/alone.md"
-          ],
-          "changes": [
-            {
-              "do": "another repository is read"
-            },
-            {
-              "listOf": "example",
-              "readWith": [
-                "example",
-                "another"
-              ]
+              "readWith": ["example", "another"]
             },
             {
               "do": "a repair of its own stands in the other repository"
             },
             {
               "in": "another/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+              "from": "kind: new work\nserves:\n  - id: b000000b-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: maintenance\nrestores:\n  - id: b000000b-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
             }
-          ]
+          ],
+          "also": ["plan-not-in-folder at another/work-plans/alone.md"]
         },
         {
-          "at": [
-            "another/work-plans/alone.md"
-          ],
+          "at": ["another/work-plans/alone.md"],
           "changes": [
             {
               "do": "another repository is read"
             },
             {
               "listOf": "example",
-              "readWith": [
-                "example",
-                "another"
-              ]
+              "readWith": ["example", "another"]
             },
             {
               "do": "a repair of its own stands in the other repository"
             },
             {
               "in": "another/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+              "from": "kind: new work\nserves:\n  - id: b000000b-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: maintenance\nrestores:\n  - id: b000000b-0000-7000-8000-000000000037\n    criterion: {yard-c}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
             }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "plan-not-in-folder at another/work-plans/alone.md"
           ]
-        }
+        },
+{"at": ["example/work-plans/list.md"], "changes": [{"do": "another repository is read"}, {"listOf": "another", "readWith": ["another", "example"]}, {"do": "a repair of its own stands in the other repository"}, {"in": "example/work-plans/list.md", "from": "    answer: By name.\n", "to": "    answer: By name.\n    measured_by:\n      id: {new5}\n      plan: b000000b-0000-7000-8000-000000000025\n"}], "also": ["plan-not-in-folder at another/work-plans/alone.md", "plan-not-in-folder at example/work-plans/list.md"], "says": {"example/work-plans/list.md": "This plan has a link to \"Mend the list\" (another/work-plans/alone.ttl), and `example/.agent/plans/repositories.json` does not name `another` in `read_with`. Who checks `example` by itself finds nothing at the end of the link. Name a plan of this repository, or take the link out."}},
+{"at": ["example/delivery-plans/shelf.md"], "changes": [{"do": "another repository is read"}, {"listOf": "another", "readWith": ["another", "example"]}, {"copy": "example/strategic-plans/first-loans.md", "to": "another/strategic-plans/more.md", "title": "More loans"}, {"in": "another/strategic-plans/more.md", "from": "state: active\n", "to": "state: sketch\n"}, {"in": "example/delivery-plans/shelf.md", "from": "    criterion: {strat-c}\n", "to": "    criterion: {strat-c}\n  - id: {new5}\n    criterion: b000000b-0000-7000-8000-00000000000b\n"}], "also": ["advances-parent at example/delivery-plans/shelf.md", "plan-not-in-folder at another/strategic-plans/more.md", "plan-not-in-folder at example/delivery-plans/shelf.md"]},
+{"at": ["example/work-plans/sign.md"], "changes": [{"do": "another repository is read"}, {"listOf": "another", "readWith": ["another", "example"]}, {"do": "a repair of its own stands in the other repository"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {new5}\n    criterion: {sign-c}\n  - id: {new6}\n    criterion: b000000b-0000-7000-8000-00000000003e\n"}], "also": ["stopped-names-unmet at example/work-plans/sign.md", "plan-not-in-folder at another/work-plans/alone.md", "plan-not-in-folder at example/work-plans/sign.md"]}
       ],
       "twins": [
-        [
-          {
-            "do": "another repository is read"
-          },
-          {
-            "do": "the job of the label is planned in another repository"
-          },
-          {
-            "listOf": "example",
-            "readWith": [
-              "example",
-              "another"
-            ]
-          }
-        ]
+        {
+          "changes": [
+            {
+              "do": "another repository is read"
+            },
+            {
+              "do": "the job of the label is planned in another repository"
+            },
+            {
+              "listOf": "example",
+              "readWith": ["example", "another"]
+            }
+          ],
+          "also": [
+            "plan-not-in-folder at another/work-plans/label.md",
+            "plan-not-in-folder at example/delivery-plans/shelf.md",
+            "plan-not-in-folder at example/work-plans/list.md"
+          ]
+        },
+{"changes": [{"do": "another repository is read"}, {"listOf": "another", "readWith": ["another", "example"]}, {"do": "a repair of its own stands in the other repository"}, {"in": "example/work-plans/list.md", "from": "    answer: By name.\n", "to": "    answer: By name.\n    measured_by:\n      id: {new5}\n      plan: b000000b-0000-7000-8000-000000000025\n"}, {"listOf": "example", "readWith": ["example", "another"]}], "also": ["plan-not-in-folder at another/work-plans/alone.md", "plan-not-in-folder at example/work-plans/list.md"]}
       ]
     }
   ]

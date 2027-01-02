@@ -81,14 +81,15 @@ rule:place-whole a sh:NodeShape ;
   rdfs:comment "Counts the names, the keys and the findings of each place, and compares each thing that is said of it with what may be said of one." ;
   sh:targetClass plan:Place ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type plan:placeName plan:placeKey plan:foundAs plan:fileOf ) ;
+  sh:ignoredProperties ( rdf:type plan:placeName plan:placeKey plan:foundAs plan:fileOf plan:holdsPlanNotRead ) ;
   sh:node [ sh:property
     [ sh:path plan:placeName ; sh:minCount 1 ; sh:maxCount 1 ] ,
     [ sh:path plan:placeKey ; sh:minCount 1 ; sh:maxCount 1 ] ,
     [ sh:path plan:foundAs ; sh:maxCount 1 ] ,
-    [ sh:path plan:fileOf ; sh:maxCount 1 ] ] ;
+    [ sh:path plan:fileOf ; sh:maxCount 1 ] ,
+    [ sh:path plan:holdsPlanNotRead ; sh:maxCount 1 ] ] ;
   sh:severity sh:Violation ;
-  sh:message "A place has one `plan:placeName`, one `plan:placeKey`, one `plan:foundAs` and one `plan:fileOf` at most, and no other field. The ontology or the program is at fault, and no plan." .
+  sh:message "A place has one `plan:placeName`, one `plan:placeKey`, one `plan:foundAs`, one `plan:fileOf` and one `plan:holdsPlanNotRead` at most, and no other field. The ontology or the program is at fault, and no plan." .
 
 rule:place-fault-whole a sh:NodeShape ;
   dcterms:identifier "01a2b068-cd72-714b-8e99-7a32f0cc271f" ;
@@ -102,6 +103,18 @@ rule:place-fault-whole a sh:NodeShape ;
     [ sh:path plan:placeFault ; sh:minCount 1 ; sh:maxCount 1 ] ] ;
   sh:severity sh:Violation ;
   sh:message "A fault of a path has one `plan:faultOf`, one `plan:faultIn`, one `plan:placeFault`, and no other field. The ontology or the program is at fault, and no plan." .
+
+rule:past-place-whole a sh:NodeShape ;
+  dcterms:identifier "01a2d0f1-2801-7ac4-90df-a5ad73f517f7" ;
+  rdfs:comment "Counts what each past place is of and under which names it was found, and compares each thing that is said of it with what may be said of one." ;
+  sh:targetClass plan:PastPlace ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:pastPlaceOf plan:foundThen ) ;
+  sh:node [ sh:property
+    [ sh:path plan:pastPlaceOf ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:foundThen ; sh:maxCount 1 ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "A past place has one `plan:pastPlaceOf`, one `plan:foundThen` at most, and no other field. The ontology or the program is at fault, and no plan." .
 
 rule:said-word-whole a sh:NodeShape ;
   dcterms:identifier "01a2b2c5-d850-768d-b86f-dfe340481626" ;
@@ -124,9 +137,9 @@ rule:repository-list-whole a sh:NodeShape ;
   rdfs:comment "Counts whose each list is and the names in it, and compares each thing that is said of it with what may be said of one." ;
   sh:targetClass plan:RepositoryList ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type plan:listOf plan:readWith plan:leavesFolder ) ;
+  sh:ignoredProperties ( rdf:type plan:listOf plan:readWith ) ;
   sh:node [ sh:property
     [ sh:path plan:listOf ; sh:minCount 1 ; sh:maxCount 1 ] ,
     [ sh:path plan:readWith ; sh:minCount 1 ] ] ;
   sh:severity sh:Violation ;
-  sh:message "A list of repositories has one `plan:listOf`, one `plan:readWith` at least, a `plan:leavesFolder` for each folder that it leaves, and no other field. The ontology or the program is at fault, and no plan." .
+  sh:message "A list of repositories has one `plan:listOf`, one `plan:readWith` at least, and no other field. The ontology or the program is at fault, and no plan." .

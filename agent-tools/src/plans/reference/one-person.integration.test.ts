@@ -79,7 +79,7 @@ describe('checkOnePerson', () => {
   });
 
   it.each([
-    ['a case', `${ONTOLOGY}/cases/plans/story.md`],
+    ['a case', `${ONTOLOGY}/cases/plans/story.md.case`],
     ['an eval', `${SKILL}/evals/README.md`],
     ['a test', `${PROGRAM}/print.unit.test.ts`],
   ])('lets %s speak of a person in its story', async (_, file) => {

@@ -1,13 +1,30 @@
 /**
  * Separator-shape helpers shared by the path-composing seams.
  *
- * Both flavours are handled everywhere here: a caller may hand over a path in
- * either separator form regardless of host (git speaks forward slashes on
- * every platform, Windows APIs speak backslashes, and configuration carries
- * whatever a human typed).
+ * The helpers for roots and for trailing separators take both flavours: a
+ * caller may hand over a path in either separator form regardless of host (git
+ * speaks forward slashes on every platform, Windows APIs speak backslashes,
+ * and configuration carries whatever a human typed). `withSlashes` does not: it
+ * reads a backslash as a separator only where the host does, since elsewhere it
+ * is a character of a name.
  *
  * @packageDocumentation
  */
+
+import { sep } from 'node:path';
+
+/** What parts the names of a path on this host. */
+export function hostSeparator(): '/' | '\\' {
+  return sep === '\\' ? '\\' : '/';
+}
+
+/**
+ * The path with the host's separators read as `/`, so that it compares, and is told to a person, in
+ * one way on every host. On a POSIX host a backslash is a character of a name, and stays.
+ */
+export function withSlashes(filePath: string, separator: '/' | '\\' = hostSeparator()): string {
+  return separator === '\\' ? filePath.replaceAll('\\', '/') : filePath;
+}
 
 /**
  * Whether `value` is a filesystem ROOT — the POSIX `/` (or a run of them), a

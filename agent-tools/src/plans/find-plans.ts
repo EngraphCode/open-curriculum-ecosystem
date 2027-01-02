@@ -7,17 +7,19 @@
 
 import path from 'node:path';
 
-import { lateFrontMatters, splitFile } from '@oaknational/graph-ingest/front-matter';
+import { idsStandingIn, lateFrontMatters, splitFile } from '@oaknational/graph-ingest/front-matter';
 import { mapErr, ok, type Result } from '@oaknational/result';
 import { isAlias, isMap, isScalar, isSeq, parseAllDocuments } from 'yaml';
 
 import type { GitRunner } from '../coordination/git.js';
+import { withSlashes } from '../core/path-separators.js';
 import type { CouldNotRunError } from './command-result.js';
 import { readOne, type PlanFile, type PlanFileSystem, type TextFile } from './file-system.js';
 import type { PageTerms } from './page-terms.js';
 import type { PlanWords } from './plan-words.js';
+import { idsInTurtle } from './turtle-id.js';
 import { isTurtle, pageAsRead, speaksOfPlans, typesFromTurtle } from './turtle-page.js';
-import type { ReadFiles, Unread } from './unread.js';
+import { asUnread, type ReadFiles, type Unread } from './unread.js';
 
 /** The types of what a plan links to by its id, and that is no plan. */
 const RECORDS: ReadonlySet<string> = new Set(['DecisionRecord', 'ThingInUse']);
@@ -30,45 +32,32 @@ interface Field {
   readonly value: unknown;
 }
 
-/** The fields at the top of a front matter, and whether all of it is good YAML. */
-interface Read {
-  readonly fields: readonly Field[];
-  readonly isGood: boolean;
-}
-
 /** What an editor may leave before the first line, which would hide the front matter after it. */
 const BEFORE_THE_MARK = /^\uFEFF?(?:[ \t]*\r?\n)*/u;
 
 /** The text without what hides a front matter: that, and the null after each letter of a file in UTF-16. */
 const laidBare = (text: string): string => text.replaceAll('\0', '').replace(BEFORE_THE_MARK, '');
 
-/** The fields of some YAML, as far as they can be read. */
-function readYaml(source: string): Read {
-  const documents = [...parseAllDocuments(source, { uniqueKeys: false })];
-  return {
-    isGood: documents.every(({ errors }) => errors.length === 0),
-    fields: documents.flatMap((document) =>
-      isMap(document.contents)
-        ? document.contents.items.map(({ key, value }) => ({
-            key,
-            value: isAlias(value) ? value.resolve(document) : value,
-          }))
-        : [],
-    ),
-  };
-}
+/** The fields at the top of some YAML, as far as they can be read. */
+const readYaml = (source: string): readonly Field[] =>
+  [...parseAllDocuments(source, { uniqueKeys: false })].flatMap((document) => {
+    const { items } = isMap(document.contents) ? document.contents : { items: [] };
+    return items.map(({ key, value }) => ({
+      key,
+      value: isAlias(value) ? value.resolve(document) : value,
+    }));
+  });
 
 /**
  * The fields at the top of a front matter, as far as they can be read. One that is not closed, or
  * that is no good YAML, is read too: a plan with a fault in it is still a plan.
  */
-function readTop(text: string): Read {
+function readTop(text: string): readonly Field[] {
   const { isOpened, end, lines, typed } = splitFile(laidBare(text));
   if (!isOpened) {
-    return { fields: [], isGood: false };
+    return [];
   }
-  const { fields, isGood } = readYaml((end === -1 ? lines.slice(1) : typed).join('\n'));
-  return { fields, isGood: isGood && end !== -1 };
+  return readYaml((end === -1 ? lines.slice(1) : typed).join('\n'));
 }
 
 /** The words of the `type` of a file, each without the address that may stand before it. */
@@ -80,17 +69,51 @@ function typesIn(fields: readonly Field[]): readonly string[] {
     .map((word) => word.slice(Math.max(word.lastIndexOf('#'), word.lastIndexOf('/')) + 1));
 }
 
+/** The ids that a text gives its plan, of which a good one has one. What has not the form of an id is none. */
+export const idsGivenIn = (text: string): readonly string[] =>
+  readTop(text)
+    .filter(({ key }) => isScalar(key) && key.value === 'id')
+    .flatMap(({ value }) => (isScalar(value) ? idsStandingIn(String(value.value)) : []));
+
+/**
+ * The ids by which a file is known: those that its text gives its plan, and that of main only where it gives
+ * none, since another plan may stand in its place.
+ */
+export function idsOfFile({
+  idBefore,
+  text = '',
+}: {
+  readonly idBefore?: string;
+  readonly text?: string;
+}): readonly string[] {
+  const given = idsGivenIn(text);
+  return given.length > 0 || idBefore === undefined ? given : [idBefore];
+}
+
+/**
+ * The id by which a file that cannot be read is known: the one that its text gives its plan, and the one
+ * that its path had on main only where the text gives none. Of several in one text, that of the path is meant.
+ */
+export function idKnownOf(
+  { path: file, text = '' }: Pick<Unread, 'path' | 'text'>,
+  before: string | undefined,
+  { page }: PlanWords,
+): string | undefined {
+  const given = isTurtle(file) ? idsInTurtle(text, page.levels) : idsGivenIn(text);
+  return before !== undefined && given.includes(before) ? before : (given[0] ?? before);
+}
+
 /** Whether a text gives one of these words as its `type`. */
 const isOfType = (fields: readonly Field[], words: ReadonlySet<string>): boolean =>
   typesIn(fields).some((word) => words.has(word));
 
 /** Whether a text is a decision record or a thing in use, by its `type`. */
-export const isRecordText = (text: string): boolean => isOfType(readTop(text).fields, RECORDS);
+export const isRecordText = (text: string): boolean => isOfType(readTop(text), RECORDS);
 
-/** A text that is taken for a plan, by a field or by its folder, and that has another `type`, or none. */
+/** A text that is taken for a plan by a field, and that has another `type`, or none. */
 export interface Untold {
-  /** The field that only a plan has, where that is what it is known by. */
-  readonly field?: string;
+  /** The field that only a plan has. */
+  readonly field: string;
   readonly types: readonly string[];
 }
 
@@ -99,7 +122,7 @@ export function tellPlan(
   text: string,
   { levels, onlyInPlans }: PlanWords,
 ): 'plan' | Untold | undefined {
-  const { fields } = readTop(text);
+  const fields = readTop(text);
   if (isOfType(fields, levels)) {
     return 'plan';
   }
@@ -112,41 +135,35 @@ export function tellPlan(
 }
 
 /**
- * Tell what a file in the folder of plans is, where each file is a plan and a page about them gives
- * no `type`. One whose front matter cannot be read is a plan, and its reader says what is wrong.
+ * Whether a page of Markdown in the folder of plans is more than words about them: it gives a `type`,
+ * whichever that is, or holds what only a plan has.
  */
-export function tellInFolder(
-  text: string,
-  isPlan: boolean,
-  words: PlanWords,
-): 'plan' | Untold | undefined {
-  const { fields, isGood } = readTop(text);
-  const types = typesIn(fields);
-  if (types.some((type) => !words.levels.has(type)) || (isPlan && isGood && types.length === 0)) {
-    return { types };
+export const isMoreThanWords = (text: string, words: PlanWords): boolean =>
+  typesIn(readTop(text)).length > 0 || tellPlan(text, words) !== undefined;
+
+/** The words of the `type` of each front matter that something stands before. */
+const lateTypesIn = (text: string): readonly string[] =>
+  lateFrontMatters(laidBare(text)).flatMap(({ typed }) => typesIn(readYaml(typed)));
+
+/** Whether a text has such a front matter that gives a level of plan or, where any type is refused, a type. */
+export const hasLatePlan = (text: string, { levels }: PlanWords, isAnyRefused: boolean): boolean =>
+  lateTypesIn(text).some((type) => isAnyRefused || levels.has(type));
+
+/** Whether a text has such a front matter that gives the type of a record. */
+export const hasLateRecord = (text: string): boolean =>
+  lateTypesIn(text).some((type) => RECORDS.has(type));
+
+/** Whether a file holds a plan, in whatever form and with whatever fault, by what is in it. */
+export function holdsPlan({ path: file, text }: TextFile, words: PlanWords): boolean {
+  if (isMarkdown(file)) {
+    return tellPlan(text, words) !== undefined || hasLatePlan(text, words, false);
   }
-  return isPlan ? 'plan' : tellPlan(text, words);
-}
-
-/** A front matter that something stands before, so that nothing would read it. */
-export interface Late {
-  readonly line: number;
-  readonly types: readonly string[];
-}
-
-/** Find a front matter that comes late and gives a level of plan or, where any type is refused, a type. */
-export function findLate(
-  text: string,
-  { levels }: PlanWords,
-  isAnyRefused: boolean,
-): Late | undefined {
-  const bare = laidBare(text);
-  const above = text.replaceAll('\0', '').split('\n').length - bare.split('\n').length;
-  return lateFrontMatters(bare)
-    .map(({ line, typed }) => ({ line: line + above, types: typesIn(readYaml(typed).fields) }))
-    .find(({ types }) =>
-      isAnyRefused ? types.length > 0 : types.some((type) => levels.has(type)),
-    );
+  if (!isTurtle(file) || !speaksOfPlans(text)) {
+    return false;
+  }
+  const types = typesFromTurtle({ path: file, text }, words.page, file);
+  // One that speaks of plans and cannot be read is taken for a plan, so that it is not passed over in silence.
+  return !types.ok || types.value !== undefined;
 }
 
 export const isMarkdown = (file: string): boolean => MARKDOWN.test(file);
@@ -161,7 +178,7 @@ export function filesOf(
     ? ok([...new Set(listed.value.split('\0'))].filter((file) => file !== ''))
     : mapErr(listed, (cause): CouldNotRunError => ({
         name: 'no-list-of-files',
-        message: `git does not list the files of ${checkout}, so a plan could be there and not be seen. Run \`git status\` there, and mend what it says.`,
+        message: `git does not list the files of ${withSlashes(checkout)}, so a plan could be there and not be seen. Run \`git status\` there, and mend what it says.`,
         cause,
       }));
 }
@@ -183,18 +200,11 @@ export function asGitSpells<T extends Pick<TextFile, 'path'>>(
   );
 }
 
-/** How a file of Turtle is read as a page. */
-interface ReadingTurtle {
-  readonly terms: PageTerms;
-  /** Whether a file lies in a folder that is left out, where a plan is counted and not judged. */
-  readonly isOut: (file: string) => boolean;
-}
-
 /** The text that is judged of a file: that of the page, where it is Turtle. Nothing where that holds no plan. */
 async function asPage(
   checkout: string,
   file: TextFile,
-  { terms, isOut }: ReadingTurtle,
+  terms: PageTerms,
 ): Promise<Result<PlanFile | undefined, CouldNotRunError>> {
   if (!isTurtle(file.path)) {
     return ok(file);
@@ -203,21 +213,20 @@ async function asPage(
   if (!speaksOfPlans(file.text)) {
     return ok(undefined);
   }
-  const place = path.join(checkout, file.path);
-  return isOut(file.path) ? typesFromTurtle(file, terms, place) : pageAsRead(file, terms, place);
+  return pageAsRead(file, terms, withSlashes(path.join(checkout, file.path)));
 }
 
 /**
- * Read each Markdown file of these, and each file of Turtle that holds a plan, as the page of the
- * plan. One that git lists and that is gone is taken out by this change. Each that is no good Turtle,
- * or no plan as it stands, is given with why.
+ * Read each Markdown file of these as it stands, and each file of Turtle that holds a plan as the page
+ * of the plan. One that git lists and that is gone is taken out by this change. Each that the disk does not
+ * give, that is no UTF-8 or no good Turtle, or that is no plan as it stands, is given with why.
  */
 export async function readTexts(
   checkout: string,
   files: readonly string[],
   fileSystem: PlanFileSystem,
-  turtle: ReadingTurtle,
-): Promise<Result<ReadFiles, CouldNotRunError>> {
+  terms: PageTerms,
+): Promise<ReadFiles> {
   const texts: PlanFile[] = [];
   const unread: Unread[] = [];
   for (const file of files.filter((one) => isMarkdown(one) || isTurtle(one))) {
@@ -226,14 +235,15 @@ export async function readTexts(
       continue;
     }
     if (!read.ok) {
-      return read;
+      unread.push(asUnread(file, read.error));
+      continue;
     }
-    const page = await asPage(checkout, read.value, turtle);
+    const page = await asPage(checkout, read.value, terms);
     if (!page.ok) {
-      unread.push({ path: file, error: page.error });
+      unread.push({ ...read.value, error: page.error });
     } else if (page.value !== undefined) {
       texts.push(page.value);
     }
   }
-  return ok({ files: texts, unread });
+  return { files: texts, unread };
 }

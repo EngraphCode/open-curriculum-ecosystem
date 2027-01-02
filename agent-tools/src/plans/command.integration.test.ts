@@ -1,8 +1,10 @@
 /** Proves, from source, what the plans command prints and how it ends, over a tree in memory. */
 
+import { err } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import type { PlanFileSystem } from './file-system.js';
+import { gitOver } from './test-helpers/git.js';
 import { ONTOLOGY, ontologyTree } from './test-helpers/ontology-tree.js';
 import { LISTED, registerFiles, WORDS } from './test-helpers/register.js';
 import {
@@ -14,15 +16,22 @@ import {
   runWith,
   type Tree,
 } from './test-helpers/run-plans.js';
-import { CRITERION, deliveryPlanText, shapesFile, workPlanText } from './test-helpers/samples.js';
+import { CRITERION, shapesFile } from './test-helpers/samples.js';
+import { deliveryPlanTurtle, workPlanTurtle } from './test-helpers/turtle-samples.js';
 import { treeOf, withSlashes } from './test-helpers/tree.js';
 
 const IN = `/repo/${ONTOLOGY}`;
 /** Another work plan, with ids of its own. */
-const anotherWorkPlan = (fields?: Parameters<typeof workPlanText>[0]): string =>
-  workPlanText(fields)
+const anotherWorkPlan = (fields?: Parameters<typeof workPlanTurtle>[0]): string =>
+  workPlanTurtle(fields)
     .replaceAll(/0000000000(0[234])/gu, '0000000001$1')
     .replaceAll('Write the terms', 'Read the terms');
+
+/** A plan with a field that the loader does not know, so that no rule can run. Its id ends in this. */
+const unread = (end: string): string =>
+  deliveryPlanTurtle
+    .replaceAll('000000000001', `00000000000${end}`)
+    .replace('p:summary', 'p:colour "red" ; p:summary');
 
 /** The tree with none of the files whose path has these words in it. */
 const without = (files: Tree, words: RegExp): Tree =>
@@ -46,7 +55,7 @@ describe('the check of plans', () => {
     const files = {
       ...ontologyTree,
       ...plans,
-      '/plans/work-plan.md': workPlanText({ proofKind: 'reading' }),
+      '/plans/work-plan.ttl': workPlanTurtle({ proofKind: 'reading' }),
     };
 
     expect(await runPlans(files, '--root', 'alpha=/plans')).toStrictEqual({
@@ -57,10 +66,14 @@ describe('the check of plans', () => {
         ...comparedWithMain('alpha'),
         '',
         'Errors (1)',
-        '- Write the terms (alpha/plans/work-plan.md) at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]',
+        '- Write the terms (alpha/plans/work-plan.ttl) at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]',
         '',
         'To review (0)',
         'none',
+        '',
+        'Goals that no delivery plan advances yet (0)',
+        'none',
+        'A goal may be on this list, or missing from it, because of a plan with an error.',
         '',
         'Goes ahead without an agreement of its own (0)',
         'none',
@@ -76,7 +89,7 @@ describe('the check of plans', () => {
       {
         ...ontologyTree,
         ...plans,
-        '/plans/work-plan.md': workPlanText({ proofKind: 'reading' }),
+        '/plans/work-plan.ttl': workPlanTurtle({ proofKind: 'reading' }),
         [`${IN}/queries/answers/without-an-agreement.rq`]: `PREFIX plan: <https://example.org/oce/planning#>
 SELECT ?plan ?title ("maintenance" AS ?kind) ("open" AS ?state) (?plan AS ?thing) (?title AS ?thingTitle) (false AS ?covered)
 WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
@@ -88,8 +101,56 @@ WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
     expect(exitCode).toBe(1);
     expect(output.slice(-3)).toStrictEqual([
       'Goes ahead without an agreement of its own (1)',
-      '- The terms (alpha/plans/delivery-plan.md): maintenance, open. It restores The terms (alpha/plans/delivery-plan.md)',
+      '- The terms (alpha/plans/delivery-plan.ttl): maintenance, open. It restores The terms (alpha/plans/delivery-plan.ttl)',
       'A plan with an error may be missing from this list, or be on it although it is refused.',
+    ]);
+  });
+
+  it('names under an error each goal that no delivery plan advances yet, and says what may be missing', async () => {
+    const { exitCode, output } = await runPlans(
+      {
+        ...ontologyTree,
+        ...plans,
+        '/plans/work-plan.ttl': workPlanTurtle({ proofKind: 'reading' }),
+        [`${IN}/queries/answers/not-advanced.rq`]: `PREFIX plan: <https://example.org/oce/planning#>
+SELECT ?plan ?title ("It is lent." AS ?text) WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
+      },
+      '--root',
+      'alpha=/plans',
+    );
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain(
+      [
+        '',
+        'Goals that no delivery plan advances yet (1)',
+        '- The terms (alpha/plans/delivery-plan.ttl): "It is lent."',
+        'A goal may be on this list, or missing from it, because of a plan with an error.',
+        '',
+        'Goes ahead without an agreement of its own (0)',
+      ].join('\n'),
+    );
+  });
+
+  it('does not name among them a plan that has a fault and was read in part, and names it as such', async () => {
+    const { output } = await runPlans(
+      {
+        ...ontologyTree,
+        ...plans,
+        '/plans/delivery-plan.ttl': unread('1'),
+        [`${IN}/queries/answers/without-an-agreement.rq`]: `PREFIX plan: <https://example.org/oce/planning#>
+SELECT ?plan ?title ("maintenance" AS ?kind) ("open" AS ?state) (?plan AS ?thing) (?title AS ?thingTitle) (false AS ?covered)
+WHERE { ?plan plan:title ?title }`,
+      },
+      '--root',
+      'alpha=/plans',
+    );
+
+    expect(output.filter((line) => line.startsWith('- '))).toStrictEqual([
+      expect.stringMatching(/^- alpha\/plans\/delivery-plan\.ttl: unknown-key: /u),
+      '- The terms (alpha/plans/delivery-plan.ttl)',
+      '- Write the terms (alpha/plans/work-plan.ttl)',
+      '- Write the terms (alpha/plans/work-plan.ttl): maintenance, open. It restores Write the terms (alpha/plans/work-plan.ttl)',
     ]);
   });
 
@@ -110,12 +171,9 @@ WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
         'none',
         '',
         'In progress (1)',
-        '- The terms (alpha/plans/delivery-plan.md): 1 open, 0 done, 0 stopped',
+        '- The terms (alpha/plans/delivery-plan.ttl): 1 open, 0 done, 0 stopped',
         '',
-        'Ready (1)',
-        '- Write the terms (alpha/plans/work-plan.md)',
-        '',
-        'Not ready (0)',
+        'Waits for another, or conflicts with it (0)',
         'none',
         '',
         'Stated with nobody acting (0)',
@@ -125,42 +183,103 @@ WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
         'none',
         '',
         'Proofs that nobody writes yet (1)',
-        '- The terms (alpha/plans/delivery-plan.md): it is proved by `alpha/tests/a.test.ts`, which is not there',
+        '- The terms (alpha/plans/delivery-plan.ttl): the `test` of "It is lent." names no file in `runs` yet',
         '',
         'Goes ahead without an agreement of its own (0)',
         'none',
         '',
         'What serves what (2)',
-        '- The terms (alpha/plans/delivery-plan.md)',
-        '  - Write the terms (alpha/plans/work-plan.md)',
+        '- The terms (alpha/plans/delivery-plan.ttl)',
+        '  - Write the terms (alpha/plans/work-plan.ttl)',
       ],
     });
+  });
+
+  it('names a plan that waits with what it waits for, and both of two that conflict', async () => {
+    const files = {
+      ...ontologyTree,
+      ...plans,
+      '/plans/read.ttl': anotherWorkPlan(),
+      [`${IN}/queries/answers/blocked.rq`]: `PREFIX plan: <https://example.org/oce/planning#>
+SELECT ?plan ?title ?reason ?other ?otherTitle WHERE {
+  VALUES (?title ?reason ?otherTitle) {
+    ("Read the terms" "conflicts" "Write the terms")
+    ("Read the terms" "waits" "The terms")
+    ("Write the terms" "conflicts" "Read the terms")
+  }
+  ?plan plan:title ?title . ?other plan:title ?otherTitle
+} ORDER BY ?title ?reason`,
+    };
+
+    const { output } = await runPlans(files, '--root', 'alpha=/plans');
+
+    const from = output.indexOf('Waits for another, or conflicts with it (2)');
+    expect(output.slice(from, output.indexOf('', from))).toStrictEqual([
+      'Waits for another, or conflicts with it (2)',
+      '- Read the terms (alpha/plans/read.ttl)',
+      '  - cannot run beside Write the terms (alpha/plans/work-plan.ttl)',
+      '  - waits for The terms (alpha/plans/delivery-plan.ttl)',
+      '- Write the terms (alpha/plans/work-plan.ttl)',
+      '  - cannot run beside Read the terms (alpha/plans/read.ttl)',
+    ]);
   });
 
   it('gives the rules the time that it was started at', async () => {
     const files = {
       ...ontologyTree,
       ...plans,
-      '/plans/work-plan.md': workPlanText({ agreedAt: '2026-01-03T09:00:00Z' }),
+      '/plans/work-plan.ttl': workPlanTurtle({ agreedAt: '2026-01-03T09:00:00Z' }),
     };
 
     const { exitCode, output } = await runPlans(files, '--root', 'alpha=/plans');
 
     expect(exitCode).toBe(1);
     expect(output).toContain(
-      '- Write the terms (alpha/plans/work-plan.md): agreed-later: it is agreed at a time that is still to come',
+      '- Write the terms (alpha/plans/work-plan.ttl): agreed-later: it is agreed at a time that is still to come',
     );
   });
 
-  it('says that no rule was run when a file cannot be read', async () => {
-    const files = { ...ontologyTree, ...plans, '/plans/work-plan.md': 'no front matter' };
+  it('names both files that hold one plan, and runs the rules over the others', async () => {
+    const files = {
+      ...ontologyTree,
+      '/plans/delivery-plan.ttl': deliveryPlanTurtle,
+      '/plans/its-copy.ttl': deliveryPlanTurtle,
+      '/plans/work-plan.ttl': workPlanTurtle({ agreedAt: '2026-01-03T09:00:00Z' }),
+    };
 
     const { exitCode, output } = await runPlans(files, '--root', 'alpha=/plans');
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toMatch(
-      /- alpha\/plans\/work-plan\.md: no-front-matter: .*\n\nNo rule was run, and which work is ready is not known\.$/u,
+      /^Errors \(at least 2\)\n- alpha\/plans\/delivery-plan\.ttl: duplicate-id: .*\n- alpha\/plans\/its-copy\.ttl: duplicate-id: .*\n\n/mu,
     );
+    expect(output.join('\n')).toMatch(
+      /^Not certain until the files above are mended \(1\)\n- .*work-plan\.ttl\): agreed-later: .* \(may follow from: alpha\/plans\/delivery-plan\.ttl, alpha\/plans\/its-copy\.ttl\)$/mu,
+    );
+  });
+
+  it('names a record once that is no UTF-8, and runs the rules over the plans', async () => {
+    const files = {
+      ...ontologyTree,
+      ...lists,
+      '/plans/work-plan.ttl': workPlanTurtle({ proofKind: 'reading' }),
+      '/plans/delivery-plan.ttl': deliveryPlanTurtle,
+      '/records/a.md': '',
+    };
+    const tree = treeOf(files);
+    const readFile: PlanFileSystem['readFile'] = async (file) =>
+      withSlashes(file) === '/records/a.md' ? Uint8Array.from([0xff]) : tree.readFile(file);
+
+    const { exitCode, output } = await runWith({ ...tree, readFile }, noPlansBefore(files), [
+      '--root',
+      'alpha=/plans',
+      '--records',
+      'alpha=/records',
+    ]);
+
+    expect(exitCode).toBe(1);
+    expect(output).toContain('Errors (at least 2)');
+    expect(output.join('\n')).toMatch(/^- alpha\/records\/a\.md: not-utf-8: /mu);
   });
 
   it('names all plans, or a value that no plan holds, where a finding is in no file', async () => {
@@ -184,6 +303,10 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       'To review (0)',
       'none',
       '',
+      'Goals that no delivery plan advances yet (0)',
+      'none',
+      'A goal may be on this list, or missing from it, because of a plan with an error.',
+      '',
       'Goes ahead without an agreement of its own (0)',
       'none',
       'A plan with an error may be missing from this list, or be on it although it is refused.',
@@ -201,7 +324,6 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       ...plans,
       [`${IN}/shapes/things.ttl`]: shapes.text,
       '/records/hours.md': `---\nid: ${CRITERION}\ntype: ThingInUse\n---\n`,
-      '/records/other.md': 'no record',
     };
 
     const { output } = await runPlans(
@@ -213,10 +335,9 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
     );
 
     expect(output.join('\n')).toContain('- alpha/records/hours.md: ');
-    expect(output.join('\n')).not.toContain('other.md');
   });
 
-  it('tells the fault of a record from that of a plan with the same path in its own folder', async () => {
+  it('tells the fault of a record from that of a plan with the same name in its own folder', async () => {
     const shapes = shapesFile(
       'things.ttl',
       `rule:has-path a sh:PropertyShape ; sh:targetSubjectsOf plan:readFrom ;
@@ -233,13 +354,28 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
     const { output } = await runPlans(files, ...argv);
 
     expect(output).toContain('- alpha/records/delivery-plan.md: has-path: it has a path');
-    expect(output).toContain('- The terms (alpha/plans/delivery-plan.md): has-path: it has a path');
+    expect(output).toContain(
+      '- The terms (alpha/plans/delivery-plan.ttl): has-path: it has a path',
+    );
   });
 
   it('names each root as it was given, and every file in them that cannot be read, at once', async () => {
-    const files = { ...ontologyTree, '/one/a.md': 'no front matter', '/two/b.md': 'nor here' };
+    const LIST = '.agent/plans/repositories.json';
+    const listed = lists['/.agent/plans/repositories.json'];
+    const files = {
+      ...ontologyTree,
+      [`/one/${LIST}`]: listed,
+      [`/two/${LIST}`]: listed,
+      '/one/a.ttl': unread('a'),
+      '/two/b.ttl': unread('b'),
+    };
 
-    const { output } = await runPlans(files, '--root', 'beta=/two', '--root', 'alpha=../one');
+    const { output } = await runWith(treeOf(files), gitOver({ tops: ['/one/', '/two/'], files }), [
+      '--root',
+      'beta=/two',
+      '--root',
+      'alpha=../one',
+    ]);
 
     expect(output.slice(0, 12)).toStrictEqual([
       'alpha = ../one',
@@ -249,16 +385,16 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       ...comparedWithMain('alpha'),
       ...comparedWithMain('beta'),
       '',
-      'Errors (2)',
-      expect.stringMatching(/^- alpha\/one\/a\.md: no-front-matter: /u),
-      expect.stringMatching(/^- beta\/two\/b\.md: no-front-matter: /u),
+      'Errors (at least 2)',
+      expect.stringMatching(/^- alpha\/a\.ttl: unknown-key: /u),
+      expect.stringMatching(/^- beta\/b\.ttl: unknown-key: /u),
     ]);
   });
 });
 
 describe('a passed number of plans', () => {
   const ASKED =
-    '- The terms (alpha/plans/delivery-plan.md): cap-work-plans: there are 2, and 1 is the number at which to look';
+    '- The terms (alpha/plans/delivery-plan.ttl): cap-work-plans: there are 2, and 1 is the number at which to look';
   /** A rule that asks for a review where a delivery plan has more than one work plan. */
   const asking = {
     ...ontologyTree,
@@ -272,12 +408,14 @@ WHERE {
 }`,
   };
   it('is let through with the review asked for, and every list is printed as with no error', async () => {
-    const two = { ...plans, '/plans/read.md': anotherWorkPlan() };
+    const two = { ...plans, '/plans/read.ttl': anotherWorkPlan() };
     const { exitCode, output } = await runPlans({ ...asking, ...two }, '--root', 'alpha=/plans');
     const notAsked = await runPlans({ ...ontologyTree, ...two }, '--root', 'alpha=/plans');
 
     expect(exitCode).toBe(0);
-    expect(notAsked.output).toContain('Ready (2)');
+    expect(notAsked.output).toContain(
+      '- The terms (alpha/plans/delivery-plan.ttl): 1 open, 0 done, 0 stopped',
+    );
     expect(output.join('\n')).toBe(
       notAsked.output.join('\n').replace('To review (0)\nnone', `To review (1)\n${ASKED}`),
     );
@@ -285,7 +423,7 @@ WHERE {
 
   it('is asked about beside a broken rule too, which alone ends the command with 1', async () => {
     const { exitCode, output } = await runPlans(
-      { ...asking, '/plans/read.md': anotherWorkPlan({ proofKind: 'reading' }) },
+      { ...asking, '/plans/read.ttl': anotherWorkPlan({ proofKind: 'reading' }) },
       '--root',
       'alpha=/plans',
     );
@@ -317,7 +455,7 @@ describe('the list of every request', () => {
   it('is printed under errors too, and says there that a plan may be missing', async () => {
     const files = {
       ...withRegister,
-      '/plans/work-plan.md': workPlanText({ proofKind: 'reading' }),
+      '/plans/work-plan.ttl': workPlanTurtle({ proofKind: 'reading' }),
     };
 
     const { exitCode, output } = await runPlans(files, '--root', 'alpha=/plans', '--requests');
@@ -347,13 +485,13 @@ describe('the plans of its own repository', () => {
   });
 
   it('are read when no root is given', async () => {
-    const files = { ...ontologyTree, '/repo/.agent/plans/tiers/bad.md': 'no front matter' };
+    const files = { ...ontologyTree, '/repo/.agent/plans/tiers/bad.ttl': unread('a') };
 
     const { output } = await runPlans(files);
 
     expect(output[0]).toBe('open-curriculum-ecosystem = .agent/plans/tiers');
     expect(output.join('\n')).toMatch(
-      /^- open-curriculum-ecosystem\/\.agent\/plans\/tiers\/bad\.md: no-front-matter/mu,
+      /^- open-curriculum-ecosystem\/\.agent\/plans\/tiers\/bad\.ttl: unknown-key/mu,
     );
   });
 });
@@ -365,12 +503,6 @@ describe('a check that cannot be made', () => {
   it.each<[string, Tree, readonly string[], string]>([
     ['no rule', { ...withNoRule, ...plans }, ROOT, 'no-rule: '],
     ['a root that is not there', ontologyTree, ['--root', 'alpha=/gone'], 'missing-root: '],
-    [
-      'a root that holds a file with another ending',
-      { ...all, '/plans/late.txt': deliveryPlanText },
-      ROOT,
-      'stray-file: /plans/late.txt ',
-    ],
     [
       'two roots with one name',
       ontologyTree,
@@ -397,7 +529,7 @@ describe('a check that cannot be made', () => {
       'an answer query that it does not ask',
       { ...all, [`${IN}/queries/answers/odd.rq`]: 'SELECT * {}' },
       ROOT,
-      'stray-file: odd.rq ',
+      `stray-file: odd.rq is no answer query that the command asks, in ${IN}/queries/answers. `,
     ],
     [
       'an answer query that is none',
@@ -415,12 +547,24 @@ describe('a check that cannot be made', () => {
     expect(errors.join('\n').startsWith(said)).toBe(true);
   });
 
+  it('ends with 2 where git does not list the files of a repository that plans name files of', async () => {
+    const files = { ...lists, ...all, '/beta/docs/page.md': '# A page' };
+    const git = noPlansBefore(files);
+    const { exitCode, errors } = await runWith(
+      treeOf(files),
+      (args, cwd, input) =>
+        cwd.endsWith('beta') ? err(new Error('not a git repository')) : git(args, cwd, input),
+      [...ROOT, '--files', 'beta=/beta'],
+    );
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toContain('no-list-of-files');
+  });
+
   it('ends with 2 where git does not have the commit to compare with', async () => {
     const { exitCode, errors } = await runWith(treeOf({ ...lists, ...all }), noCommit(all), ROOT);
 
     expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toMatch(
-      /^no-main-branch: .*git fetch origin.*no remote.*`--against main`.*no commit yet, make the first one/u,
-    );
+    expect(errors.join('\n')).toMatch(/^origin-main-not-fetched: .*git fetch origin/u);
   });
 });

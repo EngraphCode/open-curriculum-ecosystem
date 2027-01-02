@@ -7,22 +7,28 @@
 
 import { posix } from 'node:path';
 
-import type { Quad } from '@oaknational/graph-core/term';
 import { err, map, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
+import type { WithEntries } from './file-system.js';
 import { tellPlan } from './find-plans.js';
 import { isGoalFile } from './goals/goal-files.js';
 import { goalsThen } from './goals/goals-on-main.js';
-import type { GoalFile } from './goals/read-goals.js';
-import { ANOTHER_COMMIT } from './main-commit.js';
+import type { GoalFileThen } from './goals/read-goals.js';
 import { textsThen, type Past } from './main-files.js';
-import { noKnownType, unreadable, type PlansThen } from './main-graph.js';
+import { noKnownType, type PlansThen } from './main-graph.js';
 import { mayHoldPlan, pagesThen } from './main-pages.js';
 import type { OnMain } from './on-main.js';
-import { foldersNotRead, LIST_PATH, readPlanLists, type PlanLists } from './plan-lists.js';
+import {
+  HOME_OF_PLANS,
+  isNotRead,
+  LIST_PATH,
+  readListsOnMain,
+  type PlanLists,
+} from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import { isPlanFile, type Checkout } from './read-roots.js';
+import { isTurtle } from './turtle-page.js';
 
 /** A repository as it stands today, whose past is asked for. */
 export interface Today {
@@ -31,6 +37,8 @@ export interface Today {
   readonly lists: PlanLists;
   /** The text of every Markdown file as it is now, and of the page of every plan in Turtle, by its path from the top. */
   readonly texts: ReadonlyMap<string, string>;
+  /** The path of every file that is there and cannot be read as a plan. */
+  readonly unread: readonly string[];
 }
 
 /** The lists of main, and those by which its plans are found, which are today's where main had none. */
@@ -50,12 +58,12 @@ function listsThen(past: Past, { repository, lists }: Today): Result<ListsThen, 
   if (!read.ok) {
     return read;
   }
-  const then = readPlanLists(`${repository}/${LIST_PATH}`, read.value.get(LIST_PATH) ?? '');
+  const then = readListsOnMain(`${repository}/${LIST_PATH}`, read.value.get(LIST_PATH) ?? '');
   return then.ok
     ? ok({ used: then.value, lists: then.value })
     : err({
         name: 'bad-lists-on-main',
-        message: `${then.error.message}. That is how it stood on main at ${past.commit}, so it cannot be told which plans main had. ${ANOTHER_COMMIT}`,
+        message: `${then.error.message}. That is how it stood on main at ${past.commit}, so it cannot be told which plans main had.`,
       });
 }
 
@@ -72,7 +80,7 @@ function plansThen(
 ): Result<PlansThen, CouldNotRunError> {
   const texts = new Map<string, string>();
   const untold = new Map<string, string>();
-  const gains: Quad[] = [];
+  const beside = new Map<string, Required<WithEntries>>();
   const files = [...past.files.keys()].filter((file) => mayHoldPlan(file) && !isOut(file));
   const held = textsThen(past, files);
   if (!held.ok) {
@@ -80,27 +88,25 @@ function plansThen(
   }
   const isInFolder = (file: string): boolean =>
     file.startsWith(today.checkout.plansFolder) && isPlanFile(posix.basename(file));
-  const pages = pagesThen(held.value, isInFolder, words);
-  if (!pages.ok) {
-    return unreadable(today, past, pages.error);
-  }
-  for (const [file, { text, gains: inFile }] of pages.value) {
+  const { pages, faults } = pagesThen(held.value, isInFolder, words);
+  for (const [file, { text, setAside, gains }] of pages) {
     const told = isInFolder(file) ? 'plan' : tellPlan(text, words);
     if (told !== undefined) {
       texts.set(file, text);
-      gains.push(...inFile);
+      beside.set(file, { setAside, gains });
     }
     if (told !== undefined && told !== 'plan') {
       untold.set(file, noKnownType(told));
     }
   }
-  return ok({ texts, untold, gains });
+  const unread = [...faults].map(([file, why]) => ({ path: file, why }));
+  return ok({ texts, untold, beside, unread });
 }
 
 /** What one commit of main held, by the kinds of file. */
 interface FilesThen {
   readonly lists: ListsThen;
-  readonly goals: readonly GoalFile[];
+  readonly goals: readonly GoalFileThen[];
   readonly plans: PlansThen;
 }
 
@@ -114,14 +120,24 @@ export function filesThen(
   if (!lists.ok) {
     return lists;
   }
-  const notRead = foldersNotRead(lists.value.used);
   const { plansFolder } = today.checkout;
   const goals = goalsThen(past, today.repository, plansFolder);
   if (!goals.ok) {
     return goals;
   }
-  const isOut = (file: string): boolean =>
-    isGoalFile(file, plansFolder) || notRead.some((folder) => file.startsWith(folder));
+  // A page that now lies where none is read is no plan of main either, so none is missed. What main had as
+  // Turtle is a plan of today's form, and going there does not take it out. Nor is a page that lay in
+  // no folder of plans, of today's or of an older one, a plan that now has the ending of a template or a case.
+  const isAmongPlans = (file: string): boolean =>
+    file.startsWith(HOME_OF_PLANS) || file.startsWith(plansFolder);
+  const isOut = (file: string): boolean => {
+    const now = past.moved.get(file) ?? file;
+    return (
+      isGoalFile(file, plansFolder) ||
+      (isNotRead(now) && !isTurtle(file)) ||
+      (!mayHoldPlan(now) && !isAmongPlans(file))
+    );
+  };
   return map(plansThen(past, today, isOut, words), (plans) => ({
     lists: lists.value,
     goals: goals.value,

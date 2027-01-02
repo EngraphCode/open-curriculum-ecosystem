@@ -12,7 +12,7 @@ const PREFIXES = `@prefix : <${PLAN_BASE}> . @prefix p: <${PLAN}> . @prefix v: <
 const GIVEN: Given = {
   plan: `${PLAN_BASE}one`,
   own: 'second',
-  isCard: false,
+  id: undefined,
   agreed: new Map([[`${PLAN_BASE}yes`, 'third']]),
 };
 

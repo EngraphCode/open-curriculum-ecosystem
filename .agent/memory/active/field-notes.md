@@ -1363,3 +1363,140 @@ Each was seen once, but where a count is given. The first three were met by the 
   author knew of, so the check could not weigh them, and they were told to the human engineer only at the close. What it
   changes: the brief of an independent check gives the goal's words and no exception; a known one is put to whoever set the
   goal. What would show it wrong: a checker who weighs such an exception although the brief sets it aside.
+
+## 2027-01-01: two things seen in taking a rule out of the check of plans (an Implementer for 4cc331)
+
+Each was seen once.
+
+- **The rule `written-out-of-turn` was taken out on purpose, and is not to be built again.** With half of `wait-cycle` it
+  refused a delivery plan for a number that it stated, and so refused correct plans. The human engineer agreed to the
+  correction on 1 January 2027. What holds a delivery plan back now is what it waits for and what it conflicts with.
+- **A script that wrote the case files of the ontology again spread every short list over several lines, and no check said so.**
+  The formatter passes over `.agent/ontologies/`, so the change showed 768 changed lines where 447 were meant. What it
+  changes: after a script has written one of these files, give its text to the formatter on standard input under another
+  name, such as `x.json`, since the committed files are in exactly that form, and read the difference before the commit.
+
+## 2027-01-01: taking `carried-once` out of the check of plans (an Implementer for 4cc331)
+
+Each was seen once.
+
+- **The rule `carried-once` was taken out on purpose, and is not to be built again as it was.** It refused each work plan of
+  a delivery plan that has no stages yet. The human engineer agreed to the correction on 1 January 2027.
+- **Once a rule or a query of the ontology has changed, every case fails until the ontology is stamped.** Each line says
+  `is refused by ontology-version at all plans`, which hides what the change itself did. Six runs, of three minutes
+  together, told nothing. What it changes: run `pnpm agent-tools:plans --stamp-ontology` after the last edit and before the
+  first run of the cases, and not at the end.
+
+## 2027-01-01: three rules on the states of plans go or are narrowed (an Implementer for 4cc331)
+
+Each was seen once.
+
+- **Three rules were changed on purpose, and are not to be built again as they were.** `named-with-work-plans` refused the work
+  plans of a delivery plan that is not written in full, `cap-written-ahead` counted the word `written` and nothing else, and
+  `sketch-with-delivery-plans` refused every delivery plan of a strategic plan that has not started. The last one lives on as
+  `live-under-a-sketch`, for what has started there and was not stopped. The human engineer agreed to this on 1 January 2027.
+- **A rule that refused too much was also the only one that refused a true fault.** `named-with-work-plans` was the one rule that
+  refused a finished work plan under a delivery plan that is only `named`, and its name did not say so. What it changes:
+  before a rule goes, ask of each set that it refuses whether a true fault is in it that no other rule finds, and say in the
+  commit what passes until another rule holds it.
+- **A planted fault proved less after it was moved to another query.** The first query named its state once, and the second
+  names it twice, so one misspelt word left the other standing and the second rule that the case expected said nothing. The
+  run of the cases showed it. Misspelling both words gave the case its old strength, where dropping the expectation would
+  have passed too.
+
+## 2027-01-01: what the removal of `carried-once` let through (an Implementer for 4cc331)
+
+- **Two more true faults had rested on a rule that went, and two reviewers found them after the commit.** `carried-once` was the
+  rule by which a live plan with one stage, one job carried and two not, was refused. With it gone, that plan passed with no
+  midpoint, because `midpoint-placed` counted only the jobs that a pull request carries. The case of a job in two stages went
+  with the rule's cases, though `wait-cycle` still refuses it. With the entry above, this is the second rule that went and had
+  held more than its name says. What it changes: run each refused case of a rule that goes once more without the rule, give each
+  that another rule still refuses to that rule, and look at each that now passes.
+
+## 2027-01-01: no plan states an order number or a priority (four Implementers for 4cc331)
+
+Each was seen once.
+
+- **The `place` of a strategic plan and of a delivery plan, and the `priority` of an initiative, were taken out on purpose,
+  and are not to be built again.** What comes before what follows from what each plan waits for. The human engineer agreed to
+  this on 1 January 2027. A stage, a pull request, a step and an entry of a text keep their `place`.
+- **A field whose word leaves the top of `context.jsonld` never reaches the closed list of its level.** The reader no longer
+  knows the word, so `unknown-key` refuses it first. `priority` went altogether, so its case stands at `unknown-key`, in
+  `reading.json`. `place` keeps its word, because stages have it, so the closed list of each level refuses a plan that states
+  it. What it changes: before you write the case of a field that goes, look whether its word stays in the context, since
+  that decides which rule has to refuse it.
+- **A term that goes can break a case of a rule that has nothing to do with it.** Two cases of `ontology-version` change the
+  ontology by quoting a few words of it, and the words were those of the definition of `priority`. None of the rules that
+  the change touched showed it: only the whole family `ontology` did, after the commit. What it changes: before a term
+  goes, search `cases/` for the words of its label, its definition and its notes, and not for its name alone.
+- **A sentence added to a skill can put its body over the limit, and only the push hook said so, after 22 minutes.** The
+  body of `plan` had 14069 characters, and 14000 is the most. The commit hook does not measure it, and the two checks that
+  were run by hand before the push, on the templates and on the plans' own tests, do not either. What it changes: after an
+  edit to a skill, run `pnpm --filter @oaknational/agent-tools validate-skill-form` before the commit. It takes seconds.
+
+## 2027-01-01: an install that wrote into another worktree (an Implementer for 4cc331)
+
+Seen once.
+
+- **An install that pnpm started by itself wrote into another worktree, through a link.** A scratch copy of the repository had
+  been given a worktree's `node_modules` as a link, and not as its own. A `pnpm` command there saw that the install did not fit
+  the copy, and installed first, unasked. It wrote through the link, and 1130 of the worktree's 1165 links in
+  `node_modules/.pnpm/node_modules` then led through the copy. They still ended in the worktree's own packages, because the copy's
+  folder was itself a link to them, so no test loaded anything else, and none failed. They would have broken when the copy went.
+- **The install did not mend it, and said that it had ended well.** In the worktree, `pnpm install --frozen-lockfile` ended with
+  0 and left every one of them, and so did the same with `--force`, since pnpm keeps a link that is there. Once those links alone
+  were taken out, the plain install made none of them again, and the one with `--force` made them all.
+- **What it changes:** each copy gets an install of its own, or none, and never a link to that of a worktree. After such a mend,
+  count the links that lead out of the worktree, and the links in all, and do not go by the exit code of the install.
+
+## 2027-01-01: the sample plans of the cases have stages (an Implementer for 4cc331)
+
+Each was seen once.
+
+- **A new plan in the base set of the planning cases changes the ids of every copy that a case makes.** The first eight
+  digits of a copied id count the plans of the set, so `b0000009` became `b000000a` in most rows that copy a plan, but not in
+  a row that takes out a plan first. What it changes: before you add a plan to `cases/plans/`, work out by a script which
+  number each copy has before and after, row by row, and do not replace the number everywhere.
+- **The shapes refused the very plan that the brief asked for.** A delivery plan that says `named` may not have stages, so a
+  sample that gets them has to say `written` too. What it changes: try one sample by hand against the rules as they stand,
+  before the script for the other rows is written.
+
+## 2027-01-01: the slow rules of the planning check (an Implementer for 4cc331)
+
+Each was seen once.
+
+- **A case reads the plans of main by another way than the command does.** The command drops a `type` on main that is not
+  known. A case keeps it, as an address of its own, so a case with a made-up `type` on main was refused by the old query too,
+  and proved nothing. What it changes: to lay a plan of main with no level that is known, take its `type` line out, and see
+  the case fail on the old query before you trust it.
+- **No formatter looks after the files of cases.** Prettier passes over them, and when it was made to format one, it also
+  changed 26 lines that were not part of the work. What it changes: type a new case in the form of its neighbours, and read
+  the difference before the commit.
+
+## 2027-01-02: joining the strict check for a push (an Implementer for 4cc331)
+
+Seen once.
+
+- **Only the push hook runs the smoke tests of the built commands.** The unit and integration tests in `src/plans` and every
+  family of cases were green, while `smoke-tests/plans-cli.smoke.ts` still expected a link among the plans to end the run
+  with 2. It is now one error beside the others, and the run ends with 1. What it changes: when you change how a command
+  ends, or what it goes on past, build it and run its own file in `agent-tools/smoke-tests/` before you call the job done.
+
+## 2027-01-02: a new sample plan and the cases that list it (an Implementer for 4cc331)
+
+Seen once.
+
+- **A new sample plan also changes what the cases of other families find.** A work plan was added to the base set, and the
+  19 families whose files were changed with it were run and were green. The family `initiative` was not among them. Its
+  case of `initiative-serves` lists every plan below the initiative, and lacked the new one, so the push hook refused the
+  push. What it changes: after a change to the base set, run `validate-planning-ontology` with no option before you call
+  the job done, and not only the families that you think of.
+
+## 2027-01-02: timing a query of the plans check (an Implementer for 4cc331)
+
+Seen once.
+
+- **A query that is quick over plans with no fault can be very slow as soon as there is one.** `wait-cycle` took a few
+  milliseconds over a large set of plans in which nothing waited in a ring. With a ring planted among them it had not ended
+  after 100 seconds: its `FILTER NOT EXISTS`, with a path in it, ran once for each row that the ring gave. What it changes:
+  time a changed query twice over a large set of plans, as they are and with the query's own fault planted in them.

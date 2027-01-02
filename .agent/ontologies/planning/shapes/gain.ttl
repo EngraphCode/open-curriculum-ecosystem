@@ -6,7 +6,7 @@
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
 # What an entry under `## Who gains` holds. The program reads it from the page, and its address then ends in its place there: `gain/2` is the second.
-# A gain that a file of Turtle holds as data keeps the address that it has there. The program makes the entry from it, so the same is asked of both.
+# A gain that a file of Turtle holds as data has a UUIDv7 as its id, or is refused by the fault `bad-id`, and keeps that id. The program makes the entry from it, so the same is asked of both.
 
 rule:gain-who a sh:PropertyShape ;
   dcterms:identifier "01a2b83a-2797-7f65-8ba0-e5fdf9284533" ;

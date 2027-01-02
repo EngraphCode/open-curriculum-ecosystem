@@ -36,7 +36,7 @@ plan:Vision a owl:Class ;
   rdfs:label "Vision"@en ;
   skos:definition "What a repository is for: standing inspiration and guidance, simple and bold. It holds no bets. It is clear and understandable, and it communicates well with the right audience in the right way."@en ;
   rdfs:subClassOf plan:Plan ;
-  plan:filePattern "^planning-vision[.](md|ttl)$" ;
+  plan:filePattern "^planning-vision[.]ttl$" ;
   plan:maxLines 30 ;
   plan:maxCharacters 2000 ;
   plan:maxFrontMatter 1000 ;
@@ -48,7 +48,7 @@ plan:Initiative a owl:Class ;
   rdfs:label "Initiative"@en ;
   skos:definition "One impact intent: the change wanted, for named people, with criteria that say how it would be seen. It is long-lived."@en ;
   rdfs:subClassOf plan:Plan ;
-  plan:filePattern "^initiatives/[^/]+[.](md|ttl)$" ;
+  plan:filePattern "^initiatives/[^/]+[.]ttl$" ;
   plan:maxLines 40 ;
   plan:maxCharacters 2000 ;
   plan:maxFrontMatter 4000 ;
@@ -59,7 +59,7 @@ plan:StrategicPlan a owl:Class ;
   rdfs:label "Strategic plan"@en ;
   skos:definition "A bet that can be completed: one outcome, pursued because it is expected to serve an initiative."@en ;
   rdfs:subClassOf plan:Plan ;
-  plan:filePattern "^strategic-plans/[^/]+[.](md|ttl)$" ;
+  plan:filePattern "^strategic-plans/[^/]+[.]ttl$" ;
   plan:maxLines 130 ;
   plan:maxCharacters 10000 ;
   plan:maxFrontMatter 6000 ;
@@ -71,19 +71,19 @@ plan:DeliveryPlan a owl:Class ;
   rdfs:label "Delivery plan"@en ;
   skos:definition "The intent, the value, the criteria, the checkpoints and the order of one delivery. It gives its users a result that they can use, or evidence that changes the decision to go on with its strategic plan."@en ;
   rdfs:subClassOf plan:Plan ;
-  plan:filePattern "^delivery-plans/[^/]+[.](md|ttl)$" ;
+  plan:filePattern "^delivery-plans/[^/]+[.]ttl$" ;
   plan:maxLines 120 ;
   plan:maxCharacters 15000 ;
   plan:maxFrontMatter 10000 ;
   plan:ownAnswers "What the five add here to the plan above: why this part is worth having by itself, who can use what it delivers, before anything later is there, and what that changes for them. Repeat none of what stands above." ;
-  skos:scopeNote "With `p:state p:named`, leave out `p:hasCheckpoint` and `p:hasStage`: only the next delivery plan is written in full."@en .
+  skos:scopeNote "State `p:hasCheckpoint` and `p:hasStage` in every state."@en .
 
 plan:WorkPlan a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7ec3-b8be-d07a9834fc55" ;
   rdfs:label "Work plan"@en ;
   skos:definition "One job for one Implementer, at most ten minutes long, with every decision that it needs already made."@en ;
   rdfs:subClassOf plan:Plan ;
-  plan:filePattern "^work-plans/[^/]+[.](md|ttl)$" ;
+  plan:filePattern "^work-plans/[^/]+[.]ttl$" ;
   plan:maxLines 40 ;
   plan:maxCharacters 4500 ;
   plan:maxFrontMatter 6000 ;
@@ -94,12 +94,12 @@ plan:JobCard a owl:Class ;
   rdfs:label "Job card"@en ;
   skos:definition "A closed list of steps for near-deterministic work: one thing to recognise, and nothing to choose, so that whoever runs it needs no judgement of their own. It is decision complete and action complete: whoever runs it needs only the card and what it names, chooses nothing and starts nobody. Nothing in it is ever changed but its `state` and its `requests`, and it is replaced by another card."@en ;
   rdfs:subClassOf plan:Plan ;
-  plan:filePattern "^job-cards/[^/]+[.](md|ttl)$" ;
+  plan:filePattern "^job-cards/[^/]+[.]ttl$" ;
   plan:maxLines 60 ;
   plan:maxCharacters 4000 ;
   plan:maxFrontMatter 5000 ;
   plan:ownAnswers "What the five add here to the plan above: what goes wrong without these steps, who uses their result, and what is different for them as soon as the card has been run. Repeat none of what stands above." ;
-  skos:scopeNote "Where a card falls short, take its file out, and write a better card with an id of its own. A card with a step that writes code or a test names the skill `write-code` in `p:hasDocument`, as `open-curriculum-ecosystem/.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md`, and that step tells the runner to read it first."@en .
+  skos:scopeNote "Where a card falls short, take its file out where the main branch does not have it, and write a better card with an id of its own. A card with a step that writes code or a test names the skill `write-code` in `p:hasDocument`, as `open-curriculum-ecosystem/.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md`, and that step tells the runner to read it first."@en .
 
 # ---------------- what a plan holds
 
@@ -586,7 +586,7 @@ plan:hasDecisionRecord a owl:ObjectProperty ;
 plan:answersRequest a owl:ObjectProperty ;
   dcterms:identifier "01a2b0de-6d9b-74fc-8fe6-cac6da064a78" ;
   rdfs:label "requests"@en ;
-  skos:definition "Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card."@en ;
+  skos:definition "Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. The version covers it: run `--stamp`. A job card keeps its `id`."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard plan:DecisionRecord ) ] ;
   rdfs:range plan:RequestLink ;
   rdfs:subPropertyOf plan:holds ;
@@ -712,8 +712,8 @@ plan:advances a owl:ObjectProperty ;
 plan:leavesUnmet a owl:ObjectProperty ;
   dcterms:identifier "01a2b139-29cd-75a9-89ee-7938c681d997" ;
   rdfs:label "unmet"@en ;
-  skos:definition "Each criterion of this plan that is not met, in a plan that is stopped. Any other plan has none."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
+  skos:definition "Each criterion of this plan that is not met, in a plan that is stopped or an initiative that is retired. Any other plan has none."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:CriterionLink ;
   rdfs:subPropertyOf plan:holds ;
   skos:example "- criterion: ..." .
@@ -879,20 +879,13 @@ plan:title a owl:DatatypeProperty ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Plan plan:DecisionRecord plan:ThingInUse ) ] ;
   rdfs:range xsd:string .
 
-plan:priority a owl:DatatypeProperty ;
-  dcterms:identifier "01a2ae99-3b9b-7bc5-bdf2-61a5dcf74f1a" ;
-  rdfs:label "priority"@en ;
-  skos:definition "How early the work of the initiative is chosen among initiatives. 1 is first."@en ;
-  rdfs:domain plan:Initiative ;
-  rdfs:range xsd:integer .
-
 plan:place a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-70bc-a509-3bfe43c2e82f" ;
   rdfs:label "place"@en ;
   skos:definition "The position in the order of its parent, counted from 1."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan plan:Stage plan:PullRequest plan:Step plan:Entry ) ] ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Stage plan:PullRequest plan:Step plan:Entry ) ] ;
   rdfs:range xsd:integer ;
-  skos:scopeNote "Of an entry, it is the position among the entries of its field, counted from 1."@en .
+  skos:scopeNote "Of an entry, it is the position among the entries of its field, counted from 1. No plan has one: its turn follows from what it waits for and, for a work plan, from its stage."@en .
 
 plan:appetite a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-7339-ad5c-27acb400e852" ;
@@ -980,9 +973,17 @@ plan:answer a owl:DatatypeProperty ;
 plan:path a owl:DatatypeProperty ;
   dcterms:identifier "01a2aea2-f82f-7c55-8339-4c4c2802e6ee" ;
   rdfs:label "path"@en ;
-  skos:definition "A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`."@en ;
+  skos:definition "A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`, or `at_commit` beside it says at which commit it is meant."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:FileLink plan:ThingInUse plan:Pause ) ] ;
   rdfs:range xsd:string .
+
+plan:atCommit a owl:DatatypeProperty ;
+  dcterms:identifier "01a2d0ee-f57a-767e-9d77-d062e8c40914" ;
+  rdfs:label "at commit"@en ;
+  skos:definition "The commit at which the file or the folder beside it is meant, as all forty of its hexadecimal digits. With it, git holds the file at that commit in the repository that the path names, wherever the file is now. Without it, the file is meant as it is now."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:FileLink plan:Pause plan:Proof plan:Step ) ] ;
+  rdfs:range xsd:string ;
+  skos:example "9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0" .
 
 plan:agreedAt a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-725a-9233-8f8251d7e7e6" ;
@@ -1191,21 +1192,21 @@ plan:markOf a owl:ObjectProperty ;
 plan:textMark a owl:DatatypeProperty ;
   dcterms:identifier "01a2b00e-29db-7523-8ac3-84dc857255ea" ;
   rdfs:label "text mark"@en ;
-  skos:definition "Fifteen hexadecimal digits of the SHA-256 of what is stated. For a plan its own `id`, `version` and `agreed` are left out, and its parts are in it. For a part its own `id` is left out, and a part that it holds is there by its id alone. A term is there by the word that an author types for it and by its own name in the ontology, without the rest of its address, so a term that only moves to another address changes no mark. The sections count in no order."@en ;
+  skos:definition "Fifteen hexadecimal digits of the SHA-256 of what is stated. For a plan its own `id` and `version` are left out, and its parts are in it, each agreement among them, and so is all that a file of Turtle says and no page can: which entries a text stands in, what each is read as, which waits and orders they tell, and the id of each gain. For a part its own `id` is left out, and a part that it holds is there by its id alone. A term is there by the word that an author types for it and by its own name in the ontology, without the rest of its address, so a term that only moves to another address changes no mark. The sections count in no order."@en ;
   rdfs:domain plan:MarkOfPart ;
   rdfs:range xsd:string .
 
 plan:agreementMark a owl:DatatypeProperty ;
   dcterms:identifier "01a2b00e-29db-765d-8ce1-f0814a1eab00" ;
   rdfs:label "agreement mark"@en ;
-  skos:definition "The mark that an agreement to a plan carries: the text mark with `state`, `requests` and `paused` left out too, so that every other part of the plan is in it, its stages and its checkpoints among them. A part has none."@en ;
+  skos:definition "The mark that an agreement to a plan carries: the text mark with `agreed`, `state`, `requests`, `paused` and each `at_commit` left out too, and with them all that no page can say, so that every other part of the plan is in it, its stages and its checkpoints among them. A part has none."@en ;
   rdfs:domain plan:MarkOfPart ;
   rdfs:range xsd:string .
 
 plan:outlineMark a owl:DatatypeProperty ;
   dcterms:identifier "01a2b027-9a7b-7bb8-907e-68ab5ed6add3" ;
   rdfs:label "outline mark"@en ;
-  skos:definition "The mark that an agreement carries to a delivery plan that was only named at the time. It is of all that the agreement mark is of, but for its checkpoints and its stages, which writing the plan out adds. A part has none."@en ;
+  skos:definition "The mark of a plan without its checkpoints and its stages. It is of all else that the agreement mark is of, and no rule reads it. A part has none."@en ;
   rdfs:domain plan:MarkOfPart ;
   rdfs:range xsd:string .
 
@@ -1266,6 +1267,18 @@ plan:onlyInPlans a owl:DatatypeProperty ;
   skos:definition "Whether a front matter that has this field at its top is that of a plan. It is said of no field that pages of other kinds have too."@en ;
   rdfs:domain rdf:Property ;
   rdfs:range xsd:boolean .
+
+plan:outsideAgreement a owl:DatatypeProperty ;
+  dcterms:identifier "01a2d0fb-39bb-7ea2-a9fe-ac74e43ce78f" ;
+  rdfs:label "outside agreement"@en ;
+  skos:definition "Whether an agreement to a plan leaves this field out, in the plan and in every part of it, so that it may change without a new agreement. An agreement covers every field of which this is not said, but for the plan's own `version` and `agreed`."@en ;
+  rdfs:domain rdf:Property ;
+  rdfs:range xsd:boolean .
+
+plan:state plan:outsideAgreement true .
+plan:hasPause plan:outsideAgreement true .
+plan:answersRequest plan:outsideAgreement true .
+plan:atCommit plan:outsideAgreement true .
 
 plan:hasCriterion plan:onlyInPlans true .
 plan:hasStoppingCriterion plan:onlyInPlans true .
@@ -1330,6 +1343,7 @@ plan:who plan:isProse false .
 plan:question plan:isProse false .
 plan:advisory plan:isProse false .
 plan:path plan:isProse false .
+plan:atCommit plan:isProse false .
 plan:writes plan:isProse false .
 plan:runs plan:isProse false .
 plan:script plan:isProse false .
@@ -1343,21 +1357,21 @@ plan:gainNotRead plan:isProse false .
 plan:maxLines a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3ba0-7b51-a5a2-ac230d34c83d" ;
   rdfs:label "most lines"@en ;
-  skos:definition "The most lines that the page of a plan of this level may have."@en ;
+  skos:definition "The number of lines of the page of a plan of this level past which the work on it stops for a step back."@en ;
   rdfs:domain owl:Class ;
   rdfs:range xsd:integer .
 
 plan:maxCharacters a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3ba0-75aa-8a78-2d4917e778e2" ;
   rdfs:label "most characters"@en ;
-  skos:definition "The most characters that the page of a plan of this level may have."@en ;
+  skos:definition "The number of characters of the page of a plan of this level past which the work on it stops for a step back."@en ;
   rdfs:domain owl:Class ;
   rdfs:range xsd:integer .
 
 plan:maxFrontMatter a owl:DatatypeProperty ;
   dcterms:identifier "01a2aea2-f830-78cc-b417-6ca85636790c" ;
   rdfs:label "most in front matter"@en ;
-  skos:definition "The most characters that the front matter of a plan of this level may have."@en ;
+  skos:definition "The number of characters of the front matter of a plan of this level past which the work on it stops for a step back."@en ;
   rdfs:domain owl:Class ;
   rdfs:range xsd:integer .
 
@@ -1396,6 +1410,13 @@ plan:readsFilesOf a owl:DatatypeProperty ;
   rdfs:domain owl:Ontology ;
   rdfs:range xsd:string .
 
+plan:readsPlansIn a owl:DatatypeProperty ;
+  dcterms:identifier "01a2d057-fac3-7efb-87cc-744045a58f1a" ;
+  rdfs:label "reads plans in"@en ;
+  skos:definition "A folder of plans that this run read, with the name of its repository before it, in the form of a `plan:placeKey`. A folder in which no plan lies is not said."@en ;
+  rdfs:domain owl:Ontology ;
+  rdfs:range xsd:string .
+
 plan:readsRequestsOf a owl:DatatypeProperty ;
   dcterms:identifier "01a2b10b-6091-7316-8e1f-f39daa750a44" ;
   rdfs:label "reads requests of"@en ;
@@ -1406,7 +1427,7 @@ plan:readsRequestsOf a owl:DatatypeProperty ;
 plan:RepositoryList a owl:Class ;
   dcterms:identifier "01a2b081-a9b9-741a-8c1a-749c46603ace" ;
   rdfs:label "Repository list"@en ;
-  skos:definition "With which repositories the plans of one repository are read, and which of its folders are left to another check, as its `.agent/plans/repositories.json` says. The program says it, of today and of the main branch."@en .
+  skos:definition "With which repositories the plans of one repository are read, as its `.agent/plans/repositories.json` says. The program says it, of today and of the main branch."@en .
 
 plan:listOf a owl:DatatypeProperty ;
   dcterms:identifier "01a2b081-a9b9-7139-8697-f430c8bfbf5c" ;
@@ -1419,13 +1440,6 @@ plan:readWith a owl:DatatypeProperty ;
   dcterms:identifier "01a2b081-a9b9-7db4-8698-e5aa6dc97c94" ;
   rdfs:label "read with"@en ;
   skos:definition "The name of a repository with whose plans those of this one are read, itself among them. A repository that names itself alone is read by itself."@en ;
-  rdfs:domain plan:RepositoryList ;
-  rdfs:range xsd:string .
-
-plan:leavesFolder a owl:DatatypeProperty ;
-  dcterms:identifier "01a2b0a6-6381-7d85-8c09-0a9f26b84597" ;
-  rdfs:label "leaves folder"@en ;
-  skos:definition "A folder of the repository whose plans are left to another check, as its path from the top. It ends in a slash."@en ;
   rdfs:domain plan:RepositoryList ;
   rdfs:range xsd:string .
 
@@ -1461,6 +1475,32 @@ plan:fileOf a owl:ObjectProperty ;
   skos:definition "The plan, the decision record, the thing in use or the request whose own file this place is, by its path from the top of its repository."@en ;
   rdfs:domain plan:Place ;
   rdfs:range [ a owl:Class ; owl:unionOf ( plan:Plan plan:DecisionRecord plan:ThingInUse plan:Request ) ] .
+
+plan:holdsPlanNotRead a owl:DatatypeProperty ;
+  dcterms:identifier "01a2d08f-5dd3-75b6-8da9-d5c7ca5afd02" ;
+  rdfs:label "holds plan not read"@en ;
+  skos:definition "Whether the place is a file that holds a plan, or a folder with such a file in it, at any depth, among the files that git lists, where this run did not read that plan. So it is of every place among the old plans that are passed over. So it is too of a place with a link at, in or above it that leads to a folder, or that a plan could be read by, since no link is followed."@en ;
+  rdfs:domain plan:Place ;
+  rdfs:range xsd:boolean .
+
+plan:PastPlace a owl:Class ;
+  dcterms:identifier "01a2d0ee-f57a-7feb-a642-6d31abe4815e" ;
+  rdfs:label "Past place"@en ;
+  skos:definition "What git says of one path that a plan names with a commit. The program says it."@en .
+
+plan:pastPlaceOf a owl:ObjectProperty ;
+  dcterms:identifier "01a2d0ee-f57a-75b1-82a8-c22e3b67be04" ;
+  rdfs:label "past place of"@en ;
+  skos:definition "The part of a plan that has the path and the commit."@en ;
+  rdfs:domain plan:PastPlace ;
+  rdfs:range owl:Thing .
+
+plan:foundThen a owl:DatatypeProperty ;
+  dcterms:identifier "01a2d0ee-f57a-721a-9bd5-e030b1e785fe" ;
+  rdfs:label "found then"@en ;
+  skos:definition "The path under which git holds the place at the commit, which for a folder ends in a slash. A past place without this is not held there, or git does not have the commit."@en ;
+  rdfs:domain plan:PastPlace ;
+  rdfs:range xsd:string .
 
 plan:PlaceFault a owl:Class ;
   dcterms:identifier "01a2b068-cd62-7e69-8cf3-ee72243f43fd" ;
@@ -1638,13 +1678,6 @@ plan:tellsNoWait a owl:ObjectProperty ;
   rdfs:domain plan:Entry ;
   rdfs:range plan:ToldNoWait .
 
-plan:orderUndecided a owl:DatatypeProperty ;
-  dcterms:identifier "01a2c3b3-ee5e-7183-a0cc-76d4ed5a0c42" ;
-  rdfs:label "order undecided"@en ;
-  skos:definition "That the entry speaks of an order that nobody has decided yet. It is left out of every other entry."@en ;
-  rdfs:domain plan:Entry ;
-  rdfs:range xsd:boolean .
-
 # What an entry does in the plan.
 
 plan:EntryKind a owl:Class ;
@@ -1764,14 +1797,14 @@ plan:ToldNoWait a owl:Class ;
 plan:firstThing a owl:ObjectProperty ;
   dcterms:identifier "01a2c318-5344-782f-8d40-b8e7df24f5b1" ;
   rdfs:label "first thing"@en ;
-  skos:definition "What comes first in a wait or, in a `plan:ToldNoWait`, what the other thing does not wait for: a thing by its address, the plan itself among them, or a `plan:WaitEnd`."@en ;
+  skos:definition "What comes first in a wait or, in a `plan:ToldNoWait`, what the other thing does not wait for: a thing in a plan by its id, the plan itself among them, or a `plan:WaitEnd`."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:ToldWait plan:ToldNoWait ) ] ;
   rdfs:range owl:Thing .
 
 plan:thenThing a owl:ObjectProperty ;
   dcterms:identifier "01a2c318-5344-781f-88a9-fd763a1b10e7" ;
   rdfs:label "then thing"@en ;
-  skos:definition "What comes after in a wait or, in a `plan:ToldNoWait`, what does not wait: a thing by its address, the plan itself among them, or a `plan:WaitEnd`."@en ;
+  skos:definition "What comes after in a wait or, in a `plan:ToldNoWait`, what does not wait: a thing in a plan by its id, the plan itself among them, or a `plan:WaitEnd`."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:ToldWait plan:ToldNoWait ) ] ;
   rdfs:range owl:Thing .
 
@@ -1841,17 +1874,12 @@ plan:ownersYes a plan:WaitEnd ;
 plan:withinPlan a plan:WaitEnd ;
   dcterms:identifier "01a2c437-6fe1-7ba3-81d3-a90efd0ea0f0" ;
   rdfs:label "within a plan"@en ;
-  skos:definition "A step, a part, a goal or a moment, such as \"goes live\", of a plan or a job card that has an id, where the thing has no address of its own, or nobody has said which one it is. That id stands beside it, by `firstWithin` or `thenWithin`. A whole plan is its own address, and not this. So is a step or a part that has an address of its own, where it is known which one it is."@en .
+  skos:definition "A step, a part, a goal or a moment, such as \"goes live\", of a plan or a job card that has an id, where the thing has no address of its own. That id stands beside it, by `firstWithin` or `thenWithin`. A whole plan is its own address, and not this. So is a step or a part that has an address of its own. Where nobody has said which part of a plan is meant, the whole plan is named."@en .
 
 plan:outsideEvent a plan:WaitEnd ;
   dcterms:identifier "01a2c437-6fe1-7d06-8aa9-40f0917d5241" ;
   rdfs:label "outside event"@en ;
   skos:definition "An event or a state outside all plans, which somebody could see has happened or holds. Among these is an act of the human engineer that is no yes, signature, answer or order, such as reading a page."@en .
-
-plan:unnamed a plan:WaitEnd ;
-  dcterms:identifier "01a2c318-5344-7247-8381-ef4bf0322c78" ;
-  rdfs:label "unnamed"@en ;
-  skos:definition "Something that nobody can name. None of the other ends says what it is, and nobody knows of a plan or a job card with an id that it belongs to."@en .
 
 # What the order of a list says.
 
@@ -1863,7 +1891,7 @@ plan:ListOrder a owl:Class ;
 plan:orderIn a owl:ObjectProperty ;
   dcterms:identifier "01a2c318-5344-73bd-8209-bec75b495aa5" ;
   rdfs:label "order in"@en ;
-  skos:definition "The plan, or the part of one, that holds the list."@en ;
+  skos:definition "The plan, or the part of one, that holds the list. It stands in the same file as the order."@en ;
   rdfs:domain plan:ListOrder ;
   rdfs:range owl:Thing .
 
@@ -1884,7 +1912,7 @@ plan:orderMeans a owl:ObjectProperty ;
 plan:inOrder a owl:DatatypeProperty ;
   dcterms:identifier "01a2c318-5344-7a0d-8c27-4d71635b7f6e" ;
   rdfs:label "in order"@en ;
-  skos:definition "Whether the items stand in the order that `orderMeans` says. It is left out where that is not clear, and where the order means nothing."@en ;
+  skos:definition "Whether the items stand in the order that `orderMeans` says. It stands beside `ranked` and `doneInTurn`, and nowhere else."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Entry plan:ListOrder ) ] ;
   rdfs:range xsd:boolean .
 
@@ -1908,13 +1936,6 @@ plan:noMeaning a plan:OrderMeaning ;
   dcterms:identifier "01a2c318-5344-74bb-8971-7907a418b445" ;
   rdfs:label "no meaning"@en ;
   skos:definition "The items could stand in any order."@en .
-
-# A value of three of these lists.
-
-plan:cannotTell a plan:HeldPart , plan:WaitEnd , plan:OrderMeaning ;
-  dcterms:identifier "01a2c318-5344-744d-8d34-9c2a3d5caa99" ;
-  rdfs:label "cannot tell"@en ;
-  skos:definition "It is not clear."@en .
 
 # ---------------- what main held
 
@@ -1946,6 +1967,13 @@ plan:mustEndBefore a owl:ObjectProperty ;
   skos:definition "The plan has to end before the other can start. It is derived, by `queries/relations/must-end-before.rq`, from the waits, the measurements that settle decisions and the stages, and no plan states it. It is one step: a query follows it on, as `plan:mustEndBefore+`."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] .
+
+plan:carriedBefore a owl:ObjectProperty ;
+  dcterms:identifier "01a2d4d3-42f1-7d13-b564-dd297fe7775b" ;
+  rdfs:label "carried before"@en ;
+  skos:definition "A pull request carries the work plan, and a later one of the same stage carries the other. It is derived, by `queries/relations/carried-before.rq`, from the places of the pull requests, and no plan states it. It is no wait."@en ;
+  rdfs:domain plan:WorkPlan ;
+  rdfs:range plan:WorkPlan .
 
 # ---------------- what is said of a rule
 
@@ -2050,6 +2078,7 @@ plan:initiativeInactiveToActive a plan:AllowedStep ; dcterms:identifier "01a2afb
 plan:initiativeInactiveToMet a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-709b-92ba-7ede45f136e1" ; plan:ofLevel plan:Initiative ; plan:fromState plan:inactive ; plan:toState plan:met .
 plan:initiativeInactiveToRetired a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-7187-ab03-c71d27eb7867" ; plan:ofLevel plan:Initiative ; plan:fromState plan:inactive ; plan:toState plan:retired .
 
+plan:initiativeNewToActive plan:asksFor plan:newAgreement .
 plan:initiativeNewToRetired plan:asksFor plan:newAgreement .
 plan:initiativeActiveToInactive plan:asksFor plan:renewedAgreement .
 plan:initiativeActiveToMet plan:asksFor plan:newAgreement .
@@ -2071,6 +2100,7 @@ plan:strategicPlanActiveToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3
 plan:strategicPlanActiveToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7251-afb1-dfb4bb52a396" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:active ; plan:toState plan:stopped .
 plan:strategicPlanDoneToActive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7eef-b15e-b624fed22ccf" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:done ; plan:toState plan:active .
 
+plan:strategicPlanNewToActive plan:asksFor plan:newAgreement .
 plan:strategicPlanSketchToActive plan:asksFor plan:newAgreement .
 plan:strategicPlanSketchToStopped plan:asksFor plan:renewedAgreement .
 plan:strategicPlanActiveToSketch plan:asksFor plan:renewedAgreement .
@@ -2150,7 +2180,7 @@ plan:onceStarted a plan:Moment ;
 plan:onceEnded a plan:Moment ;
   dcterms:identifier "01a2b15f-8f59-7280-b23c-d9fae5d9695e" ;
   rdfs:label "once ended"@en ;
-  skos:definition "While the plan has ended with what it promised, there and here. A plan that was dropped was not accepted, and one that is opened again may change."@en .
+  skos:definition "While the plan has ended, there and here, stopped and retired ones included. One that is opened again may change."@en .
 
 plan:never a plan:Moment ;
   dcterms:identifier "01a2b15f-8f59-7497-9895-9d35b1ddb30f" ;
@@ -2213,7 +2243,7 @@ plan:whenLate a owl:DatatypeProperty ;
 plan:toRequestStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7e84-bcd9-400009b3f095" ; plan:ofProperty plan:toRequest ; plan:staysFrom plan:always ;
   plan:fieldName "`request` of an entry of `requests`" ;
   plan:staysBecause "An entry keeps the request that it leads to, so that a request which a plan no longer answers is seen." ;
-  plan:whenLate "If the plan does not answer that request, take the entry out. If it answers another one, write an entry of its own for that, with `id: new`." .
+  plan:whenLate "If the plan does not answer that request, take the entry out. If it answers another one, write an entry of its own for that, with a new `id` from `pnpm agent-tools:plans --ids 1`." .
 
 # Once the plan has started.
 
@@ -2234,35 +2264,35 @@ plan:advancesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7941-a074-
   plan:staysBecause "A repair may restore a criterion that finished work advanced, so what the work was started for is not lost, and nothing is added once it has ended." ;
   plan:whenLate "If the work is to bring about another criterion of the same strategic plan too, add that beside those that are there, before the plan ends. If the plan has ended, write another delivery plan for it. If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are." .
 
-# Once the plan has ended with what it promised.
+# Once the plan has ended.
 
 plan:hasCriterionStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7194-9267-c934150bba4d" ; plan:ofProperty plan:hasCriterion ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`criteria`" ;
-  plan:staysBecause "The plan was accepted by its criteria." ;
+  plan:staysBecause "The plan ended with these criteria." ;
   plan:whenLate "If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan. A criterion of new work has an `id` of its own." .
 plan:textStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-79de-9193-46bf8d2f8a86" ; plan:ofProperty plan:text ; plan:ofHolder plan:Criterion ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`text` of a criterion" ;
-  plan:staysBecause "The plan was accepted by these words." ;
+  plan:staysBecause "The plan ended with these words." ;
   plan:whenLate "A slip of spelling stays as it is. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 plan:hasProofStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7c9d-8d20-656f3c7246ed" ; plan:ofProperty plan:hasProof ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`proofs` of a criterion" ;
-  plan:staysBecause "The plan was accepted by its proofs." ;
+  plan:staysBecause "The plan ended with these proofs." ;
   plan:whenLate "If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 plan:proofKindStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-76f3-82f5-648c92188e57" ; plan:ofProperty plan:proofKind ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`kind` of a proof" ;
-  plan:staysBecause "The plan was accepted by proofs of this kind." ;
+  plan:staysBecause "The plan ended with a proof of this kind." ;
   plan:whenLate "If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 plan:showsStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-76d9-858d-beb658e6a215" ; plan:ofProperty plan:shows ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`shows` of a proof" ;
-  plan:staysBecause "The plan was accepted by what its proofs show." ;
+  plan:staysBecause "The plan ended with proofs that show this." ;
   plan:whenLate "A slip of spelling stays as it is. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 plan:runsStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7487-bcaf-3677f5a1f4a4" ; plan:ofProperty plan:runs ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`runs` of a proof" ;
-  plan:staysBecause "The file was there when the plan was accepted." ;
-  plan:whenLate "The path of a file that has moved or gone since stays too: git shows where it went. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
+  plan:staysBecause "The plan ended with this file as its proof." ;
+  plan:whenLate "Where the file has moved or gone, leave the path, and say in `at_commit` at which commit it was there. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 plan:commandStays a plan:Staying ; dcterms:identifier "01a2b2ce-c411-7a99-b60a-0b4ac54b7d3d" ; plan:ofProperty plan:command ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`command` of a proof" ;
-  plan:staysBecause "The plan was accepted by what this command gave." ;
+  plan:staysBecause "The plan ended with this command as its proof." ;
   plan:whenLate "A command that would not run now stays too. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 
 # Never. What another rule holds it to is said here.
@@ -2311,12 +2341,10 @@ plan:stateStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-73d2-a6d9-8f8
   plan:staysBecause "It is there to change. `step-not-declared` holds each change to the steps that are allowed." .
 plan:titleStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-775d-8cc8-4d39d911d857" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;
   plan:staysBecause "The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`." .
-plan:priorityStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7fa6-9a0a-e3792f094848" ; plan:ofProperty plan:priority ; plan:staysFrom plan:never ;
-  plan:staysBecause "It is one order over all initiatives, and is set again when one comes or ends." .
 plan:placeStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7617-8be8-fb3ecaaa7028" ; plan:ofProperty plan:place ; plan:staysFrom plan:never ;
-  plan:staysBecause "It is set again when a plan comes, goes or is moved in the order." .
+  plan:staysBecause "It is set again when a stage, a pull request, a step or an entry comes, goes or is moved." .
 plan:appetiteStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-796b-8924-40019568d771" ; plan:ofProperty plan:appetite ; plan:staysFrom plan:never ;
-  plan:staysBecause "It may be lowered at any time. `appetite-raised` refuses one that is raised." .
+  plan:staysBecause "It may be lowered at any time. `appetite-raised` shows one that is raised, and asks for a step back." .
 plan:whyDroppedStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7b4a-be5b-3b67102806fd" ; plan:ofProperty plan:whyDropped ; plan:staysFrom plan:never ;
   plan:staysBecause "The reason may be made clearer, and goes when work is taken up again." .
 plan:reconsiderWhenStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7bb5-9080-ff9e971a0e53" ; plan:ofProperty plan:reconsiderWhen ; plan:staysFrom plan:never ;
@@ -2327,6 +2355,8 @@ plan:estimateMinutesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7cb
   plan:staysBecause "An estimate is made better as more is known." .
 plan:writesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-77e2-8ffe-68c5cd8723ef" ; plan:ofProperty plan:writes ; plan:staysFrom plan:never ;
   plan:staysBecause "The files that a job changes are found as it is done." .
+plan:atCommitStays a plan:Staying ; dcterms:identifier "01a2d0ee-f57a-779f-95b5-88347f21bc8c" ; plan:ofProperty plan:atCommit ; plan:staysFrom plan:never ;
+  plan:staysBecause "A file may move or go at any time, and git holds it as it was. The rule `place-not-held-then` asks git." .
 plan:theVisionStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7222-838e-12a49a75dd52" ; plan:ofProperty plan:theVision ; plan:staysFrom plan:never ;
   plan:staysBecause "It is changed when it is seen better, and is then agreed again." .
 plan:outcomeStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7431-8f95-007ce42ac463" ; plan:ofProperty plan:outcome ; plan:staysFrom plan:never ;
@@ -2369,6 +2399,8 @@ plan:filePathStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-713d-a983-
   plan:staysBecause "A plan may move to another file, and keeps its `id`." .
 plan:mustEndBeforeStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-747e-89f7-c3f469582d2f" ; plan:ofProperty plan:mustEndBefore ; plan:staysFrom plan:never ;
   plan:staysBecause "No plan states it. It follows from the waits and the stages." .
+plan:carriedBeforeStays a plan:Staying ; dcterms:identifier "01a2d4d3-42ff-76e1-8274-eeb5dd6abe25" ; plan:ofProperty plan:carriedBefore ; plan:staysFrom plan:never ;
+  plan:staysBecause "No plan states it. It follows from the places of the pull requests." .
 
 # ---------------- the goals, which stand above the plans and are no level of them
 #

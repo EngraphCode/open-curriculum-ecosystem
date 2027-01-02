@@ -9,10 +9,10 @@ import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { PlaceFinder } from '../find-places.js';
-import type { GoalFile } from '../goals/read-goals.js';
+import type { GoalFile, GoalFileThen } from '../goals/read-goals.js';
 import { NO_LISTS, type RepositoryLists } from '../list-facts.js';
 import type { OntologyFiles } from '../read-ontology.js';
-import { aboutRun, type RunOfCase } from './about-run.js';
+import { aboutRun, finderOf, type RunOfCase } from './about-run.js';
 import { withIds, type Change, type GroundFacts } from './case-form.js';
 import { filesFor, filesWith, goalFiles } from './case-files.js';
 import { listsOf, registersIn } from './case-lists.js';
@@ -51,7 +51,7 @@ export interface LaidCase {
   /** The files of goals that the case writes, each mark that waits written. The base set has none. */
   readonly goals: readonly GoalFile[];
   /** Those that main held. */
-  readonly goalsOnMain: readonly GoalFile[];
+  readonly goalsOnMain: readonly GoalFileThen[];
   readonly repositories: readonly string[];
   /** Each repository with a request among the records. */
   readonly registers: readonly string[];
@@ -69,7 +69,7 @@ interface Laying extends RunOfCase {
   /** The folder in which the plans of a repository lie, where that is not its top. */
   readonly folders: Map<string, string>;
   main: readonly PlanText[];
-  goalsOnMain: readonly GoalFile[];
+  goalsOnMain: readonly GoalFileThen[];
   listsOnMain: RepositoryLists['onMain'];
   ontology: OntologyFiles;
 }
@@ -171,6 +171,8 @@ function layingOver({ plans, records, ontology, facts }: Ground, ended: number):
     goals: new Map(),
     before: new Map(),
     places: new Set(facts.places),
+    heldThen: new Set(),
+    withPlans: new Set(),
     unread: new Set(),
     repositories: new Set([...plans.keys()].map(repositoryOf)),
     kept: new Set(),
@@ -210,7 +212,10 @@ export async function layCase(
         return held;
       }
       laying.main = held.value;
-      laying.goalsOnMain = goalFiles(laying.goals);
+      laying.goalsOnMain = goalFiles(laying.goals).map((file) => ({
+        ...file,
+        stood: 'where-left',
+      }));
       laying.listsOnMain = listsOf(laying);
       continue;
     }
@@ -226,7 +231,7 @@ export async function layCase(
   if (!now.ok) {
     return now;
   }
-  const { records, before, places, unread, repositories, folders, main, ontology } = laying;
+  const { records, before, repositories, folders, main, ontology } = laying;
   return ok({
     main: inFolders(main, folders),
     plans: inFolders(withIdsBefore(now.value, before), folders),
@@ -236,10 +241,7 @@ export async function layCase(
     repositories: [...repositories],
     registers: registersIn(records),
     lists: { today: listsOf(laying), onMain: laying.listsOnMain },
-    places: {
-      repositories: [...repositories].filter((repository) => !unread.has(repository)),
-      isThere: async (place) => places.has(place),
-    },
+    places: finderOf(laying),
     ontology,
   });
 }

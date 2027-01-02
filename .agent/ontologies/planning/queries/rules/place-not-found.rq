@@ -1,4 +1,4 @@
-# Looks in the files of its repository for each place that a plan names, but for what a work plan reads first, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more. It passes over the file of a proof that nobody can be asked to write yet: that of an initiative or a strategic plan, and that of a delivery plan whose jobs are not written or of which one was stopped. A plan that has ended with what it promised has the file of each of its proofs, where the main branch does not have it as ended already. A job card that is a step of a work plan has ended as that work plan has.
+# Looks in the files of its repository for each place that a plan names with no commit, but for what a work plan reads first, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more, and a plan that has itself ended waits for no file. The file of a proof is looked for so at every level. A job card that is a step of a work plan has ended as that work plan has.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -6,7 +6,7 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  # The few places that can be at fault are found first, since what follows is slow to ask of every place.
+  # The few places that can be at fault are found first.
   {
     SELECT ?place ?where ?repository
     WHERE {
@@ -22,51 +22,48 @@ WHERE {
   # A job card that is a step of a work plan has ended as that work plan has. One by itself has a state of its own.
   OPTIONAL { ?subject a plan:JobCard ; plan:serves/plan:toPlan ?job }
   BIND(COALESCE(?job, ?subject) AS ?whose)
-  BIND(EXISTS { ?subject plan:hasCriterion/plan:hasProof ?holder } AS ?isProof)
-  BIND(EXISTS { ?whose plan:state/rdf:type/rdfs:subClassOf* plan:EndedState } AS ?hasEnded)
-  BIND(
-    ?isProof && ?hasEnded
-    && NOT EXISTS { ?whose plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
-    && NOT EXISTS {
-      # A card that is new there is looked at, whenever its job ended.
-      GRAPH plan:onMain { ?whose plan:state ?was . ?subject plan:title ?title }
-      ?was rdf:type/rdfs:subClassOf* plan:EndedState .
-    }
-    AS ?endsNow)
-  # Each `IF` asks the cheap question first. Filters side by side, and the sides of `&&` and `||`, are asked in an order that changes by chance.
-  FILTER(IF(?hasEnded && !?endsNow, false,
-    IF(EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }, false,
-    IF(?endsNow, true,
-    # A proof whose file nobody can be asked to write yet. The answer `unwritten-proofs` names it.
-    IF(IF(?isProof,
-      EXISTS {
-        VALUES ?above { plan:Initiative plan:StrategicPlan }
-        ?subject a ?above .
-      } || EXISTS {
-        ?subject a plan:DeliveryPlan .
-        FILTER NOT EXISTS { ?subject plan:hasStage ?stage }
-      } || EXISTS {
-        ?subject a plan:DeliveryPlan ;
-          ^plan:toPlan/^plan:serves ?job .
-        ?job plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState .
-      },
-      false), false,
-    NOT EXISTS {
-      {
-        ?subject (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
-      } UNION {
-        ?subject a plan:JobCard ; plan:serves/plan:toPlan ?maker .
+  # Each question below is worked out once for all plans, by `OPTIONAL` or `MINUS`. `EXISTS` and `NOT EXISTS` would work it out again for every place, and take minutes.
+  OPTIONAL { ?subject plan:hasCriterion/plan:hasProof ?holder . BIND(true AS ?proof) }
+  OPTIONAL { ?whose plan:state/rdf:type/rdfs:subClassOf* plan:EndedState . BIND(true AS ?ended) }
+  OPTIONAL { ?whose plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState . BIND(true AS ?dropped) }
+  BIND(BOUND(?proof) AS ?isProof)
+  BIND(BOUND(?ended) AS ?hasEnded)
+  BIND(BOUND(?dropped) AS ?isDropped)
+  # What is meant at a commit is asked of git, by the rule `place-not-held-then`.
+  MINUS { ?holder plan:atCommit ?commit }
+  MINUS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }
+  OPTIONAL {
+    {
+      # The places that are not there and that a plan which has not ended writes, each with that plan.
+      SELECT DISTINCT ?where ?maker
+      WHERE {
+        { SELECT DISTINCT ?where WHERE { ?missing plan:placeName ?where . MINUS { ?missing plan:foundAs ?found } } }
+        ?maker plan:writes ?made .
+        FILTER(STRSTARTS(CONCAT(?where, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
+        MINUS { ?maker plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+        # A job card that is a step of a work plan is over when that work plan is. One by itself has a state of its own.
+        MINUS { ?maker plan:serves/plan:toPlan/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
       }
-      ?maker plan:writes ?made .
-      # A job card that is a step of a work plan is over when that work plan is. One by itself has a state of its own.
-      # Two questions, since one with `(plan:serves/plan:toPlan)?` in it can be asked of every node there is.
-      FILTER(IF(STRSTARTS(CONCAT(?where, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")),
-        NOT EXISTS { ?maker plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
-        && NOT EXISTS { ?maker plan:serves/plan:toPlan/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState },
-        false))
-    })))))
+    }
+    {
+      # Each plan with itself, the plans under it, the plans that must end before these, and for a job card its work plan.
+      SELECT DISTINCT ?subject ?maker
+      WHERE {
+        {
+          ?subject plan:readFrom ?any ; (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
+        } UNION {
+          ?subject a plan:JobCard ; plan:serves/plan:toPlan ?maker .
+        }
+      }
+    }
+  }
+  FILTER(?hasEnded || !BOUND(?maker))
   BIND(sh:Violation AS ?severity)
-  BIND(IF(?endsNow,
-    CONCAT(IF(BOUND(?job), "The job of this card has ended with what it promised, and one of the card's proofs runs `", "This plan has ended with what it promised, and one of its proofs runs `"), ?where, "`, which is not there. Put the file there, or mend its path, the capital letters too. Until the file is there, leave the `state` ", IF(BOUND(?job), "of the job ", ""), "as it was."),
-    CONCAT("There is no `", ?where, "`, and no plan that is still to be carried out writes it: not this one, nor one under it, nor one that it waits for, nor the work plan of a job card. Mend the path, its capital letters too, or name the file in `writes` of the plan that makes it. If that plan has ended, the file was not made or is gone.")) AS ?message)
+  BIND(IF(BOUND(?job), "The job of this card", "This plan") AS ?who)
+  BIND(" Put the file there, or mend its path, the capital letters too. If the file has moved or gone since, leave the path and add `at_commit` beside it, with the whole id of a commit at which git holds the file." AS ?cure)
+  BIND(IF(?hasEnded,
+    IF(?isProof && !?isDropped,
+      CONCAT(?who, " has ended with what it promised, and one of ", IF(BOUND(?job), "the card's", "its"), " proofs runs `", ?where, "`, which is not there.", ?cure, " Until the file is there, leave the `state` ", IF(BOUND(?job), "of the job ", ""), "as it was."),
+      CONCAT(?who, " has ended, so nothing of it is still to be written, and it names `", ?where, "`, which is not there.", ?cure, " If the file was never made, ", IF(BOUND(?job), "the card was wrong from the start, and nothing in it is changed. One that the main branch does not have is taken out. One that it has cannot leave, and it cannot be stopped yet.", IF(?isProof, "give this proof the `kind` `observation`, with no `runs` and no `command`, and merge that before the change that ends the plan.", "take its path out.")))),
+    CONCAT("There is no `", ?where, "`, and no plan that is still to be carried out writes it: not this one, nor one under it, nor one that it waits for, nor the work plan of a job card. Mend the path, its capital letters too, or name the file in `writes` of the plan that makes it. If the file was there and is meant as it was then, add `at_commit` beside it, with the whole id of a commit at which git holds it.")) AS ?message)
 }

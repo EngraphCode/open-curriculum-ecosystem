@@ -11,5 +11,5 @@ WHERE {
     plan:state ?state .
   FILTER NOT EXISTS { ?state rdf:type/rdfs:subClassOf* plan:EndedState }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("This plan has ended, and ", STR(?below), " under it has not. End that one, or take it out.") AS ?message)
+  BIND(CONCAT("This plan has ended, and ", STR(?below), " under it has not. End that one. If its work is not wanted any more, make it `stopped`, with the reason. Only a plan that the main branch does not have may be taken out instead.") AS ?message)
 }

@@ -203,6 +203,14 @@ WHERE { ?subject plan:title ?is . GRAPH plan:onMain { ?subject plan:title ?was }
       'proof-kind, twin 1, is asked for a review by proof-kind at alpha/work-plan.md',
     ],
     [
+      'a twin that another rule refuses, where the case names another place',
+      casesOf('proof-kind', BAD_PROOF, {
+        changes: [{ in: 'alpha/work-plan.md', from: '2026-01-01', to: '2026-02-01' }],
+        also: ['agreed-later at alpha/delivery-plan.md'],
+      }),
+      'proof-kind, twin 1, is refused by agreed-later at alpha/work-plan.md',
+    ],
+    [
       'cases of a rule that there is not',
       casesOf('proof-kinds', BAD_PROOF),
       'proof-kinds is no rule, or has its cases in two places',
@@ -211,10 +219,12 @@ WHERE { ?subject plan:title ?is . GRAPH plan:onMain { ?subject plan:title ?was }
       'a print that is not word for word',
       {
         [PRINTS]: JSON.stringify({
-          prints: [{ says: 'all is ready', changes: [], sections: { ready: ['Ready (2)'] } }],
+          prints: [
+            { says: 'two are live', changes: [], sections: { inProgress: ['In progress (2)'] } },
+          ],
         }),
       },
-      String.raw`The print in which all is ready has in ready: Ready (1)\n- Write the terms (alpha/work-plan.md)`,
+      String.raw`The print in which two are live has in inProgress: In progress (1)\n- The terms (alpha/delivery-plan.md): 1 open, 0 done, 0 stopped`,
     ],
   ])('ends with 1 for %s', async (_, changed, line) => {
     const { exitCode, errors } = await run(changed);

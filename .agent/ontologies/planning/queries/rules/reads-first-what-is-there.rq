@@ -1,4 +1,4 @@
-# Looks for each place that a work plan reads first in the files of its repository and in what the plans that must end before it and that have not ended change, and compares it with the file of the work plan itself.
+# Looks for each place that a work plan reads first in the files of its repository and in what the plans that must end before it and that have not ended change, and compares it with the file of the work plan itself. Where the place has a commit beside it, `place-not-held-then` asks git for it.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -13,9 +13,9 @@ WHERE {
   ?place plan:placeName ?where .
   BIND(EXISTS { ?place plan:fileOf ?subject } AS ?isItself)
   # Each `IF` asks the cheap question first. Filters side by side, and the sides of `&&` and `||`, are asked in an order that changes by chance.
-  FILTER(IF(EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }, false,
-    IF(EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }, false,
+  FILTER(IF(EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }, false,
     IF(?isItself, true,
+    IF(EXISTS { ?holder plan:atCommit ?commit }, false,
     IF(EXISTS { ?place plan:foundAs ?found }, false,
     NOT EXISTS {
       ?maker plan:mustEndBefore+ ?subject ; plan:writes ?made .
@@ -26,5 +26,5 @@ WHERE {
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("`find_first` names what is read before the work starts. ", IF(?isItself,
     CONCAT("`", ?where, "` is this work plan itself, which holds no answer that is still to be found. Name the file that does."),
-    CONCAT("There is no `", ?where, "`, and no plan that this one waits for and that is still to be carried out writes it. Name a file or a folder that is there, or wait for the plan that writes it."))) AS ?message)
+    CONCAT("There is no `", ?where, "`, and no plan that this one waits for and that is still to be carried out writes it. Name a file or a folder that is there, or wait for the plan that writes it. If the file was there and is meant as it was then, add `at_commit` beside it, with the whole id of a commit at which git holds it."))) AS ?message)
 }

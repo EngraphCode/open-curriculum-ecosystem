@@ -8,7 +8,7 @@
 
 rule:card-never-changed a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6e-758c-9aa9-abde940eb4a9" ;
-  rdfs:comment "Compares the version of each job card with the card's own id. Since the version changes with the text, but not with the `state` or the `requests`, a changed card is another card." ;
+  rdfs:comment "Compares the last fifteen digits of the id of each job card with the mark of what may not change in it, which leaves out its `state` and its `requests`. So a changed card is another card." ;
   sh:severity sh:Violation .
 
 rule:id-changed a plan:Rule ;
@@ -18,7 +18,7 @@ rule:id-changed a plan:Rule ;
 
 rule:id-reused a plan:Rule ;
   dcterms:identifier "01a2b07e-257d-755a-8831-7eedf4501ead" ;
-  rdfs:comment "Compares each plan with the one that has its id on the main branch: they are two plans where the levels differ, or where the title and the file do and neither a criterion nor a decision has the id and the words that it had. A path that is read or updated, or a link, says nothing of which plan this is, since many plans have the same." ;
+  rdfs:comment "Compares each plan with the one that has its id on the main branch: they are two plans where the levels differ, or where the title and the file do and neither a criterion nor a decision has the id and the words that it had. A path that is read or updated, or a link, says nothing of which plan this is, since many plans have the same. A part that has the id of a plan there is refused too." ;
   sh:severity sh:Violation .
 
 rule:id-time a plan:Rule ;

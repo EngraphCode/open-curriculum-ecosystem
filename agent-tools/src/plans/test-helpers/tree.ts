@@ -3,8 +3,8 @@
  *
  * The code joins paths as the computer does that runs it, so on Windows it asks
  * for `C:\repo\a.md` where a test says `/repo/a.md`. A test writes every path with
- * `/`: the tree takes either spelling, and {@link withSlashes} gives a message back
- * in the one that the test can name.
+ * `/`: the tree takes either spelling. A message names a file with `/` on every
+ * computer, so {@link withNoDrive} takes only the drive out of one.
  */
 
 import { typeSafeKeys } from '@oaknational/type-helpers';
@@ -12,10 +12,12 @@ import { typeSafeKeys } from '@oaknational/type-helpers';
 import type { FolderEntry, PlanFileSystem } from '../file-system.js';
 import type { PlanWriter } from '../write-file.js';
 
-/** Paths as a test writes them, in a path or in a message: with `/`, and with no drive. */
-export function withSlashes(text: string): string {
-  return text.replaceAll(/\b[A-Za-z]:(?=\\)/gu, '').replaceAll('\\', '/');
-}
+/** A message with no drive in its paths, and every `\` left in it, for a test to fail on. */
+export const withNoDrive = (message: string): string =>
+  message.replaceAll(/\b[A-Za-z]:(?=[\\/])/gu, '');
+
+/** A path that the disk is asked for, as a test writes it: with `/`, and with no drive. */
+export const withSlashes = (place: string): string => withNoDrive(place).replaceAll('\\', '/');
 
 function notThere(place: string): Error {
   return Object.assign(new Error(`no such file or directory, open '${place}'`), { code: 'ENOENT' });

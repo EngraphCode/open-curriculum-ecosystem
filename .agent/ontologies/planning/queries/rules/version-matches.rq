@@ -10,5 +10,5 @@ WHERE {
   BIND(STRAFTER(STR(?version), "/planning/version/") AS ?uuid)
   FILTER(CONCAT(SUBSTR(?uuid, 20, 4), SUBSTR(?uuid, 25)) != CONCAT("8", ?mark))
   BIND(sh:Violation AS ?severity)
-  BIND("The text of this file has changed and its `version` has not. Run `pnpm agent-tools:plans --stamp` with the same roots." AS ?message)
+  BIND("The text of this file has changed and its `version` has not. Run `pnpm agent-tools:plans --stamp` with the same roots. If a job card that the main branch has was changed in more than its `state` and its `requests`, put it back instead." AS ?message)
 }

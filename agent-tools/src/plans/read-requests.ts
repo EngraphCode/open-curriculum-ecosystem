@@ -11,8 +11,9 @@ import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
+import { withSlashes } from '../core/path-separators.js';
 import type { CouldNotRunError } from './command-result.js';
-import { readOne, type PlanFileSystem } from './file-system.js';
+import { readOneUnlinked, type PlanFileSystem } from './file-system.js';
 import { LIST_PATH, type PlanLists } from './plan-lists.js';
 import { readJson } from './read-json.js';
 
@@ -143,12 +144,12 @@ export async function readRequests(
     return ok({ requests: [], register: undefined });
   }
   const place = `${repository}/${file}`;
-  const read = await readOne(fileSystem, top, file);
+  const read = await readOneUnlinked(fileSystem, top, file);
   if (!read.ok) {
     return read.error.name === 'missing-file'
       ? err({
           name: 'no-register',
-          message: `${place} is not there, and \`register_of_requests\` of ${LIST_PATH} names it (${path.join(top, file)}). Mend the path, or put the register there.`,
+          message: `${place} is not there, and \`register_of_requests\` of ${LIST_PATH} names it (${withSlashes(path.join(top, file))}). Mend the path, or put the register there.`,
           cause: read.error.cause,
         })
       : read;

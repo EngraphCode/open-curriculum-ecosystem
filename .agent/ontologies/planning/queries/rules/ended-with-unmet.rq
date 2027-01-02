@@ -1,4 +1,4 @@
-# Looks, for each strategic plan that ends with what it promised, for a delivery plan that serves it, advances each of its criteria and has ended so too. It passes over one that the main branch has as ended already.
+# Looks, for each strategic plan that ends with what it promised, for a delivery plan that serves it, advances each of its criteria and has ended so too.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -12,10 +12,6 @@ WHERE {
   ?criterion plan:text ?text .
   ?now rdf:type/rdfs:subClassOf* plan:EndedState .
   FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:DroppedState }
-  FILTER NOT EXISTS {
-    GRAPH plan:onMain { ?subject plan:state ?was }
-    ?was rdf:type/rdfs:subClassOf* plan:EndedState .
-  }
   FILTER NOT EXISTS {
     ?under plan:advances/plan:toCriterion ?criterion ; plan:state ?then .
     ?then rdf:type/rdfs:subClassOf* plan:EndedState .

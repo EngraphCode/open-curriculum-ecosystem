@@ -1,6 +1,6 @@
 /** Runs the plans command from source over a tree in memory, and keeps what it writes. */
 
-import { err } from '@oaknational/result';
+import { ok } from '@oaknational/result';
 
 import type { GitRunner } from '../../coordination/git.js';
 import type { CommandResult } from '../command-result.js';
@@ -8,8 +8,9 @@ import { runPlansCommand } from '../command.js';
 import type { PlanFileSystem } from '../file-system.js';
 import type { Mint } from '../uuid-v7.js';
 import { gitOver } from './git.js';
-import { deliveryPlanText, NOW, workPlanText } from './samples.js';
-import { treeOf, withSlashes } from './tree.js';
+import { NOW } from './samples.js';
+import { deliveryPlanTurtle, workPlanTurtle } from './turtle-samples.js';
+import { treeOf, withNoDrive, withSlashes } from './tree.js';
 
 export type Tree = Readonly<Record<string, string>>;
 
@@ -19,30 +20,22 @@ const MINT: Mint = { now: Date.parse(NOW), digits: (count: number): string => '0
 export const lists = {
   '/repo/.agent/plans/repositories.json': JSON.stringify({
     read_with: ['open-curriculum-ecosystem'],
-    left_to_another_check: [],
-    not_real: [],
   }),
   '/.agent/plans/repositories.json': JSON.stringify({
     read_with: ['alpha', 'beta'],
-    left_to_another_check: [],
-    not_real: [],
   }),
 };
 
 /** Git over a commit that holds no plan. */
 export const noPlansBefore = (files: Tree): GitRunner => gitOver({ tops: ['/', '/repo/'], files });
-/** Git that does not have the commit to compare with. */
-export const noCommit =
-  (files: Tree): GitRunner =>
-  (args, cwd) =>
-    args.includes('--verify')
-      ? err(new Error('unknown revision'))
-      : noPlansBefore(files)(args, cwd);
+/** Git of a clone that does not have the commit to compare with, since no branch was fetched. */
+export const noCommit = (files: Tree): GitRunner =>
+  gitOver({ tops: ['/', '/repo/'], files, says: { 'for-each-ref': ok('') } });
 
 /** The two sample plans, in the folder of a root. */
 export const plans = {
-  '/plans/delivery-plan.md': deliveryPlanText,
-  '/plans/work-plan.md': workPlanText(),
+  '/plans/delivery-plan.ttl': deliveryPlanTurtle,
+  '/plans/work-plan.ttl': workPlanTurtle(),
 };
 
 /** What a run leaves behind, with the files that it wrote. */
@@ -100,7 +93,7 @@ export async function runWith(
       },
     },
   });
-  return { ...result, errors: result.errors.map(withSlashes), written };
+  return { ...result, errors: result.errors.map(withNoDrive), written };
 }
 
 /** Run it over these files, with what each checkout says of itself. */

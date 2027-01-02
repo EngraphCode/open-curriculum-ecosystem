@@ -165,6 +165,13 @@ Because: it is so.
     );
   });
 
+  it('has each comment of the file as one in the front matter', () => {
+    const page = pageWith('p:writes "a # b" # Agreed on Monday.\n  # And: again.\n');
+
+    expect(page).toMatch(/^---\n# Agreed on Monday\.\n# And: again\.\nid: one\n/u);
+    expect(page).toContain("\nwrites: 'a # b'\n");
+  });
+
   it('gives a field that is left empty as an empty list', () => {
     expect(pageWith('p:leftEmpty "writes"')).toContain('\nwrites: []\n');
   });

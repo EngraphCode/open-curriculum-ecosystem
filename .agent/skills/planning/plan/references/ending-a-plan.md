@@ -16,18 +16,18 @@ A plan does not end while one that serves it is open: the command refuses it. An
 
 ## What the file says at its end
 
-- **Every criterion is met:** `p:state p:done`, and for an initiative `p:met`. An initiative, a strategic plan or a delivery plan also has at least one plan under it that is `done`: a delivery plan whose jobs were all stopped is `stopped`. An initiative whose finished plans have all left main ends by the owner's agreement alone.
-- **The work is dropped:** `p:state p:stopped`, and for an initiative `p:retired`, with `p:whyDropped` and `p:reconsiderWhen`. A plan that is `stopped` also names in `p:leavesUnmet` each of its criteria that is not met.
-- **`p:whyDropped`** says why the work was dropped and, for an initiative, which criteria are not met.
+- **Every criterion is met:** `p:state p:done`, and for an initiative `p:met`. An initiative, a strategic plan or a delivery plan also has at least one plan under it that is `done`: a delivery plan whose jobs were all stopped is `stopped`. So a finished strategic plan stays on main, as every plan does.
+- **The work is dropped:** `p:state p:stopped`, and for an initiative `p:retired`, with `p:whyDropped` and `p:reconsiderWhen`. Each also names in `p:leavesUnmet` each of its criteria that is not met.
+- **`p:whyDropped`** says why the work was dropped.
 - **`p:reconsiderWhen`** names something that a reader could see has happened, such as "The supplier offers it at no charge.", and not "if needed".
 
 The day and the hands stand in git, and not in the plan.
 
-**The file stays where it is.** Main is the memory that every limit counts from, so the command refuses a plan that had started and is gone. An ended plan is taken out only together with its whole strategic plan, once that has ended, and a finished repair only together with what it restored. What has not started, such as a sketch or an open job card, may be taken out.
+**The file stays where it is.** Main is the memory that every limit counts from, so the command refuses every plan that main has and that is gone, of every level and in every state. What is not wanted any more is `p:stopped`, or `p:retired` for an initiative, also where it never started, such as a sketch. A job card has no such state yet, so one that main has stays as it is. Only what main does not have may be taken out.
 
-**What was accepted stays as it was accepted.** The criteria of a plan that main has as `done` or `met`, and their proofs, are not reworded, added to, taken out or moved to another plan. The path in `p:runs` stays too when its file moves or goes: git shows where it went. A slip of spelling stays as it is.
+**What a plan ended with stays as it was.** The criteria of a plan that main has as ended, dropped ones too, and their proofs, are not reworded, added to, taken out or moved to another plan. The path in `p:runs` stays too, also when its file moves or goes: whoever moves the file says in `p:atCommit` beside the path, in the same change, at which commit it was there, and where the plan has a `p:hasAgreement`, the owner is asked to agree to it again, since its text has changed. A slip of spelling stays as it is.
 
-**Work called done that turns out to miss a criterion is opened again:** a work plan is `reopened`, and a delivery plan `live`. Both have started, so both keep their `p:workKind` and what they serve or restore.
+**Work called done that turns out to miss a criterion is opened again:** a work plan is `reopened`, and a delivery plan `live`. Both have started, so both keep their `p:workKind` and what they serve or restore. Neither is opened again once a plan that has to wait for it has started or is done, since `starts-too-early` refuses that one then: what is still to do is a new plan, in the stage of the job that has started or in a later one.
 
 ## Did the owner agree to this criterion?
 
@@ -40,9 +40,9 @@ The Coordinator who runs it makes it, whether the plan is done or stopped, and w
 1. **The reason: was there an advance?** Say who has now done what they could not do before, and did not build it, or what the work showed that changes what is done next. Either is an advance. A criterion that only came nearer is none: then say that there was none.
 2. **The decision on the bet: continue, reshape or stop.** If that changes what the owner agreed, the owner decides. The strategic plan and the next delivery plan are changed in the same pull request.
 
-**Two delivery plans in a row with no recorded advance** are a tripwire, as is an appetite used up with the outcome not met. First say what the whole bet is for, what it has taken, and whether it is still worth it. It is then ended, split by [the page on limits](when-a-plan-meets-a-limit.md), or dropped and the initiative's intent looked at again. It is never extended.
+**Two delivery plans in a row with no recorded advance** are a tripwire, as is an appetite used up with the outcome not met. First say what the whole bet is for, what it has taken, and whether it is still worth it. It is then ended, split by [the page on limits](when-a-plan-meets-a-limit.md), or dropped and the initiative's intent looked at again. Only the owner extends it.
 
-**The command tells of an appetite used up, and refuses nothing for it.** Under "What has happened" it names each strategic plan under way that has started as many delivery plans as its `p:appetite` allows. Whoever runs that plan makes the step back above, and the work in hand goes on. What is refused is one more delivery plan than the appetite, and an appetite that is raised.
+**The command tells of an appetite used up, and refuses nothing for it.** Under "What has happened" it names each strategic plan under way that has started as many delivery plans as its `p:appetite` allows. Whoever runs that plan makes the step back above, and the work in hand goes on. One more delivery plan than the appetite, and an appetite that is raised, are named under "To review".
 
 A delivery plan that `p:restores` serves no bet. In place of 1 and 2 it answers the reviewer's questions that end the page on upkeep.
 

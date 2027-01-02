@@ -23,8 +23,8 @@
       },
       {
         "in": "example/work-plans/alone.md",
-        "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-00000000003f\n    plan: {shelf}",
-        "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-00000000003f\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+        "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-00000000003f\n    plan: {shelf}",
+        "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-00000000003f\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
       },
       {
         "in": "example/work-plans/alone.md",
@@ -69,6 +69,49 @@
         "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
         "to": ""
       }
+    ],
+    "a further plan is written in full, while the book is only named": [
+      {
+        "copy": "example/delivery-plans/book.md",
+        "to": "example/delivery-plans/more-1.md",
+        "title": "More of it 1"
+      },
+      {
+        "copy": "example/work-plans/label.md",
+        "to": "example/work-plans/more-1.md",
+        "title": "The job of more-1"
+      },
+      
+      {
+        "in": "example/delivery-plans/more-1.md",
+        "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
+        "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
+      },
+{
+"in": "example/delivery-plans/more-1.md",
+"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+},
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "plan: {shelf}",
+        "to": "plan: b000000a-0000-7000-8000-00000000002a"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+        "to": "  - example/shelf/more-1.md"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "b000000b-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+        "to": "b000000b-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "state: done",
+        "to": "state: open"
+      }
     ]
   },
   "cases": [
@@ -76,58 +119,7 @@
       "rule": "place-taken-twice",
       "refused": [
         {
-          "at": [
-            "example/strategic-plans/first-loans.md",
-            "example/strategic-plans/more-1.md"
-          ],
-          "changes": [
-            {
-              "copy": "example/strategic-plans/first-loans.md",
-              "to": "example/strategic-plans/more-1.md",
-              "title": "More loans 1"
-            },
-            {
-              "in": "example/strategic-plans/more-1.md",
-              "from": "state: active\nplace: 1",
-              "to": "state: sketch\nplace: 1"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/initiatives/borrowing.md",
-            "example/initiatives/more-1.md"
-          ],
-          "changes": [
-            {
-              "copy": "example/initiatives/borrowing.md",
-              "to": "example/initiatives/more-1.md",
-              "title": "Neighbours lend 1"
-            },
-            {
-              "in": "example/initiatives/more-1.md",
-              "from": "state: active\npriority: 1",
-              "to": "state: active\npriority: 1"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/delivery-plans/shelf.md",
-            "example/delivery-plans/book.md"
-          ],
-          "changes": [
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "place: 2\n",
-              "to": "place: 1\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -137,9 +129,23 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            {
+              "do": "the sign and the list stand in one stage, in two pull requests"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      - id: {pr2}\n        place: 2\n",
+              "to": "      - id: {pr2}\n        place: 1\n"
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            }
+          ]
+        },
+        {
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -158,35 +164,13 @@
           },
           {
             "in": "example/strategic-plans/more-1.md",
-            "from": "state: active\nplace: 1",
-            "to": "state: sketch\nplace: 2"
+            "from": "state: active",
+            "to": "state: sketch"
           }
         ],
         [
           {
-            "in": "example/delivery-plans/book.md",
-            "from": "place: 2\n",
-            "to": "place: 7\n"
-          }
-        ],
-        [
-          {
-            "copy": "example/initiatives/borrowing.md",
-            "to": "example/initiatives/more-1.md",
-            "title": "Neighbours lend 1"
-          },
-          {
-            "in": "example/initiatives/more-1.md",
-            "from": "state: active\n",
-            "to": "state: retired\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\n"
-          },
-          {
-            "in": "example/initiatives/more-1.md",
-            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
-            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
-          },
-          {
-            "agree": "example/initiatives/more-1.md"
+            "do": "the sign and the list stand in one stage, in two pull requests"
           }
         ]
       ]
@@ -195,9 +179,7 @@
       "rule": "place-left-out",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -207,9 +189,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -219,9 +199,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -250,10 +228,17 @@
       "rule": "wait-cycle",
       "refused": [
         {
-          "at": [
-            "example/work-plans/label.md",
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "            plan: {list}\n",
+              "to": "            plan: {list}\n          - id: {new1}\n            plan: {sign}\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/label.md", "example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/label.md",
@@ -267,14 +252,12 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
               "from": "    plan: {label}\n",
-              "to": "    plan: {list}\n"
+              "to": "    plan: {list}\n  - id: {new1}\n    plan: {label}\n"
             }
           ]
         },
@@ -296,15 +279,12 @@
             {
               "in": "example/work-plans/list.md",
               "from": "    plan: {label}\n",
-              "to": "    plan: b0000009-0000-7000-8000-000000000028\n"
+              "to": "    plan: b000000a-0000-7000-8000-000000000028\n"
             }
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md",
-            "example/work-plans/sign.md"
-          ],
+          "at": ["example/work-plans/list.md", "example/work-plans/sign.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -319,15 +299,8 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
-              "to": ""
-            },
             {
               "in": "example/work-plans/list.md",
               "from": "    answer: By name.\n",
@@ -337,23 +310,11 @@
               "in": "example/delivery-plans/book.md",
               "from": "title: The loans book\n",
               "to": "title: The loans book\nwaits_for:\n  - id: {new2}\n    plan: {shelf}\n"
-            },
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "place: 2\n",
-              "to": "place: 1\n"
             }
-          ],
-          "also": [
-            "place-taken-twice at example/delivery-plans/book.md",
-            "place-taken-twice at example/delivery-plans/shelf.md"
           ]
         },
         {
-          "at": [
-            "example/work-plans/label.md",
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/label.md", "example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -379,7 +340,11 @@
         {
           "at": [
             "example/delivery-plans/shelf.md",
-            "example/delivery-plans/book.md"
+            "example/delivery-plans/book.md",
+            "example/work-plans/label.md",
+            "example/work-plans/list.md",
+            "example/work-plans/sign.md",
+            "example/work-plans/loans.md"
           ],
           "changes": [
             {
@@ -396,32 +361,48 @@
           "also": [
             "first-work-plan-first at example/delivery-plans/shelf.md",
             "starts-too-early at example/delivery-plans/shelf.md",
-            "starts-too-early at example/work-plans/label.md"
+            "starts-too-early at example/work-plans/label.md",
+            "first-work-plan-first at example/delivery-plans/book.md"
           ],
           "says": {
-            "example/delivery-plans/book.md": "This plan can never start, since in the end it waits for itself. These wait for each other in a ring: The shelf and its list (example/delivery-plans/shelf.md); The loans book (example/delivery-plans/book.md); and so on round. A plan waits for what its `waits_for` and `measured_by` name, for what its delivery plan waits for, and for every job of the stages before its own. Take out one of these waits, or move a job to another stage."
+            "example/delivery-plans/book.md": "This plan can never start, since in the end it waits for itself. These wait for each other in a ring: The shelf and its list (example/delivery-plans/shelf.md); Label the shelf (example/work-plans/label.md); List the tools (example/work-plans/list.md); Put up the sign (example/work-plans/sign.md); The loans book (example/delivery-plans/book.md); Write down the loans (example/work-plans/loans.md); and so on round. A plan waits for what its `waits_for` and `measured_by` name, for what its delivery plan waits for, and for every job of the stages before its own. Take out waits until no ring is left, or move a job to another stage."
           }
         },
         {
           "at": [
-            "example/delivery-plans/shelf.md"
+            "example/delivery-plans/shelf.md",
+            "example/delivery-plans/book.md",
+            "example/work-plans/label.md",
+            "example/work-plans/list.md",
+            "example/work-plans/sign.md",
+            "example/work-plans/loans.md"
           ],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "title: The shelf and its list\n",
               "to": "title: The shelf and its list\nwaits_for:\n  - id: {new1}\n    plan: {book}\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "title: The loans book\n",
+              "to": "title: The loans book\nwaits_for:\n  - id: {new2}\n    plan: {shelf}\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    plan: {label}\n",
+              "to": "    plan: {sign}\n"
             }
           ],
           "also": [
+            "first-work-plan-first at example/delivery-plans/shelf.md",
             "starts-too-early at example/delivery-plans/shelf.md",
-            "starts-too-early at example/work-plans/label.md"
+            "starts-too-early at example/work-plans/label.md",
+            "first-work-plan-first at example/delivery-plans/book.md"
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "do": "the sign and the list stand in one stage, in two pull requests"
@@ -429,19 +410,20 @@
             {
               "in": "example/work-plans/sign.md",
               "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-              "to": ""
+              "to": "waits_for:\n  - id: {sign-w}\n    plan: {label}\n"
             },
             {
               "in": "example/work-plans/list.md",
               "from": "    plan: {label}\n",
               "to": "    plan: {sign}\n"
             }
-          ]
+          ],
+          "says": {
+            "example/work-plans/list.md": "This plan has to wait for Put up the sign (example/work-plans/sign.md), which a later pull request of the same stage carries. Take out a wait on the way from the one to the other, or change the `place` of a pull request."
+          }
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "do": "the sign and the list stand in one stage, in two pull requests"
@@ -452,12 +434,12 @@
             {
               "in": "example/work-plans/sign.md",
               "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-              "to": ""
+              "to": "waits_for:\n  - id: {sign-w}\n    plan: {label}\n"
             },
             {
               "in": "example/work-plans/list.md",
               "from": "    plan: {label}\n",
-              "to": "    plan: b0000009-0000-7000-8000-000000000028\n"
+              "to": "    plan: b000000a-0000-7000-8000-000000000028\n"
             }
           ]
         },
@@ -466,6 +448,7 @@
             "example/delivery-plans/book.md",
             "example/work-plans/list.md",
             "example/work-plans/sign.md",
+            "example/work-plans/loans.md",
             "example/work-plans/ladder.md"
           ],
           "changes": [
@@ -476,13 +459,13 @@
             },
             {
               "in": "example/delivery-plans/ladders.md",
-              "from": "place: 2\n",
-              "to": "place: 3\nwaits_for:\n  - id: {new1}\n    plan: {book}\n"
+              "from": "serves:\n",
+              "to": "waits_for:\n  - id: {new1}\n    plan: {book}\nserves:\n"
             },
             {
               "in": "example/delivery-plans/book.md",
-              "from": "place: 2\n",
-              "to": "place: 2\nwaits_for:\n  - id: {new2}\n    plan: {shelf}\n"
+              "from": "serves:\n",
+              "to": "waits_for:\n  - id: {new2}\n    plan: {shelf}\nserves:\n"
             },
             {
               "copy": "example/work-plans/sign.md",
@@ -492,26 +475,98 @@
             {
               "in": "example/work-plans/ladder.md",
               "from": "    plan: {shelf}\n",
-              "to": "    plan: b0000009-0000-7000-8000-00000000002a\n"
+              "to": "    plan: b000000a-0000-7000-8000-00000000002a\n"
             },
             {
               "in": "example/work-plans/ladder.md",
-              "from": "waits_for:\n  - id: b000000a-0000-7000-8000-000000000045\n    plan: {list}\n",
+              "from": "waits_for:\n  - id: b000000b-0000-7000-8000-000000000045\n    plan: {list}\n",
               "to": ""
             },
             {
               "in": "example/work-plans/list.md",
               "from": "    plan: {label}\n",
-              "to": "    plan: b000000a-0000-7000-8000-000000000028\n"
+              "to": "    plan: b000000b-0000-7000-8000-000000000028\n"
+            },
+            {
+              "in": "example/delivery-plans/ladders.md",
+              "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
+              "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000028\n"
+            },
+            {
+              "in": "example/delivery-plans/ladders.md",
+              "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000028\n"
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "This plan can never start, since in the end it waits for itself. These wait for each other in a ring: List the tools (example/work-plans/list.md); Put up the sign (example/work-plans/sign.md); The loans book (example/delivery-plans/book.md); Hang the ladders (example/work-plans/ladder.md); and so on round. A plan waits for what its `waits_for` and `measured_by` name, for what its delivery plan waits for, and for every job of the stages before its own. Take out one of these waits, or move a job to another stage."
+            "example/delivery-plans/book.md": "This plan can never start, since in the end it waits for itself. These wait for each other in a ring: List the tools (example/work-plans/list.md); Put up the sign (example/work-plans/sign.md); The loans book (example/delivery-plans/book.md); Write down the loans (example/work-plans/loans.md); Hang the ladders (example/work-plans/ladder.md); and so on round. A plan waits for what its `waits_for` and `measured_by` name, for what its delivery plan waits for, and for every job of the stages before its own. Take out waits until no ring is left, or move a job to another stage."
           },
           "also": [
-            "carried-once at example/work-plans/ladder.md",
-            "named-with-work-plans at example/work-plans/ladder.md"
+            "first-work-plan-first at example/delivery-plans/book.md",
+            "first-work-plan-first at example/delivery-plans/ladders.md"
           ]
+        },
+        {
+          "at": ["example/work-plans/list.md", "example/work-plans/loans.md"],
+          "changes": [
+            {
+              "do": "the sign and the list stand in one stage, in two pull requests"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": "waits_for:\n  - id: {sign-w}\n    plan: {label}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "writes:\n  - example/shelf/sign.md\n  - example/docs/guide.md\n",
+              "to": "writes:\n  - example/shelf/sign.md\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "  - id: {sign-u}\n    path: example/docs/guide.md\n",
+              "to": "  - id: {sign-u}\n    path: example/shelf/sign.md\n"
+            },
+            {
+              "copy": "example/work-plans/loans.md",
+              "to": "example/work-plans/more.md",
+              "title": "Count the loans"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "writes:\n  - example/shelf/loans.md\n",
+              "to": "writes:\n  - example/shelf/count.md\n"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "5f\n    path: example/shelf/loans.md\n",
+              "to": "5f\n    path: example/shelf/count.md\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "stages:\n",
+              "to": "  - id: {new1}\n    when: midpoint\n    after:\n      id: {new8}\n      plan: {loans}\n  - id: {new2}\n    when: before pull request\n    before:\n      id: {new3}\n      pull_request: {new4}\nstages:\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "            plan: {loans}\n",
+              "to": "            plan: {loans}\n      - id: {new4}\n        place: 2\n        work_plans:\n          - id: {new5}\n            plan: b000000a-0000-7000-8000-00000000005b\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "title: Write down the loans\n",
+              "to": "title: Write down the loans\nwaits_for:\n  - id: {new6}\n    plan: {sign}\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    plan: {label}\n",
+              "to": "    plan: {label}\n  - id: {new7}\n    plan: b000000a-0000-7000-8000-00000000005b\n"
+            }
+          ],
+          "says": {
+            "example/work-plans/list.md": "This plan has to wait for Put up the sign (example/work-plans/sign.md), which a later pull request of the same stage carries. Take out a wait on the way from the one to the other, or change the `place` of a pull request.",
+            "example/work-plans/loans.md": "This plan has to wait for Count the loans (example/work-plans/more.md), which a later pull request of the same stage carries. Take out a wait on the way from the one to the other, or change the `place` of a pull request."
+          }
         }
       ],
       "twins": [
@@ -537,8 +592,8 @@
           },
           {
             "in": "example/work-plans/alone.md",
-            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-00000000003f\n    plan: {shelf}",
-            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-00000000003f\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+            "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-00000000003f\n    plan: {shelf}",
+            "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-00000000003f\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
           },
           {
             "in": "example/work-plans/alone.md",
@@ -548,7 +603,7 @@
           {
             "in": "example/work-plans/list.md",
             "from": "    plan: {label}\n",
-            "to": "    plan: b0000009-0000-7000-8000-000000000028\n"
+            "to": "    plan: b000000a-0000-7000-8000-000000000028\n"
           }
         ],
         [
@@ -558,12 +613,12 @@
           {
             "in": "example/work-plans/list.md",
             "from": "    plan: {label}\n",
-            "to": "    plan: b0000009-0000-7000-8000-000000000028\n"
+            "to": "    plan: b000000a-0000-7000-8000-000000000028\n"
           },
           {
             "in": "example/work-plans/sign.md",
             "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-            "to": ""
+            "to": "waits_for:\n  - id: {sign-w}\n    plan: {label}\n"
           },
           {
             "do": "the list was stopped"
@@ -573,6 +628,138 @@
           {
             "do": "the sign and the list stand in one stage, in two pull requests"
           }
+        ],
+        [
+          {
+            "copy": "example/delivery-plans/book.md",
+            "to": "example/delivery-plans/more.md",
+            "title": "More of it"
+          },
+{
+"copy": "example/work-plans/loans.md",
+"to": "example/work-plans/more.md",
+"title": "The job of more"
+},
+{
+"in": "example/work-plans/more.md",
+"from": "plan: {book}",
+"to": "plan: b000000a-0000-7000-8000-00000000002a"
+},
+{
+"in": "example/delivery-plans/more.md",
+"from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
+"to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-00000000005b\n"
+},
+{
+"in": "example/delivery-plans/more.md",
+"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-00000000005b\n"
+},
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "title: The loans book\n",
+            "to": "title: The loans book\nwaits_for:\n  - id: {new1}\n    plan: b000000a-0000-7000-8000-00000000002a\n"
+          }
+        ],
+        [
+          {
+            "do": "the sign and the list stand in one stage, in two pull requests"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": "waits_for:\n  - id: {sign-w}\n    plan: {label}\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "writes:\n  - example/shelf/sign.md\n  - example/docs/guide.md\n",
+            "to": "writes:\n  - example/shelf/sign.md\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "  - id: {sign-u}\n    path: example/docs/guide.md\n",
+            "to": "  - id: {sign-u}\n    path: example/shelf/sign.md\n"
+          },
+          {
+            "copy": "example/work-plans/loans.md",
+            "to": "example/work-plans/more.md",
+            "title": "Count the loans"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "writes:\n  - example/shelf/loans.md\n",
+            "to": "writes:\n  - example/shelf/count.md\n"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "5f\n    path: example/shelf/loans.md\n",
+            "to": "5f\n    path: example/shelf/count.md\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "stages:\n",
+            "to": "  - id: {new1}\n    when: midpoint\n    after:\n      id: {new8}\n      plan: {loans}\n  - id: {new2}\n    when: before pull request\n    before:\n      id: {new3}\n      pull_request: {new4}\nstages:\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "            plan: {loans}\n",
+            "to": "            plan: {loans}\n      - id: {new4}\n        place: 2\n        work_plans:\n          - id: {new5}\n            plan: b000000a-0000-7000-8000-00000000005b\n"
+          },
+          {
+            "in": "example/work-plans/loans.md",
+            "from": "title: Write down the loans\n",
+            "to": "title: Write down the loans\nwaits_for:\n  - id: {new6}\n    plan: {sign}\n"
+          }
+        ],
+        [
+          {
+            "do": "the sign and the list stand in one stage, in two pull requests"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": "waits_for:\n  - id: {sign-w}\n    plan: {label}\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "writes:\n  - example/shelf/sign.md\n  - example/docs/guide.md\n",
+            "to": "writes:\n  - example/shelf/sign.md\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "  - id: {sign-u}\n    path: example/docs/guide.md\n",
+            "to": "  - id: {sign-u}\n    path: example/shelf/sign.md\n"
+          },
+          {
+            "copy": "example/work-plans/loans.md",
+            "to": "example/work-plans/more.md",
+            "title": "Count the loans"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "writes:\n  - example/shelf/loans.md\n",
+            "to": "writes:\n  - example/shelf/count.md\n"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "5f\n    path: example/shelf/loans.md\n",
+            "to": "5f\n    path: example/shelf/count.md\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "stages:\n",
+            "to": "  - id: {new1}\n    when: midpoint\n    after:\n      id: {new8}\n      plan: {loans}\n  - id: {new2}\n    when: before pull request\n    before:\n      id: {new3}\n      pull_request: {new4}\nstages:\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "            plan: {loans}\n",
+            "to": "            plan: {loans}\n      - id: {new4}\n        place: 2\n        work_plans:\n          - id: {new5}\n            plan: b000000a-0000-7000-8000-00000000005b\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "    plan: {label}\n",
+            "to": "    plan: {label}\n  - id: {new7}\n    plan: b000000a-0000-7000-8000-00000000005b\n"
+          }
         ]
       ]
     },
@@ -580,9 +767,7 @@
       "rule": "waits-for-dropped",
       "refused": [
         {
-          "at": [
-            "example/work-plans/sign.md"
-          ],
+          "at": ["example/work-plans/sign.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -592,9 +777,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/sign.md"
-          ],
+          "at": ["example/work-plans/sign.md"],
           "changes": [
             {
               "do": "the list was stopped"
@@ -608,6 +791,238 @@
               "in": "example/work-plans/sign.md",
               "from": "    answer: By name.\n",
               "to": "    answer: By name.\n    measured_by:\n      id: {new8}\n      plan: {list}\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ],
+          "also": ["starts-too-early at example/work-plans/sign.md"]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "says": {
+            "example/work-plans/sign.md": "The text of this plan says that something waits for the plan \"List the tools\", and that was stopped or retired. Change the text and take the wait out or, if it is this plan that waits and it has not ended, stop it too. In a plan that is `done` or `met`, these stay: the text of a criterion, and what its proof shows. Correct the mark alone, by what came to pass, or ask the human engineer."
+          },
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign-c}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing plan:withinPlan ; plan:firstWithin <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign-p}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list-c}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}/gain/1> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "<https://example.org/oce/planning/{new8}> a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{list}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Write the names down.\" .\nplan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new8}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "<https://example.org/oce/planning/{new8}> a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{list-p}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Write the names down.\" .\nplan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new8}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy_dropped: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{book}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy_dropped: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign-c}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing plan:withinPlan ; plan:thenWithin <https://example.org/oce/planning/{book}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{list}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
             }
           ]
         }
@@ -631,6 +1046,93 @@
             "from": "state: open\n",
             "to": "state: stopped\nwhy_dropped: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
           }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the list was stopped"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": ""
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsNoWait [ a plan:ToldNoWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ] .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the list was stopped"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: stopped\nwhy_dropped: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing plan:withinPlan ; plan:firstWithin <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the list was stopped"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: stopped\nwhy_dropped: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "<https://example.org/oce/planning/{new8}> a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Write the names down.\" .\nplan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\nplan:bEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign-c}> ; plan:holdsBack plan:toStart ] .\nplan:cEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{sign-p}> ; plan:holdsBack plan:toStart ] .\nplan:dEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing plan:withinPlan ; plan:thenWithin <https://example.org/oce/planning/{sign}> ; plan:holdsBack plan:toStart ] .\nplan:eEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the list.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{list}> ; plan:thenThing <https://example.org/oce/planning/{new8}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the list was stopped"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": ""
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "<https://example.org/oce/planning/{new8}> a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{sign}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Write the names down.\" .\nplan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"It comes after the sign.\" ; plan:tellsWait [ a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new8}> ; plan:thenThing <https://example.org/oce/planning/{book}> ; plan:holdsBack plan:toStart ] .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
         ]
       ]
     },
@@ -638,10 +1140,13 @@
       "rule": "starts-too-early",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/mend-1.md"
-          ],
+          "at": ["example/delivery-plans/mend-1.md"],
           "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: written\n",
+              "to": "state: named\n"
+            },
             {
               "do": "a repair of the size of a delivery plan is live"
             },
@@ -653,12 +1158,11 @@
           ],
           "says": {
             "example/delivery-plans/mend-1.md": "This plan is now `live`, and what has to end before it has not: The loans book (example/delivery-plans/book.md) is `named`. Put the `state` back to what it was, or make a new plan `written` or `open`, and go on when that one is `done`. If this work needs nothing of that one, the wait is not true: take it out where it stands, in this plan or in its delivery plan."
-          }
+          },
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/mend-1.md"
-          ],
+          "at": ["example/delivery-plans/mend-1.md"],
           "changes": [
             {
               "mainHeldThis": true
@@ -681,12 +1185,12 @@
           ],
           "says": {
             "example/delivery-plans/mend-1.md": "This plan is now `live`, and what has to end before it has not: The shelf and its list (example/delivery-plans/shelf.md) is `yielded`. Put the `state` back to what it was, or make a new plan `written` or `open`, and go on when that one is `done`. If this work needs nothing of that one, the wait is not true: take it out where it stands, in this plan or in its delivery plan."
-          }
+          },
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
+          "alsoAsks": ["yielded-with-a-place-free at example/delivery-plans/shelf.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/mend-1.md"
-          ],
+          "at": ["example/delivery-plans/mend-1.md"],
           "changes": [
             {
               "do": "a repair of the size of a delivery plan is live"
@@ -707,12 +1211,11 @@
               "from": "state: written\n",
               "to": "state: live\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/work-plans/mend-1.md"
-          ],
+          "at": ["example/work-plans/mend-1.md", "example/delivery-plans/mend-1.md"],
           "changes": [
             {
               "do": "a repair of the size of a delivery plan is live"
@@ -728,13 +1231,14 @@
               "from": "state: open\n",
               "to": "state: done\n"
             }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "place-not-found at example/work-plans/mend-1.md"
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/mend-1.md",
-            "example/work-plans/mend-1.md"
-          ],
+          "at": ["example/delivery-plans/mend-1.md", "example/work-plans/mend-1.md"],
           "changes": [
             {
               "do": "a repair of the size of a delivery plan is live"
@@ -755,12 +1259,14 @@
               "from": "state: live\n",
               "to": "state: done\n"
             }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "place-not-found at example/work-plans/mend-1.md"
           ]
         },
         {
-          "at": [
-            "example/work-plans/sign.md"
-          ],
+          "at": ["example/work-plans/sign.md"],
           "changes": [
             {
               "in": "example/work-plans/sign.md",
@@ -770,9 +1276,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/sign.md"
-          ],
+          "at": ["example/work-plans/sign.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -795,9 +1299,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/sign.md"
-          ],
+          "at": ["example/work-plans/sign.md"],
           "changes": [
             {
               "do": "the list was stopped"
@@ -810,12 +1312,11 @@
           ],
           "says": {
             "example/work-plans/sign.md": "This plan is now `done`, and what has to end before it has not: List the tools (example/work-plans/list.md) is `stopped`, and a stopped plan never meets a wait that names it. Put the `state` back to what it was, or make a new plan `written` or `open`, and let it wait for the plan that gives what that one was to give. If this work needs nothing of that one, the wait is not true: take it out where it stands, in this plan or in its delivery plan."
-          }
+          },
+          "also": ["waits-for-dropped at example/work-plans/sign.md"]
         },
         {
-          "at": [
-            "example/work-plans/sign.md"
-          ],
+          "at": ["example/work-plans/sign.md"],
           "changes": [
             {
               "do": "the list was stopped"
@@ -833,12 +1334,11 @@
               "from": "state: open\n",
               "to": "state: done\n"
             }
-          ]
+          ],
+          "also": ["waits-for-dropped at example/work-plans/sign.md"]
         },
         {
-          "at": [
-            "example/work-plans/mend-1.md"
-          ],
+          "at": ["example/work-plans/mend-1.md"],
           "changes": [
             {
               "do": "the sign waits for the list by its stage alone"
@@ -879,12 +1379,15 @@
               "from": "state: open\n",
               "to": "state: done\n"
             }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "place-not-found at example/work-plans/mend-1.md",
+            "waits-for-dropped at example/work-plans/mend-1.md"
           ]
         },
         {
-          "at": [
-            "example/work-plans/sign.md"
-          ],
+          "at": ["example/work-plans/sign.md"],
           "changes": [
             {
               "do": "the sign waits for the list by its stage alone"
@@ -896,9 +1399,80 @@
             }
           ],
           "says": {
-            "example/work-plans/sign.md": "This plan is now `done`, and what has to end before it has not: List the tools (example/work-plans/list.md) is `open`. Put the `state` back to what it was, or make a new plan `written` or `open`, and go on when that one is `done` or `stopped`. It stands in an earlier stage of the delivery plan."
+            "example/work-plans/sign.md": "This plan is now `done`, and what has to end before it has not: List the tools (example/work-plans/list.md) is `open`. Put the `state` back to what it was, or make a new plan `written` or `open`, and go on when that one is `done` or `stopped`. It stands in an earlier stage of the delivery plan. If this plan had started before that one was put there, put that one in the stage of this plan or in a later one."
           }
-        }
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md", "example/work-plans/label.md"],
+          "changes": [
+            {
+              "do": "a repair of the size of a delivery plan is live"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "title: The shelf and its list\n",
+              "to": "title: The shelf and its list\nwaits_for:\n  - id: {new1}\n    plan: d0000001-0000-7000-8000-000000000010\n"
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: yielded\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
+          "alsoAsks": ["yielded-with-a-place-free at example/delivery-plans/shelf.md"]
+        },
+        {
+          "at": ["example/delivery-plans/mend-1.md"],
+          "changes": [
+            {
+              "do": "a repair of the size of a delivery plan is live"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the repair waits for the shelf"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: done\n",
+              "to": "state: reopened\n"
+            }
+          ],
+"says": {"example/work-plans/sign.md": "This plan is now `done`, and what has to end before it has not: List the tools (example/work-plans/list.md) is `reopened`. Put the `state` back to what it was, or make a new plan `written` or `open`, and go on when that one is `done`. If this work needs nothing of that one, the wait is not true: take it out where it stands, in this plan or in its delivery plan. The main branch has that one as ended: put its `state` back to that, and write what is still to do as a new plan."}
+        },
+{"at": ["example/work-plans/sign.md"], "changes": [{"in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n"}, {"mainHeldThis": true}, {"in": "example/work-plans/list.md", "from": "state: done\n", "to": "state: reopened\n"}, {"in": "example/work-plans/sign.md", "from": "state: done\n", "to": "state: reopened\n"}], "says": {"example/work-plans/sign.md": "This plan is now `reopened`, and what has to end before it has not: List the tools (example/work-plans/list.md) is `reopened`. Put the `state` back to what it was, or make a new plan `written` or `open`, and go on when that one is `done`. If this work needs nothing of that one, the wait is not true: take it out where it stands, in this plan or in its delivery plan. The main branch has that one as ended: put its `state` back to that, and write what is still to do as a new plan."}},
+{"at": ["example/work-plans/sign.md"], "changes": [{"do": "the list was stopped"}, {"mainHeldThis": true}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n"}], "says": {"example/work-plans/sign.md": "This plan is now `done`, and what has to end before it has not: List the tools (example/work-plans/list.md) is `stopped`, and a stopped plan never meets a wait that names it. Put the `state` back to what it was, or make a new plan `written` or `open`, and let it wait for the plan that gives what that one was to give. If this work needs nothing of that one, the wait is not true: take it out where it stands, in this plan or in its delivery plan."}, "also": ["waits-for-dropped at example/work-plans/sign.md"]}
       ],
       "twins": [
         [
@@ -926,116 +1500,44 @@
             "to": "state: done\n"
           }
         ],
+        {
+          "changes": [
+            {
+              "do": "the sign waits for the list by its stage alone"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            },
+            {
+              "do": "a repair of the size of a delivery plan is live"
+            },
+            {
+              "do": "the repair waits for the shelf"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        [{"in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n"}, {"mainHeldThis": true}, {"in": "example/work-plans/sign.md", "from": "state: done\n", "to": "state: reopened\n"}],
         [
           {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: done\n",
-            "to": "state: reopened\n"
-          }
-        ],
-        [
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: done\n",
-            "to": "state: reopened\n"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "state: done\n",
-            "to": "state: reopened\n"
-          }
-        ],
-        [
-          {
-            "do": "a repair of the size of a delivery plan is live"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "the repair waits for the shelf"
-          }
-        ],
-        [
-          {
-            "do": "the sign waits for the list by its stage alone"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "the list was stopped"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "in": "example/delivery-plans/shelf.md",
-            "from": "state: live\n",
-            "to": "state: done\n"
-          },
-          {
-            "keep": "agreement",
-            "of": "example/delivery-plans/shelf.md"
-          },
-          {
-            "do": "a repair of the size of a delivery plan is live"
-          },
-          {
-            "do": "the repair waits for the shelf"
-          }
-        ],
-        [
-          {
-            "do": "a repair of the size of a delivery plan is live"
-          },
-          {
-            "in": "example/delivery-plans/shelf.md",
-            "from": "title: The shelf and its list\n",
-            "to": "title: The shelf and its list\nwaits_for:\n  - id: {new1}\n    plan: d0000001-0000-7000-8000-000000000010\n"
-          },
-          {
-            "agree": "example/delivery-plans/shelf.md"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/delivery-plans/shelf.md",
-            "from": "state: live\n",
-            "to": "state: yielded\n"
-          },
-          {
-            "keep": "agreement",
-            "of": "example/delivery-plans/shelf.md"
+            "do": "a further plan is written in full, while the book is only named"
           }
         ]
       ]
@@ -1044,9 +1546,7 @@
       "rule": "conflicting-both-live",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/mend-1.md"
-          ],
+          "at": ["example/delivery-plans/mend-1.md", "example/delivery-plans/shelf.md"],
           "changes": [
             {
               "mainHeldThis": true
@@ -1059,13 +1559,12 @@
             }
           ],
           "says": {
-            "example/delivery-plans/mend-1.md": "This plan is made `live`, and The shelf and its list (example/delivery-plans/shelf.md), which is `live`, conflicts with it, so the two cannot run at once. Put the `state` back to what it was, or make a new plan `written`, and make it `live` when that one is `live` no more. If the two no longer change one place, take `conflicts_with` out where it stands, in this plan or in that one."
-          }
+            "example/delivery-plans/mend-1.md": "This plan is `live`, and The shelf and its list (example/delivery-plans/shelf.md), which is `live`, conflicts with it, so the two cannot run at once. Put the `state` back to what it was, or make a new plan `written`, and make it `live` when that one is `live` no more. If the two no longer change one place, take `conflicts_with` out where it stands, in this plan or in that one."
+          },
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/mend-1.md"
-          ],
+          "at": ["example/delivery-plans/mend-1.md", "example/delivery-plans/shelf.md"],
           "changes": [
             {
               "do": "a repair of the size of a delivery plan is live"
@@ -1091,12 +1590,11 @@
               "from": "state: written\n",
               "to": "state: live\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md", "example/delivery-plans/mend-1.md"],
           "changes": [
             {
               "do": "a repair of the size of a delivery plan is live"
@@ -1128,57 +1626,68 @@
               "keep": "agreement",
               "of": "example/delivery-plans/shelf.md"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "at": ["example/delivery-plans/mend-1.md", "example/delivery-plans/shelf.md"],
+          "changes": [
+            {
+              "do": "a repair of the size of a delivery plan is live"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the repair and the shelf conflict"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         }
       ],
       "twins": [
-        [
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/delivery-plans/shelf.md",
-            "from": "state: live\n",
-            "to": "state: yielded\n"
-          },
-          {
-            "keep": "agreement",
-            "of": "example/delivery-plans/shelf.md"
-          },
-          {
-            "do": "a repair of the size of a delivery plan is live"
-          },
-          {
-            "do": "the repair and the shelf conflict"
-          }
-        ],
-        [
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "a repair of the size of a delivery plan is live"
-          },
-          {
-            "do": "the repair and the shelf conflict"
-          },
-          {
-            "in": "example/delivery-plans/mend-1.md",
-            "from": "state: live\n",
-            "to": "state: written\n"
-          }
-        ],
-        [
-          {
-            "do": "a repair of the size of a delivery plan is live"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "the repair and the shelf conflict"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: yielded\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            },
+            {
+              "do": "a repair of the size of a delivery plan is live"
+            },
+            {
+              "do": "the repair and the shelf conflict"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "a repair of the size of a delivery plan is live"
+            },
+            {
+              "do": "the repair and the shelf conflict"
+            },
+            {
+              "in": "example/delivery-plans/mend-1.md",
+              "from": "state: live\n",
+              "to": "state: written\n"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        }
       ]
     }
   ]

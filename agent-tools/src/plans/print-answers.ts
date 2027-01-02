@@ -12,7 +12,7 @@ import type {
   WithoutAgreement,
   YieldedPlan,
 } from './answer-rows.js';
-import type { Answers, AnswersUnderErrors, MapNode, NobodyActing, NotReady } from './answers.js';
+import type { Answers, AnswersUnderErrors, Blocked, MapNode, NobodyActing } from './answers.js';
 import { inOrder } from './in-order.js';
 import { headOf, lineOf, LIST_UNDER_ERRORS, notReadLines, planText } from './plan-line.js';
 import { onOneLine, section } from './print.js';
@@ -23,16 +23,12 @@ const REASON_WORDS = {
 } as const;
 
 const ACTING_WORDS = {
-  'nothing-ready': 'has open work, and none of it is ready',
   'all-ended': 'its work has all ended, and it is still live',
   'no-live-plan': 'is active and has no live delivery plan',
 } as const;
 
 const YIELDED_WORDS =
   'has yielded its live place to upkeep, and takes it back when that has ended. No program judges whether it was the lowest in the order of those that were live';
-
-const YIELDED_ALONE_WORDS =
-  'has yielded its live place, and this run reads one repository alone. The plan of upkeep that took the place may be in another, so only a run that reads all the repositories of the project can refuse this';
 
 const countOf = (nodes: readonly MapNode[]): number =>
   nodes.reduce((count, { under }) => count + 1 + countOf(under), 0);
@@ -43,23 +39,17 @@ const progressLine = ({ plan, open, done, stopped }: LivePlan): string =>
 const blockerLine = ({ reason, other }: BlockedRow): string =>
   onOneLine(`  - ${REASON_WORDS[reason]} ${planText(other)}`);
 
-const notReadyLines = ({ plan, blockers }: NotReady): readonly string[] => [
+const blockedLines = ({ plan, blockers }: Blocked): readonly string[] => [
   headOf(plan),
   ...blockers.map(blockerLine),
 ];
 
 const actingLine = ({ plan, why }: NobodyActing): string => lineOf(plan, ACTING_WORDS[why]);
 
-const yieldedLine = ({ plan, isReadAlone }: YieldedPlan): string =>
-  lineOf(plan, isReadAlone ? YIELDED_ALONE_WORDS : YIELDED_WORDS);
+const yieldedLine = ({ plan }: YieldedPlan): string => lineOf(plan, YIELDED_WORDS);
 
-const unwrittenLine = ({ plan, file, kind, criterion }: UnwrittenProof): string =>
-  lineOf(
-    plan,
-    file === undefined
-      ? `the \`${kind}\` of "${criterion}" names no file in \`runs\` yet`
-      : `it is proved by \`${file}\`, which is not there`,
-  );
+const unwrittenLine = ({ plan, kind, criterion }: UnwrittenProof): string =>
+  lineOf(plan, `the \`${kind}\` of "${criterion}" names no file in \`runs\` yet`);
 
 const withoutAgreementLine = ({ plan, kind, state, thing, isCovered }: WithoutAgreement): string =>
   lineOf(
@@ -149,8 +139,7 @@ export interface AnswerSections {
   /** Empty where each could be looked up. */
   readonly requestsNotLookedUp: readonly string[];
   readonly inProgress: readonly string[];
-  readonly ready: readonly string[];
-  readonly notReady: readonly string[];
+  readonly blocked: readonly string[];
   readonly nobodyActing: readonly string[];
   readonly yielded: readonly string[];
   readonly unwrittenProofs: readonly string[];
@@ -169,8 +158,7 @@ export function printAnswers(answers: Answers, leftOut: readonly string[]): Answ
     requests,
     requestsNotLookedUp,
     inProgress,
-    ready,
-    notReady,
+    blocked,
     nobodyActing,
     yielded,
     unwrittenProofs,
@@ -180,8 +168,11 @@ export function printAnswers(answers: Answers, leftOut: readonly string[]): Answ
   return {
     ...printRequests({ requests, requestsNotLookedUp }, leftOut),
     inProgress: section('In progress', inProgress.map(progressLine).toSorted(inOrder)),
-    ready: section('Ready', ready.map(headOf)),
-    notReady: section('Not ready', notReady.flatMap(notReadyLines), String(notReady.length)),
+    blocked: section(
+      'Waits for another, or conflicts with it',
+      blocked.flatMap(blockedLines),
+      String(blocked.length),
+    ),
     nobodyActing: section(
       'Stated with nobody acting',
       nobodyActing.map(actingLine).toSorted(inOrder),

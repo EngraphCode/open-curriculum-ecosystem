@@ -1,19 +1,19 @@
 /**
  * What main held as Turtle, read as today's is: each plan as the text of its page, and the plan that
- * has gone from one form to the other since, which git does not show as moved.
+ * was a page there and is Turtle now, which git does not show as moved.
  *
  * @packageDocumentation
  */
 
-import { err, map, ok, type Result } from '@oaknational/result';
+import { err, ok, type Result } from '@oaknational/result';
 
 import type { TextFile, WithEntries } from './file-system.js';
-import { isMarkdown, tellPlan } from './find-plans.js';
+import { isMarkdown } from './find-plans.js';
 import type { PlanWords } from './plan-words.js';
-import { isTurtle, pageFromTurtle, speaksOfPlans, typesFromTurtle } from './turtle-page.js';
+import { isTurtle, pageFromTurtle, speaksOfPlans } from './turtle-page.js';
 
-/** A file of main as a page, with the statements by which its plan has the gains of the file. */
-type PageThen = TextFile & Required<Pick<WithEntries, 'gains'>>;
+/** A file of main as a page, with what the file says beside that. */
+type PageThen = TextFile & Required<WithEntries>;
 
 /** Whether a file of main may hold a plan, by its name. */
 export const mayHoldPlan = (file: string): boolean => isMarkdown(file) || isTurtle(file);
@@ -28,7 +28,7 @@ function pageThen(
   { page: terms }: PlanWords,
 ): Result<PageThen | undefined, string> {
   if (!isTurtle(file.path)) {
-    return ok({ ...file, gains: [] });
+    return ok({ ...file, setAside: [], gains: [] });
   }
   // Another ontology on main, with a fault in it or none, is no matter of the plans.
   if (!isInFolder && !speaksOfPlans(file.text)) {
@@ -43,80 +43,58 @@ function pageThen(
     : ok(page.value);
 }
 
-/** Give what is read of each file that holds something, by its path, or name every file that cannot be read. */
-function eachThen<Read>(
-  held: ReadonlyMap<string, string>,
-  read: (file: TextFile) => Result<Read | undefined, string>,
-): Result<ReadonlyMap<string, Read>, readonly string[]> {
-  const pages = new Map<string, Read>();
-  const faults: string[] = [];
-  for (const [path, text] of held) {
-    const page = read({ path, text });
-    if (!page.ok) {
-      faults.push(page.error);
-    } else if (page.value !== undefined) {
-      pages.set(path, page.value);
-    }
-  }
-  return faults.length === 0 ? ok(pages) : err(faults);
+/** The files of main as pages, and why others cannot be read, each by its path. */
+interface PagesThen {
+  readonly pages: ReadonlyMap<string, PageThen>;
+  readonly faults: ReadonlyMap<string, string>;
 }
 
 /**
  * Give each file as its page, by its path. Every file of Turtle that speaks of a plan and
  * cannot be read as one is named, since its agreement would be gone with it.
  */
-export const pagesThen = (
+export function pagesThen(
   held: ReadonlyMap<string, string>,
   isInFolder: (file: string) => boolean,
   words: PlanWords,
-): Result<ReadonlyMap<string, PageThen>, readonly string[]> =>
-  eachThen(held, (file) => pageThen(file, isInFolder(file.path), words));
-
-/**
- * Name the files that are plans in a folder that is left to another check, where they are counted
- * and not judged. One that speaks of a plan and is no Turtle is named as a fault, as it is today.
- */
-export const plansThere = (
-  held: ReadonlyMap<string, string>,
-  words: PlanWords,
-): Result<readonly string[], readonly string[]> =>
-  map(
-    eachThen(held, (file) => {
-      if (!isTurtle(file.path)) {
-        return ok(tellPlan(file.text, words) === undefined ? undefined : file.text);
-      }
-      const types = speaksOfPlans(file.text)
-        ? typesFromTurtle(file, words.page, file.path)
-        : ok(undefined);
-      return types.ok ? ok(types.value?.text) : err(types.error.message);
-    }),
-    (plans) => [...plans.keys()],
-  );
+): PagesThen {
+  const pages = new Map<string, PageThen>();
+  const faults = new Map<string, string>();
+  for (const [path, text] of held) {
+    const page = pageThen({ path, text }, isInFolder(path), words);
+    if (!page.ok) {
+      faults.set(path, page.error);
+    } else if (page.value !== undefined) {
+      pages.set(path, page.value);
+    }
+  }
+  return { pages, faults };
+}
 
 /** The path of a file without its ending. */
 const withoutEnding = (file: string): string => file.slice(0, file.lastIndexOf('.'));
 
 /**
- * Where each plan of main is now that was a page and is Turtle, or was Turtle and is a page, at the
- * same path but for the ending. It has gone from its old path, and nothing of main was at the new one.
+ * Where each plan of main is now that was a page and is Turtle, at the same path but for the ending.
+ * It has gone from its old path, and nothing of main was at the new one.
  *
  * @param before - the path of each plan that main had
  * @param now - the path of each page of today, and of each plan in Turtle
  */
-export function inAnotherForm(
+export function nowTurtle(
   before: ReadonlySet<string>,
   now: ReadonlySet<string>,
 ): ReadonlyMap<string, string> {
-  const came = [...now].filter((file) => !before.has(file));
-  const cameAs = (wanted: (file: string) => boolean): ReadonlyMap<string, string> =>
-    new Map(came.filter(wanted).map((file) => [withoutEnding(file), file]));
-  const pages = cameAs(isMarkdown);
-  const turtle = cameAs(isTurtle);
+  const came = new Map(
+    [...now]
+      .filter((file) => isTurtle(file) && !before.has(file))
+      .map((file) => [withoutEnding(file), file]),
+  );
   return new Map(
     [...before]
-      .filter((file) => !now.has(file))
+      .filter((file) => isMarkdown(file) && !now.has(file))
       .flatMap((file): readonly (readonly [string, string])[] => {
-        const there = (isTurtle(file) ? pages : turtle).get(withoutEnding(file));
+        const there = came.get(withoutEnding(file));
         return there === undefined ? [] : [[file, there]];
       }),
   );

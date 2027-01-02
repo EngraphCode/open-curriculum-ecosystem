@@ -24,8 +24,6 @@ SELECT ?plan ?title ?event ?count ?done WHERE { ?plan plan:happened ?event ; pla
 SELECT ?plan ?title ?text WHERE { ?plan plan:notAdvanced ?text ; plan:title ?title }`,
   'goals-in-force.rq': `${PREFIX}
 SELECT ?set ?since ?goal ?place ?text WHERE { ?set plan:inForceSince ?since }`,
-  'candidates.rq': `${PREFIX}
-SELECT ?plan ?title WHERE { ?plan a plan:WorkPlan ; plan:title ?title }`,
   'blocked.rq': `${PREFIX}
 SELECT ?plan ?title ?reason ?other ?otherTitle WHERE { ?plan plan:blockedBy ?reason }`,
   'live-plans.rq': `${PREFIX}
@@ -34,9 +32,9 @@ SELECT ?plan ?title (1 AS ?open) (0 AS ?done) (0 AS ?stopped) WHERE {
   'idle.rq': `${PREFIX}
 SELECT ?plan ?title WHERE { ?plan a plan:StrategicPlan ; plan:title ?title }`,
   'yielded.rq': `${PREFIX}
-SELECT ?plan ?title ?alone WHERE { ?plan plan:yieldedPlace ?title BIND(true AS ?alone) }`,
+SELECT ?plan ?title WHERE { ?plan plan:yieldedPlace ?title }`,
   'unwritten-proofs.rq': `${PREFIX}
-SELECT ?plan ?title ("It is lent." AS ?criterion) ("test" AS ?kind) ("alpha/tests/a.test.ts" AS ?file) WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
+SELECT ?plan ?title ("It is lent." AS ?criterion) ("test" AS ?kind) WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
   'without-an-agreement.rq': `${PREFIX}
 SELECT ?plan ?title ("bug fix" AS ?kind) ("open" AS ?state) ?thing ?thingTitle (false AS ?covered) WHERE {
   ?plan plan:restores/plan:toThing ?thing ; plan:title ?title . ?thing plan:title ?thingTitle }`,

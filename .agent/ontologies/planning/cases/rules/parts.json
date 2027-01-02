@@ -4,9 +4,7 @@
       "rule": "criterion-text",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -16,9 +14,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -49,9 +45,7 @@
       "rule": "criterion-proofs",
       "refused": [
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -75,9 +69,7 @@
       "rule": "criterion-no-other",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -101,9 +93,7 @@
       "rule": "repository-no-other",
       "refused": [
         {
-          "at": [
-            "example/planning-vision.md"
-          ],
+          "at": ["example/planning-vision.md"],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -127,9 +117,7 @@
       "rule": "decision-question",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -153,9 +141,7 @@
       "rule": "decision-answer",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -179,9 +165,7 @@
       "rule": "decision-measured-by",
       "refused": [
         {
-          "at": [
-            "example/work-plans/sign.md"
-          ],
+          "at": ["example/work-plans/sign.md"],
           "changes": [
             {
               "in": "example/work-plans/sign.md",
@@ -205,9 +189,7 @@
       "rule": "decision-measured-by-work-plan",
       "refused": [
         {
-          "at": [
-            "example/work-plans/sign.md"
-          ],
+          "at": ["example/work-plans/sign.md"],
           "changes": [
             {
               "in": "example/work-plans/sign.md",
@@ -231,9 +213,7 @@
       "rule": "decision-no-other",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -257,9 +237,7 @@
       "rule": "stopping-criterion-text",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -283,9 +261,7 @@
       "rule": "stopping-criterion-no-other",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -309,9 +285,7 @@
       "rule": "proof-kind",
       "refused": [
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -335,9 +309,7 @@
       "rule": "proof-shows",
       "refused": [
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -347,9 +319,7 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -373,9 +343,7 @@
       "rule": "proof-runs",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -399,9 +367,7 @@
       "rule": "proof-runs-no-page",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -411,9 +377,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "place": "example/docs/GUIDE.MD"
@@ -453,9 +417,7 @@
       "rule": "proof-command",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -465,9 +427,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -477,9 +437,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -489,9 +447,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -501,9 +457,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -541,9 +495,7 @@
       "rule": "proof-no-other",
       "refused": [
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -567,9 +519,7 @@
       "rule": "agreement-at",
       "refused": [
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -593,13 +543,11 @@
       "rule": "agreement-version",
       "refused": [
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "    at: 2026-01-06T09:00:00Z\n    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n",
+              "from": "    at: 2026-01-06T09:00:00Z\n    version: 01a2d349-6980-7d2b-8068-183c633fa052\n",
               "to": "    at: 2026-01-06T09:00:00Z\n"
             }
           ]
@@ -619,9 +567,7 @@
       "rule": "agreement-no-other",
       "refused": [
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -645,9 +591,7 @@
       "rule": "checkpoint-moment",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -657,9 +601,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -669,9 +611,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -681,9 +621,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -707,9 +645,7 @@
       "rule": "checkpoint-when",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -733,9 +669,7 @@
       "rule": "checkpoint-after",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -763,9 +697,7 @@
       "rule": "checkpoint-limit",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -773,9 +705,7 @@
               "to": "    when: tripwire\n    limit:\n      - id: {k2l}\n        stopping_criterion: {shelf-s}\n      - id: {new1}\n        stopping_criterion: {shelf-s}\n"
             }
           ],
-          "also": [
-            "checkpoint-moment at example/delivery-plans/shelf.md"
-          ]
+          "also": ["checkpoint-moment at example/delivery-plans/shelf.md"]
         }
       ],
       "twins": [
@@ -792,9 +722,7 @@
       "rule": "checkpoint-before",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -822,9 +750,7 @@
       "rule": "checkpoint-no-other",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -848,15 +774,30 @@
       "rule": "stage-place",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "  - id: {st2}\n    place: 2\n",
               "to": "  - id: {st2}\n"
             }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {st2}\n    place: 2\n",
+              "to": "  - id: {st2}\n    place: 0\n"
+            }
+          ],
+          "also": [
+            "first-work-plan-first at example/delivery-plans/shelf.md",
+            "starts-too-early at example/work-plans/label.md",
+            "wait-cycle at example/work-plans/label.md",
+            "wait-cycle at example/work-plans/list.md",
+            "wait-cycle at example/work-plans/sign.md"
           ]
         }
       ],
@@ -874,9 +815,7 @@
       "rule": "stage-pull-requests",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -884,9 +823,7 @@
               "to": "  - id: {new1}\n    place: 3\nagreed:\n"
             }
           ],
-          "also": [
-            "delivery-plan-stages at example/delivery-plans/shelf.md"
-          ]
+          "alsoAsks": ["delivery-plan-stages-size at example/delivery-plans/shelf.md"]
         }
       ],
       "twins": [
@@ -903,9 +840,7 @@
       "rule": "stage-no-other",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -929,14 +864,22 @@
       "rule": "pull-request-place",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "      - id: {pr2}\n        place: 1\n",
               "to": "      - id: {pr2}\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      - id: {pr2}\n        place: 1\n",
+              "to": "      - id: {pr2}\n        place: 0\n"
             }
           ]
         }
@@ -955,9 +898,7 @@
       "rule": "pull-request-work-plans",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -965,9 +906,7 @@
               "to": "      - id: {new1}\n        place: 2\nagreed:\n"
             }
           ],
-          "also": [
-            "pull-request-checkpoint at example/delivery-plans/shelf.md"
-          ]
+          "also": ["pull-request-checkpoint at example/delivery-plans/shelf.md"]
         }
       ],
       "twins": [
@@ -984,9 +923,7 @@
       "rule": "pull-request-no-other",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -1010,14 +947,22 @@
       "rule": "step-place",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
               "from": "  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    at_most: 12\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n",
               "to": "  - id: {card-2}\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    at_most: 12\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/job-cards/which-names.md"],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "  - id: {card-2}\n    place: 2\n",
+              "to": "  - id: {card-2}\n    place: 0\n"
             }
           ]
         }
@@ -1036,9 +981,7 @@
       "rule": "step-precondition",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1062,9 +1005,7 @@
       "rule": "step-action",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1088,9 +1029,7 @@
       "rule": "step-expected",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1114,9 +1053,7 @@
       "rule": "step-evidence",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1140,9 +1077,7 @@
       "rule": "step-recognises",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1166,9 +1101,7 @@
       "rule": "step-at-most",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1178,9 +1111,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1190,9 +1121,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1202,9 +1131,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1235,9 +1162,7 @@
       "rule": "step-script",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1271,9 +1196,7 @@
       "rule": "step-command",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1283,9 +1206,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1295,9 +1216,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1307,9 +1226,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1319,9 +1236,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1331,9 +1246,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1343,9 +1256,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1397,9 +1308,7 @@
       "rule": "step-no-other",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -1423,9 +1332,7 @@
       "rule": "plan-link-plan",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1435,9 +1342,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1465,9 +1370,7 @@
       "rule": "plan-link-no-other",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1491,9 +1394,7 @@
       "rule": "criterion-link-criterion",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -1517,9 +1418,7 @@
       "rule": "criterion-link-no-other",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -1543,9 +1442,7 @@
       "rule": "request-link-request",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1555,9 +1452,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1567,9 +1462,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1579,9 +1472,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1599,28 +1490,29 @@
             "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
           }
         ],
-        [
-          {
-            "remove": "example/find-by-name.md"
-          },
-          {
-            "remove": "example/find-by-number.md"
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "title: List the tools\n",
-            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "remove": "example/find-by-name.md"
+            },
+            {
+              "remove": "example/find-by-number.md"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
+            }
+          ],
+          "also": ["request-not-there at example/work-plans/list.md"]
+        }
       ]
     },
     {
       "rule": "request-link-no-other",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1644,9 +1536,7 @@
       "rule": "stopping-criterion-link-stopping-criterion",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -1670,9 +1560,7 @@
       "rule": "stopping-criterion-link-no-other",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -1696,9 +1584,7 @@
       "rule": "pull-request-link-pull-request",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -1706,9 +1592,7 @@
               "to": "    before:\n      id: {k5b}\n"
             }
           ],
-          "also": [
-            "pull-request-checkpoint at example/delivery-plans/shelf.md"
-          ]
+          "also": ["pull-request-checkpoint at example/delivery-plans/shelf.md"]
         }
       ],
       "twins": [
@@ -1725,9 +1609,7 @@
       "rule": "pull-request-link-no-other",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -1751,9 +1633,7 @@
       "rule": "record-link-record",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1777,9 +1657,7 @@
       "rule": "record-link-no-other",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1803,9 +1681,7 @@
       "rule": "file-link-path",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1815,9 +1691,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1841,9 +1715,7 @@
       "rule": "file-link-no-other",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1867,9 +1739,7 @@
       "rule": "restored-link-one",
       "refused": [
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -1878,8 +1748,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\n    thing: {thing}"
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\n    thing: {thing}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1888,15 +1758,14 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -1905,8 +1774,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037"
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1915,8 +1784,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
           "also": [
@@ -1934,8 +1803,8 @@
           },
           {
             "in": "example/work-plans/alone.md",
-            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+            "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
           },
           {
             "in": "example/work-plans/alone.md",
@@ -1944,41 +1813,11 @@
           },
           {
             "in": "example/work-plans/alone.md",
-            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
           }
         ],
-        [
-          {
-            "copy": "example/work-plans/list.md",
-            "to": "example/work-plans/alone.md",
-            "title": "Mend the list"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-            "to": "  - example/shelf/alone.md"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-          }
-        ]
-      ]
-    },
-    {
-      "rule": "restored-link-no-other",
-      "refused": [
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -1987,8 +1826,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\n    title: The hours.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1997,8 +1836,39 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        }
+      ]
+    },
+    {
+      "rule": "restored-link-no-other",
+      "refused": [
+        {
+          "at": ["example/work-plans/alone.md"],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\n    title: The hours.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ]
         }
@@ -2012,8 +1882,8 @@
           },
           {
             "in": "example/work-plans/alone.md",
-            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+            "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
           },
           {
             "in": "example/work-plans/alone.md",
@@ -2022,8 +1892,8 @@
           },
           {
             "in": "example/work-plans/alone.md",
-            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
           }
         ]
       ]
@@ -2032,9 +1902,7 @@
       "rule": "pause-one",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -2044,9 +1912,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -2056,9 +1922,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -2068,9 +1932,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -2080,9 +1942,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -2092,9 +1952,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -2133,9 +1991,7 @@
       "rule": "pause-no-other",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -2155,6 +2011,48 @@
           {
             "keep": "agreement",
             "of": "example/delivery-plans/shelf.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "at-commit-form",
+      "refused": [
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n    at_commit: \"9ae1c4cf6\"\n"
+            }
+          ],
+          "also": ["place-not-held-then at example/work-plans/list.md"]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "        kind: observation\n        shows: A household uses it.\n",
+              "to": "        kind: observation\n        shows: A household uses it.\n        at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\"\n"
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n    at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\"\n"
+          },
+          {
+            "place": "example/docs/guide.md",
+            "atCommit": "9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0"
           }
         ]
       ]

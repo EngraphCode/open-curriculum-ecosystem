@@ -13,9 +13,7 @@
       "rule": "initiative-serves",
       "refused": [
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -30,14 +28,13 @@
             "path-to-vision at example/delivery-plans/book.md",
             "path-to-vision at example/work-plans/label.md",
             "path-to-vision at example/work-plans/list.md",
+            "path-to-vision at example/work-plans/loans.md",
             "path-to-vision at example/work-plans/sign.md",
             "path-to-vision at example/job-cards/which-names.md"
           ]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -61,9 +58,7 @@
       "rule": "initiative-agreed",
       "refused": [
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -87,9 +82,7 @@
       "rule": "initiative-state",
       "refused": [
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -99,9 +92,7 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -109,14 +100,10 @@
               "to": "state: sketch\n"
             }
           ],
-          "also": [
-            "idle-holds-more at example/strategic-plans/first-loans.md"
-          ]
+          "also": ["idle-holds-more at example/strategic-plans/first-loans.md"]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "mainHeldThis": true
@@ -153,9 +140,7 @@
       "rule": "initiative-criteria",
       "refused": [
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -176,50 +161,10 @@
       ]
     },
     {
-      "rule": "initiative-priority",
-      "refused": [
-        {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
-          "changes": [
-            {
-              "in": "example/initiatives/borrowing.md",
-              "from": "priority: 1\n",
-              "to": ""
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
-          "changes": [
-            {
-              "in": "example/initiatives/borrowing.md",
-              "from": "priority: 1\n",
-              "to": "priority: 0\n"
-            }
-          ]
-        }
-      ],
-      "twins": [
-        [
-          {
-            "in": "example/initiatives/borrowing.md",
-            "from": "priority: 1\n",
-            "to": "priority: 2\n"
-          }
-        ]
-      ]
-    },
-    {
       "rule": "initiative-section-why",
       "refused": [
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -229,9 +174,7 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -241,9 +184,7 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -253,9 +194,7 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -265,9 +204,7 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -277,9 +214,7 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -292,14 +227,10 @@
               "to": ""
             }
           ],
-          "also": [
-            "plan-impact at example/initiatives/borrowing.md"
-          ]
+          "also": ["plan-impact at example/initiatives/borrowing.md"]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -312,9 +243,7 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "do": "the initiative has none of the five"
@@ -329,9 +258,7 @@
           }
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "mainHeldThis": true
@@ -351,9 +278,7 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "do": "the initiative has none of the five"
@@ -402,9 +327,7 @@
       "rule": "initiative-section-who-gains",
       "refused": [
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -414,9 +337,7 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -426,9 +347,7 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -438,9 +357,7 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -453,14 +370,10 @@
               "to": ""
             }
           ],
-          "also": [
-            "initiative-section-why at example/initiatives/borrowing.md"
-          ]
+          "also": ["initiative-section-why at example/initiatives/borrowing.md"]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -473,14 +386,10 @@
               "to": ""
             }
           ],
-          "also": [
-            "plan-impact at example/initiatives/borrowing.md"
-          ]
+          "also": ["plan-impact at example/initiatives/borrowing.md"]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -493,19 +402,12 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/lending.md"
-          ],
+          "at": ["example/initiatives/lending.md"],
           "changes": [
             {
               "copy": "example/initiatives/borrowing.md",
               "to": "example/initiatives/lending.md",
               "title": "Neighbours lend what they own"
-            },
-            {
-              "in": "example/initiatives/lending.md",
-              "from": "priority: 1\n",
-              "to": "priority: 2\n"
             },
             {
               "in": "example/initiatives/lending.md",
@@ -518,24 +420,15 @@
               "to": ""
             }
           ],
-          "also": [
-            "plan-impact at example/initiatives/borrowing.md"
-          ]
+          "also": ["plan-impact at example/initiatives/borrowing.md"]
         },
         {
-          "at": [
-            "example/initiatives/lending.md"
-          ],
+          "at": ["example/initiatives/lending.md"],
           "changes": [
             {
               "copy": "example/initiatives/borrowing.md",
               "to": "example/initiatives/lending.md",
               "title": "Neighbours lend what they own"
-            },
-            {
-              "in": "example/initiatives/lending.md",
-              "from": "priority: 1\n",
-              "to": "priority: 2\n"
             },
             {
               "in": "example/initiatives/lending.md",
@@ -548,14 +441,10 @@
               "to": ""
             }
           ],
-          "also": [
-            "initiative-section-why at example/initiatives/borrowing.md"
-          ]
+          "also": ["initiative-section-why at example/initiatives/borrowing.md"]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -586,9 +475,7 @@
       "rule": "initiative-no-other",
       "refused": [
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -598,9 +485,7 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -610,9 +495,7 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -622,9 +505,7 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -634,9 +515,7 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",

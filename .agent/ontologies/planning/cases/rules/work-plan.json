@@ -73,13 +73,13 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: {new9}\n  - id: {new1}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: {new9}\n  - id: {new1}\n    at: 2026-01-08T09:00:00Z\n    version: new"
             }
           ]
         }
@@ -98,13 +98,13 @@
           },
           {
             "in": "example/work-plans/alone.md",
-            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
           },
           {
             "in": "example/work-plans/alone.md",
-            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+            "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
           }
         ]
       ]
@@ -165,6 +165,9 @@
               "from": "serves:\n  - id: {list-serves}\n    plan: {shelf}\n",
               "to": "serves:\n  - id: {list-serves}\n    plan: {shelf}\nrestores:\n  - id: {new1}\n    criterion: {yard-c}\n"
             }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md"
           ]
         },
         {
@@ -179,8 +182,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: new work\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: new work\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -189,9 +192,12 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md"
           ]
         },
         {
@@ -208,50 +214,60 @@
         }
       ],
       "twins": [
-        [
-          {
-            "copy": "example/work-plans/list.md",
-            "to": "example/work-plans/alone.md",
-            "title": "Mend the list"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-            "to": "  - example/shelf/alone.md"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-          }
-        ],
-        [
-          {
-            "copy": "example/work-plans/list.md",
-            "to": "example/work-plans/alone.md",
-            "title": "Mend the list"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-            "to": "  - example/shelf/alone.md"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md"
+          ]
+        },
+        {
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md"
+          ]
+        }
       ]
     },
     {
@@ -310,8 +326,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {init-c}"
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {init-c}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -320,8 +336,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
           "also": [
@@ -340,8 +356,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\n  - id: {new1}\n    thing: {thing}"
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\n  - id: {new1}\n    thing: {thing}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -350,13 +366,43 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md"
           ]
         }
       ],
       "twins": [
+        {
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md"
+          ]
+        },
         [
           {
             "copy": "example/work-plans/list.md",
@@ -365,8 +411,8 @@
           },
           {
             "in": "example/work-plans/alone.md",
-            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+            "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
           },
           {
             "in": "example/work-plans/alone.md",
@@ -375,8 +421,8 @@
           },
           {
             "in": "example/work-plans/alone.md",
-            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
           }
         ],
         [
@@ -387,8 +433,8 @@
           },
           {
             "in": "example/work-plans/alone.md",
-            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+            "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
           },
           {
             "in": "example/work-plans/alone.md",
@@ -397,30 +443,8 @@
           },
           {
             "in": "example/work-plans/alone.md",
-            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-          }
-        ],
-        [
-          {
-            "copy": "example/work-plans/list.md",
-            "to": "example/work-plans/alone.md",
-            "title": "Mend the list"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-            "to": "  - example/shelf/alone.md"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
           }
         ]
       ]
@@ -440,8 +464,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -450,9 +474,12 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md"
           ]
         },
         {
@@ -469,28 +496,33 @@
         }
       ],
       "twins": [
-        [
-          {
-            "copy": "example/work-plans/list.md",
-            "to": "example/work-plans/alone.md",
-            "title": "Mend the list"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-            "to": "  - example/shelf/alone.md"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md"
+          ]
+        }
       ]
     },
     {
@@ -542,18 +574,6 @@
             {
               "in": "example/work-plans/list.md",
               "from": "estimate_minutes: 8\n",
-              "to": "estimate_minutes: 11\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/work-plans/list.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "estimate_minutes: 8\n",
               "to": "estimate_minutes: 0\n"
             }
           ]
@@ -574,6 +594,82 @@
             "to": "estimate_minutes: 1\n"
           }
         ]
+      ]
+    },
+    {
+      "rule": "work-plan-estimate-size",
+      "refused": [
+        {"changes": [{"in": "example/work-plans/list.md", "from": "estimate_minutes: 8\n", "to": "estimate_minutes: 11\n"}], "asksAt": ["example/work-plans/list.md"], "says": {"example/work-plans/list.md": "The `estimate_minutes` is over its limit, which is 10. Below 20, the plan is not refused. From 20, it is refused. Whoever goes past the limit stops the work on it and steps back first, by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: does the job hold more than one concept, and is anything in it still undecided? Say in the pull request what came of it."}}
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "estimate_minutes: 8\n",
+            "to": "estimate_minutes: 10\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "work-plan-under-twenty",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "estimate_minutes: 8\n",
+              "to": "estimate_minutes: 20\n"
+            }
+          ],
+          "alsoAsks": [
+            "work-plan-estimate-size at example/work-plans/list.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "estimate_minutes: 8\n",
+              "to": "estimate_minutes: 45\n"
+            }
+          ],
+          "alsoAsks": [
+            "work-plan-estimate-size at example/work-plans/list.md"
+          ]
+        }
+      ],
+      "twins": [
+        {
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "estimate_minutes: 8\n",
+              "to": "estimate_minutes: 19\n"
+            }
+          ],
+          "alsoAsks": [
+            "work-plan-estimate-size at example/work-plans/list.md"
+          ]
+        },
+        {
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "estimate_minutes: 8\n",
+              "to": "estimate_minutes: 11\n"
+            }
+          ],
+          "alsoAsks": [
+            "work-plan-estimate-size at example/work-plans/list.md"
+          ]
+        }
       ]
     },
     {
@@ -969,8 +1065,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -979,14 +1075,17 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "update_after:\n  - id: b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md\n",
+              "from": "update_after:\n  - id: b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md\n",
               "to": ""
             }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md"
           ]
         },
         {
@@ -1001,8 +1100,8 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1011,40 +1110,45 @@
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "update_after:\n  - id: b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md\n",
+              "from": "update_after:\n  - id: b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md\n",
               "to": ""
             }
           ]
         }
       ],
       "twins": [
-        [
-          {
-            "copy": "example/work-plans/list.md",
-            "to": "example/work-plans/alone.md",
-            "title": "Mend the list"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-            "to": "  - example/shelf/alone.md"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md"
+          ]
+        }
       ]
     },
     {
@@ -1059,18 +1163,6 @@
               "in": "example/work-plans/list.md",
               "from": "title: List the tools\n",
               "to": "title: List the tools\nplace: 1\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/work-plans/list.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "title: List the tools\n",
-              "to": "title: List the tools\npriority: 1\n"
             }
           ]
         },

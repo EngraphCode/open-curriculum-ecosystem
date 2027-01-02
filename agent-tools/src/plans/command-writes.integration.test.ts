@@ -21,7 +21,9 @@ import {
   runWith,
   type Tree,
 } from './test-helpers/run-plans.js';
-import { treeOf, withSlashes } from './test-helpers/tree.js';
+import { PLAN_PREFIXES } from './test-helpers/turtle-samples.js';
+import { treeOf, withNoDrive, withSlashes } from './test-helpers/tree.js';
+import { PLAN } from './vocabulary.js';
 
 const IN = `/repo/${ONTOLOGY}`;
 
@@ -29,16 +31,31 @@ const IN = `/repo/${ONTOLOGY}`;
 const versionIn = async (files: Tree): Promise<string> =>
   (await runPlans(files, '--stamp-ontology')).output.join();
 
+/** The ontology, in which a version is an address, as in the real one. */
+const withVersions: Tree = {
+  ...ontologyTree,
+  [`${IN}/context.jsonld`]: (ontologyTree[`${IN}/context.jsonld`] ?? '').replace(
+    `"version":"${PLAN}hasVersion"`,
+    `"version":{"@id":"${PLAN}hasVersion","@type":"@id"}`,
+  ),
+};
+
+/** A plan that has no version yet. Its id ends in this digit. */
+const newPlan = (end: number, more = ''): string => `${PLAN_PREFIXES}
+:01900000-0000-7000-8000-00000000000${String(end)} a p:WorkPlan ;
+  p:title "Caf\u00E9"${more} .
+`;
+
 describe('what the command writes', () => {
-  it('puts ids and a version into a new plan, and leaves one alone that has its version', async () => {
+  it('puts a version into a new plan, and leaves one alone that has its version', async () => {
     const first = await runPlans(
-      { ...ontologyTree, '/plans/a.md': '---\nid: new\ntype: WorkPlan\n---\n' },
+      { ...withVersions, '/plans/a.ttl': newPlan(1) },
       '--stamp',
       '--root',
       'alpha=/plans',
     );
     const second = await runPlans(
-      { ...ontologyTree, ...first.written },
+      { ...withVersions, ...first.written },
       '--stamp',
       '--root',
       'alpha=/plans',
@@ -47,11 +64,9 @@ describe('what the command writes', () => {
     expect(first.output).toStrictEqual([
       'alpha: read with alpha, beta',
       'Stamped 1 of 1 plans',
-      '- alpha/plans/a.md',
+      '- alpha/plans/a.ttl',
     ]);
-    expect(first.written['/plans/a.md']).toMatch(
-      /^---\nid: [0-9a-f-]{36}\nversion: [0-9a-f-]{36}\n/u,
-    );
+    expect(first.written['/plans/a.ttl']).toMatch(/hasVersion>? [^ ]*[0-9a-f-]{36}/u);
     expect(second).toMatchObject({
       output: ['alpha: read with alpha, beta', 'Stamped 0 of 1 plans'],
       written: {},
@@ -61,9 +76,9 @@ describe('what the command writes', () => {
   it('names each plan that it cannot stamp, with the cause and the line, and ends with 1', async () => {
     const files = {
       ...ontologyTree,
-      '/plans/a.md': '---\nid: new\ntype: WorkPlan\n---\n',
-      '/plans/b.md': '---\nid: new\ntitle: "One\n---\n',
-      '/plans/c.md': '---\nid: new\ntype: WorkPlan\ncolour: red\n---\n',
+      '/plans/a.ttl': newPlan(1),
+      '/plans/b.ttl': 'a b',
+      '/plans/c.ttl': newPlan(3, ' ; p:colour "red"'),
     };
 
     const { exitCode, output, written } = await runPlans(
@@ -75,26 +90,25 @@ describe('what the command writes', () => {
 
     expect({ exitCode, written: Object.keys(written) }).toStrictEqual({
       exitCode: 1,
-      written: ['/plans/a.md'],
+      written: ['/plans/a.ttl'],
     });
     expect(output).toStrictEqual([
       'alpha: read with alpha, beta',
       'Stamped 1 of 3 plans',
-      '- alpha/plans/a.md',
+      '- alpha/plans/a.ttl',
       '',
       'Not stamped (2)',
-      expect.stringMatching(/^- alpha\/plans\/b\.md: bad-front-matter: .*line 3/iu),
-      '- alpha/plans/c.md: unknown-key: Line 4: colour is not a field here.',
+      expect.stringMatching(/^- alpha\/plans\/b\.ttl: bad-turtle: .*line 1/iu),
+      '- alpha/plans/c.ttl: unknown-key: colour is not a field here.',
     ]);
   });
 
   it('goes on past a plan that cannot be written, and names what was written and what was not', async () => {
-    const plan = '---\nid: new\ntype: WorkPlan\n---\n';
     const files = {
       ...ontologyTree,
-      '/plans/a.md': plan,
-      '/plans/b.md': plan,
-      '/plans/c.md': plan,
+      '/plans/a.ttl': newPlan(1),
+      '/plans/b.ttl': newPlan(2),
+      '/plans/c.ttl': newPlan(3),
     };
     const argv = ['--stamp', '--root', 'alpha=/plans'];
 
@@ -102,20 +116,20 @@ describe('what the command writes', () => {
       treeOf({ ...lists, ...files }),
       noPlansBefore(files),
       argv,
-      ['/plans/b.md'],
+      ['/plans/b.ttl'],
     );
 
-    expect(Object.keys(written)).toStrictEqual(['/plans/a.md', '/plans/c.md']);
+    expect(Object.keys(written)).toStrictEqual(['/plans/a.ttl', '/plans/c.ttl']);
     expect(ended).toStrictEqual({
       exitCode: 2,
       output: [
         'alpha: read with alpha, beta',
         'Stamped 2 of 3 plans',
-        '- alpha/plans/a.md',
-        '- alpha/plans/c.md',
+        '- alpha/plans/a.ttl',
+        '- alpha/plans/c.ttl',
         '',
         'Not stamped (1)',
-        '- alpha/plans/b.md: unwritable: It could not be written (EACCES), and is as it was.',
+        '- alpha/plans/b.ttl: unwritable: It could not be written (EACCES), and is as it was.',
       ],
       errors: [],
     });
@@ -142,16 +156,13 @@ describe('what the command writes', () => {
   });
 
   it('stamps a plan that lies outside the folder of plans, and says what it passed over', async () => {
-    const plan = '---\nid: new\ntype: WorkPlan\n---\n';
     const files = {
       ...ontologyTree,
-      '/docs/a.md': plan,
-      '/old/b.md': plan,
+      '/docs/a.ttl': newPlan(1),
+      '/records/non-compliant-plans/b.md': '---\ntype: WorkPlan\n---\n',
       '/plans/README.md': 'Words.',
       '/.agent/plans/repositories.json': JSON.stringify({
         read_with: ['alpha'],
-        left_to_another_check: [],
-        not_real: [{ folder: 'old/', reason: 'They are examples.' }],
       }),
     };
 
@@ -164,22 +175,22 @@ describe('what the command writes', () => {
 
     expect({ exitCode, written: Object.keys(written) }).toStrictEqual({
       exitCode: 0,
-      written: ['/docs/a.md'],
+      written: ['/docs/a.ttl'],
     });
     expect(output).toStrictEqual([
       'alpha: read with alpha',
-      'alpha: not real, and passed over, 1 in old/: They are examples.',
+      'alpha: passed over, 1 in records/non-compliant-plans/',
       'Stamped 1 of 1 plans',
-      '- alpha/docs/a.md',
+      '- alpha/docs/a.ttl',
     ]);
   });
 
   it.each<[string, string, readonly string[]]>([
-    ['the check', '/plans/a.md', []],
-    ['the stamp', '/plans/a.md', ['--stamp']],
-    ['the stamp, elsewhere in the checkout', '/docs/a.md', ['--stamp']],
-  ])('is nothing where a file is not UTF-8, which %s names', async (_, latin, flags) => {
-    const text = '---\nid: new\ntype: WorkPlan\ntitle: Caf\u00E9\n---\n';
+    ['the check', '/plans/a.ttl', []],
+    ['the stamp', '/plans/a.ttl', ['--stamp']],
+    ['the stamp, elsewhere in the checkout', '/docs/a.ttl', ['--stamp']],
+  ])('leaves alone a file that is not UTF-8, which %s names', async (_, latin, flags) => {
+    const text = newPlan(1);
     const files = { ...lists, ...ontologyTree, ...plans, [latin]: text };
     const tree = treeOf(files);
     const fileSystem: PlanFileSystem = {
@@ -191,22 +202,23 @@ describe('what the command writes', () => {
     };
     const argv = [...flags, '--root', 'alpha=/plans'];
 
-    const { exitCode, errors, written } = await runWith(fileSystem, noPlansBefore(files), argv);
+    const { exitCode, output, written } = await runWith(fileSystem, noPlansBefore(files), argv);
 
-    expect({ exitCode, written }).toStrictEqual({ exitCode: 2, written: {} });
-    expect(errors.join('\n')).toContain(`not-utf-8: ${latin} is not saved as UTF-8`);
+    expect(exitCode).toBe(1);
+    expect(Object.keys(written)).not.toContain(latin);
+    expect(withNoDrive(output.join('\n'))).toContain(`not-utf-8: ${latin} is not saved as UTF-8`);
   });
 
   it('keeps every letter of a plan that is UTF-8', async () => {
-    const text = '---\nid: new\ntype: WorkPlan\ntitle: Caf\u00E9\n---\n';
-    const files = { ...ontologyTree, '/plans/a.md': text };
+    const text = newPlan(1);
+    const files = { ...ontologyTree, '/plans/a.ttl': text };
     const { written } = await runPlans(files, '--stamp', '--root', 'alpha=/plans');
 
-    expect(written['/plans/a.md']).toContain('title: Caf\u00E9\n');
+    expect(written['/plans/a.ttl']).toContain('p:title "Caf\u00E9"');
   });
 
   it('stamps nothing where no checkout holds the folder, as nothing is checked there', async () => {
-    const files = { ...ontologyTree, '/plans/a.md': '---\nid: new\ntype: WorkPlan\n---\n' };
+    const files = { ...ontologyTree, '/plans/a.ttl': newPlan(1) };
     const run = await runWith(treeOf(files), () => err(new Error('no checkout')), [
       '--stamp',
       '--root',
@@ -217,12 +229,19 @@ describe('what the command writes', () => {
     expect(run.errors.join('\n')).toMatch(/^no-checkout: \/plans is in no checkout of git/u);
   });
 
-  it('stamps a plan in the README of the folder of plans, as the check asks', async () => {
-    const files = { ...ontologyTree, '/plans/README.md': '---\nid: new\ntype: WorkPlan\n---\n' };
-    const { output, written } = await runPlans(files, '--stamp', '--root', 'alpha=/plans');
+  it('names a plan that is Markdown, in the README of the folder of plans too, and stamps the others', async () => {
+    const page = '---\nid: new\ntype: WorkPlan\n---\n';
+    const files = { ...ontologyTree, '/plans/README.md': page, '/plans/a.ttl': newPlan(1) };
+    const { exitCode, output, written } = await runPlans(
+      files,
+      '--stamp',
+      '--root',
+      'alpha=/plans',
+    );
 
-    expect(output).toContain('Stamped 1 of 1 plans');
-    expect(Object.keys(written)).toStrictEqual(['/plans/README.md']);
+    expect(exitCode).toBe(1);
+    expect(Object.keys(written)).toStrictEqual(['/plans/a.ttl']);
+    expect(output.join('\n')).toMatch(/^- alpha\/plans\/README\.md: plan-not-turtle: /mu);
   });
 
   it('writes the version of the ontology into its own file, the same for the same text', async () => {
@@ -328,25 +347,56 @@ describe('a new plan from the template of its level', () => {
 `);
   });
 
-  it('is a delivery plan that is named, with no checkpoint and no stage', async () => {
+  it('is a delivery plan that is named, with its checkpoints, its stage and its pull request', async () => {
     expect(numbered(await textOf('delivery-plan'))).toBe(`:1
   a p:DeliveryPlan ;
   p:hasVersion v:new ;
   p:title "" ;
   p:state p:named ;
   p:workKind p:newWork ;
-  p:hasStoppingCriterion :2 .
+  p:hasStoppingCriterion :2 ;
+  p:hasCheckpoint :3,
+    :4,
+    :5 ;
+  p:hasStage :6 .
 
 :2
   p:place 1 .
 
-:3
+:7
   a p:Entry ;
   p:place 1 ;
   p:text "" ;
   p:entryOf :2 ;
   p:ofField p:text ;
   p:readAs p:asStop .
+
+:3
+  p:place 1 ;
+  p:checkpointKind p:tripwire ;
+  p:limitedBy :8 .
+
+:8
+  p:toStoppingCriterion :2 .
+
+:4
+  p:place 2 ;
+  p:checkpointKind p:afterFirstWorkPlan .
+
+:5
+  p:place 3 ;
+  p:checkpointKind p:beforePullRequest ;
+  p:comesBefore :9 .
+
+:9
+  p:toPullRequest :10 .
+
+:6
+  p:place 1 ;
+  p:hasPullRequest :10 .
+
+:10
+  p:place 1 .
 `);
   });
 
@@ -417,21 +467,30 @@ describe('a new plan from the template of its level', () => {
     ]);
   });
 
-  it('names the criterion that a delivery plan advances, and says when its stages come', async () => {
-    const print = (await start('delivery-plan')).output.join('\n');
+  it('names each link that a delivery plan lacks, those of its checkpoints and its stage too', async () => {
+    const { output } = await start('delivery-plan');
 
-    expect(print).toMatch(/- `p:serves`, with `p:toPlan`: .*strategic plan/u);
-    expect(print).toMatch(/- `p:advances`, with `p:toCriterion`: /u);
-    expect(print).toMatch(/`p:hasCheckpoint` and `p:hasStage`/u);
-    expect(print).toContain('- `p:place`');
+    expect(output.filter((line) => /^- `p:\S+`, with /u.test(line))).toStrictEqual([
+      expect.stringMatching(/^- `p:serves`, with `p:toPlan`: .*strategic plan/u),
+      expect.stringMatching(/^- `p:advances`, with `p:toCriterion`: .*strategic plan/u),
+      expect.stringMatching(
+        /^- `p:comesAfter`, with `p:toPlan`: in the checkpoint `p:afterFirstWorkPlan`, .*first work plan.*--new work-plan/u,
+      ),
+      expect.stringMatching(
+        /^- `p:carries`, with `p:toPlan`: in the pull request, .*first work plan.*--new work-plan/u,
+      ),
+    ]);
+    expect(output.join('\n')).not.toContain('`p:place`');
+    expect(output.join('\n')).not.toContain('p:hasAgreement');
   });
 
-  it('names the repository of a vision, and no plan above', async () => {
+  it('names the repository of a vision, its agreement, and no plan above', async () => {
     const print = (await start('vision')).output.join('\n');
 
     expect(print).toMatch(/- `p:visionOf`: .*repository.*`pnpm agent-tools:plans --ids 1`/u);
+    expect(print).toMatch(/human engineer's own answer.*\n- `p:hasAgreement`$/mu);
     expect(print).toMatch(/No plan above is missing/u);
-    expect(print).not.toMatch(/p:toPlan|p:hasStage/u);
+    expect(print).not.toContain('p:toPlan');
   });
 
   it('says that a gain which has not happened yet has another term', async () => {
@@ -441,7 +500,10 @@ describe('a new plan from the template of its level', () => {
   });
 
   it.each([
-    ['strategic-plan', /^It starts as `p:state p:sketch`.* no delivery plans until .*`p:active`/mu],
+    [
+      'strategic-plan',
+      /^It starts as `p:state p:sketch`.* no delivery plan of it starts until .*`p:active`/mu,
+    ],
     ['delivery-plan', /^It starts as `p:state p:named`/mu],
     ['work-plan', /^It starts as `p:state p:open`/mu],
   ])('says in which state a %s starts', async (level, said) => {

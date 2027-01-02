@@ -7,15 +7,16 @@
 
 import { blankNode, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
-import type { FrontMatterGraph } from '@oaknational/graph-ingest/front-matter';
 import { derive, type GraphError, type ReadyRelation } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
+import type { GraphThen } from './entry-facts.js';
 import { gainFacts, HAS_GAIN } from './gain-facts.js';
 import { leftOutFacts } from './left-out.js';
 import { listFacts, type RepositoryList } from './list-facts.js';
+import { markFacts } from './mark-facts.js';
 import type { MarkTerms } from './mark-terms.js';
-import { markFacts, marksOf } from './marks.js';
+import { marksOf } from './marks.js';
 import { noTerm, partFacts, withTerms, type NoTermError } from './run-facts.js';
 import { ON_MAIN } from './vocabulary.js';
 
@@ -46,15 +47,17 @@ const onMain = ({ subject, predicate, object }: Quad): Quad =>
  * places; and what was left out of each, which is nothing in a plan of today.
  */
 function saidOf(
-  graph: FrontMatterGraph,
+  graph: GraphThen,
   { classes, markTerms, terms }: FactTerms,
 ): Result<readonly Quad[], NoTermError> {
-  // No page says which gains a plan has, so what its file said of it is in no mark.
+  // No page says which gains a plan has, so the marks have that from what stood beside the page.
   const inFiles = graph.quads.filter(({ predicate }) => predicate.value === HAS_GAIN);
   const quads = graph.quads.filter(({ predicate }) => predicate.value !== HAS_GAIN);
   const facts = withTerms(
     [
-      ...markFacts(marksOf({ quads, pages: graph.pages }, markTerms)),
+      ...markFacts(
+        marksOf({ quads, pages: graph.pages }, markTerms, (plan) => graph.beside?.get(plan)),
+      ),
       ...leftOutFacts(graph),
       ...gainFacts(quads, inFiles),
     ],
@@ -65,7 +68,7 @@ function saidOf(
 
 /** What the files of main say: the plans of each repository, and the goals of all. */
 interface SaidOnMain {
-  readonly plans: readonly FrontMatterGraph[];
+  readonly plans: readonly GraphThen[];
   readonly goals: readonly Quad[];
 }
 

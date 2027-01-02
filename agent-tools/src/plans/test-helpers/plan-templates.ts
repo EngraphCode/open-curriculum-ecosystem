@@ -49,12 +49,12 @@ const deliveryPlan = `${PREFIXES}
   p:title "A bed of beans" ;
   p:state p:live ;
   p:workKind p:newWork ;
-  p:place 1 ;
   p:serves :${id('12')} ;
   p:advances :${id('13')} ;
   p:hasStoppingCriterion :${id('14')} ;
   p:hasCheckpoint :${id('15')},
-    :${id('16')} ;
+    :${id('16')},
+    :${id('1b')} ;
   p:hasStage :${id('17')} .
 
 :${id('12')}
@@ -77,6 +77,7 @@ const deliveryPlan = `${PREFIXES}
 
 :${id('15')}
   p:place 1 ;
+  p:checkpointKind p:tripwire ;
   p:limitedBy :${id('18')} .
 
 :${id('18')}
@@ -84,13 +85,30 @@ const deliveryPlan = `${PREFIXES}
 
 :${id('16')}
   p:place 2 ;
+  p:checkpointKind p:afterFirstWorkPlan ;
   p:comesAfter :${id('19')} .
 
 :${id('19')}
   p:toPlan :${id('e4')} .
 
+:${id('1b')}
+  p:place 3 ;
+  p:checkpointKind p:beforePullRequest ;
+  p:comesBefore :${id('1c')} .
+
+:${id('1c')}
+  p:toPullRequest :${id('1d')} .
+
 :${id('17')}
-  p:place 1 .
+  p:place 1 ;
+  p:hasPullRequest :${id('1d')} .
+
+:${id('1d')}
+  p:place 1 ;
+  p:carries :${id('1e')} .
+
+:${id('1e')}
+  p:toPlan :${id('e4')} .
 `;
 
 const workPlan = `${PREFIXES}

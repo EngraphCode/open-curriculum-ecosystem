@@ -5,7 +5,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this when you hold a del
 ## Open the plan
 
 1. **See that it is agreed.** Its strategic plan has `p:hasAgreement`. If it has not, start nothing: first have it agreed, by step 7 of the skill. Upkeep goes by [its own page](upkeep.md#when-it-needs-a-yes).
-2. **See that it is the next one:** the lowest `p:place` among the delivery plans of its strategic plan that have not ended, with nothing left in its `p:waitsFor`. The command refuses to have it `live` while one before it is still `named` or `written`. If it is only `named`, write it in full first, with its first work plan, by step 3 of the skill.
+2. **See that nothing holds it back:** each plan that its `p:waitsFor` names is `done`, and none that it conflicts with is `live`. Those that can safely run in parallel do so, by rule 18 of `.agent/rules/planning-and-delivery.md`. Otherwise take one, by rule 21 there. If it is only `named`, write it in full first, by step 3 of the skill.
 3. **See that the owner has signed its list of objectives,** if it is a new delivery plan, and that the plan has been [held against the owner's own words](#the-owners-own-words). Until then, start nothing.
 4. **See that each `observation` of its jobs says what is looked at,** where, and what would show that the criterion is not met. Where the proof's `p:shows` lacks it, write it in and merge that before the first job starts: the command refuses a job that ends with other proofs than main has.
 5. **Make it `live`, on the branch of its first job,** once `.agent/rules/planning-and-delivery.md` lets a new delivery plan start: change its `p:state`, stamp it, run the plans command and commit.
@@ -17,8 +17,8 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this when you hold a del
 
 ## Take each job
 
-1. **Run the plans command, and take the first job of your plan under `Ready`.** If none is there, `Not ready` names what each one waits for, and [the page on waiting](waiting.md) says what can be done. `Ready` is no leave to start: the check does not hold the rules in `.agent/rules/planning-and-delivery.md` yet.
-2. **See that nobody has it.** A started job is still printed, so look at the open branches and pull requests.
+1. **Run the plans command with `--map`, and take an open job of your plan that waits for no other.** `What serves what` names each job under its plan, with its state, and `Waits for another, or conflicts with it` names what each of the rest waits for, and [the page on waiting](waiting.md) says what can be done. Of two that conflict it names both: take one, and the other when that has ended. That a job is not named there is no leave to start: the check does not hold the rules in `.agent/rules/planning-and-delivery.md` yet. Rule 21 there gives the order in which to take work.
+2. **See that nobody has it.** A job that somebody has started still stands there as `open`, so look at the open branches and pull requests.
 3. **Start one agent for the job. Its brief is the work plan itself:** the path of the file and the checkout or commit that holds it, with what `roles.md` asks of every brief, and nothing that adds to the job. If the job needs more, mend the plan and commit it first. If you may start no Implementer, do the job yourself.
 4. **Test a job card before its first run.** It gives a made-up example of each mark or outcome, and somebody who did not write it answers [its five questions](special-cases.md). Where nobody else can, run a copy on a few of the things and read what comes back.
 5. **A job card goes to a runner,** once what it needs is there. The whole prompt is the path of the card, and the root of each other repository that it names. Take `runner-sonnet-low`, or, for a large job of many cards, the runner that does well on a few of them. Whoever has the work plan starts it, or you where they cannot.

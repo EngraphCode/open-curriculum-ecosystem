@@ -18,7 +18,7 @@
   a p:WorkPlan ;
   # p:hasVersion (`version`): The version of the text of this file. `pnpm agent-tools:plans --stamp` writes it after each change.
   # A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
-  p:hasVersion v:01a2d0fd-6ba9-7537-8882-aa6a8eff352b ;
+  p:hasVersion v:01a2d50a-2853-7e7d-89f7-d59566be9a6f ;
   # p:title: The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
   # A plan has exactly one `title`, in words.
   p:title "Read the bus times" ;
@@ -40,7 +40,7 @@
   # `serves` has one entry, whose `plan` is the `id` of one delivery plan.
   p:serves :01a2b1d5-c530-7774-9ebe-4fd57bdc968b ;
   # p:estimateMinutes (`estimate_minutes`): How long the work is expected to take, from the agent's start until its own proofs pass.
-  # `estimate_minutes` is one whole number from 1 to 10, without quotes. Work that takes longer is split along its concepts into at least two work plans, as `references/when-a-plan-meets-a-limit.md` of the skill `plan` says.
+  # `estimate_minutes` is one whole number from 1, without quotes. Over 10, the plan is not refused, and the check asks for a step back. From 20, it is refused.
   p:estimateMinutes 8 ;
   # p:writes: A file or a folder that the work changes, as its repository and its path from there, with no pattern in it. What is not named is not changed. A job card names files only, and says `writes: []` where it changes none.
   # A work plan names in `writes` each file or folder that the work changes, as the repository, `/` and the path from there. Work that changes no other file, such as a call or a visit, writes down what was done: name the file that it is written in.
@@ -92,12 +92,12 @@
   p:readAs p:asSettled .
 
 :01a2b1d5-c530-757b-af61-7a8643c71b9a
-  # p:path: A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`.
+  # p:path: A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`, or `at_commit` beside it says at which commit it is meant.
   # A link has one `path`: the repository, `/` and the path from there.
   p:path "minuteabouts/docs/guide.md" .
 
 :01a2b1d5-c530-7d42-ac4a-842e29540a6e
-  # p:path: A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`.
+  # p:path: A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`, or `at_commit` beside it says at which commit it is meant.
   # A link has one `path`: the repository, `/` and the path from there.
   p:path "minuteabouts/docs/guide.md" .
 
@@ -252,7 +252,7 @@
 # p:reconsiderWhen (`reconsider_when`): What would change the decision to drop the plan, as something that a reader could see has happened.
 # A plan with `state: stopped` or `state: retired` has exactly one `reconsider_when`, and any other plan has none.
 # Such as `The service opens again.`.
-# p:leavesUnmet (`unmet`): Each criterion of this plan that is not met, in a plan that is stopped. Any other plan has none.
+# p:leavesUnmet (`unmet`): Each criterion of this plan that is not met, in a plan that is stopped or an initiative that is retired. Any other plan has none.
 # p:leavesUnmet p:toCriterion (`criterion`): The `id` of the criterion that the link leads to.
 # A link has one `criterion`: the `id` of the criterion that it leads to.
 # p:restores: What upkeep puts right or keeps, in place of `serves`: a criterion of a strategic plan, or a thing in use.
@@ -268,6 +268,12 @@
 # A decision has one `measured_by` at most: the work plan whose measurement settles it.
 # p:hasDecision p:measuredBy p:toPlan (`plan`): The `id` of the plan that the link leads to.
 # A link has one `plan`: the `id` of the plan that it leads to.
+# p:findsFirst p:atCommit (`at_commit`): The commit at which the file or the folder beside it is meant, as all forty of its hexadecimal digits. With it, git holds the file at that commit in the repository that the path names, wherever the file is now. Without it, the file is meant as it is now.
+# Such as `9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0`.
+# p:updatesAfter p:atCommit (`at_commit`): The commit at which the file or the folder beside it is meant, as all forty of its hexadecimal digits. With it, git holds the file at that commit in the repository that the path names, wherever the file is now. Without it, the file is meant as it is now.
+# Such as `9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0`.
+# p:hasCriterion p:hasProof p:atCommit (`at_commit`): The commit at which the file or the folder beside it is meant, as all forty of its hexadecimal digits. With it, git holds the file at that commit in the repository that the path names, wherever the file is now. Without it, the file is meant as it is now.
+# Such as `9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0`.
 # p:hasCriterion p:hasProof p:command: The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one.
 # A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`.
 # Such as `node scripts/count-pairs.mjs notes/pairs.md`.
@@ -289,12 +295,14 @@
 # `agreed` has one `at`, a time with its zone, such as 2001-02-03T04:05:06Z.
 # p:hasAgreement p:agreesTo (`version`): The version of what was agreed to: the plan as it stood, without its `state`, its `requests` and, where it is paused, its `paused`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
 # `agreed` has one `version`: that of what was agreed to.
-# p:answersRequest (`requests`): Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card.
+# p:answersRequest (`requests`): Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. The version covers it: run `--stamp`. A job card keeps its `id`.
 # p:answersRequest p:toRequest (`request`): The `id` of the request that the link leads to.
 # An entry of `requests` has one `request`: the `id` of the request, a UUIDv7 in lower case, copied from the register of requests. A plan that answers two requests has two entries.
 # p:hasDecisionRecord (`decision_records`): A decision record that the plan relies on.
 # p:hasDecisionRecord p:toRecord (`record`): The `id` of the decision record that the link leads to.
 # A link has one `record`: the `id` of the decision record that it leads to.
 # p:hasDocument (`documents`): Another document that the plan relies on.
-# p:hasDocument p:path: A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`.
+# p:hasDocument p:path: A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`, or `at_commit` beside it says at which commit it is meant.
 # A link has one `path`: the repository, `/` and the path from there.
+# p:hasDocument p:atCommit (`at_commit`): The commit at which the file or the folder beside it is meant, as all forty of its hexadecimal digits. With it, git holds the file at that commit in the repository that the path names, wherever the file is now. Without it, the file is meant as it is now.
+# Such as `9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0`.

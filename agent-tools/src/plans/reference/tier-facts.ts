@@ -43,13 +43,12 @@ export interface TierFacts {
   readonly answers: string | undefined;
 }
 
-/** The form of a path in words that an author reads, from the regular expression that a rule matches. A template is Turtle, so of the two endings it gives that of Turtle. */
+/** The form of a path in words that an author reads, from the regular expression that a rule matches. The ending is that of Turtle. */
 const pathOf = (pattern: string): string =>
   pattern
     .replaceAll(/^\^|\$$/gu, '')
     .replaceAll('[^/]+', '<name>')
-    .replaceAll('[.]', '.')
-    .replaceAll('(md|ttl)', 'ttl');
+    .replaceAll('[.]', '.');
 
 function readLimits(row: Row): SizeLimits | undefined {
   const lines = textOf(row, 'lines');

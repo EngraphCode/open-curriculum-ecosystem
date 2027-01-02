@@ -1,7 +1,7 @@
 # Compares the times of the wordings of a request that was replaced with those of the request that took its place.
-# A day alone has no time, and is given none. Where one side is a day alone, the two are compared by their days, a whole
-# time by its day in UTC: the later request may have been made until the last moment of its day, and this one from the
-# first moment of its own. So the same day passes, because the order is not known, and only an earlier day is refused.
+# The one that took its place has to be surely later. A day alone does not say when in the day it was, so it counts as
+# the end of that day, in UTC, for the request that was replaced, and as the start of it for the other. So two of one day,
+# where one has no time, are refused: nobody can tell from them which came first.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
@@ -12,13 +12,13 @@ WHERE {
     plan:hasWording/(plan:saidAt|plan:saidOn) ?said .
   ?later a plan:Request .
   BIND(DATATYPE(?said) = xsd:date AS ?isDay)
-  BIND(IF(?isDay, STRDT(CONCAT(STR(?said), "T00:00:00Z"), xsd:dateTime), ?said) AS ?from)
+  # The end of a day is the first moment of the next, which a request of the next day may have.
+  BIND(IF(?isDay, STRDT(CONCAT(STR(?said), "T24:00:00Z"), xsd:dateTime), ?said) AS ?until)
   FILTER NOT EXISTS {
     ?later plan:hasWording/(plan:saidAt|plan:saidOn) ?after .
-    BIND(DATATYPE(?after) = xsd:date AS ?isAfterDay)
-    BIND(IF(?isAfterDay, STRDT(CONCAT(STR(?after), "T23:59:59.999999999Z"), xsd:dateTime), ?after) AS ?until)
-    FILTER(?until > ?from || (?until = ?from && (?isDay || ?isAfterDay)))
+    BIND(IF(DATATYPE(?after) = xsd:date, STRDT(CONCAT(STR(?after), "T00:00:00Z"), xsd:dateTime), ?after) AS ?from)
+    FILTER(?from > ?until || (?from = ?until && ?isDay))
   }
   BIND(sh:Violation AS ?severity)
-  BIND("A request is replaced only by one that was made after it, and no wording of the one in `replaced_by` is later than the last of this one. Give the `id` of the later request, mend the `at` or `on` of the wording that is wrong or, if this request still holds, take `replaced_by` out." AS ?message)
+  BIND("A request is replaced only by one that was surely made after it, and no wording of the one in `replaced_by` is surely later than the last of this one. Give the `id` of the later request, or mend the `at` or `on` of the wording that is wrong. Where both are from one day, give the time of each in `at`, since a day alone does not say which came first. Make up no time: where none is recorded, or where this request still holds, take `replaced_by` out and, in a register in JSON, change its `state`." AS ?message)
 }

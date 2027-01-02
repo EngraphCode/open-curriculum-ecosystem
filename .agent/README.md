@@ -50,7 +50,7 @@ for a piece of work stands in the skill or the page that is open while that work
 
 The plans under `plans/tiers/` are governed by the shapes and rule queries in
 `ontologies/planning/`. `pnpm agent-tools:plans` checks them and prints what is
-ready; for another repository's plans, give it
+in progress; for another repository's plans, give it
 `--root <repository>=<whole path>`. Work under one starts only when its
 strategic plan has `agreed`. The `*.plan.md` nodes under `plans/` — `strategic/`, `delivery/`,
 `runbooks/` — are governed by

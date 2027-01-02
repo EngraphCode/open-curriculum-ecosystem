@@ -6,16 +6,15 @@
 
 import path, { posix } from 'node:path';
 
-import type { FrontMatterGraph, PlanText } from '@oaknational/graph-ingest/front-matter';
+import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import { errorCodeOf } from '../core/error-code.js';
+import { withSlashes } from '../core/path-separators.js';
 import type { CouldNotRunError } from './command-result.js';
-import type { PlanWithEntries } from './entry-facts.js';
+import type { GraphThen, PlanWithEntries } from './entry-facts.js';
 import {
   LEFT_BY_MACOS,
-  readFolder,
-  readTree,
   type PlanFile,
   type PlanFileSystem,
   type ReadError,
@@ -24,8 +23,9 @@ import {
 import { isGoalFile } from './goals/goal-files.js';
 import type { GoalFile } from './goals/read-goals.js';
 import type { PageTerms } from './page-terms.js';
+import { readTreeInPart } from './read-tree.js';
 import { isTurtle, pageAsRead } from './turtle-page.js';
-import type { FolderRead, ReadFiles, Unread } from './unread.js';
+import type { FolderRead, ReadFiles, Unread, UnreadIn } from './unread.js';
 
 /** Where a folder of plans is in the checkout that holds it. */
 export interface Checkout {
@@ -39,11 +39,11 @@ export interface Checkout {
  * A plan of a checkout, today or on main. A person is told its path from the top of the checkout. The
  * rules, which hold the form of the paths of each level, are told the path from the folder of plans.
  */
-export const planIn = (
+export const planIn = <TFile extends Pick<PlanFile, 'path'>>(
   repository: string,
   { plansFolder }: Checkout,
-  file: PlanFile,
-): PlanWithEntries => ({
+  file: TFile,
+): TFile & Required<Pick<PlanText, 'repository' | 'pathInGraph'>> => ({
   ...file,
   repository,
   pathInGraph: posix.relative(plansFolder, file.path),
@@ -65,7 +65,17 @@ export interface PlanSet {
   /** The repositories whose register of requests was read. None where nothing is said of it. */
   readonly registers?: readonly string[];
   /** What the plans of main say, for each repository. */
-  readonly main: readonly FrontMatterGraph[];
+  readonly main: readonly GraphThen[];
+  /** The files of today that cannot be read as a plan. None where nothing is said of them. */
+  readonly unread?: readonly UnreadIn[];
+  /** Those of main. Each may be a plan that can be read today. */
+  readonly unreadOnMain?: readonly UnreadIn[];
+  /** The files with a fault that were left out. What can be read of them is given to the rules. */
+  readonly withFault?: readonly PlanWithEntries[];
+  /** True where the links were looked up before, with files that are now left out. */
+  readonly isPartOfSet?: boolean;
+  /** The ids that stand in files which are left out, to which a link may lead. */
+  readonly idsElsewhere?: ReadonlySet<string>;
 }
 
 /** Letters, digits, hyphens, dots and underscores, starting with a letter or a digit. */
@@ -95,7 +105,7 @@ function judgeNames(repositories: readonly string[]): Result<undefined, ReadErro
 /** What a root may hold beside its plans: words about them, the lists of the repository, and what macOS writes into a folder. */
 const PASSED_OVER: ReadonlySet<string> = new Set(['README.md', 'repositories.json', LEFT_BY_MACOS]);
 
-/** Whether a file of this name in a folder of plans is one. */
+/** Whether a file of this name in a folder of plans is read as one. One of Markdown is, and is then refused. */
 export const isPlanFile = (name: string): boolean =>
   (name.toLowerCase().endsWith('.md') && !PASSED_OVER.has(name)) || isTurtle(name);
 
@@ -103,7 +113,7 @@ export const isPlanFile = (name: string): boolean =>
 const whyNoPlan = (name: string): string | undefined =>
   PASSED_OVER.has(name)
     ? undefined
-    : 'is no plan, which is a file whose name ends in .md, or in .ttl where it is Turtle. Rename it if it is a plan, or move it out of the root.';
+    : 'is no plan, which is Turtle in a file whose name ends in .ttl. Write it so if it is a plan, or move it out of the root.';
 
 /** Say of a root that is no folder whose it is, and what to give in its place. */
 function asRootError(repository: string, error: ReadError): ReadError {
@@ -126,13 +136,13 @@ async function asPages(
   const pages: PlanFile[] = [];
   const unread: Unread[] = [];
   for (const file of files) {
-    const place = path.join(folder, file.path);
+    const place = withSlashes(path.join(folder, file.path));
     const page = isTurtle(file.path) ? await pageAsRead(file, terms, place) : ok(file);
     if (!page.ok) {
-      unread.push({ path: file.path, error: page.error });
+      unread.push({ ...file, error: page.error });
     } else if (page.value === undefined) {
       const message = `${place}: It holds no plan, and lies in the folder of plans. Say in it of which level its plan is, or move it out of the root.`;
-      unread.push({ path: file.path, error: { name: 'bad-plan', message } });
+      unread.push({ ...file, error: { name: 'bad-plan', message } });
     } else {
       pages.push(page.value);
     }
@@ -145,25 +155,18 @@ async function readRoot(
   fileSystem: PlanFileSystem,
   terms: PageTerms,
 ): Promise<Result<FolderRead, CouldNotRunError>> {
-  const there = await readFolder(fileSystem, folder);
-  if (!there.ok && there.error.name === 'missing-file' && inCheckout !== undefined) {
+  const read = await readTreeInPart(fileSystem, folder, isPlanFile, whyNoPlan);
+  if (!read.ok && read.error.name === 'missing-file' && inCheckout !== undefined) {
     return ok({ files: [], unread: [], goals: [] });
   }
-  if (!there.ok) {
-    return err(asRootError(repository, there.error));
+  if (!read.ok) {
+    return err(asRootError(repository, read.error));
   }
-  const files = await readTree(fileSystem, folder, isPlanFile, whyNoPlan);
-  if (!files.ok) {
-    return files;
-  }
-  const goals = files.value.filter(({ path: file }) => isGoalFile(file));
-  const plans = files.value.filter(({ path: file }) => !isGoalFile(file));
-  return ok({ ...(await asPages(folder, plans, terms)), goals });
-}
-
-/** A file that cannot be read as a plan, and whose it is. */
-interface UnreadIn extends Unread {
-  readonly repository: string;
+  const { files } = read.value;
+  const goals = files.filter(({ path: file }) => isGoalFile(file));
+  const plans = files.filter(({ path: file }) => !isGoalFile(file));
+  const pages = await asPages(folder, plans, terms);
+  return ok({ files: pages.files, unread: [...read.value.unread, ...pages.unread], goals });
 }
 
 /** The plans under some roots, and what cannot be read as one there. */
@@ -174,15 +177,15 @@ interface PlansOfRoots extends Pick<PlanSet, 'plans' | 'repositories'> {
 }
 
 /**
- * Read every plan under each root: each file, at any depth, whose name ends in
- * `.md` in any capitals, or in `.ttl` where the plan is Turtle, which is given as its
- * page. A `README.md` is found with the plans that lie elsewhere where it is one. A `.DS_Store` is passed over, and anything else is
- * refused, since it may be a plan saved under another ending.
+ * Read every plan under each root: each file, at any depth, whose name ends in `.ttl`, which is given
+ * as its page. One that ends in `.md`, in any capitals, is given as it stands, and whoever surveys the
+ * checkout refuses it with every other plan in Markdown, a `README.md` among them where it is one. A
+ * `.DS_Store` is passed over, and anything else is given as unread, since it may be a plan saved under
+ * another ending.
  *
- * The names of the roots are judged before anything is read. The first root or
- * file that the disk does not give ends the reading, since a part of the plans would be
- * judged as if it were all of them. Each file of Turtle that cannot be read as a plan is given
- * with why, and whoever judges the plans together has to refuse them all.
+ * The names of the roots are judged before anything is read. The first root that the disk does not give
+ * ends the reading. Each thing in one that cannot be read as a plan is given with why, and is an error
+ * beside what is found in the others.
  */
 export async function readRoots(
   roots: readonly Root[],

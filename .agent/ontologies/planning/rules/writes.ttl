@@ -34,7 +34,7 @@ rule:proofs-cover-writes a plan:Rule ;
 
 rule:reads-first-what-is-there a plan:Rule ;
   dcterms:identifier "01a2b070-e7d5-7388-8e47-b73d4b9cc6cd" ;
-  rdfs:comment "Looks for each place that a work plan reads first in the files of its repository and in what the plans that must end before it and that have not ended change, and compares it with the file of the work plan itself." ;
+  rdfs:comment "Looks for each place that a work plan reads first in the files of its repository and in what the plans that must end before it and that have not ended change, and compares it with the file of the work plan itself. Where the place has a commit beside it, `place-not-held-then` asks git for it." ;
   sh:severity sh:Violation .
 
 rule:update-after-within a plan:Rule ;
@@ -44,7 +44,7 @@ rule:update-after-within a plan:Rule ;
 
 rule:writes-together a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa79-753e-8da7-720d8769a179" ;
-  rdfs:comment "Compares the places that every two open work plans change, where both can run now, with the relationships that they state." ;
+  rdfs:comment "Compares the places that two work plans change with the relationships that they state: every two of one delivery plan, in every state, and any other two that are open and can both run now." ;
   plan:meansState plan:live ;
   sh:severity sh:Violation .
 [] a owl:Axiom ; owl:annotatedSource rule:writes-together ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;

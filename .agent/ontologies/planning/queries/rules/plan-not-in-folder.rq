@@ -1,0 +1,147 @@
+# Looks at each path that a plan names, and refuses one that leads to a plan which does not lie in the folder of plans of the same repository, wherever that plan lies and in whatever form, to the folder of plans of another repository or a folder that holds it, or to another folder where a repository keeps its plans. Follows each link to a plan or a criterion, and each address in a wait that an entry tells, to a plan, a part of one, or an entry, a wait or the order of a list in one, that lies elsewhere, in another repository too, or to nothing that was read. It asks this of every plan, also of one that has ended.
+# What each plan holds is worked out once, each time in braces of its own. `NOT EXISTS`, or a path from each link to its plan, would be worked out again for every link.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    # The few places that can be at fault are found first, since what follows is slow to ask of every place.
+    {
+      SELECT ?where
+      WHERE {
+        ?place plan:placeName ?where ; plan:placeKey ?key .
+        # A key ends in a slash, that of a file too, so a file at the top of `.agent/plans/` is told by the dot in its name.
+        BIND(STRAFTER(?key, "/") AS ?path)
+        FILTER(IF(EXISTS { ?place plan:holdsPlanNotRead true }, true,
+          IF(EXISTS { ?place plan:fileOf/plan:filePath ?file . FILTER(STRSTARTS(?file, "../")) }, true,
+          IF(REGEX(?path, "^[.]agent/plans/([^/.]+|[^/]+/[^/]+)/"),
+            NOT EXISTS { ?run plan:readsPlansIn ?folder . FILTER(STRSTARTS(?key, ?folder)) },
+            false))))
+      }
+    }
+    VALUES ?field { plan:path plan:runs plan:script plan:writes }
+    ?subject ?field ?where .
+  } UNION {
+    # A place in the folder of plans of another repository, or a folder that holds that folder.
+    {
+      SELECT DISTINCT ?where ?there
+      WHERE {
+        ?run plan:readsPlansIn ?folder .
+        ?place plan:placeName ?where ; plan:placeKey ?key .
+        FILTER(STRSTARTS(?key, ?folder) || STRSTARTS(?folder, ?key))
+        # A key is in small letters, so the name of a repository is compared in them too.
+        BIND(STRBEFORE(?folder, "/") AS ?there)
+      }
+    }
+    VALUES ?field { plan:path plan:runs plan:script plan:writes }
+    ?subject ?field ?where .
+    {
+      SELECT DISTINCT ?subject ?own
+      WHERE {
+        {
+          ?plan plan:readFrom ?own .
+          BIND(?plan AS ?subject)
+        } UNION {
+          ?has rdfs:subPropertyOf plan:holds .
+          ?plan plan:readFrom ?own ; ?has ?subject .
+        } UNION {
+          ?has rdfs:subPropertyOf plan:holds .
+          ?inside rdfs:subPropertyOf plan:holds .
+          ?plan plan:readFrom ?own ; ?has ?part .
+          ?part ?inside ?subject .
+        } UNION {
+          ?has rdfs:subPropertyOf plan:holds .
+          ?inside rdfs:subPropertyOf plan:holds .
+          ?within rdfs:subPropertyOf plan:holds .
+          ?plan plan:readFrom ?own ; ?has ?part .
+          ?part ?inside ?piece .
+          ?piece ?within ?subject .
+        } UNION {
+          ?plan plan:readFrom ?own ; plan:hasGain ?subject .
+        }
+      }
+    }
+    FILTER(LCASE(?own) != ?there)
+  } UNION {
+    # A link, or a wait that an entry tells, to a plan, to a part of one, or to an entry, a wait or the order of a list in one.
+    VALUES ?field { plan:toPlan plan:toCriterion plan:firstWithin plan:thenWithin plan:firstThing plan:thenThing }
+    ?subject ?field ?named .
+    OPTIONAL { ?named plan:entryOf|plan:orderIn|(^(plan:tellsWait|plan:tellsNoWait)/plan:entryOf) ?entered }
+    BIND(COALESCE(?entered, ?named) AS ?linked)
+    {
+      SELECT DISTINCT ?linked ?file ?there
+      WHERE {
+        {
+          ?plan plan:filePath ?file ; plan:readFrom ?there .
+          BIND(?plan AS ?linked)
+        } UNION {
+          ?has rdfs:subPropertyOf plan:holds .
+          ?plan plan:filePath ?file ; plan:readFrom ?there ; ?has ?linked .
+        } UNION {
+          ?has rdfs:subPropertyOf plan:holds .
+          ?inside rdfs:subPropertyOf plan:holds .
+          ?plan plan:filePath ?file ; plan:readFrom ?there ; ?has ?part .
+          ?part ?inside ?linked .
+        } UNION {
+          ?has rdfs:subPropertyOf plan:holds .
+          ?inside rdfs:subPropertyOf plan:holds .
+          ?within rdfs:subPropertyOf plan:holds .
+          ?plan plan:filePath ?file ; plan:readFrom ?there ; ?has ?part .
+          ?part ?inside ?piece .
+          ?piece ?within ?linked .
+        } UNION {
+          ?plan plan:filePath ?file ; plan:readFrom ?there ; plan:hasGain ?linked .
+        }
+      }
+    }
+    # A wait stands in the plan of the entry that tells it.
+    OPTIONAL {
+      ?telling plan:tellsWait|plan:tellsNoWait ?subject ; plan:entryOf ?teller .
+    }
+    BIND(COALESCE(?teller, ?subject) AS ?from)
+    OPTIONAL {
+      SELECT DISTINCT ?from ?own
+      WHERE {
+        {
+          ?plan plan:readFrom ?own .
+          BIND(?plan AS ?from)
+        } UNION {
+          ?has rdfs:subPropertyOf plan:holds .
+          ?plan plan:readFrom ?own ; ?has ?from .
+        } UNION {
+          ?has rdfs:subPropertyOf plan:holds .
+          ?inside rdfs:subPropertyOf plan:holds .
+          ?plan plan:readFrom ?own ; ?has ?part .
+          ?part ?inside ?from .
+        } UNION {
+          ?has rdfs:subPropertyOf plan:holds .
+          ?inside rdfs:subPropertyOf plan:holds .
+          ?within rdfs:subPropertyOf plan:holds .
+          ?plan plan:readFrom ?own ; ?has ?part .
+          ?part ?inside ?piece .
+          ?piece ?within ?from .
+        } UNION {
+          ?plan plan:readFrom ?own ; plan:hasGain ?from .
+        }
+      }
+    }
+    BIND(COALESCE(?own != ?there, false) AS ?isElsewhere)
+    FILTER(?isElsewhere || STRSTARTS(?file, "../"))
+    BIND(IF(?isElsewhere, CONCAT(?file, "` in the repository `", ?there), ?file) AS ?where)
+  } UNION {
+    VALUES ?field { plan:firstThing plan:thenThing }
+    ?subject ?field ?other .
+    FILTER(STRSTARTS(STR(?other), "https://example.org/oce/planning/"))
+    FILTER NOT EXISTS { ?other a ?class }
+    BIND(STRAFTER(STR(?other), "https://example.org/oce/planning/") AS ?where)
+  }
+  ?field rdfs:label ?word .
+  OPTIONAL {
+    ?holds rdfs:subPropertyOf plan:holds ; rdfs:label ?part .
+    ?holder ?holds ?subject .
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("The field `", IF(BOUND(?part), CONCAT(REPLACE(?part, " ", "_"), ": "), ""), STR(?word), "` leads to `", ?where, "`, and that is no plan in the folder of plans of the repository that this plan stands in, or it holds a plan that is not. A plan names only plans that are there. Name the one that holds this now, or ", IF(?field IN (plan:firstWithin, plan:thenWithin, plan:firstThing, plan:thenThing), "change the text and take the wait out", "take the field out"), ". A change to a plan of another repository is planned in that repository. No link is followed. If one is at, in or above this place, put the folder itself there, or take the link out.") AS ?message)
+}

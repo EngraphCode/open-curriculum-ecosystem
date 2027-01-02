@@ -10,13 +10,9 @@
 import type { PlanningGraph } from './build-graph.js';
 import type { PlanFault } from './check-plans.js';
 import { inOrder } from './in-order.js';
+import { LEADS_TO, linksUpward } from './links-upward.js';
 import { fileOf } from './places.js';
 import { PLAN, RDF_TYPE, RDFS_SUB_CLASS_OF, RULE_BASE } from './vocabulary.js';
-
-/** The fields by which a plan names one above it. */
-const UPWARD: ReadonlySet<string> = new Set([`${PLAN}serves`, `${PLAN}restores`]);
-/** What a link leads to: another plan, or a criterion of one. */
-const LEADS_TO: ReadonlySet<string> = new Set([`${PLAN}toPlan`, `${PLAN}toCriterion`]);
 
 type Ordered = Pick<PlanningGraph, 'stated' | 'origins' | 'wholes'>;
 
@@ -39,21 +35,12 @@ function levelsOf({ stated, origins, wholes }: Ordered): ReadonlyMap<string, num
 }
 
 /** The files that each file names above it, by itself or through a link. */
-function aboveOf({ stated, origins }: Ordered): ReadonlyMap<string, readonly string[]> {
-  const leads = new Map<string, readonly string[]>();
-  for (const { subject, predicate, object } of stated) {
-    if (LEADS_TO.has(predicate.value)) {
-      leads.set(subject.value, [...(leads.get(subject.value) ?? []), object.value]);
-    }
-  }
+function aboveOf(graph: Ordered): ReadonlyMap<string, readonly string[]> {
   const above = new Map<string, readonly string[]>();
-  for (const { subject, object } of stated.filter((one) => UPWARD.has(one.predicate.value))) {
-    const origin = origins.get(subject.value);
-    if (origin !== undefined) {
-      const named = [object.value, ...(leads.get(object.value) ?? [])]
-        .map((address) => origins.get(address))
-        .flatMap((other) => (other === undefined ? [] : [fileOf(other)]));
-      above.set(fileOf(origin), [...(above.get(fileOf(origin)) ?? []), ...named]);
+  for (const { from, to } of linksUpward(graph)) {
+    const other = graph.origins.get(to);
+    if (other !== undefined) {
+      above.set(fileOf(from), [...(above.get(fileOf(from)) ?? []), fileOf(other)]);
     }
   }
   return above;
@@ -101,11 +88,11 @@ const rulesOverLinks = ({ stated }: Ordered): ReadonlySet<string> =>
  * other files. At one depth the level decides, then the name of the file. Of one plan, what is wrong
  * in its own fields stands before what a rule finds through a link.
  */
-export function inPrintOrder(
-  faults: readonly PlanFault[],
+export function inPrintOrder<T extends PlanFault>(
+  faults: readonly T[],
   graph: Ordered,
-  lineOf: (fault: PlanFault) => string,
-): readonly PlanFault[] {
+  lineOf: (fault: T) => string,
+): readonly T[] {
   const levels = levelsOf(graph);
   const depths = depthsOf(graph);
   const overLinks = rulesOverLinks(graph);

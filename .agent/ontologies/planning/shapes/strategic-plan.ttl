@@ -33,21 +33,21 @@ rule:strategic-plan-agreed a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "A strategic plan has one `agreed` at most. Work goes on under a strategic plan that is agreed, and its delivery plans need no agreement of their own." .
 
-rule:strategic-plan-place a sh:PropertyShape ;
-  dcterms:identifier "01a2ae9d-fa56-77da-aae6-51d0c87a1e7c" ;
-  rdfs:comment "Compares the number in `place` with its limits." ;
-  sh:targetClass plan:StrategicPlan ;
-  sh:path plan:place ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ;
-  sh:severity sh:Violation ;
-  sh:message "`place` is one whole number from 1, without quotes." .
-
 rule:strategic-plan-appetite a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa57-7710-a3cb-f879a0c72a1b" ;
-  rdfs:comment "Compares the number in `appetite` with its limits." ;
+  rdfs:comment "Compares the number in `appetite`, where the plan states one, with 1." ;
   sh:targetClass plan:StrategicPlan ;
-  sh:path plan:appetite ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ; sh:maxInclusive 10 ;
+  sh:path plan:appetite ; sh:maxCount 1 ; sh:minInclusive 1 ;
   sh:severity sh:Violation ;
-  sh:message "`appetite` is one whole number from 1 to 10, without quotes." .
+  sh:message "`appetite` may be left out. Where it is stated, it is one whole number from 1, without quotes. Over 10, the plan is not refused, and the check asks for a step back." .
+
+rule:strategic-plan-appetite-size a sh:PropertyShape ;
+  dcterms:identifier "01a2d106-847d-7c83-8c38-430771ad469b" ;
+  rdfs:comment "Compares the number in `appetite` with the limit." ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:path plan:appetite ; sh:maxInclusive 10 ;
+  sh:severity sh:Warning ;
+  sh:message "The `appetite` is over its limit, which is 10. The plan is not refused. Whoever goes past the limit stops the work on it and steps back first, by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: does it hold more than one outcome, and would somebody gain sooner from a smaller bet? Say in the pull request what came of it." .
 
 rule:strategic-plan-criteria a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa57-7274-9121-8ae4060ffac6" ;
@@ -90,7 +90,7 @@ rule:strategic-plan-no-other a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:title plan:hasVersion
-    plan:hasTheme plan:state plan:hasPause plan:whyDropped plan:reconsiderWhen plan:leavesUnmet plan:place plan:appetite plan:serves plan:hasCriterion plan:hasStoppingCriterion plan:hasAgreement plan:answersRequest plan:hasDecisionRecord plan:hasDocument
+    plan:hasTheme plan:state plan:hasPause plan:whyDropped plan:reconsiderWhen plan:leavesUnmet plan:appetite plan:serves plan:hasCriterion plan:hasStoppingCriterion plan:hasAgreement plan:answersRequest plan:hasDecisionRecord plan:hasDocument
     plan:why plan:outcome plan:whoGains plan:impact plan:hasGain plan:gainNotRead
     plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
     plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath

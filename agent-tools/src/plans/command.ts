@@ -1,6 +1,6 @@
 /**
  * The `plans` command: read plans, check them, and print what is wrong, what to review and, with
- * nothing wrong, what is in progress, which work is ready, and what the rest waits for.
+ * nothing wrong, what is in progress, and what waits for what or conflicts with it.
  *
  * It is given the time, the file system, git and a source of chance, so nothing here reads a
  * clock or a disk by itself.
@@ -96,8 +96,7 @@ async function answerLines(
     lists.get('requestList') ?? [],
     lists.get('events') ?? [],
     printed.inProgress,
-    printed.ready,
-    printed.notReady,
+    printed.blocked,
     printed.nobodyActing,
     lists.get('notAdvanced') ?? [],
     printed.yielded,
@@ -123,11 +122,13 @@ async function linesUnderErrors(
   }
   const { answers, lists } = known.value;
   const printed = printUnderErrors(answers, options.registers.leftOut);
-  const list = lists.get('requestList') ?? [];
-  return ok(apart([printed.requests, printed.requestsNotLookedUp, list, printed.withoutAgreement]));
+  const own = [lists.get('requestList') ?? [], lists.get('notAdvanced') ?? []];
+  return ok(
+    apart([printed.requests, printed.requestsNotLookedUp, ...own, printed.withoutAgreement]),
+  );
 }
 
-/** What stands under the errors. With no graph nothing is known, and with an error the requests and the upkeep with no agreement of its own. */
+/** What stands under the errors. With no graph nothing is known, and with an error the requests, the goals that no delivery plan advances yet, and the upkeep with no agreement of its own. */
 async function linesUnder(
   graph: PlanningGraph | undefined,
   isRight: boolean,

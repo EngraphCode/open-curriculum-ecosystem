@@ -45,16 +45,14 @@ WHERE {
   } UNION {
     VALUES (?from ?counts ?when) {
       (plan:onceStarted plan:StartedState "On the main branch this plan has started. ")
-      (plan:onceEnded plan:EndedState "On the main branch this plan has ended with what it promised, and it stays as it was accepted. ")
+      (plan:onceEnded plan:EndedState "On the main branch this plan has ended, and it stays as it was then. ")
     }
     ?line plan:staysFrom ?from .
     GRAPH plan:onMain { ?subject plan:state ?was ; (plan:hasCriterion/plan:hasProof?)? ?holder }
     ?was rdf:type/rdfs:subClassOf* ?counts .
     ?subject plan:state ?now ; (plan:hasCriterion/plan:hasProof?)? ?holder .
-    # What was dropped was not accepted, and what is opened again may change.
-    FILTER(?from = plan:onceStarted || (
-      EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState }
-      && NOT EXISTS { ?was rdf:type/rdfs:subClassOf* plan:DroppedState }))
+    # What is opened again may change.
+    FILTER(?from = plan:onceStarted || EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState })
     FILTER(NOT EXISTS { ?line plan:ofHolder ?some } || EXISTS { ?line plan:ofHolder ?class . ?holder a ?class })
   }
   FILTER(?lost || NOT EXISTS { ?line plan:growsUntilEnded true } || EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState })

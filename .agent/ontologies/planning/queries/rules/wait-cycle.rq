@@ -1,5 +1,5 @@
-# Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.
-# Where a delivery plan is in a ring, each of its work plans is too, so only the delivery plans are named.
+# Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries.
+# Where a delivery plan is in a ring, each of its work plans that has not been dropped is too, and each is named.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -11,35 +11,20 @@ WHERE {
       SELECT DISTINCT ?subject (CONCAT(STR(?member), ";") AS ?one)
       WHERE {
         ?subject plan:mustEndBefore+ ?subject .
-        FILTER NOT EXISTS { ?subject plan:serves/plan:toPlan ?above . ?above plan:mustEndBefore+ ?above }
         ?subject plan:mustEndBefore+ ?member .
         ?member plan:mustEndBefore+ ?subject .
-        FILTER NOT EXISTS { ?member plan:serves/plan:toPlan ?over . ?over plan:mustEndBefore+ ?over }
       }
       ORDER BY ?one
     }
     GROUP BY ?subject
   } UNION {
-    # Only a plan that the order of a parent or of a stage puts later is followed, since to follow every wait is slow.
-    {
-      SELECT DISTINCT ?subject ?other
-      WHERE {
-        {
-          ?subject plan:serves/plan:toPlan ?above ; plan:place ?own .
-          ?other plan:serves/plan:toPlan ?above ; plan:place ?place .
-          FILTER(?place > ?own)
-        } UNION {
-          ?stage plan:hasPullRequest ?change , ?later .
-          ?change plan:place ?first ; plan:carries/plan:toPlan ?subject .
-          ?later plan:place ?second ; plan:carries/plan:toPlan ?other .
-          FILTER(?second > ?first)
-        }
-      }
-    }
-    FILTER EXISTS { ?other plan:mustEndBefore+ ?subject }
+    # Only a plan that a later pull request carries is followed, since to follow every wait is slow.
+    # On the way back, the order of the pull requests of any stage counts too, after a wait and before the next. Such orders alone make no ring, since two pull requests may carry one job.
+    ?subject plan:carriedBefore ?other .
+    FILTER EXISTS { ?other (plan:mustEndBefore/plan:carriedBefore?)*/plan:mustEndBefore ?subject }
   }
   BIND(sh:Violation AS ?severity)
   BIND(IF(BOUND(?ring),
-    CONCAT("This plan can never start, since in the end it waits for itself. These wait for each other in a ring: ", ?ring, " and so on round. A plan waits for what its `waits_for` and `measured_by` name, for what its delivery plan waits for, and for every job of the stages before its own. Take out one of these waits, or move a job to another stage."),
-    CONCAT("This plan has to wait for ", STR(?other), ", which comes later in the order of their parent. Take out a wait on the way from the one to the other, or change a `place`.")) AS ?message)
+    CONCAT("This plan can never start, since in the end it waits for itself. These wait for each other in a ring: ", ?ring, " and so on round. A plan waits for what its `waits_for` and `measured_by` name, for what its delivery plan waits for, and for every job of the stages before its own. Take out waits until no ring is left, or move a job to another stage."),
+    CONCAT("This plan has to wait for ", STR(?other), ", which a later pull request of the same stage carries. Take out a wait on the way from the one to the other, or change the `place` of a pull request.")) AS ?message)
 }

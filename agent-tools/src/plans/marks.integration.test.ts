@@ -34,6 +34,7 @@ const FIELDS = JSON.stringify({
   requests: { '@id': `${PLAN}answersRequest`, '@context': { request: `${PLAN}toRequest` } },
   paused: { '@id': `${PLAN}hasPause`, '@context': { on: `${PLAN}on` } },
   place: `${PLAN}place`,
+  at_commit: `${PLAN}atCommit`,
   checkpoints: { '@id': `${PLAN}hasCheckpoint`, '@context': { when: `${PLAN}when` } },
   stages: { '@id': `${PLAN}hasStage` },
   writes: `${PLAN}writes`,
@@ -59,6 +60,10 @@ plan:hasCheckpoint rdfs:subPropertyOf plan:holds .
 plan:hasStage rdfs:subPropertyOf plan:holds .
 plan:whoGains rdfs:label "Who gains"@en ; rdfs:subPropertyOf plan:section .
 plan:gainNotRead a owl:DatatypeProperty .
+plan:state plan:outsideAgreement true .
+plan:answersRequest plan:outsideAgreement true .
+plan:hasPause plan:outsideAgreement true .
+plan:atCommit plan:outsideAgreement true .
 plan:Mark a owl:Class .
 plan:markOf a owl:ObjectProperty .
 plan:textMark a owl:DatatypeProperty .
@@ -223,8 +228,13 @@ describe('a change to one part', () => {
     expect(await markedAnew(from, to)).toStrictEqual([WORK_PLAN, part].toSorted(inOrder));
   });
 
-  it('changes the mark of an agreement, and not that of the plan', async () => {
-    expect(await markedAnew('this morning', 'this evening')).toStrictEqual([AGREEMENT]);
+  it('changes the mark of an agreement and that of the text of its plan, and not that of what is agreed', async () => {
+    expect(await markedAnew('this morning', 'this evening')).toStrictEqual(
+      [WORK_PLAN, AGREEMENT].toSorted(inOrder),
+    );
+    expect((await markOf(changed('this morning', 'this evening')))?.agreement).toBe(
+      (await markOf(PLAN_TEXT))?.agreement,
+    );
   });
 });
 
@@ -232,7 +242,6 @@ describe('what the marks of a plan leave out', () => {
   it.each([
     ['its version', 'version: one', 'version: two'],
     ['its id', `id: ${WORK_PLAN}`, `id: ${DELIVERY_PLAN}`],
-    ['the agreement to it', `agreed:\n  - id: ${AGREEMENT}\n    at: this morning\n`, ''],
   ])('is, for each of them, %s', async (_what, from, to) => {
     const after = await marksIn(inAlpha(changed(from, to)));
 
@@ -243,6 +252,7 @@ describe('what the marks of a plan leave out', () => {
 
   it.each([
     ['its state', 'state: open', 'state: done'],
+    ['the agreement to it', `agreed:\n  - id: ${AGREEMENT}\n    at: this morning\n`, ''],
     [
       'a request that it answers',
       'state: open',
@@ -261,19 +271,18 @@ describe('what the marks of a plan leave out', () => {
     expect(after?.text).not.toBe(before?.text);
   });
 
-  it('is the state of a job card in every way, since its id is made from its text', async () => {
+  it.each([
+    ['its state', 'state: done'],
+    [
+      'a request that it answers',
+      `state: open\nrequests:\n  - id: ${REQUEST_LINK}\n    request: a list`,
+    ],
+  ])('is %s in a job card too, for what its id is made from alone', async (_what, to) => {
     const card = changed('type: WorkPlan', 'type: JobCard');
+    const [before, after] = [await markOf(card), await markOf(card.replace('state: open', to))];
 
-    expect(await markOf(card.replace('state: open', 'state: done'))).toStrictEqual(
-      await markOf(card),
-    );
-  });
-
-  it('stays that of a job card when a request is found later that it answers', async () => {
-    const card = changed('type: WorkPlan', 'type: JobCard');
-    const more = `state: open\nrequests:\n  - id: ${REQUEST_LINK}\n    request: a list`;
-
-    expect(await markOf(card.replace('state: open', more))).toStrictEqual(await markOf(card));
+    expect(after?.agreement).toBe(before?.agreement);
+    expect(after?.text).not.toBe(before?.text);
   });
 
   it.each([
@@ -483,7 +492,6 @@ id: ${WORK_PLAN}
 type: DeliveryPlan
 title: The terms
 state: named
-place: 1
 restores:
   - id: ${LINK}
     of: a list
@@ -513,7 +521,6 @@ They agree. ![The list](list.png)
 
   it.each([
     ['its intent', 'They agree.', 'They differ.'],
-    ['its place', 'place: 1', 'place: 2'],
     ['its parent', 'of: a list', 'of: a page'],
     ['its criterion', 'They load', 'They are read'],
     ['its summary', 'One list of them.', 'Two lists of them.'],

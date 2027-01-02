@@ -20,7 +20,12 @@ import { isDeepStrictEqual } from 'node:util';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
 import { BAD_PROOF, caseFiles, ontologyTree, TWIN } from '../src/plans/test-helpers/ontology-tree';
-import { deliveryPlanText, workPlanText } from '../src/plans/test-helpers/samples';
+import { DELIVERY_PLAN, WORK_PLAN } from '../src/plans/test-helpers/samples';
+import {
+  deliveryPlanTurtle,
+  PLAN_PREFIXES,
+  workPlanTurtle,
+} from '../src/plans/test-helpers/turtle-samples';
 
 /**
  * CLI truth-set smoke for the two built commands of the planning ontology, over files on disk.
@@ -29,8 +34,8 @@ import { deliveryPlanText, workPlanText } from '../src/plans/test-helpers/sample
  * a folder of plans of which one has a proof of a kind that the rule refuses. Then: the case is
  * accepted; a case that is no fault is refused; and the `plans` command prints the one line of the
  * fault, and stamps a plan, which keeps its permissions, beside one that is closed to it and is
- * left as it was, with nothing beside it. The links stand beside the repository, since none is
- * allowed in one.
+ * left as it was, with nothing beside it. No link is allowed in a repository, so one stands beside it,
+ * and the other is laid in it after every other run over it.
  */
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
@@ -38,16 +43,17 @@ const DIST = join(HERE, '..', 'dist', 'src');
 const PLANS = join(DIST, 'bin', 'plans.js');
 const CASES = join(DIST, 'validators', 'planning-ontology', 'validate-planning-ontology.js');
 const FAULT =
-  '- Write the terms (alpha/plans/work-plan.md) at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]';
+  '- Write the terms (alpha/plans/work-plan.ttl) at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]';
 const CASE_FILE = '.agent/ontologies/planning/cases/rules/proofs.json';
 
 const LISTS = {
   read_with: ['alpha', 'open-curriculum-ecosystem'],
-  left_to_another_check: [],
-  not_real: [{ folder: '.agent/ontologies/planning/cases/', reason: 'the cases of the rules' }],
 };
 
-const NEW_PLAN = '---\nid: new\ntype: WorkPlan\n---\n';
+/** A plan that has no version yet, so that the stamp has one to give. */
+const unstamped = (id: string): string => `${PLAN_PREFIXES}:${id} a p:WorkPlan .\n`;
+const NEW_PLAN = unstamped(WORK_PLAN);
+const CLOSED_PLAN = unstamped(DELIVERY_PLAN);
 /** Permissions that no new file is given by itself, so that a stamp has to have kept them. */
 const OWN_MODE = 0o666;
 
@@ -102,48 +108,62 @@ function lay(): void {
     put(file.replace(/^\/repo\//u, ''), text);
   }
   put('.agent/plans/repositories.json', JSON.stringify(LISTS));
-  git('init', '--quiet');
+  git('init', '--quiet', '--initial-branch', 'main');
   const author = ['-c', 'user.name=smoke', '-c', 'user.email=smoke@example.org'];
   git(...author, 'commit', '--quiet', '--allow-empty', '--no-gpg-sign', '--message', 'none');
 }
 
 function layPlans(): void {
-  put('plans/delivery-plan.md', deliveryPlanText);
-  put('plans/work-plan.md', workPlanText({ proofKind: 'reading' }));
-  put('../new/plans/plan.md', NEW_PLAN);
-  put('../new/.agent/plans/repositories.json', JSON.stringify({ ...LISTS, not_real: [] }));
+  put('plans/delivery-plan.ttl', deliveryPlanTurtle);
+  put('plans/work-plan.ttl', workPlanTurtle({ proofKind: 'reading' }));
+  put('../new/plans/plan.ttl', NEW_PLAN);
+  put('../new/.agent/plans/repositories.json', JSON.stringify(LISTS));
   git('init', '--quiet', '../new');
   symlinkSync(join(root, 'plans'), join(base, 'linked-root'));
-  put('../with-link/delivery-plan.md', deliveryPlanText);
-  symlinkSync(join(root, 'plans', 'work-plan.md'), join(base, 'with-link', 'work-plan.md'));
 }
 
 /** The plans command over one root, whose plans had no ids in the one commit that there is. */
 const check = (folder: string): SpawnSyncReturns<string> =>
-  run(PLANS, '--root', `alpha=${folder}`, '--against', 'HEAD');
+  run(PLANS, '--root', `alpha=${folder}`, '--against', 'main');
+
+/** Check a folder in which a plan is a link: it is an error beside that of a plan elsewhere in the checkout. */
+function checkWithLink(): readonly string[] {
+  put('with-link/README.md', 'Words.');
+  symlinkSync(join(root, 'plans', 'work-plan.ttl'), join(root, 'with-link', 'work-plan.ttl'));
+  const ran = check('with-link');
+  return [
+    ...judge(
+      'a link in a root',
+      ran,
+      1,
+      'Errors (at least 2)\n- alpha/with-link/work-plan.ttl: link: ',
+    ),
+    ...judge('a plan elsewhere in the checkout', ran, 1, FAULT),
+  ];
+}
 
 /** Stamp two plans of which one is closed to writing, and say what is wrong with what is left. */
 function stampBeside(): readonly string[] {
   const folder = join(base, 'new', 'plans');
-  const closed = join(folder, 'closed.md');
-  put('../new/plans/closed.md', NEW_PLAN);
+  const closed = join(folder, 'closed.ttl');
+  put('../new/plans/closed.ttl', CLOSED_PLAN);
   chmodSync(closed, 0o444);
-  chmodSync(join(folder, 'plan.md'), OWN_MODE);
+  chmodSync(join(folder, 'plan.ttl'), OWN_MODE);
   const ran = run(PLANS, '--stamp', '--root', 'alpha=../new/plans');
   const left = {
     files: readdirSync(folder),
-    mode: statSync(join(folder, 'plan.md')).mode & 0o777,
+    mode: statSync(join(folder, 'plan.ttl')).mode & 0o777,
     closed: readFileSync(closed, 'utf8'),
   };
-  const right = { files: ['closed.md', 'plan.md'], mode: OWN_MODE, closed: NEW_PLAN };
+  const right = { files: ['closed.ttl', 'plan.ttl'], mode: OWN_MODE, closed: CLOSED_PLAN };
   return [
     ...judge(
       'the stamp of what it may write',
       ran,
       2,
-      'Stamped 1 of 2 plans\n- alpha/plans/plan.md\n',
+      'Stamped 1 of 2 plans\n- alpha/plans/plan.ttl\n',
     ),
-    ...judge('the stamp of what it may not', ran, 2, '- alpha/plans/closed.md: unwritable: '),
+    ...judge('the stamp of what it may not', ran, 2, '- alpha/plans/closed.ttl: unwritable: '),
     ...(isDeepStrictEqual(left, right)
       ? []
       : [`the stamp left ${JSON.stringify(left)}, and not ${JSON.stringify(right)}`]),
@@ -166,7 +186,7 @@ function findFaults(): readonly string[] {
     ...judge('a wrong case', refused, 1, 'is not refused by proof-kind at alpha/work-plan.md'),
     ...judge('the plans command', check('plans'), 1, `Errors (1)\n${FAULT}\n`),
     ...judge('a root that is a link', check('../linked-root'), 1, FAULT),
-    ...judge('a link in a root', check('../with-link'), 2, 'link: '),
+    ...checkWithLink(),
     ...stampBeside(),
     ...[PLANS, CASES].flatMap((artefact) => [
       ...judge(`${artefact} --help`, run(artefact, '--help'), 0, 'Usage: '),

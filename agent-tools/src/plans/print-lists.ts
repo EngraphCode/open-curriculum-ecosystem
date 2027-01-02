@@ -6,43 +6,22 @@
 
 import { inOrder } from './in-order.js';
 import { onOneLine } from './print.js';
-import type { PlanLists } from './plan-lists.js';
+import { PASSED_OVER, type PlanLists } from './plan-lists.js';
 
-/** The lists of one repository, with what was passed over because of them. */
+/** The lists of one repository, with what was passed over. */
 export interface ReadLists {
   readonly repository: string;
   readonly lists: PlanLists;
-  /** How many plans lie in each folder that is not read, by the folder. */
-  readonly passedOver: ReadonlyMap<string, number>;
-  /** Every folder that the lists of the main branch name. */
-  readonly onMain: ReadonlySet<string>;
-  /** How many plans main had in each folder that is left to another check, where main was read. */
-  readonly leftOnMain: ReadonlyMap<string, number>;
+  /** How many plans lie in the folder that is passed over. */
+  readonly passedOver: number;
 }
 
-function linesOf({
-  repository,
-  lists,
-  passedOver,
-  onMain,
-  leftOnMain,
-}: ReadLists): readonly string[] {
-  const line = (what: string, folder: string, why: string): string => {
-    const before = leftOnMain.get(folder);
-    const then = before === undefined ? '' : ` (${String(before)} on main)`;
-    const isNew = onMain.has(folder) ? '' : ' (main does not have this entry)';
-    return onOneLine(
-      `${repository}: ${what}, ${String(passedOver.get(folder) ?? 0)} in ${folder}${then}: ${why}${isNew}`,
-    );
-  };
+function linesOf({ repository, lists, passedOver }: ReadLists): readonly string[] {
   return [
     `${repository}: read with ${lists.read_with.toSorted(inOrder).join(', ')}`,
-    ...lists.left_to_another_check.map(({ folder, check }) =>
-      line('left to another check', folder, check),
-    ),
-    ...lists.not_real.map(({ folder, reason }) =>
-      line('not real, and passed over', folder, reason),
-    ),
+    ...(passedOver === 0
+      ? []
+      : [`${repository}: passed over, ${String(passedOver)} in ${PASSED_OVER}`]),
     ...(lists.register_of_requests === undefined
       ? []
       : [onOneLine(`${repository}: the requests are read from ${lists.register_of_requests}`)]),

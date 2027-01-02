@@ -8,15 +8,16 @@ import path from 'node:path';
 
 import { ok, type Result } from '@oaknational/result';
 
+import { withSlashes } from '../core/path-separators.js';
 import {
   LEFT_BY_MACOS,
   readFolder,
   readOne,
-  readTree,
   type PlanFileSystem,
   type ReadError,
   type TextFile,
 } from './file-system.js';
+import { readTree } from './read-tree.js';
 
 /** Where the ontology and its rules are, from the repository's root. */
 export const ONTOLOGY_FOLDER = '.agent/ontologies/planning';
@@ -92,7 +93,7 @@ export async function readRuleFolder(
     (name) =>
       name === LEFT_BY_MACOS
         ? undefined
-        : `is no rule: each file of rules in ${folder} ends in ${ending}. Rename it if it holds rules, or move it out of there.`,
+        : `is no rule: each file of rules in ${withSlashes(folder)} ends in ${ending}. Rename it if it holds rules, or move it out of there.`,
   );
 }
 

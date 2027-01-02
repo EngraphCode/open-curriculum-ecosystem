@@ -81,7 +81,7 @@ ${entry('a', '1')}
 
   it('are set aside with all that they say, and with the waits, what does not wait and the orders of lists', () => {
     const aside = `
-${entry('a', '1', '; a p:Reason ; p:readAs p:asWhy ; p:tellsWait :w ; p:orderUndecided true ; p:tellsNoWait :n ; p:inOrder true')}
+${entry('a', '1', '; a p:Reason ; p:readAs p:asWhy ; p:tellsWait :w ; p:tellsNoWait :n ; p:inOrder true')}
 :w a p:ToldWait ; p:firstThing :two ; p:thenThing :three ; p:holdsBack true .
 :n a p:ToldNoWait ; p:firstThing :three ; p:thenThing :two .
 :o a p:ListOrder ; p:orderIn :one ; p:orderOf p:hasCriterion ; p:orderMeans p:noOrder ; p:inOrder false .
@@ -140,6 +140,21 @@ describe('the entries of a plan are refused, by what is wrong and what to do', (
       '`ofField` of the entry',
     ],
     ['two fields', entry('a', '1', '; p:ofField p:job'), '`ofField` of the entry'],
+    [
+      'an order of a list of another plan, which this one only names',
+      ':one p:waitsFor :link . :link p:toPlan :two . :o a p:ListOrder ; p:orderIn :two .',
+      '`orderIn` of the order of a list',
+    ],
+    [
+      'an order of a list of a thing that is nowhere',
+      ':o a p:ListOrder ; p:orderIn <https://example.org/elsewhere/x> .',
+      '`orderIn` of the order of a list',
+    ],
+    [
+      'an order of a list that two things hold',
+      ':o a p:ListOrder ; p:orderIn :one, :two .',
+      '`orderIn` of the order of a list',
+    ],
     [
       'a field that is a text',
       ':a a p:Entry ; p:entryOf :one ; p:ofField "why" ; p:place 1 ; p:text "a" .',

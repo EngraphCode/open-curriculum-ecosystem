@@ -19,7 +19,7 @@ words: first the open ones that no plan that was read names, or only plans that 
 still do one without saying so; then those that a plan or a decision record names, with where a plan stands; and last
 those that are settled or hold for all work. What names a request may do only a part of it, or leave it out, so read the
 plan itself. A plan that was stopped or retired is not counted, nor is a job card of it, so its requests stand in the first part
-again. A folder of plans that is left to another check was not read, so a plan there may name a request of the first
+again. The folder of old plans, `records/non-compliant-plans/`, was not read, so a plan there may name a request of the first
 part: the last line, "Folders of plans not read here", names each such folder, and it stands under the counts too.
 Decision records are read only from the folders given with `--records`, so one that stands elsewhere may name a request
 unseen. The head of the list says how many requests the register holds and which messages nobody has gone through, so do

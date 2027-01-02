@@ -12,7 +12,7 @@
  * closed (the exemption does not apply), never open.
  */
 
-import { sep } from 'node:path';
+import { hostSeparator, withSlashes } from '../core/path-separators.js';
 
 /** A Windows absolute path: a drive letter with a separator, or a UNC root. */
 const WINDOWS_ABSOLUTE = /^(?:[A-Za-z]:[\\/]|\\\\)/u;
@@ -30,11 +30,6 @@ export interface PathScopeOptions {
    * here has no known place in the repository and claims no anchored exemption.
    */
   readonly relativeIsRepoRelative?: boolean;
-}
-
-/** The path with the host's separators read as `/`, so every scope form compares one way. */
-export function withSlashes(filePath: string, separator: '/' | '\\' = hostSeparator()): string {
-  return separator === '\\' ? filePath.replaceAll('\\', '/') : filePath;
 }
 
 function isAbsolutePath(filePath: string, separator: '/' | '\\'): boolean {
@@ -60,10 +55,6 @@ function repoRelativePath(filePath: string, options: PathScopeOptions): string |
   const root = withSlashes(options.repoRoot, separator);
   const prefix = root.endsWith('/') ? root : `${root}/`;
   return file.startsWith(prefix) ? file.slice(prefix.length) : undefined;
-}
-
-function hostSeparator(): '/' | '\\' {
-  return sep === '\\' ? '\\' : '/';
 }
 
 /**

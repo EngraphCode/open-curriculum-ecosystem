@@ -73,6 +73,8 @@ export interface PlanningGraph {
   readonly wholes: ReadonlySet<string>;
   /** The word that a plan has for a property, by the property's address. */
   readonly words: ReadonlyMap<string, string>;
+  /** The files with a fault of which only a part could be read. What the rules find in one of them is not certain. */
+  readonly inPart?: readonly PlanOrigin[];
 }
 
 /** A rule that is a query has the name of its file, after what the addresses of its rules start with. */
@@ -179,21 +181,23 @@ export type GraphFault = FrontMatterError | GoalFault | RelationError | NoTermEr
  * While any file cannot be read there is no graph: the error is every fault of
  * every file. Nor is there one where two files have one address for an entry or a gain, where a relation
  * cannot be derived, or where the ontology has no term for something that the program found out.
+ * The files that the run has apart, since they have a fault, are read as far as they go, and hinder nothing.
  */
 export async function buildGraph(
   run: RunSet,
   ontology: PlanningOntology,
   places: PlaceFinder,
 ): Promise<Result<PlanningGraph, readonly GraphFault[]>> {
-  const { plans, main, lists } = run;
+  const { main, lists } = run;
   const { classes, context, relations, terms } = ontology;
   const loaded = await loadRun(run, ontology);
   if (!loaded.ok) {
     return loaded;
   }
-  const { goals, goalsThen, pages } = loaded.value;
+  const { goals, goalsThen, pages, inPart } = loaded.value;
   const { quads } = pages;
-  const found = await findOut(pages, run, ontology, places);
+  const plans = [...run.plans, ...inPart.filter(({ isRecord }) => isRecord !== true)];
+  const found = await findOut(pages, { ...run, plans }, ontology, places);
   const facts = withTerms(found.facts, terms);
   if (!facts.ok) {
     return err([facts.error]);
@@ -226,5 +230,6 @@ export async function buildGraph(
     ),
     words: wordsOf(context),
     onMain: held.value,
+    inPart: inPart.map(({ repository, path }) => ({ repository, path })),
   });
 }

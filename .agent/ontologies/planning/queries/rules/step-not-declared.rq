@@ -18,11 +18,25 @@ WHERE {
     FILTER(?before != ?now)
     BIND(CONCAT("On the main branch this plan is `", REPLACE(STR(?before), "^.*#", ""), "`") AS ?found)
     BIND("Put the `state` of the main branch back, or give it one of the others if that is true of it. Where a plan cannot be taken up again, write what is still to do as a new plan." AS ?mend)
+  } UNION {
+    # A state of the main branch that is none of the level, or none at all, is no place to step from. So the plan is asked as a new one.
+    ?subject a ?level ;
+      plan:state ?now .
+    FILTER EXISTS { GRAPH plan:onMain { ?subject a ?any } }
+    FILTER NOT EXISTS {
+      GRAPH plan:onMain { ?subject plan:state ?was }
+      ?known plan:ofLevel ?level ;
+        plan:toState ?was .
+    }
+    OPTIONAL { GRAPH plan:onMain { ?subject plan:state ?wrong } }
+    BIND(plan:new AS ?before)
+    BIND(CONCAT("On the main branch this plan ", COALESCE(CONCAT("is `", REPLACE(STR(?wrong), "^.*[#/]", ""), "`, which is no state of its level"), "has no `state`"), ", so it is asked as a new plan") AS ?found)
+    BIND("Give it the one that is true of it. Where it is yielded, done or met, bring it to the main branch in one of these first, and make that step in a later change." AS ?mend)
   }
   FILTER NOT EXISTS { ?step plan:ofLevel ?level ; plan:fromState ?before ; plan:toState ?now }
   # A state that is none of the level is refused by itself.
   FILTER EXISTS { ?into plan:ofLevel ?level ; plan:toState ?now }
-  # One that main has, and that is none of the level, has no row here: leaving it asks for a new agreement.
+  # One that the main branch has, and that is none of the level, has no row here: it is asked above, as new.
   {
     SELECT ?level ?before (GROUP_CONCAT(DISTINCT ?word) AS ?allowed)
     WHERE {

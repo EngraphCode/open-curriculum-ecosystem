@@ -19,7 +19,7 @@
   a p:Vision ;
   # p:hasVersion (`version`): The version of the text of this file. `pnpm agent-tools:plans --stamp` writes it after each change.
   # A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
-  p:hasVersion v:01a2d0fd-6ba9-7031-8436-ecc70991c2b0 ;
+  p:hasVersion v:01a2d50a-2853-7b77-8f7f-4c17c83ceb0d ;
   # p:title: The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
   # A plan has exactly one `title`, in words.
   p:title "The vision of Minuteabouts" ;
@@ -131,12 +131,14 @@
 
 # What this example has no use for:
 # p:hasTheme (`themes`): An area of concern that does not end, by its name on the list of themes of the plan's repository. The lists are in `.agent/ontologies/planning/themes.ttl`, in the repository that the check is run in. Where your repository has none there, take the field out.
-# p:answersRequest (`requests`): Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card.
+# p:answersRequest (`requests`): Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. The version covers it: run `--stamp`. A job card keeps its `id`.
 # p:answersRequest p:toRequest (`request`): The `id` of the request that the link leads to.
 # An entry of `requests` has one `request`: the `id` of the request, a UUIDv7 in lower case, copied from the register of requests. A plan that answers two requests has two entries.
 # p:hasDecisionRecord (`decision_records`): A decision record that the plan relies on.
 # p:hasDecisionRecord p:toRecord (`record`): The `id` of the decision record that the link leads to.
 # A link has one `record`: the `id` of the decision record that it leads to.
 # p:hasDocument (`documents`): Another document that the plan relies on.
-# p:hasDocument p:path: A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`.
+# p:hasDocument p:path: A file or a folder, as its repository and its path from there, with no pattern in it. It is there already, or a plan that is still to be carried out names it in `writes`, or `at_commit` beside it says at which commit it is meant.
 # A link has one `path`: the repository, `/` and the path from there.
+# p:hasDocument p:atCommit (`at_commit`): The commit at which the file or the folder beside it is meant, as all forty of its hexadecimal digits. With it, git holds the file at that commit in the repository that the path names, wherever the file is now. Without it, the file is meant as it is now.
+# Such as `9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0`.

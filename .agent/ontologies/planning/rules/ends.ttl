@@ -8,20 +8,20 @@
 
 rule:accepted-stays a plan:Rule ;
   dcterms:identifier "01a2b12c-9905-73a3-b487-e76772b9b73b" ;
-  rdfs:comment "Compares the criteria of each plan that ends here with what it promised with those that the main branch has for the same plan: the text of each, and what each of its proofs is and shows." ;
+  rdfs:comment "Compares the criteria of each plan that ends here, one that is stopped or retired too, with those that the main branch has for the same plan: the text of each, and what each of its proofs is and shows." ;
   sh:severity sh:Violation .
 
 rule:ended-with-unmet a plan:Rule ;
   dcterms:identifier "01a2b401-b44f-7c20-8d66-051dd8e87343" ;
-  rdfs:comment "Looks, for each strategic plan that ends with what it promised, for a delivery plan that serves it, advances each of its criteria and has ended so too. It passes over one that the main branch has as ended already." ;
+  rdfs:comment "Looks, for each strategic plan that ends with what it promised, for a delivery plan that serves it, advances each of its criteria and has ended so too." ;
   sh:severity sh:Violation .
 
 rule:enters-with-nothing a plan:Rule ;
   dcterms:identifier "01a2b139-29cd-74d8-b49f-f54e5c2414a0" ;
-  rdfs:comment "Looks, for each initiative, strategic plan and delivery plan that ends with what it promised, for a plan that serves it and has ended so too, here or on the main branch. It passes over one that the main branch has as ended already. It passes over an initiative that nothing serves, here or on the main branch, since a finished strategic plan may leave the main branch before its initiative ends, and the human engineer has to agree to that end." ;
+  rdfs:comment "Looks, for each initiative, strategic plan and delivery plan that ends with what it promised, for a plan that serves it and has ended so too. One that stands on the main branch alone, and no longer here, does not count." ;
   sh:severity sh:Violation .
 
 rule:stopped-names-unmet a plan:Rule ;
   dcterms:identifier "01a2b139-29cd-7936-bcd5-16116005625a" ;
-  rdfs:comment "Compares the criteria that each strategic plan, delivery plan and work plan names in `unmet` with its own, and with whether it was stopped." ;
+  rdfs:comment "Compares the criteria that each initiative, strategic plan, delivery plan and work plan names in `unmet` with its own, and with whether it was stopped or retired." ;
   sh:severity sh:Violation .

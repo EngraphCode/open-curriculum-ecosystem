@@ -15,5 +15,5 @@ WHERE {
   }
   FILTER(?count > 1)
   BIND(sh:Warning AS ?severity)
-  BIND(CONCAT("There are ", STR(?count), " delivery plans of this strategic plan with `state: live`, and the number at which to look is 1. This stops nothing. Look at the plans as a whole by `references/when-a-plan-meets-a-limit.md` of the skill `plan`, and say in the pull request what came of it, or at which event the review is made.") AS ?message)
+  BIND(CONCAT("There are ", STR(?count), " delivery plans of this strategic plan with `state: live`, and the limit is 1. No plan is refused. Whoever goes past the limit stops the work on the plan that does so and steps back first, by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: what does each plan let somebody do, and which could be finished or ended soonest? Say in the pull request what came of it.") AS ?message)
 }

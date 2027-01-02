@@ -169,7 +169,7 @@ describe('the gains of a plan are refused, by what is wrong and what to do,', ()
     [
       'a gain with no address',
       ':one a p:WorkPlan ; p:hasGain [ a p:Gain ; p:who "A" ; p:place 1 ] .',
-      'has no address',
+      'A gain has no id. Give it a UUIDv7, as `:<id>`, wherever this file names it.',
     ],
     [
       'a gain that is a plan',

@@ -13,10 +13,10 @@ import { PLAN, PLANNING, RULE_BASE } from '../vocabulary.js';
 export const DELIVERY_PLAN = '01900000-0000-7000-8000-000000000001';
 export const WORK_PLAN = '01900000-0000-7000-8000-000000000002';
 export const CRITERION = '01900000-0000-7000-8000-000000000003';
-const PROOF = '01900000-0000-7000-8000-000000000004';
+export const PROOF = '01900000-0000-7000-8000-000000000004';
 
 /** The fields that a test changes. Each has a value that breaks no rule. */
-interface WorkPlanFields {
+export interface WorkPlanFields {
   readonly proofKind?: string;
   readonly agreedAt?: string;
 }
@@ -92,6 +92,8 @@ const CONTEXT = {
   DeliveryPlan: `${PLAN}DeliveryPlan`,
   WorkPlan: `${PLAN}WorkPlan`,
   Request: `${PLAN}Request`,
+  DecisionRecord: `${PLAN}DecisionRecord`,
+  ThingInUse: `${PLAN}ThingInUse`,
   title: `${PLAN}title`,
   version: `${PLAN}hasVersion`,
   serves: { '@id': `${PLAN}serves`, '@type': '@id' },
@@ -153,16 +155,18 @@ const TERMS = `${PREFIXES}
 plan:DeliveryPlan a owl:Class ; rdfs:subClassOf plan:Plan .
 plan:WorkPlan a owl:Class ; rdfs:subClassOf plan:Plan .
 plan:Request a owl:Class .
+plan:DecisionRecord a owl:Class .
+plan:ThingInUse a owl:Class .
 plan:requestOpen rdfs:label "open" .
 plan:requestSettled rdfs:label "settled" .
 plan:requestForAllWork rdfs:label "holds for all work" .
 plan:readsRepository a owl:DatatypeProperty .
 plan:readsFilesOf a owl:DatatypeProperty .
 plan:readsRequestsOf a owl:DatatypeProperty .
+plan:readsPlansIn a owl:DatatypeProperty .
 plan:RepositoryList a owl:Class .
 plan:listOf a owl:DatatypeProperty .
 plan:readWith a owl:DatatypeProperty .
-plan:leavesFolder a owl:DatatypeProperty .
 plan:Place a owl:Class .
 plan:placeName a owl:DatatypeProperty .
 plan:placeKey a owl:DatatypeProperty .
@@ -179,6 +183,8 @@ plan:agreementMark a owl:DatatypeProperty .
 plan:outlineMark a owl:DatatypeProperty .
 plan:leftOut a owl:ObjectProperty .
 plan:leftOutWord a owl:DatatypeProperty .
+plan:outsideAgreement a owl:DatatypeProperty .
+plan:state plan:outsideAgreement true .
 plan:onMain a sd:Graph .
 plan:intent rdfs:label "Intent"@en ; rdfs:subPropertyOf plan:section .
 plan:hasCriterion plan:onlyInPlans true ; rdfs:subPropertyOf plan:holds ; rdfs:range plan:Criterion .
@@ -237,4 +243,6 @@ export const NOW = '2026-01-02T09:00:00Z';
 export const NO_PLACES: PlaceFinder = {
   repositories: [],
   isThere: async () => false,
+  wasThere: () => false,
+  plansAt: async () => [],
 };

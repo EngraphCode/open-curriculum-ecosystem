@@ -1,4 +1,4 @@
-/** Proves, from source and over a tree in memory, that the command reads a plan in Turtle as it reads its page. */
+/** Proves, from source and over a tree in memory, how the command reads a plan. */
 
 import { loadFrontMatter } from '@oaknational/graph-ingest/front-matter';
 import { unwrap } from '@oaknational/result';
@@ -21,15 +21,16 @@ import {
   WORK_PLAN,
   workPlanText,
 } from './test-helpers/samples.js';
-import { treeOf, withSlashes } from './test-helpers/tree.js';
-import { pageFromTurtle } from './turtle-page.js';
+import { deliveryPlanTurtle } from './test-helpers/turtle-samples.js';
+import { treeOf, withNoDrive, withSlashes } from './test-helpers/tree.js';
+import { pageAsRead, pageFromTurtle } from './turtle-page.js';
 import { PLAN, PLAN_BASE } from './vocabulary.js';
 
 type Tree = Readonly<Record<string, string>>;
 
 const LISTS = '/alpha/.agent/plans/repositories.json';
 const PLANS = '/alpha/.agent/plans/tiers';
-const DELIVERY = `${PLANS}/delivery-plan.md`;
+const DELIVERY = `${PLANS}/delivery-plan.ttl`;
 
 /** The sample ontology with every level, and with the words that stand for one property here and another there. */
 const everyLevel: Tree = {
@@ -90,17 +91,12 @@ const workPlanTurtle = (proofKind = 'test', summary = 'They are written down.'):
 :01900000-0000-7000-8000-000000000004 p:proofKind p:${proofKind} .
 `;
 
-const listsWith = (...folders: readonly string[]): string =>
-  JSON.stringify({
-    read_with: ['alpha'],
-    left_to_another_check: [],
-    not_real: folders.map((folder) => ({ folder, reason: 'examples' })),
-  });
+const LISTED = JSON.stringify({ read_with: ['alpha'] });
 
 const alpha: Tree = {
   ...ontologyTree,
-  [LISTS]: listsWith(),
-  [DELIVERY]: deliveryPlanText,
+  [LISTS]: LISTED,
+  [DELIVERY]: deliveryPlanTurtle,
 };
 
 interface Run extends CommandResult {
@@ -127,38 +123,31 @@ async function run(
     },
     runGit: gitOver({ tops: ['/alpha/'], files: { ...files, ...linked } }),
   });
-  return { ...result, errors: result.errors.map(withSlashes), written };
+  return { ...result, errors: result.errors.map(withNoDrive), written };
 }
 
-const asPage = ({ exitCode, output, errors }: Run): CommandResult => ({
-  exitCode,
-  output: output.map((line) => line.replaceAll('.ttl', '.md')),
-  errors,
-});
+const PLACES = [
+  ['in the folder of plans', `${PLANS}/work-plan.ttl`],
+  ['elsewhere in the checkout', '/alpha/docs/work-plan.ttl'],
+];
+
+/** The lines on the files that could not be read. */
+const unreadIn = ({ output }: CommandResult): readonly string[] =>
+  output.filter((line) => /: bad-(?:turtle|plan): /u.test(line)).map(withNoDrive);
 
 describe('a plan in Turtle', () => {
-  it.each([
-    ['in the folder of plans', `${PLANS}/work-plan`],
-    ['elsewhere in the checkout', '/alpha/docs/work-plan'],
-  ])('gives the same answers as its page, %s', async (_, file) => {
-    const turtle = await run({ [`${file}.ttl`]: workPlanTurtle() });
+  it.each(PLACES)('is read and spoken of, %s', async (_, file) => {
+    const { exitCode, output } = await run({ [file]: workPlanTurtle() }, ['--map']);
 
-    expect(turtle.exitCode).toBe(0);
-    expect(turtle.output.join('\n')).toContain('Write the terms');
-    expect(asPage(turtle)).toStrictEqual(asPage(await run({ [`${file}.md`]: workPlanText() })));
+    expect(exitCode).toBe(0);
+    expect(output).toContain(`  - Write the terms (${file.slice(1)})`);
   });
 
-  it.each([
-    ['in the folder of plans', `${PLANS}/work-plan`],
-    ['elsewhere in the checkout', '/alpha/docs/work-plan'],
-  ])('breaks the same rule as its page, %s', async (_, file) => {
-    const turtle = await run({ [`${file}.ttl`]: workPlanTurtle('reading') });
+  it.each(PLACES)('is held to the rules, %s', async (_, file) => {
+    const { exitCode, output } = await run({ [file]: workPlanTurtle('reading') });
 
-    expect(turtle.exitCode).toBe(1);
-    expect(turtle.output.join('\n')).toContain('work-plan.ttl) at ');
-    expect(asPage(turtle)).toStrictEqual(
-      asPage(await run({ [`${file}.md`]: workPlanText({ proofKind: 'reading' }) })),
-    );
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toMatch(/work-plan\.ttl\) at .*: proof-kind: /u);
   });
 
   it('has the marks of its page, those of its agreement and its sections among them', async () => {
@@ -182,6 +171,30 @@ describe('a plan in Turtle', () => {
     const ofThePage = await marks(`${workPlanText()}\n## Intent\n\nEverybody uses *one* list.\n`);
     expect(await marks(page?.text)).toStrictEqual(ofThePage);
     expect(ofThePage).not.toStrictEqual(await marks(workPlanText()));
+  });
+
+  it.each([
+    ['no comment', 'p:title "Write the terms" ;', 0],
+    ['the mark of one in a text', 'p:title "Write # 2: the terms" ;', 0],
+    ['one on a line of its own', '# Agreed.\n  p:title "Write the terms" ;', 1],
+    ['one with no space', '#Agreed.\n  p:title "Write the terms" ;', 1],
+    ['one that ends a line', 'p:title "Write the terms" ; # Agreed.', 1],
+    ['three', '# One.\n  #\n  p:title "Write the terms" ; # Two: "three".', 3],
+  ])('is counted with its comments, where it has %s', async (_, title, count) => {
+    const ontology = unwrap(readOntology(ontologyFiles));
+    const text = workPlanTurtle().replace('p:title "Write the terms" ;', title);
+    const { page: terms } = planWordsOf(ontology);
+    const page = unwrap(await pageAsRead({ path: 'a.ttl', text }, terms, 'a.ttl'));
+    const files = [{ repository: 'alpha', path: 'a.ttl', text: page?.text ?? '' }];
+    const { quads } = unwrap(
+      await loadFrontMatter(files, { ...formsOf(ontology), isPartOfSet: true }),
+    );
+
+    expect(
+      quads
+        .filter(({ predicate }) => predicate.value === `${PLAN}frontMatterCommentCount`)
+        .map(({ object }) => object.value),
+    ).toStrictEqual([String(count)]);
   });
 
   it.each([
@@ -214,17 +227,18 @@ describe('a plan in Turtle', () => {
       'bad-plan',
       'is to be one line',
     ],
-  ])('ends the run by its path, where a file %s', async (_, file, text, name, words) => {
-    const { exitCode, output, errors } = await run({ [file]: text });
+  ])('is an error by its path, where a file %s', async (_, file, text, name, words) => {
+    const result = await run({ [file]: text });
 
-    expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
-    expect(errors.join('\n')).toContain(`${name}: `);
-    expect(errors.join('\n')).toContain(`${file}: `);
-    expect(errors.join('\n')).toContain(words);
+    expect(result).toMatchObject({ exitCode: 1, errors: [] });
+    expect(unreadIn(result)).toStrictEqual([
+      expect.stringContaining(`- ${file.slice(1)}: ${name}: ${file}: `),
+    ]);
+    expect(unreadIn(result)[0]).toContain(words);
   });
 
   it('is named with every other that cannot be read, wherever each lies', async () => {
-    const { exitCode, output, errors } = await run({
+    const result = await run({
       [`${PLANS}/work/a.ttl`]: 'a b',
       [`${PLANS}/work/b.ttl`]: `<${PLAN_BASE}a> <${PLAN}title> "A" .`,
       '/alpha/docs/c.ttl': workPlanTurtle().replace(
@@ -233,31 +247,25 @@ describe('a plan in Turtle', () => {
       ),
     });
 
-    expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
-    expect(errors.join('\n').split('\n')).toStrictEqual([
-      expect.stringMatching(/^bad-turtle: .*\/work\/a\.ttl: /u),
-      expect.stringMatching(/^bad-plan: .*\/work\/b\.ttl: It holds no plan/u),
-      expect.stringMatching(/^bad-plan: .*\/docs\/c\.ttl: .* is to be one line/u),
+    expect(result.exitCode).toBe(1);
+    expect(unreadIn(result)).toStrictEqual([
+      expect.stringMatching(/\/work\/a\.ttl: bad-turtle: /u),
+      expect.stringMatching(/\/work\/b\.ttl: bad-plan: .*It holds no plan/u),
+      expect.stringMatching(/\/docs\/c\.ttl: bad-plan: .* is to be one line/u),
     ]);
   });
 
-  it.each(['Write `the` terms', 'Write *the* terms'])(
-    'may have the title "%s", as a page may',
-    async (title) => {
-      const turtle = workPlanTurtle().replace('Write the terms', title);
-      const page = workPlanText()
-        .replace('title: Write the terms', `title: '${title}'`)
-        .replace('# Write the terms', `# ${title}`);
-      const ofTurtle = await run({ [`${PLANS}/work-plan.ttl`]: turtle });
+  it.each(['Write `the` terms', 'Write *the* terms'])('may have the title "%s"', async (title) => {
+    const files = {
+      [`${PLANS}/work-plan.ttl`]: workPlanTurtle().replace('Write the terms', title),
+    };
+    const { exitCode, output } = await run(files, ['--map']);
 
-      expect(ofTurtle.exitCode).toBe(0);
-      expect(asPage(ofTurtle)).toStrictEqual(
-        asPage(await run({ [`${PLANS}/work-plan.md`]: page })),
-      );
-    },
-  );
+    expect(exitCode).toBe(0);
+    expect(output.join('\n')).toContain(title);
+  });
 
-  it('may have no summary, as a page may', async () => {
+  it('may have no summary', async () => {
     const text = workPlanTurtle().replace('p:summary "They are written down."', 'p:place 1');
     const { exitCode, errors } = await run({ ...everyLevel, [`${PLANS}/a.ttl`]: text });
 
@@ -295,35 +303,54 @@ describe('a plan in Turtle', () => {
       'hasVersion',
     ],
   ])('is refused with %s, and names what would be read as another', async (_, parts, property) => {
-    const { exitCode, errors } = await run({
+    const result = await run({
       ...everyLevel,
       [`${PLANS}/a.ttl`]: planTurtle(parts),
     });
 
-    expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toContain(`${PLANS}/a.ttl: `);
-    expect(errors.join('\n')).toContain(`Not read as written: <${PLAN}${property}> `);
+    expect(result.exitCode).toBe(1);
+    expect(unreadIn(result)).toStrictEqual([expect.stringContaining(`${PLANS}/a.ttl: `)]);
+    expect(unreadIn(result)[0]).toContain(`Not read as written: <${PLAN}${property}> `);
+  });
+
+  it('is refused with each property that would be read as another, however many they are', async () => {
+    const result = await run({
+      ...everyLevel,
+      [`${PLANS}/a.ttl`]: planTurtle({
+        version: 'p:agreesTo',
+        kind: 'p:workKind',
+        agreement: 'p:saidAt "2026-01-01T09:00:00Z"^^xsd:dateTime ; p:hasVersion :nine',
+      }),
+    });
+    const [notRead = ''] = unreadIn(result)[0]?.split(' Read, and not written: ') ?? [];
+    const each = ['agreesTo', 'workKind', 'saidAt', 'hasVersion'];
+
+    expect(each.filter((name) => notRead.includes(`<${PLAN}${name}> `))).toStrictEqual(each);
+  });
+
+  it('is refused with the whole of a text that is not read as written', async () => {
+    const said = `Nobody stated it, ${'and nobody knows of it, '.repeat(9)}to this day.`;
+    const result = await run({
+      [`${PLANS}/a.ttl`]: workPlanTurtle('test', String.raw`Written.\n\n## Intent\n\n${said}`),
+    });
+
+    expect(unreadIn(result)[0]).toContain(`<${PLAN}intent> "${said}" of <`);
   });
 
   it.each([
-    ['a term with no word', 'p:colour "red"', 'colour: red', 'colour is not a field here'],
+    ['a term with no word', 'p:colour "red"', 'colour is not a field here'],
     [
       'a heading that the program works out',
       'p:pageHeading "Two"',
-      'page_heading: Two',
       'page_heading is added by the program: leave it out',
     ],
-  ])('is refused for %s by the words of its page', async (_, statement, field, words) => {
+  ])('is refused for %s', async (_, statement, words) => {
     const turtle = `${workPlanTurtle()} :${WORK_PLAN} ${statement} .`;
-    const page = workPlanText().replace('type: WorkPlan', `type: WorkPlan\n${field}`);
-    const ofTurtle = await run({ [`${PLANS}/work-plan.ttl`]: turtle });
-    const ofPage = await run({ [`${PLANS}/work-plan.md`]: page });
+    const { exitCode, output } = await run({ [`${PLANS}/work-plan.ttl`]: turtle });
 
-    expect([ofTurtle.exitCode, ofPage.exitCode]).toStrictEqual([1, 1]);
-    expect(ofTurtle.output.join('\n')).toContain(words);
-    expect(ofTurtle.output.join('\n')).not.toMatch(/Line \d/u);
-    expect(ofPage.output.join('\n')).toMatch(/Line \d/u);
-    expect(ofPage.output.join('\n')).toContain(words);
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain(words);
+    expect(output.join('\n')).not.toMatch(/Line \d/u);
   });
 
   it('is read as far as it goes where it stood on main, and tells each term that was renamed since', async () => {
@@ -349,34 +376,32 @@ describe('a plan in Turtle', () => {
     expect(loaded.quads.map(({ object }) => object.value)).toContain('The terms load');
   });
 
-  it('is counted, and not judged, in a folder of plans that are not real', async () => {
-    const two = `${workPlanTurtle()} :two a p:DeliveryPlan ; p:colour "red" .`;
-    const { exitCode, output } = await run({
-      [LISTS]: listsWith('docs/tries/'),
-      '/alpha/docs/tries/a.ttl': two,
-    });
+  it('is judged in the folder in which old pages are passed over, as it is anywhere', async () => {
+    const two = `${workPlanTurtle()} :two a p:DeliveryPlan .`;
+    const result = await run({ '/alpha/records/non-compliant-plans/a.ttl': two });
 
-    expect(exitCode).toBe(0);
-    expect(output.join('\n')).toContain('not real, and passed over, 1 in docs/tries/');
-  });
-
-  it('is named where it cannot be read, though its folder is left out, and the folder is not called empty', async () => {
-    const { exitCode, output, errors } = await run({
-      [LISTS]: listsWith('docs/tries/'),
-      '/alpha/docs/tries/a.ttl': `<${PLAN_BASE}a> a <${PLAN}WorkPlan>`,
-    });
-
-    expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
-    expect(errors.join('\n').split('\n')).toStrictEqual([
-      expect.stringMatching(/^bad-turtle: .*\/docs\/tries\/a\.ttl: .*on line 1/u),
+    expect(result.exitCode).toBe(1);
+    expect(unreadIn(result)).toStrictEqual([
+      expect.stringMatching(/non-compliant-plans\/a\.ttl: bad-plan: .*2 plans/u),
     ]);
   });
 
-  it('is refused behind a symbolic link, as a page is', async () => {
-    const { exitCode, errors } = await run({}, [], ['/alpha/docs/a.ttl']);
+  it('is named where it cannot be read, though its folder is passed over', async () => {
+    const result = await run({
+      '/alpha/records/non-compliant-plans/a.ttl': `<${PLAN_BASE}a> a <${PLAN}WorkPlan>`,
+    });
 
-    expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toMatch(/^link: .*\/alpha\/docs\/a\.ttl/u);
+    expect(result.exitCode).toBe(1);
+    expect(unreadIn(result)).toStrictEqual([
+      expect.stringMatching(/\/records\/non-compliant-plans\/a\.ttl: bad-turtle: .*on line 1/u),
+    ]);
+  });
+
+  it('is refused behind a symbolic link', async () => {
+    const { exitCode, output } = await run({}, [], ['/alpha/docs/a.ttl']);
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toMatch(/^- alpha\/docs\/a\.ttl: link: /mu);
   });
 });
 

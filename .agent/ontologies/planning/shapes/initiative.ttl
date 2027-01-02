@@ -41,14 +41,6 @@ rule:initiative-criteria a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "It has at least one of `criteria`, with its `id`, its `text` and its `proofs`." .
 
-rule:initiative-priority a sh:PropertyShape ;
-  dcterms:identifier "01a2ae9d-fa55-7ac9-add2-ef140965d460" ;
-  rdfs:comment "Compares the number in `priority` with its limits." ;
-  sh:targetClass plan:Initiative ;
-  sh:path plan:priority ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ;
-  sh:severity sh:Violation ;
-  sh:message "`priority` is one whole number from 1, without quotes." .
-
 rule:initiative-section-why a sh:PropertyShape ;
   dcterms:identifier "01a2bc44-9066-7061-830e-20428968aa50" ;
   rdfs:comment "Reads the text under `## Why`." ;
@@ -74,7 +66,7 @@ rule:initiative-no-other a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:title plan:hasVersion
-    plan:hasTheme plan:state plan:whyDropped plan:reconsiderWhen plan:priority plan:serves plan:hasCriterion plan:hasStoppingCriterion plan:hasAgreement plan:answersRequest plan:hasDecisionRecord plan:hasDocument
+    plan:hasTheme plan:state plan:whyDropped plan:reconsiderWhen plan:leavesUnmet plan:serves plan:hasCriterion plan:hasStoppingCriterion plan:hasAgreement plan:answersRequest plan:hasDecisionRecord plan:hasDocument
     plan:why plan:whoGains plan:impact plan:hasGain plan:gainNotRead
     plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
     plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath

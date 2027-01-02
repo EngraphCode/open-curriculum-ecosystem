@@ -5,7 +5,8 @@
  * @packageDocumentation
  */
 
-import type { PlanningOntology } from './build-graph.js';
+import type { Quad } from '@oaknational/graph-core/term';
+
 import { pageTermsOf, type PageTerms } from './page-terms.js';
 
 export interface PlanWords {
@@ -17,11 +18,16 @@ export interface PlanWords {
   readonly page: PageTerms;
 }
 
+/** What the words are found in. It is said here and not taken from the graph, which itself looks for plans by these words. */
+interface Wording {
+  /** The text of the JSON-LD context. */
+  readonly context: string;
+  /** The terms of the ontology. */
+  readonly terms: readonly Quad[];
+}
+
 /** Find the words in the ontology. */
-export function planWordsOf({
-  context,
-  terms,
-}: Pick<PlanningOntology, 'context' | 'terms'>): PlanWords {
+export function planWordsOf({ context, terms }: Wording): PlanWords {
   const page = pageTermsOf(terms, context);
   const wordsFor = (addresses: ReadonlySet<string>): ReadonlySet<string> =>
     new Set([...addresses].flatMap((address) => page.words.get(address) ?? []));

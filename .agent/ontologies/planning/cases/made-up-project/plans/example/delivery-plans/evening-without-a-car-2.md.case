@@ -1,0 +1,75 @@
+---
+id: 01a2b1d5-c776-717b-8780-18c4eeebe65e
+version: 01a2d504-4e74-76b7-8fea-7f3b17b6f794
+type: DeliveryPlan
+title: Two streets side by side
+state: written
+kind: new work
+serves:
+  - id: 01a2b1d5-c776-722d-88e2-a9d30cb170f0
+    plan: 01a2b1d5-c527-76b5-8129-d9fd40bed646
+advances:
+  - id: 01a2b1d5-c776-7234-8388-9a2ff01d6da4
+    criterion: 01a2b1d5-c527-77ca-884e-22b91be7444e
+waits_for:
+  - id: 01a2d3e0-5cea-76de-8793-94f9c7274e21
+    plan: 01a2b1d5-c527-7b51-82fe-af32774c835c
+criteria:
+  - id: 01a2b1d5-c776-725a-8891-940db1fae61c
+    text: People compare two streets, and show others what they see.
+    proofs:
+      - id: 01a2b1d5-c776-73b6-8699-77088036485e
+        kind: observation
+        shows: In one week, the page counts ten comparisons of two streets, and two that were sent on to somebody.
+stopping_criteria:
+  - id: 01a2b1d5-c776-7706-8de3-18da15cbc438
+    text: Two weeks after the page opens, it has counted fewer than three comparisons.
+checkpoints:
+  - id: 01a2d380-8071-77d9-83a1-26a60dbc8d1b
+    when: after first work plan
+    after:
+      id: 01a2d380-8071-7248-8429-c71dc707aab2
+      plan: 01a2d380-8071-7780-8f93-aa7409d8d4a5
+  - id: 01a2d380-8071-7270-806d-1e6b5077f0c4
+    when: tripwire
+    limit:
+      id: 01a2d380-8071-78b9-876f-5e0475ad9a7f
+      stopping_criterion: 01a2b1d5-c776-7706-8de3-18da15cbc438
+  - id: 01a2d380-8071-7485-8385-d083e347fa92
+    when: before pull request
+    before:
+      id: 01a2d380-8071-797a-83f5-3b1c78196ee2
+      pull_request: 01a2d380-8071-7316-813c-4d658b6e8961
+stages:
+  - id: 01a2d380-8071-7203-8095-a77220f0212b
+    place: 1
+    pull_requests:
+      - id: 01a2d380-8071-7316-813c-4d658b6e8961
+        place: 1
+        work_plans:
+          - id: 01a2d380-8071-74f0-84d0-b977c07f3cbe
+            plan: 01a2d380-8071-7780-8f93-aa7409d8d4a5
+---
+
+# Two streets side by side
+
+Anybody can set two streets of Umbleworth side by side, and see what each can reach in twenty minutes at the same hour. A street with a late bus has a wider evening than the next one, and no timetable shows that. The map of one stop is changed to work for any street, and two of them are drawn on one page, with the number of places under each and a mark on those that only the bus reaches.
+
+## Why
+
+Whoever has a car does not see what a late bus is worth, and whoever has none cannot show it. The two talk about the cost alone.
+
+## Intent
+
+One page that shows what a late bus makes possible to a person who has never thought about it.
+
+## Who gains
+
+- **A person who asks for a late bus**
+  - **When:** They stand before the town council, and have two minutes to speak.
+  - **Value:** Show what an evening on their street would gain by one bus more.
+  - **Happened:** In October, a woman from Tarn Lane asked for one, and was told that nobody would use it.
+
+## Impact
+
+The council weighs what people could do in an evening, and not only what a bus costs.

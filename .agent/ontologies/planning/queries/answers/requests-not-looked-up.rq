@@ -1,5 +1,5 @@
-# Each request that a plan names, where no register was read, so that nobody could see whether it is there. Where one was
-# read, the rule `request-not-there` refuses a request that is in none.
+# Each request that a plan names, where no register was read, so that nobody could see whether it is there. The rule
+# `request-not-there` refuses each of them too.
 PREFIX plan: <https://example.org/oce/planning#>
 
 SELECT DISTINCT ?plan ?title ?id

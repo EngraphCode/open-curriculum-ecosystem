@@ -4,9 +4,7 @@
       "rule": "ontology-ids",
       "refused": [
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#thing-in-use-title)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#thing-in-use-title)"],
           "changes": [
             {
               "ontology": "thing-in-use.ttl",
@@ -14,14 +12,10 @@
               "to": ""
             }
           ],
-          "also": [
-            "ontology-version at all plans"
-          ]
+          "also": ["ontology-version at all plans"]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workKindStays)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workKindStays)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -29,14 +23,10 @@
               "to": ""
             }
           ],
-          "also": [
-            "ontology-version at all plans"
-          ]
+          "also": ["ontology-version at all plans"]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#advisory)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#advisory)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -44,9 +34,7 @@
               "to": ""
             }
           ],
-          "also": [
-            "ontology-version at all plans"
-          ]
+          "also": ["ontology-version at all plans"]
         },
         {
           "at": [
@@ -60,14 +48,10 @@
               "to": "01a2ae99-3b9c-7339-ad5c-27acb400e852"
             }
           ],
-          "also": [
-            "ontology-version at all plans"
-          ]
+          "also": ["ontology-version at all plans"]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#advisory)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#advisory)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -75,14 +59,10 @@
               "to": "10d08b81-8299-43fe-b03a-3dbfab1374af"
             }
           ],
-          "also": [
-            "ontology-version at all plans"
-          ]
+          "also": ["ontology-version at all plans"]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#advisory)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#advisory)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -95,9 +75,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#onMain)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#onMain)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -110,9 +88,7 @@
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -125,9 +101,7 @@
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -140,9 +114,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#serves)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#serves)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -155,9 +127,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#stopped)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#stopped)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -170,9 +140,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#ontology-ids)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#ontology-ids)"],
           "changes": [
             {
               "ontology": "rules/ontology.ttl",
@@ -185,9 +153,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/theme/lending)"
-          ],
+          "at": ["in no plan (https://example.org/oce/theme/lending)"],
           "changes": [
             {
               "ontology": ".agent/ontologies/planning/cases/themes.ttl",
@@ -197,9 +163,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/themes/example)"
-          ],
+          "at": ["in no plan (https://example.org/oce/themes/example)"],
           "changes": [
             {
               "ontology": ".agent/ontologies/planning/cases/themes.ttl",
@@ -236,9 +200,7 @@
       "rule": "ontology-properties",
       "refused": [
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#advisory)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#advisory)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -254,9 +216,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#advisory)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#advisory)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -264,14 +224,10 @@
               "to": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The critical advisory, by its number or its address on a public list of advisories.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;\n  rdfs:comment \"None\" ;\n  skos:example \"https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\" ."
             }
           ],
-          "also": [
-            "ontology-version at all plans"
-          ]
+          "also": ["ontology-version at all plans"]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#serves)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#serves)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -284,9 +240,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#serves)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#serves)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -321,21 +275,17 @@
       "rule": "ontology-version",
       "refused": [
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "planning.ttl",
-              "from": "How early the work",
-              "to": "How soon the work"
+              "from": "How much the bet is worth",
+              "to": "How much the bet may cost"
             }
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "rules/order.ttl",
@@ -345,9 +295,7 @@
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "version.ttl",
@@ -357,9 +305,7 @@
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "version.ttl",
@@ -369,9 +315,7 @@
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "version.ttl",
@@ -388,8 +332,8 @@
         [
           {
             "ontology": "planning.ttl",
-            "from": "How early the work",
-            "to": "How soon the work"
+            "from": "How much the bet is worth",
+            "to": "How much the bet may cost"
           },
           {
             "stampOntology": true
@@ -401,9 +345,7 @@
       "rule": "ontology-levels",
       "refused": [
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -411,14 +353,10 @@
               "to": "  plan:maxCharacters 2000 ;\n"
             }
           ],
-          "also": [
-            "ontology-version at all plans"
-          ]
+          "also": ["ontology-version at all plans"]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -426,14 +364,10 @@
               "to": "  plan:maxLines 40 , 50 ;\n  plan:maxCharacters 2000 ;\n"
             }
           ],
-          "also": [
-            "ontology-version at all plans"
-          ]
+          "also": ["ontology-version at all plans"]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -441,9 +375,7 @@
               "to": "  plan:maxFrontMatter 4000 .\n"
             }
           ],
-          "also": [
-            "ontology-version at all plans"
-          ]
+          "also": ["ontology-version at all plans"]
         }
       ],
       "twins": [
@@ -473,43 +405,33 @@
       "rule": "ontology-rules",
       "refused": [
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#wait-cycle)"],
           "changes": [
             {
               "ontology": "rules/order.ttl",
-              "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;\n  sh:severity sh:Violation .",
+              "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries.\" ;\n  sh:severity sh:Violation .",
               "to": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  sh:severity sh:Violation ."
             }
           ],
-          "also": [
-            "ontology-version at all plans"
-          ]
+          "also": ["ontology-version at all plans"]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#wait-cycle)"],
           "changes": [
             {
               "ontology": "rules/order.ttl",
-              "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;\n  sh:severity sh:Violation .",
-              "to": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;\n  sh:severity sh:Info ."
+              "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries.\" ;\n  sh:severity sh:Violation .",
+              "to": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries.\" ;\n  sh:severity sh:Info ."
             }
           ],
-          "also": [
-            "ontology-version at all plans"
-          ]
+          "also": ["ontology-version at all plans"]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#wait-cycle)"],
           "changes": [
             {
               "ontology": "rules/order.ttl",
-              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;",
+              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries.\" ;",
               "to": "rdfs:comment \"\" ;"
             },
             {
@@ -518,13 +440,11 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#wait-cycle)"],
           "changes": [
             {
               "ontology": "rules/order.ttl",
-              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;",
+              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries.\" ;",
               "to": "rdfs:comment \" \" ;"
             },
             {
@@ -533,13 +453,11 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#wait-cycle)"],
           "changes": [
             {
               "ontology": "rules/order.ttl",
-              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;",
+              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries.\" ;",
               "to": "rdfs:comment rdfs:label ;"
             },
             {
@@ -548,14 +466,12 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#wait-cycle)"],
           "changes": [
             {
               "ontology": "rules/order.ttl",
-              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;",
-              "to": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" , \"\" ;"
+              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries.\" ;",
+              "to": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that a later pull request of the same stage carries.\" , \"\" ;"
             },
             {
               "stampOntology": true
@@ -580,14 +496,12 @@
       "rule": "closed-lists-match",
       "refused": [
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#vision-no-other)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#vision-no-other)"],
           "changes": [
             {
               "ontology": "vision.ttl",
               "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
-              "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:priority"
+              "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:appetite"
             },
             {
               "stampOntology": true
@@ -595,9 +509,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#vision-no-other)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#vision-no-other)"],
           "changes": [
             {
               "ontology": "vision.ttl",
@@ -613,9 +525,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#proof-no-other)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#proof-no-other)"],
           "changes": [
             {
               "ontology": "parts.ttl",
@@ -624,8 +534,8 @@
             },
             {
               "ontology": "parts.ttl",
-              "from": "    rdf:type plan:proofKind plan:shows plan:runs plan:command\n  ) ;\n",
-              "to": "    rdf:type plan:proofKind plan:shows plan:runs plan:command\n  ) ;\n  sh:property rule:proof-text ;\n"
+              "from": "    rdf:type plan:proofKind plan:shows plan:runs plan:atCommit plan:command\n  ) ;\n",
+              "to": "    rdf:type plan:proofKind plan:shows plan:runs plan:atCommit plan:command\n  ) ;\n  sh:property rule:proof-text ;\n"
             },
             {
               "stampOntology": true
@@ -633,9 +543,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#vision-no-other)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#vision-no-other)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -648,9 +556,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#job-card-no-other)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#job-card-no-other)"],
           "changes": [
             {
               "ontology": "job-card.ttl",
@@ -663,9 +569,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#job-card-no-other)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#job-card-no-other)"],
           "changes": [
             {
               "ontology": "job-card.ttl",
@@ -678,9 +582,7 @@
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "parts.ttl",
@@ -698,9 +600,7 @@
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -713,9 +613,7 @@
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -733,9 +631,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#work-plan-no-other)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#work-plan-no-other)"],
           "changes": [
             {
               "ontology": "work-plan.ttl",
@@ -748,9 +644,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#state-step-no-other)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#state-step-no-other)"],
           "changes": [
             {
               "ontology": "ontology.ttl",
@@ -787,8 +681,8 @@
           },
           {
             "ontology": "parts.ttl",
-            "from": "    rdf:type plan:proofKind plan:shows plan:runs plan:command\n  ) ;\n",
-            "to": "    rdf:type plan:proofKind plan:shows plan:command\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
+            "from": "    rdf:type plan:proofKind plan:shows plan:runs plan:atCommit plan:command\n  ) ;\n",
+            "to": "    rdf:type plan:proofKind plan:shows plan:atCommit plan:command\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
           },
           {
             "stampOntology": true
@@ -800,9 +694,7 @@
       "rule": "term-not-declared",
       "refused": [
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#page-title)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#page-title)"],
           "changes": [
             {
               "ontology": "page-title.rq",
@@ -815,14 +707,12 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#conflicting-both-live)"],
           "changes": [
             {
-              "ontology": "named-with-work-plans.rq",
-              "from": "plan:toPlan/plan:state plan:named",
-              "to": "plan:toPlan/plan:stat plan:named"
+              "ontology": "conflicting-both-live.rq",
+              "from": "?other plan:state plan:live",
+              "to": "?other plan:stat plan:live"
             },
             {
               "stampOntology": true
@@ -830,32 +720,33 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#conflicting-both-live)"],
           "changes": [
             {
-              "ontology": "named-with-work-plans.rq",
-              "from": "plan:toPlan/plan:state plan:named",
-              "to": "plan:toPlan/plan:state plan:name"
+              "ontology": "conflicting-both-live.rq",
+              "from": "?other plan:state plan:live",
+              "to": "?other plan:state plan:liv"
+            },
+            {
+              "ontology": "conflicting-both-live.rq",
+              "from": "plan:state plan:live ;",
+              "to": "plan:state plan:liv ;"
             },
             {
               "stampOntology": true
             }
           ],
           "also": [
-            "state-by-hand at in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+            "state-by-hand at in no plan (https://example.org/oce/planning-shapes#conflicting-both-live)"
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#conflicting-both-live)"],
           "changes": [
             {
-              "ontology": "named-with-work-plans.rq",
-              "from": "a plan:WorkPlan ;",
-              "to": "a plan:Workplan ;"
+              "ontology": "conflicting-both-live.rq",
+              "from": "a plan:DeliveryPlan ;",
+              "to": "a plan:Deliveryplan ;"
             },
             {
               "stampOntology": true
@@ -863,14 +754,12 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#conflicting-both-live)"],
           "changes": [
             {
-              "ontology": "named-with-work-plans.rq",
-              "from": "plan:toPlan/plan:state plan:named",
-              "to": "plan:toPlan/<https://example.org/oce/planning#stat> plan:named"
+              "ontology": "conflicting-both-live.rq",
+              "from": "?other plan:state plan:live",
+              "to": "?other <https://example.org/oce/planning#stat> plan:live"
             },
             {
               "stampOntology": true
@@ -878,12 +767,10 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#conflicting-both-live)"],
           "changes": [
             {
-              "ontology": "named-with-work-plans.rq",
+              "ontology": "conflicting-both-live.rq",
               "from": "PREFIX plan: <https://example.org/oce/planning#>",
               "to": "PREFIX plan: <https://example.org/oce/planing#>"
             },
@@ -892,23 +779,21 @@
             }
           ],
           "also": [
-            "state-by-hand at in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+            "state-by-hand at in no plan (https://example.org/oce/planning-shapes#conflicting-both-live)"
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#conflicting-both-live)"],
           "changes": [
             {
-              "ontology": "named-with-work-plans.rq",
+              "ontology": "conflicting-both-live.rq",
               "from": "PREFIX plan: <https://example.org/oce/planning#>",
               "to": "BASE <https://example.org/oce/>\nPREFIX plan: <https://example.org/oce/planning#>"
             },
             {
-              "ontology": "named-with-work-plans.rq",
-              "from": "plan:toPlan/plan:state plan:named",
-              "to": "plan:toPlan/<planning/stat> plan:named"
+              "ontology": "conflicting-both-live.rq",
+              "from": "?other plan:state plan:live",
+              "to": "?other <planning/stat> plan:live"
             },
             {
               "stampOntology": true
@@ -916,9 +801,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#work-plan-parent)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#work-plan-parent)"],
           "changes": [
             {
               "ontology": "work-plan.ttl",
@@ -931,9 +814,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#work-plan-parent)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#work-plan-parent)"],
           "changes": [
             {
               "ontology": "work-plan.ttl",
@@ -946,14 +827,12 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"],
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "rdfs:subClassOf* plan:DroppedState",
-              "to": "rdfs:subClasOf* plan:DroppedState"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state/rdf:type/rdfs:subClasOf* plan:DroppedState"
             },
             {
               "stampOntology": true
@@ -961,9 +840,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#work-plan-parent)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#work-plan-parent)"],
           "changes": [
             {
               "ontology": "work-plan.ttl",
@@ -976,9 +853,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-answers#blocked)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-answers#blocked)"],
           "changes": [
             {
               "ontology": "queries/answers/blocked.rq",
@@ -988,9 +863,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"],
           "changes": [
             {
               "ontology": "borrowed-terms.ttl",
@@ -999,8 +872,8 @@
             },
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "rdfs:subClassOf* plan:DroppedState",
-              "to": "rdfs:subClasOf* plan:DroppedState"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state/rdf:type/rdfs:subClasOf* plan:DroppedState"
             },
             {
               "stampOntology": true
@@ -1008,9 +881,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#conflicting-both-live)"],
           "changes": [
             {
               "ontology": "borrowed-terms.ttl",
@@ -1018,9 +889,9 @@
               "to": "plan:stat a plan:BorrowedTerm ; rdfs:comment \"None.\" .\nowl:Thing a plan:BorrowedTerm"
             },
             {
-              "ontology": "named-with-work-plans.rq",
-              "from": "plan:toPlan/plan:state plan:named",
-              "to": "plan:toPlan/plan:stat plan:named"
+              "ontology": "conflicting-both-live.rq",
+              "from": "?other plan:state plan:live",
+              "to": "?other plan:stat plan:live"
             },
             {
               "stampOntology": true
@@ -1028,9 +899,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"],
           "changes": [
             {
               "ontology": "borrowed-terms.ttl",
@@ -1039,8 +908,8 @@
             },
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "rdfs:subClassOf* plan:DroppedState",
-              "to": "(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state/rdf:type/(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
             },
             {
               "stampOntology": true
@@ -1048,9 +917,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"],
           "changes": [
             {
               "ontology": "borrowed-terms.ttl",
@@ -1059,8 +926,8 @@
             },
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "rdfs:subClassOf* plan:DroppedState",
-              "to": "(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state/rdf:type/(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
             },
             {
               "stampOntology": true
@@ -1068,9 +935,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"],
           "changes": [
             {
               "ontology": "borrowed-terms.ttl",
@@ -1079,8 +944,8 @@
             },
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "rdfs:subClassOf* plan:DroppedState",
-              "to": "(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state/rdf:type/(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
             },
             {
               "stampOntology": true
@@ -1101,9 +966,9 @@
         ],
         [
           {
-            "ontology": "named-with-work-plans.rq",
-            "from": "plan:toPlan/plan:state plan:named",
-            "to": "plan:toPlan/<https://example.org/oce/planning#state> plan:named"
+            "ontology": "conflicting-both-live.rq",
+            "from": "?other plan:state plan:live",
+            "to": "?other <https://example.org/oce/planning#state> plan:live"
           },
           {
             "stampOntology": true
@@ -1111,9 +976,9 @@
         ],
         [
           {
-            "ontology": "named-with-work-plans.rq",
-            "from": "# Reads the state",
-            "to": "# Reads `plan:stat`, the state"
+            "ontology": "conflicting-both-live.rq",
+            "from": "# Finds each delivery plan",
+            "to": "# Finds, by `plan:stat`, each delivery plan"
           },
           {
             "stampOntology": true
@@ -1131,9 +996,9 @@
             "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:colour"
           },
           {
-            "ontology": "named-with-work-plans.rq",
-            "from": "a plan:WorkPlan ;",
-            "to": "a plan:WorkPlan ; !plan:colour ?colour ;"
+            "ontology": "conflicting-both-live.rq",
+            "from": "a plan:DeliveryPlan ;",
+            "to": "a plan:DeliveryPlan ; !plan:colour ?colour ;"
           },
           {
             "stampOntology": true
@@ -1147,8 +1012,8 @@
           },
           {
             "ontology": "parts.ttl",
-            "from": "    rdf:type plan:proofKind plan:shows plan:runs plan:command\n  ) ;\n",
-            "to": "    rdf:type plan:proofKind plan:shows plan:command\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
+            "from": "    rdf:type plan:proofKind plan:shows plan:runs plan:atCommit plan:command\n  ) ;\n",
+            "to": "    rdf:type plan:proofKind plan:shows plan:atCommit plan:command\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
           },
           {
             "stampOntology": true
@@ -1177,8 +1042,8 @@
           },
           {
             "ontology": "waits-for-dropped.rq",
-            "from": "rdfs:subClassOf* plan:DroppedState",
-            "to": "(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
+            "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+            "to": "?other plan:state/rdf:type/(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
           },
           {
             "stampOntology": true
@@ -1190,9 +1055,7 @@
       "rule": "ontology-states",
       "refused": [
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1216,9 +1079,7 @@
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1229,14 +1090,10 @@
               "stampOntology": true
             }
           ],
-          "also": [
-            "ontology-steps at all plans"
-          ]
+          "also": ["ontology-steps at all plans"]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "work-plan.ttl",
@@ -1249,9 +1106,7 @@
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1269,9 +1124,7 @@
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1284,9 +1137,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#paused)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#paused)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1331,9 +1182,7 @@
       "rule": "ontology-steps",
       "refused": [
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1351,9 +1200,7 @@
           ]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1371,9 +1218,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workPlanOpenToDone)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1386,9 +1231,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workPlanOpenToDone)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1401,9 +1244,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workPlanDoneToNew)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workPlanDoneToNew)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1413,12 +1254,11 @@
             {
               "stampOntology": true
             }
-          ]
+          ],
+"also": ["relationship-range at in no plan (https://example.org/oce/planning#workPlanDoneToNew)"]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workPlanOpenToDone)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1474,9 +1314,7 @@
       "rule": "state-step-whole",
       "refused": [
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workPlanOpenToDone)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1489,9 +1327,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workPlanOpenToDone)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1507,9 +1343,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workPlanOpenToDone)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1522,9 +1356,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workPlanOpenToDone)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1537,9 +1369,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workPlanOpenToDone)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1556,9 +1386,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workPlanOpenToDone)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1571,9 +1399,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#initiativeActiveToMet)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#initiativeActiveToMet)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1586,9 +1412,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#initiativeActiveToMet)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#initiativeActiveToMet)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1598,7 +1422,8 @@
             {
               "stampOntology": true
             }
-          ]
+          ],
+"also": ["relationship-range at in no plan (https://example.org/oce/planning#initiativeActiveToMet)"]
         }
       ],
       "twins": [
@@ -1618,14 +1443,12 @@
       "rule": "state-step-no-other",
       "refused": [
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workPlanOpenToDone)"],
           "changes": [
             {
               "ontology": "planning.ttl",
               "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
-              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done ; plan:priority 1 .\n"
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done ; plan:appetite 1 .\n"
             },
             {
               "stampOntology": true
@@ -1650,14 +1473,12 @@
       "rule": "state-by-hand",
       "refused": [
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"],
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-              "to": "plan:state plan:stopped"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state plan:stopped"
             },
             {
               "stampOntology": true
@@ -1665,9 +1486,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"],
           "changes": [
             {
               "ontology": "rules/order.ttl",
@@ -1680,14 +1499,12 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#delivery-plan-stages)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-answers#yielded)"],
           "changes": [
             {
               "ontology": "states-meant.ttl",
-              "from": "rule:delivery-plan-stages plan:meansState ",
-              "to": "[] a owl:Axiom ; owl:annotatedSource rule:delivery-plan-stages ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;\n  plan:meansStateBecause \"It has its live place.\" .\n\nrule:delivery-plan-stages plan:meansState plan:live , "
+              "from": "answer:yielded plan:meansState ",
+              "to": "[] a owl:Axiom ; owl:annotatedSource answer:yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;\n  plan:meansStateBecause \"It has its live place.\" .\n\nanswer:yielded plan:meansState plan:live , "
             },
             {
               "stampOntology": true
@@ -1695,9 +1512,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-answers#live-plans)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-answers#live-plans)"],
           "changes": [
             {
               "ontology": "states-meant.ttl",
@@ -1710,14 +1525,12 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"],
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-              "to": "plan:state plan:stopped"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state plan:stopped"
             },
             {
               "ontology": "rules/order.ttl",
@@ -1730,14 +1543,12 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"],
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-              "to": "plan:state plan:stopped"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state plan:stopped"
             },
             {
               "ontology": "rules/order.ttl",
@@ -1750,14 +1561,12 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"],
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-              "to": "plan:state plan:stopped"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state plan:stopped"
             },
             {
               "ontology": "rules/order.ttl",
@@ -1770,14 +1579,12 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"],
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-              "to": "plan:state plan:stopped"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state plan:stopped"
             },
             {
               "ontology": "rules/order.ttl",
@@ -1788,19 +1595,15 @@
               "stampOntology": true
             }
           ],
-          "also": [
-            "field-datatype at in no plan (https://example.org/oce/planning#itsReason)"
-          ]
+          "also": ["field-datatype at in no plan (https://example.org/oce/planning#itsReason)"]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"],
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-              "to": "plan:state plan:stopped , plan:live"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state plan:stopped , plan:live"
             },
             {
               "ontology": "rules/order.ttl",
@@ -1813,14 +1616,12 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"],
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-              "to": "plan:state plan:stopped , plan:live"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state plan:stopped , plan:live"
             },
             {
               "ontology": "rules/order.ttl",
@@ -1840,8 +1641,8 @@
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-              "to": "plan:state plan:stopped"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state plan:stopped"
             },
             {
               "ontology": "rules/order.ttl",
@@ -1854,14 +1655,12 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"],
           "changes": [
             {
               "ontology": "waits-for-dropped.rq",
-              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-              "to": "plan:state plan:stopped"
+              "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "?other plan:state plan:stopped"
             },
             {
               "ontology": "rules/order.ttl",
@@ -1874,9 +1673,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"],
           "changes": [
             {
               "ontology": "rules/order.ttl",
@@ -1893,8 +1690,8 @@
         [
           {
             "ontology": "waits-for-dropped.rq",
-            "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-            "to": "plan:state plan:stopped"
+            "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+            "to": "?other plan:state plan:stopped"
           },
           {
             "ontology": "rules/order.ttl",
@@ -1908,8 +1705,8 @@
         [
           {
             "ontology": "waits-for-dropped.rq",
-            "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
-            "to": "plan:state plan:stopped , plan:live"
+            "from": "?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+            "to": "?other plan:state plan:stopped , plan:live"
           },
           {
             "ontology": "rules/order.ttl",
@@ -1926,9 +1723,7 @@
       "rule": "mark-whole",
       "refused": [
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aMark)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aMark)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1941,9 +1736,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aMark)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aMark)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1956,9 +1749,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aMark)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aMark)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1971,9 +1762,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aMark)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aMark)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -1986,9 +1775,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aMark)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aMark)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2001,9 +1788,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aMark)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aMark)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2016,9 +1801,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aMark)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aMark)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2031,9 +1814,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aMark)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aMark)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2046,9 +1827,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aMark)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aMark)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2078,14 +1857,12 @@
       "rule": "mark-no-other",
       "refused": [
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aMark)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aMark)"],
           "changes": [
             {
               "ontology": "planning.ttl",
               "from": "plan:MarkOfPart a owl:Class ;",
-              "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:priority 1 .\n\nplan:MarkOfPart a owl:Class ;"
+              "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:appetite 1 .\n\nplan:MarkOfPart a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -2110,9 +1887,7 @@
       "rule": "place-whole",
       "refused": [
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aPlace)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aPlace)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2125,9 +1900,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aPlace)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aPlace)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2140,9 +1913,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aPlace)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aPlace)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2155,9 +1926,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aPlace)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aPlace)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2170,9 +1939,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aPlace)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aPlace)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2185,14 +1952,12 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aPlace)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aPlace)"],
           "changes": [
             {
               "ontology": "planning.ttl",
               "from": "plan:Place a owl:Class ;",
-              "to": "plan:aPlace a plan:Place ; plan:placeName \"example/x\" ; plan:placeKey \"example/x/\" ; plan:priority 1 .\n\nplan:Place a owl:Class ;"
+              "to": "plan:aPlace a plan:Place ; plan:placeName \"example/x\" ; plan:placeKey \"example/x/\" ; plan:appetite 1 .\n\nplan:Place a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -2216,43 +1981,10 @@
     {
       "rule": "place-fault-whole",
       "refused": [
+        {"at": ["in no plan (https://example.org/oce/planning#aFault)"], "changes": [{"ontology": "planning.ttl", "from": "plan:PlaceFault a owl:Class ;", "to": "plan:aFault a plan:PlaceFault ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"}, {"stampOntology": true}], "also": ["relationship-range at in no plan (https://example.org/oce/planning#aFault)"]},
+        {"at": ["in no plan (https://example.org/oce/planning#aFault)"], "changes": [{"ontology": "planning.ttl", "from": "plan:PlaceFault a owl:Class ;", "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan , plan:Vision ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"}, {"stampOntology": true}], "also": ["path-form at all plans", "relationship-range at in no plan (https://example.org/oce/planning#aFault)"]},
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aFault)"
-          ],
-          "changes": [
-            {
-              "ontology": "planning.ttl",
-              "from": "plan:PlaceFault a owl:Class ;",
-              "to": "plan:aFault a plan:PlaceFault ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"
-            },
-            {
-              "stampOntology": true
-            }
-          ]
-        },
-        {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aFault)"
-          ],
-          "changes": [
-            {
-              "ontology": "planning.ttl",
-              "from": "plan:PlaceFault a owl:Class ;",
-              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan , plan:Vision ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"
-            },
-            {
-              "stampOntology": true
-            }
-          ],
-          "also": [
-            "path-form at all plans"
-          ]
-        },
-        {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aFault)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aFault)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2263,97 +1995,13 @@
               "stampOntology": true
             }
           ],
-          "also": [
-            "path-form at all plans"
-          ]
+          "also": ["path-form at all plans"]
         },
-        {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aFault)"
-          ],
-          "changes": [
-            {
-              "ontology": "planning.ttl",
-              "from": "plan:PlaceFault a owl:Class ;",
-              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision , plan:Plan ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"
-            },
-            {
-              "stampOntology": true
-            }
-          ],
-          "also": [
-            "path-form at all plans"
-          ]
-        },
-        {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aFault)"
-          ],
-          "changes": [
-            {
-              "ontology": "planning.ttl",
-              "from": "plan:PlaceFault a owl:Class ;",
-              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision .\n\nplan:PlaceFault a owl:Class ;"
-            },
-            {
-              "stampOntology": true
-            }
-          ]
-        },
-        {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aFault)"
-          ],
-          "changes": [
-            {
-              "ontology": "planning.ttl",
-              "from": "plan:PlaceFault a owl:Class ;",
-              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" , \"It is bad.\" .\n\nplan:PlaceFault a owl:Class ;"
-            },
-            {
-              "stampOntology": true
-            }
-          ],
-          "also": [
-            "path-form at all plans"
-          ]
-        },
-        {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aFault)"
-          ],
-          "changes": [
-            {
-              "ontology": "planning.ttl",
-              "from": "plan:PlaceFault a owl:Class ;",
-              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" ; plan:priority 1 .\n\nplan:PlaceFault a owl:Class ;"
-            },
-            {
-              "stampOntology": true
-            }
-          ],
-          "also": [
-            "path-form at all plans"
-          ]
-        },
-        {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aFault)"
-          ],
-          "changes": [
-            {
-              "ontology": "planning.ttl",
-              "from": "plan:PlaceFault a owl:Class ;",
-              "to": "plan:aFault a plan:PlaceFault .\n\nplan:wholeFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"
-            },
-            {
-              "stampOntology": true
-            }
-          ],
-          "also": [
-            "path-form at all plans"
-          ]
-        }
+        {"at": ["in no plan (https://example.org/oce/planning#aFault)"], "changes": [{"ontology": "planning.ttl", "from": "plan:PlaceFault a owl:Class ;", "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision , plan:Plan ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"}, {"stampOntology": true}], "also": ["path-form at all plans", "relationship-range at in no plan (https://example.org/oce/planning#aFault)"]},
+        {"at": ["in no plan (https://example.org/oce/planning#aFault)"], "changes": [{"ontology": "planning.ttl", "from": "plan:PlaceFault a owl:Class ;", "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision .\n\nplan:PlaceFault a owl:Class ;"}, {"stampOntology": true}], "also": ["relationship-range at in no plan (https://example.org/oce/planning#aFault)"]},
+        {"at": ["in no plan (https://example.org/oce/planning#aFault)"], "changes": [{"ontology": "planning.ttl", "from": "plan:PlaceFault a owl:Class ;", "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" , \"It is bad.\" .\n\nplan:PlaceFault a owl:Class ;"}, {"stampOntology": true}], "also": ["path-form at all plans", "relationship-range at in no plan (https://example.org/oce/planning#aFault)"]},
+        {"at": ["in no plan (https://example.org/oce/planning#aFault)"], "changes": [{"ontology": "planning.ttl", "from": "plan:PlaceFault a owl:Class ;", "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" ; plan:appetite 1 .\n\nplan:PlaceFault a owl:Class ;"}, {"stampOntology": true}], "also": ["path-form at all plans", "relationship-range at in no plan (https://example.org/oce/planning#aFault)"]},
+        {"at": ["in no plan (https://example.org/oce/planning#aFault)"], "changes": [{"ontology": "planning.ttl", "from": "plan:PlaceFault a owl:Class ;", "to": "plan:aFault a plan:PlaceFault .\n\nplan:wholeFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"}, {"stampOntology": true}], "also": ["path-form at all plans", "relationship-range at in no plan (https://example.org/oce/planning#wholeFault)"]}
       ],
       "twins": [
         [
@@ -2369,12 +2017,66 @@
       ]
     },
     {
+      "rule": "past-place-whole",
+      "refused": [
+        {
+          "at": ["in no plan (https://example.org/oce/planning#aPast)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PastPlace a owl:Class ;",
+              "to": "plan:aPast a plan:PastPlace ; plan:foundThen \"a/b\" .\n\nplan:PastPlace a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#aPast)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PastPlace a owl:Class ;",
+              "to": "plan:aPast a plan:PastPlace ; plan:pastPlaceOf plan:Plan ; plan:foundThen \"a/b\" , \"a/c\" .\n\nplan:PastPlace a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#aPast)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PastPlace a owl:Class ;",
+              "to": "plan:aPast a plan:PastPlace ; plan:pastPlaceOf plan:Plan ; plan:placeName \"a/b\" .\n\nplan:PastPlace a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:PastPlace a owl:Class ;",
+            "to": "plan:aPast a plan:PastPlace ; plan:pastPlaceOf plan:Plan .\n\nplan:PastPlace a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
       "rule": "said-word-whole",
       "refused": [
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aWord)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aWord)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2387,9 +2089,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aWord)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aWord)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2402,9 +2102,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aWord)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aWord)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2417,9 +2115,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aWord)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aWord)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2432,9 +2128,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aWord)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aWord)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2447,9 +2141,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aWord)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aWord)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2462,9 +2154,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aWord)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aWord)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2477,9 +2167,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aWord)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aWord)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2492,14 +2180,12 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aWord)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aWord)"],
           "changes": [
             {
               "ontology": "planning.ttl",
               "from": "plan:SaidWord a owl:Class ;",
-              "to": "plan:aWord a plan:SaidWord ; plan:saidBy plan:Plan ; plan:saidIn plan:command ; plan:saidText \"x\" ; plan:isPath true ; plan:priority 1 .\n\nplan:SaidWord a owl:Class ;"
+              "to": "plan:aWord a plan:SaidWord ; plan:saidBy plan:Plan ; plan:saidIn plan:command ; plan:saidText \"x\" ; plan:isPath true ; plan:appetite 1 .\n\nplan:SaidWord a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -2524,9 +2210,7 @@
       "rule": "repository-list-whole",
       "refused": [
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aList)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aList)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2539,9 +2223,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aList)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aList)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2554,9 +2236,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aList)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aList)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2569,14 +2249,12 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#aList)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#aList)"],
           "changes": [
             {
               "ontology": "planning.ttl",
               "from": "plan:RepositoryList a owl:Class ;",
-              "to": "plan:aList a plan:RepositoryList ; plan:listOf \"example\" ; plan:readWith \"example\" ; plan:priority 1 .\n\nplan:RepositoryList a owl:Class ;"
+              "to": "plan:aList a plan:RepositoryList ; plan:listOf \"example\" ; plan:readWith \"example\" ; plan:appetite 1 .\n\nplan:RepositoryList a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -2601,9 +2279,7 @@
       "rule": "ontology-stays",
       "refused": [
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#colour)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#colour)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2621,9 +2297,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workKind)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workKind)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2636,9 +2310,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#title)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#title)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2651,13 +2323,11 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#runs)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#runs)"],
           "changes": [
             {
               "ontology": "planning.ttl",
-              "from": "plan:runsStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7487-bcaf-3677f5a1f4a4\" ; plan:ofProperty plan:runs ; plan:staysFrom plan:onceEnded ;\n  plan:fieldName \"`runs` of a proof\" ;\n  plan:staysBecause \"The file was there when the plan was accepted.\" ;\n  plan:whenLate \"The path of a file that has moved or gone since stays too: git shows where it went. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan.\" .\n",
+              "from": "plan:runsStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7487-bcaf-3677f5a1f4a4\" ; plan:ofProperty plan:runs ; plan:staysFrom plan:onceEnded ;\n  plan:fieldName \"`runs` of a proof\" ;\n  plan:staysBecause \"The plan ended with this file as its proof.\" ;\n  plan:whenLate \"Where the file has moved or gone, leave the path, and say in `at_commit` at which commit it was there. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan.\" .\n",
               "to": ""
             },
             {
@@ -2666,13 +2336,11 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#toRequest)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#toRequest)"],
           "changes": [
             {
               "ontology": "planning.ttl",
-              "from": "plan:toRequestStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7e84-bcd9-400009b3f095\" ; plan:ofProperty plan:toRequest ; plan:staysFrom plan:always ;\n  plan:fieldName \"`request` of an entry of `requests`\" ;\n  plan:staysBecause \"An entry keeps the request that it leads to, so that a request which a plan no longer answers is seen.\" ;\n  plan:whenLate \"If the plan does not answer that request, take the entry out. If it answers another one, write an entry of its own for that, with `id: new`.\" .\n",
+              "from": "plan:toRequestStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7e84-bcd9-400009b3f095\" ; plan:ofProperty plan:toRequest ; plan:staysFrom plan:always ;\n  plan:fieldName \"`request` of an entry of `requests`\" ;\n  plan:staysBecause \"An entry keeps the request that it leads to, so that a request which a plan no longer answers is seen.\" ;\n  plan:whenLate \"If the plan does not answer that request, take the entry out. If it answers another one, write an entry of its own for that, with a new `id` from `pnpm agent-tools:plans --ids 1`.\" .\n",
               "to": ""
             },
             {
@@ -2681,9 +2349,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#serves)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#serves)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2728,13 +2394,11 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#text)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#text)"],
           "changes": [
             {
               "ontology": "planning.ttl",
-              "from": "plan:textStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-79de-9193-46bf8d2f8a86\" ; plan:ofProperty plan:text ; plan:ofHolder plan:Criterion ; plan:staysFrom plan:onceEnded ;\n  plan:fieldName \"`text` of a criterion\" ;\n  plan:staysBecause \"The plan was accepted by these words.\" ;\n  plan:whenLate \"A slip of spelling stays as it is. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan.\" .\n",
+              "from": "plan:textStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-79de-9193-46bf8d2f8a86\" ; plan:ofProperty plan:text ; plan:ofHolder plan:Criterion ; plan:staysFrom plan:onceEnded ;\n  plan:fieldName \"`text` of a criterion\" ;\n  plan:staysBecause \"The plan ended with these words.\" ;\n  plan:whenLate \"A slip of spelling stays as it is. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan.\" .\n",
               "to": ""
             },
             {
@@ -2791,9 +2455,7 @@
       "rule": "staying-whole",
       "refused": [
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workKindStays)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workKindStays)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2804,14 +2466,10 @@
               "stampOntology": true
             }
           ],
-          "also": [
-            "ontology-stays at in no plan (https://example.org/oce/planning#workKind)"
-          ]
+          "also": ["ontology-stays at in no plan (https://example.org/oce/planning#workKind)"]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workKindStays)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workKindStays)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2824,9 +2482,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workKindStays)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workKindStays)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2839,9 +2495,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workKindStays)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workKindStays)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2854,9 +2508,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workKindStays)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workKindStays)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2866,12 +2518,11 @@
             {
               "stampOntology": true
             }
-          ]
+          ],
+"also": ["relationship-range at in no plan (https://example.org/oce/planning#workKindStays)"]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workKindStays)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workKindStays)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2884,9 +2535,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workKindStays)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workKindStays)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2899,9 +2548,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workKindStays)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workKindStays)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2914,9 +2561,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workKindStays)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workKindStays)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2929,9 +2574,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workKindStays)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workKindStays)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2944,9 +2587,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workKindStays)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workKindStays)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2959,9 +2600,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workKindStays)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workKindStays)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2974,9 +2613,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workKindStays)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workKindStays)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -2989,9 +2626,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#titleStays)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#titleStays)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -3004,9 +2639,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#titleStays)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#titleStays)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -3019,14 +2652,12 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workKindStays)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workKindStays)"],
           "changes": [
             {
               "ontology": "planning.ttl",
               "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
-              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ; plan:priority 1 ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n"
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ; plan:appetite 1 ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n"
             },
             {
               "stampOntology": true
@@ -3034,9 +2665,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#workKindStays)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#workKindStays)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -3066,9 +2695,7 @@
       "rule": "ontology-prose",
       "refused": [
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#colour)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#colour)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -3086,9 +2713,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#why)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#why)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -3101,9 +2726,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#outcome)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#outcome)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -3116,9 +2739,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#answer)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#answer)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -3131,9 +2752,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#value)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#value)"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -3146,9 +2765,7 @@
           ]
         },
         {
-          "at": [
-            "in no plan (https://example.org/oce/planning#title)"
-          ],
+          "at": ["in no plan (https://example.org/oce/planning#title)"],
           "changes": [
             {
               "ontology": "planning.ttl",

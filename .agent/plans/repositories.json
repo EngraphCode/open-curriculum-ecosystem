@@ -1,12 +1,3 @@
 {
-  "read_with": [
-    "open-curriculum-ecosystem"
-  ],
-  "left_to_another_check": [],
-  "not_real": [
-    {
-      "folder": ".agent/ontologies/planning/cases/",
-      "reason": "invented plans, the cases of the rules"
-    }
-  ]
+  "read_with": ["open-curriculum-ecosystem"]
 }

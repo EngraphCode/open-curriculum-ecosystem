@@ -27,29 +27,28 @@ export const USAGE = `Usage: pnpm agent-tools:plans [--root <repository>=<folder
        pnpm agent-tools:plans --ids <number>
 
 Prints which folder each repository's plans are read from. Then it checks the plan files against the
-rules of the planning ontology, and prints every error. Under them, "To review" names each number of
-plans that is passed. That asks for a look at the plans as a whole, and refuses nothing. With no
-error, it prints what has happened,
+rules of the planning ontology, and prints every error. Under them, "To review" names each limit on
+a number that is passed. No plan is refused for it: whoever goes past the limit stops the work and
+steps back first. With no error, it prints what has happened,
 which refuses nothing: an appetite used up, an initiative that has ended, and one thing repaired for
 the third time, also while that repair is in hand; what is in progress;
-which work plans are ready, in the order in which to take them up; what each of the others waits
-for; what is stated with nobody acting on it; which goals of a strategic plan no
+which work plans wait for another or conflict with it, and with which; what is stated with nobody
+acting on it; which goals of a strategic plan no
 delivery plan advances yet; which proofs nobody writes yet, since they name no
-file, or one that is not there and that no plan writes; and the upkeep that goes ahead, or has
+file; and the upkeep that goes ahead, or has
 ended, without an agreement of its own, with what it restores: small bug fixes, answers to critical
 advisories, small maintenance, also where it was stopped, and maintenance of a criterion, with
-whether the agreement to the strategic plan above covers it. That list is printed under errors too.
-A root is a folder of plans. A plan is a file in it, at any depth, whose name ends in .md,
-or in .ttl where it is Turtle. A plan stands in one form, a page or Turtle: both together are refused
-as duplicate-id. A README.md that is no plan is passed over, and so is a .DS_Store. Any other file in a
-root is refused, and so is any plan there of a type that is no level. A Markdown or Turtle file
-elsewhere in the same checkout is a plan too where its type is a level of plan. One with a field
-that only a plan has, and with no type that is known, is refused. So is a page that gives a level of
-plan in fields with something before them, outside a code fence, and a symbolic link that could lead to a
-plan.
-Each repository says in .agent/plans/repositories.json which repositories its plans are read with,
-which folders are left to another check, and which hold plans that are not real, such as examples.
-The print names each of those folders, with how many plans it holds. It may also name the register
+whether the agreement to the strategic plan above covers it. That list and the one of the goals are
+printed under errors too.
+A root is a folder of plans. A plan is a file in it, at any depth, whose name ends in .ttl,
+since a plan is Turtle. A README.md with words about the plans is passed over, and so is a .DS_Store. Any
+other file in a root is refused, and so is a plan in Markdown, wherever it lies. A Turtle file
+elsewhere in the same checkout is a plan too where its type is a level of plan. Markdown is taken for a
+plan where it says at its head that it is one, or has there what only a plan has. A symbolic link that could lead to a plan is refused.
+Old plans in Markdown under records/non-compliant-plans/ are passed over, and the print says how many
+they are. A plan in Turtle there is refused, as anywhere outside the folder of plans.
+Each repository says in .agent/plans/repositories.json which repositories its plans are read with.
+It cannot name a folder that is not read. It may also name the register
 of the requests that plans answer. The print then says how many of the open ones no plan that was
 read names, or only plans that were stopped or retired, and --requests prints them all.
 The rules and the queries are read from ${ONTOLOGY_FOLDER} in the repository that the
@@ -63,19 +62,27 @@ Options (none is required):
   --files <repository>=<checkout>  The checkout of another repository, in which the files that the
                                    plans name are looked for. That of each root is found by itself.
   --records <repository>=<folder>  A folder that holds decision records or things in use of a
-                                   repository. May be given more than once.
-  --against <commit>               Main, or a commit of it. The plans are compared with those at the
-                                   commit where the branch left it or, on main itself, at the commit
-                                   before the merge. Default: ${MAIN}
+                                   repository, each a page of Markdown or Turtle. Any other file in
+                                   it is refused, but for .DS_Store, what is neither Turtle nor a
+                                   record in records/non-compliant-plans/, and what is read as
+                                   something else, such as a plan. May be given more than once.
+  --against <branch>               Main, by the name of its branch: main, where the repository has no
+                                   remote, and no other there. Where it has one, ${MAIN} has to
+                                   be fetched, and a branch that is given to be at the same commit.
+                                   The plans are compared with those at the commit where the branch
+                                   that is checked out left it or, on main itself, at the commit
+                                   before the merge, whatever branch is given. While a file that git
+                                   tracks is changed there and in no commit, it is the last commit of
+                                   main. Default: ${MAIN}
   --requests                       Print every request too, in the words that it was asked in: first the
                                    open ones that no plan that was read names, or only plans that were
                                    stopped or retired, then those that a plan or a decision record
                                    names, and last those that are settled or hold for all work. Not
                                    for a print that others may read, since it holds what a person said.
   --map                            Print last what serves what, as a nested list of the plans.
-  --stamp                          Write into each plan, wherever it lies, a new version where the
-                                   text has changed, and run no rule. A new file
-                                   is refused until its title is written, and the text of
+  --stamp                          Write into each plan, wherever it lies, a new \`version\` where the
+                                   text has changed, and run no rule. A plan and its parts take their ids from --ids.
+                                   A new file is refused until its title is written, and the text of
                                    each decision, criterion and proof.
                                    Each plan that cannot be read is named, with the cause.
                                    In a file of goals, it writes each plan:signedMark that is "new".
@@ -88,8 +95,8 @@ Options (none is required):
   --ids <number>                   Print as many new ids, and do nothing else.
   --help                           Print this.
 
-Exit codes: 0 with no error in a plan, also with something to review, 1 with one or with a plan that was not stamped, 2 when the
-command could not do its work.
+Exit codes: 0 with no error, also with something to review, 1 with one or with a plan that was not stamped, 2 when the
+command could not do its work, or the disk refused a file to --stamp.
 
 Examples:
   pnpm agent-tools:plans --root ${OWN_ROOT.repository}=${OWN_ROOT.folder}

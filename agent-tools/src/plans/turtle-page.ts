@@ -4,7 +4,7 @@
  *
  * What a page could not say as the Turtle does is refused here. What a page could say, and may not,
  * such as a field that the program works out or a term with no word, is given as a page has it, and
- * the loader judges it.
+ * the loader judges it. So is each comment, which stands in the front matter of the page.
  *
  * @packageDocumentation
  */
@@ -16,7 +16,7 @@ import { stringify } from 'yaml';
 import type { CouldNotRunError } from './command-result.js';
 import type { PlanFile, TextFile } from './file-system.js';
 import type { PageTerms } from './page-terms.js';
-import { readTurtle } from './read-turtle.js';
+import { commentsIn, readTurtle } from './read-turtle.js';
 import { misreadIn } from './turtle-as-read.js';
 import { bodyOf, SUMMARY } from './turtle-body.js';
 import { fieldsIn, LEFT_EMPTY, leaveEmpty, refuseUnplaced, type Walk } from './turtle-fields.js';
@@ -44,8 +44,8 @@ interface Page extends Pick<PlanPage, 'text' | 'setAside' | 'gains'> {
   readonly quads: readonly Quad[];
 }
 
-/** The page of the one plan that a file holds. */
-function pageOf(plan: string, walk: Walk): string {
+/** The page of the one plan that a file holds, with the comments of the file. */
+function pageOf(plan: string, walk: Walk, comments: readonly string[]): string {
   const { terms, said, faults } = walk;
   const own = said.get(plan) ?? [];
   const front = fieldsIn(plan, walk, new Set([SUMMARY, LEFT_EMPTY, ...terms.headings.keys()]));
@@ -54,7 +54,8 @@ function pageOf(plan: string, walk: Walk): string {
   refuseUnplaced(walk);
   // No line is folded, and no list is set in, so that the front matter is as short as it can be read.
   const yaml = stringify(front, { lineWidth: 0, indentSeq: false, singleQuote: true });
-  return `---\n${yaml}---\n\n${body}\n`;
+  const noted = comments.map((comment) => `# ${comment.trim()}\n`).join('');
+  return `---\n${noted}${yaml}---\n\n${body}\n`;
 }
 
 /** Say of a file, by the name that a person is told it by, what is wrong in it, each thing once. */
@@ -62,8 +63,8 @@ const refused = (place: string, faults: readonly string[]): Result<never, CouldN
   err({ name: 'bad-plan', message: `${place}: ${[...new Set(faults)].join(' ')}` });
 
 /**
- * Say of a file of Turtle in a folder that is left out no more than of which levels its plans are:
- * it is counted there and not judged, whatever else is in it. Nothing where it speaks of no plan.
+ * Say of a file of Turtle that is not judged no more than of which levels its plans are, whatever else
+ * is in it: a plan may name a file in a repository whose plans are not read. Nothing where it speaks of no plan.
  * One that is no Turtle is refused, since it cannot be told whether it holds a plan.
  *
  * @param place - the file as a person is told it, by which an error names it
@@ -116,9 +117,13 @@ function pageIn(
       `It holds ${String(plans.length)} plans. Give each plan a file of its own.`,
     ]);
   }
+  const comments = commentsIn({ path: place, text });
+  if (!comments.ok) {
+    return comments;
+  }
   const words = new Set(terms.words.values());
   const walk: Walk = { terms, words, said, placed: new Set(), passedOn: [], faults: [] };
-  const page = pageOf(plan, walk);
+  const page = pageOf(plan, walk, comments.value);
   return walk.faults.length === 0
     ? ok({ text: page, quads, setAside, gains })
     : refused(place, walk.faults);

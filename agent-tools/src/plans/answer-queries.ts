@@ -7,8 +7,9 @@
 import path from 'node:path';
 
 import { select, withGraph, type OpenGraph, type Row } from '@oaknational/graph-validate';
-import { err, ok, type Result } from '@oaknational/result';
+import { err, map, ok, type Result } from '@oaknational/result';
 
+import { withSlashes } from '../core/path-separators.js';
 import { answersOf, readUnderErrors, type Answers, type AnswersUnderErrors } from './answers.js';
 import type { PlanningGraph } from './build-graph.js';
 import { dataOf } from './main-facts.js';
@@ -23,6 +24,7 @@ import {
 import { refuseUnknownGraphs } from './named-graphs.js';
 import { LIST_NAMES, linesOfLists, listOf, type ListLines, type ListName } from './own-lists.js';
 import type { ListContext, ReadRegisters } from './plan-line.js';
+import { fileOf } from './places.js';
 import { ONTOLOGY_FOLDER, QUERY_ENDING } from './read-ontology.js';
 
 /** Where the answer queries are, from the repository's root. */
@@ -32,7 +34,6 @@ const ANSWERS_FOLDER = `${ONTOLOGY_FOLDER}/queries/answers`;
 const QUERY_NAMES = [
   'requests',
   'requests-not-looked-up',
-  'candidates',
   'blocked',
   'live-plans',
   'idle',
@@ -71,7 +72,7 @@ export async function readAnswerQueries(
   ]);
   const stray = entries.value.find(({ name }) => !known.has(name));
   if (stray !== undefined) {
-    const message = `${stray.name} is no answer query that the command asks, in ${folder}. Take it out, or have the command ask it.`;
+    const message = `${stray.name} is no answer query that the command asks, in ${withSlashes(folder)}. Take it out, or have the command ask it.`;
     return err({ name: 'stray-file', message });
   }
   const queries = new Map<string, string>();
@@ -151,7 +152,11 @@ function withLists<TAnswers>(
 /** The registers of a run that names no repository's lists. */
 const NONE_READ: ReadRegisters = { registers: [], withoutRegister: [], leftOut: [] };
 
-/** Ask only what is known also where a plan breaks a rule: the requests, and the upkeep with no agreement of its own. */
+/**
+ * Ask only what is known also where a plan breaks a rule: the requests, the upkeep with no agreement of its own, and
+ * each of these lists that says so of itself.
+ * A plan that was read in part is not told as having none, since an agreement may stand in what was not read.
+ */
 export function askUnderErrors(
   graph: PlanningGraph,
   queries: AnswerQueries,
@@ -163,7 +168,12 @@ export function askUnderErrors(
   if (!rows.ok) {
     return rows;
   }
-  const answers = readUnderErrors(underErrorRows(rows.value), graph.origins);
+  const read = readUnderErrors(underErrorRows(rows.value), graph.origins);
+  const inPart = new Set((graph.inPart ?? []).map(fileOf));
+  const answers = map(read, ({ withoutAgreement, ...requests }) => ({
+    ...requests,
+    withoutAgreement: withoutAgreement.filter(({ plan }) => !inPart.has(plan.place)),
+  }));
   return withLists(answers, known, rows.value, graph.origins, {
     ...registers,
     isUnderErrors: true,
@@ -185,7 +195,6 @@ export function askAnswers(
   const answers = answersOf(
     {
       ...underErrorRows(rows.value),
-      candidates: rowsOf('candidates'),
       blocked: rowsOf('blocked'),
       livePlans: rowsOf('live-plans'),
       idle: rowsOf('idle'),

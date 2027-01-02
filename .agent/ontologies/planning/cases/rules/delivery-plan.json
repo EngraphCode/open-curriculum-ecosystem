@@ -1,38 +1,70 @@
 {
+  "texts": {
+    "the checkpoints of the book": "checkpoints:\n  - id: {bk1}\n    when: after first work plan\n    after:\n      id: {bk1a}\n      plan: {loans}\n  - id: {bk2}\n    when: tripwire\n    limit:\n      id: {bk2l}\n      stopping_criterion: {book-s}\n  - id: {bk3}\n    when: before pull request\n    before:\n      id: {bk3b}\n      pull_request: {bpr}\n",
+    "the stages of the book": "stages:\n  - id: {bst}\n    place: 1\n    pull_requests:\n      - id: {bpr}\n        place: 1\n        work_plans:\n          - id: {bprw}\n            plan: {loans}\n"
+  },
+  "steps": {
+    "the book is only named": [
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "state: written\n",
+        "to": "state: named\n"
+      }
+    ],
+    "the book is stopped": [
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "state: written\n",
+        "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+      }
+    ],
+    "the job of the book is stopped": [
+      {
+        "in": "example/work-plans/loans.md",
+        "from": "state: open\n",
+        "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+      }
+    ],
+    "the book has no checkpoints": [
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "{{the checkpoints of the book}}",
+        "to": ""
+      }
+    ],
+    "the book has no stages, no checkpoints and no work plan": [
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "{{the checkpoints of the book}}{{the stages of the book}}",
+        "to": ""
+      },
+      {
+        "remove": "example/work-plans/loans.md"
+      }
+    ]
+  },
   "cases": [
     {
       "rule": "delivery-plan-state",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
-              "from": "state: named\n",
+              "from": "state: written\n",
               "to": ""
             }
-          ],
-          "also": [
-            "delivery-plan-checkpoints at example/delivery-plans/book.md",
-            "delivery-plan-stages at example/delivery-plans/book.md"
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
-              "from": "state: named\n",
+              "from": "state: written\n",
               "to": "state: sketch\n"
             }
-          ],
-          "also": [
-            "delivery-plan-checkpoints at example/delivery-plans/book.md",
-            "delivery-plan-stages at example/delivery-plans/book.md"
           ]
         }
       ],
@@ -40,8 +72,8 @@
         [
           {
             "in": "example/delivery-plans/book.md",
-            "from": "state: named\n",
-            "to": "state: named\nthemes: [lending]\n"
+            "from": "state: written\n",
+            "to": "state: written\nthemes: [lending]\n"
           }
         ]
       ]
@@ -50,9 +82,7 @@
       "rule": "delivery-plan-agreed",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -76,9 +106,7 @@
       "rule": "delivery-plan-kind",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -86,10 +114,7 @@
               "to": ""
             }
           ],
-          "also": [
-            "delivery-plan-parent at example/delivery-plans/book.md",
-            "delivery-plan-advances at example/delivery-plans/book.md"
-          ]
+          "also": ["delivery-plan-parent at example/delivery-plans/book.md"]
         }
       ],
       "twins": [
@@ -98,7 +123,12 @@
             "in": "example/delivery-plans/book.md",
             "from": "kind: new work\n",
             "to": "kind: maintenance\n"
-          }
+          },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: maintenance\n"
+}
         ]
       ]
     },
@@ -106,80 +136,98 @@
       "rule": "delivery-plan-parent",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: new work\n"
             }
           ],
           "also": [
-            "path-to-vision at example/delivery-plans/book.md"
+            "path-to-vision at example/delivery-plans/book.md",
+            "path-to-vision at example/work-plans/loans.md"
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
               "from": "serves:\n  - id: {book-serves}\n    plan: {strat}\n",
               "to": "serves:\n  - id: {book-serves}\n    plan: {strat}\nrestores:\n  - id: {new1}\n    criterion: {yard-c}\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: new work\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
             }
-          ]
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\n",
               "to": "kind: bug fix\n"
-            }
-          ],
-          "also": [
-            "delivery-plan-advances at example/delivery-plans/book.md"
+            },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: bug fix\n"
+}
           ]
         }
       ],
       "twins": [
-        [
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-            "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
-          }
-        ],
-        [
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-            "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
-          }
-        ],
+        {
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
+            },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: bug fix\n"
+}
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
+            },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: maintenance\n"
+}
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
         [
           {
             "in": "example/delivery-plans/book.md",
             "from": "kind: new work",
             "to": "kind: maintenance"
+          },
+          {
+            "in": "example/work-plans/loans.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
           }
         ]
       ]
@@ -188,9 +236,7 @@
       "rule": "delivery-plan-serves",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -198,14 +244,10 @@
               "to": "    plan: {init}\n"
             }
           ],
-          "also": [
-            "advances-parent at example/delivery-plans/book.md"
-          ]
+          "also": ["advances-parent at example/delivery-plans/book.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -229,44 +271,64 @@
       "rule": "delivery-plan-restores",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {init-c}\n"
-            }
+            },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: bug fix\n"
+}
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n  - id: {new1}\n    thing: {thing}\n"
-            }
-          ]
+            },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: bug fix\n"
+}
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         }
       ],
       "twins": [
+        {
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
+            },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: bug fix\n"
+}
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
         [
           {
             "in": "example/delivery-plans/book.md",
-            "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-            "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
-          }
-        ],
-        [
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+            "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
             "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n"
-          }
+          },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: maintenance\n"
+}
         ]
       ]
     },
@@ -274,107 +336,61 @@
       "rule": "delivery-plan-advisory",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
-          "changes": [
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
-            }
-          ]
-        }
-      ],
-      "twins": [
-        [
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-            "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
-          }
-        ]
-      ]
-    },
-    {
-      "rule": "delivery-plan-place",
-      "refused": [
-        {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
-          "changes": [
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "place: 2\n",
-              "to": ""
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
-          "changes": [
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nplace: 2\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
-          "changes": [
-            {
-              "in": "example/delivery-plans/shelf.md",
-              "from": "place: 1\nserves",
-              "to": "place: 0\nserves"
             },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: critical advisory\n"
+}
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
             {
-              "agree": "example/delivery-plans/shelf.md"
-            }
-          ]
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: bug fix\n"
+}
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         }
       ],
       "twins": [
-        [
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-            "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
-          }
-        ],
-        [
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "place: 2\n",
-            "to": "place: 3\n"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: critical advisory\n"
+}
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        }
       ]
     },
     {
       "rule": "delivery-plan-advances",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -384,18 +400,42 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n"
-            }
+            },
+{
+"in": "example/work-plans/loans.md",
+"from": "kind: new work\n",
+"to": "kind: bug fix\n"
+}
           ],
           "also": [
-            "advances-parent at example/delivery-plans/book.md"
+            "advances-parent at example/delivery-plans/book.md",
+            "ended-with-unmet at example/strategic-plans/yard.md"
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "advances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work",
+              "to": "kind: maintenance"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            }
           ]
         }
       ],
@@ -403,13 +443,13 @@
         [
           {
             "in": "example/delivery-plans/book.md",
-            "from": "advances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-            "to": ""
-          },
-          {
-            "in": "example/delivery-plans/book.md",
             "from": "kind: new work",
             "to": "kind: maintenance"
+          },
+          {
+            "in": "example/work-plans/loans.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
           }
         ]
       ]
@@ -418,9 +458,7 @@
       "rule": "delivery-plan-criteria",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -444,16 +482,20 @@
       "rule": "delivery-plan-stopping-criteria",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
               "from": "stopping_criteria:\n  - id: {book-s}\n    text: Nobody has used it after two open mornings.\n",
               "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - id: {bk2}\n    when: tripwire\n    limit:\n      id: {bk2l}\n      stopping_criterion: {book-s}\n",
+              "to": ""
             }
-          ]
+          ],
+          "also": ["delivery-plan-checkpoints at example/delivery-plans/book.md"]
         }
       ],
       "twins": [
@@ -470,9 +512,7 @@
       "rule": "delivery-plan-checkpoints",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -482,9 +522,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -494,9 +532,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -506,16 +542,31 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
-              "in": "example/delivery-plans/book.md",
-              "from": "    text: Nobody has used it after two open mornings.\n",
-              "to": "    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: {new1}\n    when: tripwire\n    limit:\n      id: {new2}\n      stopping_criterion: {book-s}\n"
+              "do": "the book is only named"
+            },
+            {
+              "do": "the book has no checkpoints"
             }
-          ]
+          ],
+          "also": ["pull-request-checkpoint at example/delivery-plans/book.md"]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "do": "the book is stopped"
+            },
+            {
+              "do": "the job of the book is stopped"
+            },
+            {
+              "do": "the book has no checkpoints"
+            }
+          ],
+          "also": ["pull-request-checkpoint at example/delivery-plans/book.md"]
         }
       ],
       "twins": [
@@ -532,52 +583,91 @@
       "rule": "delivery-plan-stages",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
-              "in": "example/delivery-plans/book.md",
-              "from": "state: named\n",
-              "to": "state: written\n"
+              "do": "the book has no stages, no checkpoints and no work plan"
             }
           ],
-          "also": [
-            "delivery-plan-checkpoints at example/delivery-plans/book.md"
-          ]
+          "also": ["delivery-plan-checkpoints at example/delivery-plans/book.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
+            {
+              "do": "the book is only named"
+            },
+            {
+              "do": "the book has no stages, no checkpoints and no work plan"
+            }
+          ],
+          "also": ["delivery-plan-checkpoints at example/delivery-plans/book.md"]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "do": "the book is stopped"
+            },
+            {
+              "do": "the book has no stages, no checkpoints and no work plan"
+            }
+          ],
+          "also": ["delivery-plan-checkpoints at example/delivery-plans/book.md"]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "the book is only named"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {st2}",
+            "to": "  - id: {new1}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "delivery-plan-stages-size",
+      "refused": [
+        {
+          "changes": [
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/more-1.md",
+              "title": "One more job"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "state: done\n",
+              "to": "state: open\n"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/more-1.md"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "stages:\n",
+              "to": "  - id: {new4}\n    when: before pull request\n    before:\n      id: {new5}\n      pull_request: {new2}\nstages:\n"
+            },
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "agreed:\n",
-              "to": "  - id: {new1}\n    place: 3\n    pull_requests:\n      - id: {new2}\n        place: 1\n        work_plans:\n          - id: {new3}\n            plan: {sign}\nagreed:\n"
+              "to": "  - id: {new1}\n    place: 3\n    pull_requests:\n      - id: {new2}\n        place: 1\n        work_plans:\n          - id: {new3}\n            plan: b000000a-0000-7000-8000-000000000018\nagreed:\n"
             }
           ],
-          "also": [
-            "carried-once at example/work-plans/sign.md",
-            "pull-request-checkpoint at example/delivery-plans/shelf.md",
-            "wait-cycle at example/work-plans/sign.md"
-          ]
-        },
-        {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
-          "changes": [
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "    text: Nobody has used it after two open mornings.\n",
-              "to": "    text: Nobody has used it after two open mornings.\nstages:\n  - id: {new1}\n    place: 1\n    pull_requests:\n      - id: {new2}\n        place: 1\n        work_plans:\n          - id: {new3}\n            plan: {sign}\n"
-            }
-          ],
-          "also": [
-            "pull-request-carries-own at example/delivery-plans/book.md",
-            "pull-request-checkpoint at example/delivery-plans/book.md"
-          ]
+          "asksAt": ["example/delivery-plans/shelf.md"]
         }
       ],
       "twins": [
@@ -594,9 +684,7 @@
       "rule": "delivery-plan-waits-for",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -620,9 +708,7 @@
       "rule": "delivery-plan-shares-interface-with",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -646,9 +732,7 @@
       "rule": "delivery-plan-conflicts-with",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -672,9 +756,7 @@
       "rule": "delivery-plan-section-intent",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -684,9 +766,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -696,9 +776,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -722,9 +800,7 @@
       "rule": "delivery-plan-section-who-gains",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -734,9 +810,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -746,9 +820,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -758,9 +830,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -770,9 +840,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -785,14 +853,10 @@
               "to": ""
             }
           ],
-          "also": [
-            "plan-why at example/delivery-plans/book.md"
-          ]
+          "also": ["plan-why at example/delivery-plans/book.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -805,14 +869,10 @@
               "to": ""
             }
           ],
-          "also": [
-            "plan-impact at example/delivery-plans/book.md"
-          ]
+          "also": ["plan-impact at example/delivery-plans/book.md"]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -822,9 +882,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -834,9 +892,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -863,9 +919,7 @@
       "rule": "delivery-plan-no-other",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -875,9 +929,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -887,9 +939,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -899,14 +949,22 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
               "from": "## Who gains",
               "to": "## Job\n\nWrite.\n\n## Who gains"
+            }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: new work\nplace: 2\n"
             }
           ]
         }

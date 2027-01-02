@@ -1,0 +1,55 @@
+---
+id: 01a2b000-0000-7000-8000-00000000005b
+version: 01a2d380-85cb-72a0-84c7-89b1c6416fe0
+type: WorkPlan
+title: Write down the loans
+state: open
+kind: new work
+serves:
+  - id: 01a2b000-0000-7000-8000-00000000005c
+    plan: 01a2b000-0000-7000-8000-00000000002a
+estimate_minutes: 8
+writes:
+  - example/shelf/loans.md
+decisions:
+  - id: 01a2b000-0000-7000-8000-00000000005d
+    question: In which order do the loans stand?
+    answer: By the name of the tool.
+find_first:
+  - id: 01a2b000-0000-7000-8000-00000000005e
+    path: example/docs/guide.md
+update_after:
+  - id: 01a2b000-0000-7000-8000-00000000005f
+    path: example/shelf/loans.md
+criteria:
+  - id: 01a2b000-0000-7000-8000-000000000060
+    text: The page says of every tool whether it is in.
+    proofs:
+      - id: 01a2b000-0000-7000-8000-000000000061
+        kind: test
+        shows: The test of the page passes.
+        runs: example/tests/page.test.ts
+---
+
+# Write down the loans
+
+A member at home cannot see the shelf. One page says which tools are in and which are out. It is made from the slips that lie in the box.
+
+## Why
+
+Who has which tool stands on slips of paper in a box at the hall.
+
+## Job
+
+Write the page from the slips, one line for each tool, by name.
+
+## Who gains
+
+- **A member who is at home in the evening**
+  - **When:** They want a drill for the next day.
+  - **Value:** See whether the drill is in.
+  - **Happened:** On Tuesday, two members walked to the hall for the same drill.
+
+## Impact
+
+Members come when the tool is there, and the slips are needed no more.

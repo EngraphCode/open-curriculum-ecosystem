@@ -1,4 +1,4 @@
-# Looks, for each criterion of a strategic plan that something restores, whether that plan is done, or whether a delivery plan that is done advanced the criterion. A repair that was dropped, or that has ended and had ended on the main branch already, is passed over.
+# Looks, for each criterion of a strategic plan that something restores, whether that plan is done, or whether a delivery plan that is done advanced the criterion. It asks this of every repair, also of one that was dropped.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -19,13 +19,6 @@ WHERE {
     ?ended rdf:type/rdfs:subClassOf* plan:EndedState .
     FILTER NOT EXISTS { ?ended rdf:type/rdfs:subClassOf* plan:DroppedState }
   }
-  FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
-  # What it restored may have been opened again since.
-  FILTER NOT EXISTS {
-    ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState .
-    GRAPH plan:onMain { ?subject plan:state ?was }
-    ?was rdf:type/rdfs:subClassOf* plan:EndedState .
-  }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("This work restores a criterion of the strategic plan \"", ?title, "\" that nobody has accepted yet: that plan is not `done`, and no delivery plan that is `done` has the criterion in its `advances`. A repair puts back what worked before. What has not been delivered yet is new work: write it as a work plan that `serves` the delivery plan which is to bring it. If this repairs something that is in use, name that as the `thing` in `restores`. If the repair is not wanted any more, make it `stopped`.") AS ?message)
+  BIND(CONCAT("This work restores a criterion of the strategic plan \"", ?title, "\" that nobody has accepted yet: that plan is not `done`, and no delivery plan that is `done` has the criterion in its `advances`. A repair puts back what worked before. What has not been delivered yet is new work: write it as a work plan that `serves` the delivery plan which is to bring it. If this repairs something that is in use, name that as the `thing` in `restores`. If the repair is not wanted any more, and the main branch does not have it, take the plan out.") AS ?message)
 }

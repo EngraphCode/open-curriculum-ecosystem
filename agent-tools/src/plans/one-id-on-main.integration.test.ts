@@ -8,14 +8,8 @@ import type { CommandResult } from './command-result.js';
 import { runPlansCommand } from './command.js';
 import { gitOver, type GitTree } from './test-helpers/git.js';
 import { ontologyTree } from './test-helpers/ontology-tree.js';
-import {
-  CRITERION,
-  DELIVERY_PLAN,
-  deliveryPlanText,
-  NOW,
-  WORK_PLAN,
-  workPlanText,
-} from './test-helpers/samples.js';
+import { CRITERION, DELIVERY_PLAN, NOW, WORK_PLAN, workPlanText } from './test-helpers/samples.js';
+import { deliveryPlanTurtle, workPlanTurtle } from './test-helpers/turtle-samples.js';
 import { treeOf, withSlashes } from './test-helpers/tree.js';
 
 type Tree = Readonly<Record<string, string>>;
@@ -23,28 +17,29 @@ type Says = NonNullable<GitTree['says']>;
 
 const LISTS = '.agent/plans/repositories.json';
 const TIERS = '.agent/plans/tiers';
-const DELIVERY_FILE = `${TIERS}/delivery-plan.md`;
-const WORK_FILE = `${TIERS}/work-plan.md`;
+const DELIVERY_FILE = `${TIERS}/delivery-plan.ttl`;
+const WORK_FILE = `${TIERS}/work-plan.ttl`;
 const lists = JSON.stringify({
   read_with: ['alpha', 'beta'],
-  left_to_another_check: [],
-  not_real: [],
 });
 const alpha: Tree = {
   [LISTS]: lists,
-  [DELIVERY_FILE]: deliveryPlanText,
-  [WORK_FILE]: workPlanText(),
+  [DELIVERY_FILE]: deliveryPlanTurtle,
+  [WORK_FILE]: workPlanTurtle(),
 };
 /** A plan of beta alone, whose parts are its own too. */
-const own = workPlanText()
+const own = workPlanTurtle()
   .replaceAll('-8000-00000000000', '-8000-0000000000b')
-  .replace(/^serves: .*$/mu, `serves: ${DELIVERY_PLAN}`);
+  .replace(/p:serves :\S+/u, `p:serves :${DELIVERY_PLAN}`);
+/** The id of the criterion of that plan. */
+const OWN_CRITERION = CRITERION.replace('-8000-00000000000', '-8000-0000000000b');
 const beta: Tree = { [LISTS]: lists, [WORK_FILE]: own };
 
 /** What git says where main itself is checked out. */
 const ON_MAIN_ITSELF: Says = {
   'HEAD^{commit}': ok('tip\n'),
   'merge-base': ok('tip\n'),
+  'rev-list': ok('tip first second\n'),
   HEAD: ok('refs/heads/main\n'),
 };
 
@@ -85,8 +80,8 @@ async function runOver(ofAlpha: Repository, ofBeta: Repository): Promise<Command
 
 describe('one id on main in two repositories', () => {
   it.each<[string, string, string]>([
-    ['a plan', workPlanText(), WORK_PLAN],
-    ['a part of a plan', own.replace(/(criteria:\n {2}- id: ).*/u, `$1${CRITERION}`), CRITERION],
+    ['a plan', workPlanTurtle(), WORK_PLAN],
+    ['a part of a plan', own.replaceAll(OWN_CRITERION, CRITERION), CRITERION],
   ])('is refused where it is that of %s', async (_, betaOnMain, id) => {
     const { exitCode, errors } = await runOver(
       { today: alpha, onMain: alpha },
@@ -95,9 +90,11 @@ describe('one id on main in two repositories', () => {
 
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toMatch(
-      /^one-id-twice-on-main: .*alpha\/.agent\/plans\/tiers\/work-plan\.md and beta\/.agent\/plans\/tiers\/work-plan\.md/u,
+      /^one-id-twice-on-main: .*alpha\/.agent\/plans\/tiers\/work-plan\.ttl and beta\/.agent\/plans\/tiers\/work-plan\.ttl/u,
     );
     expect(errors.join('\n')).toContain(id);
+    expect(errors.join('\n')).toContain('merge it into what is checked out');
+    expect(errors.join('\n')).not.toContain('--against');
   });
 
   it('is no fault where each repository has ids of its own', async () => {
@@ -108,11 +105,11 @@ describe('one id on main in two repositories', () => {
 });
 
 describe('a plan that went from one repository to another, both merged', () => {
-  const MOVED = `${TIERS}/moved.md`;
+  const MOVED = `${TIERS}/moved.ttl`;
 
   it.each<[string, string, string]>([
-    ['a plan that serves another', WORK_FILE, workPlanText()],
-    ['a plan that another still serves', DELIVERY_FILE, deliveryPlanText],
+    ['a plan that serves another', WORK_FILE, workPlanTurtle()],
+    ['a plan that another still serves', DELIVERY_FILE, deliveryPlanTurtle],
   ])(
     'is no fault while the first stands on main at the merge that took it out: %s',
     async (_, file, text) => {
@@ -127,9 +124,38 @@ describe('a plan that went from one repository to another, both merged', () => {
     },
   );
 
+  const asPage = {
+    ...without(alpha, WORK_FILE),
+    [`${TIERS}/work-plan.md`]: workPlanText(),
+  };
+
+  it.each<[string, Tree, Tree]>([
+    ['is no good Turtle', alpha, { ...alpha, [WORK_FILE]: 'a b' }],
+    ['is a page', asPage, asPage],
+    [
+      'is no good Turtle at another place',
+      asPage,
+      { ...without(alpha, WORK_FILE), [`${TIERS}/new/terms.ttl`]: `${workPlanTurtle()} a b` },
+    ],
+  ])(
+    'is refused where the first still has it in a file that cannot be read, since it %s',
+    async (_, onMain, today) => {
+      const both = { ...beta, [MOVED]: workPlanTurtle() };
+      const { exitCode, errors } = await runOver(
+        { today, onMain, says: ON_MAIN_ITSELF },
+        { today: both, onMain: both },
+      );
+
+      expect(exitCode).toBe(2);
+      expect(errors.join('\n')).toMatch(
+        /^one-id-twice-on-main: .*alpha\/\S+work-plan\.\S+ and beta\//u,
+      );
+    },
+  );
+
   it.each<[string, Tree, Tree, Says, Says]>([
-    ['both checkouts still hold it', alpha, { [MOVED]: workPlanText() }, ON_MAIN_ITSELF, {}],
-    ['the first is on a branch', without(alpha, WORK_FILE), { [MOVED]: workPlanText() }, {}, {}],
+    ['both checkouts still hold it', alpha, { [MOVED]: workPlanTurtle() }, ON_MAIN_ITSELF, {}],
+    ['the first is on a branch', without(alpha, WORK_FILE), { [MOVED]: workPlanTurtle() }, {}, {}],
     [
       'both stand on main and neither holds it now',
       without(alpha, WORK_FILE),
@@ -142,14 +168,14 @@ describe('a plan that went from one repository to another, both merged', () => {
       { today: alphaToday, onMain: alpha, says: saysOfAlpha },
       {
         today: { ...beta, ...more },
-        onMain: { ...beta, [MOVED]: workPlanText() },
+        onMain: { ...beta, [MOVED]: workPlanTurtle() },
         says: saysOfBeta,
       },
     );
 
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toMatch(
-      /^one-id-twice-on-main: .*alpha\/.agent\/plans\/tiers\/work-plan\.md and beta\/.agent\/plans\/tiers\/moved\.md/u,
+      /^one-id-twice-on-main: .*alpha\/.agent\/plans\/tiers\/work-plan\.ttl and beta\/.agent\/plans\/tiers\/moved\.ttl/u,
     );
   });
 });

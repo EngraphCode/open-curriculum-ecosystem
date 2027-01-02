@@ -30,7 +30,7 @@ address given as a context is refused.
   checked first, and a fault there is returned alone. Then each file is read in
   stages: its YAML and its page, its ids, and last its fields against the context.
   A file with a fault in one stage does not reach the next, so mending it can show
-  more. Links are looked up only once the ids of every file can be read.
+  more. Links are looked up in every file that reaches the last stage.
 
 - **Ids.** A file's `id`, and the `id` of every part inside it, is a UUID of version 7
   in lower case. A part with no `id` is refused. An id is found by itself, whichever
@@ -46,7 +46,8 @@ address given as a context is refused.
 - **Records.** A file given as `isRecord` may have any headings. Its title is read, and
   its sections are not.
 - **Links.** A link by `id` to a plan, or to a part of one, that no file gives is
-  refused as `links-nowhere`. That is all the loader looks up. Text that is no
+  refused as `links-nowhere`. One to an id that stands anywhere in a file that cannot be read, or in
+  `idsElsewhere`, is not. That is all the loader looks up. Text that is no
   such id, such as an id short of one character or a file's name, reaches the
   graph as an address: whether a field points to a plan at all is for the rules
   that judge the graph.

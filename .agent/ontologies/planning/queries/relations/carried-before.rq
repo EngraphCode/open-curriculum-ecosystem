@@ -1,0 +1,12 @@
+# What the order of the pull requests of a stage puts before what: each job that one carries, before each that a later one of the same stage carries.
+#
+# It is no wait: the later job can start while the earlier one is open. So it says nothing of what a plan waits for, which `must-end-before.rq` does.
+PREFIX plan: <https://example.org/oce/planning#>
+
+CONSTRUCT { ?earlier plan:carriedBefore ?later }
+WHERE {
+  ?stage plan:hasPullRequest ?change , ?next .
+  ?change plan:place ?first ; plan:carries/plan:toPlan ?earlier .
+  ?next plan:place ?second ; plan:carries/plan:toPlan ?later .
+  FILTER(?first < ?second)
+}

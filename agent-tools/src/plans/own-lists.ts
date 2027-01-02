@@ -58,7 +58,7 @@ const OWN_LISTS = {
   },
   notAdvanced: {
     query: 'not-advanced',
-    isKnownUnderErrors: false,
+    isKnownUnderErrors: true,
     linesOf: linesBy(readNotAdvanced, printNotAdvanced),
   },
   goalsInForce: {

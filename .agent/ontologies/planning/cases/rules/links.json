@@ -6,14 +6,11 @@
       },
       {
         "listOf": "example",
-        "readWith": [
-          "example",
-          "another"
-        ]
+        "readWith": ["example", "another"]
       },
       {
         "write": "another/planning-vision.md",
-        "text": "---\nid: {new1}\nversion: 01a2b941-3aee-7653-80f2-0bdd7d9760f2\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b941-3aee-7585-80f2-0bdd7d9760f2\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n\n## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n"
+        "text": "---\nid: {new1}\nversion: 01a2d504-4e74-72a7-87e4-a151424bea30\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b941-3aee-7585-80f2-0bdd7d9760f2\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n\n## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n"
       }
     ],
     "a repair by itself of the notice of opening hours": [
@@ -24,8 +21,8 @@
       },
       {
         "in": "example/work-plans/alone.md",
-        "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-        "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+        "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+        "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
       },
       {
         "in": "example/work-plans/alone.md",
@@ -34,8 +31,8 @@
       },
       {
         "in": "example/work-plans/alone.md",
-        "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-        "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+        "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+        "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
       }
     ]
   },
@@ -44,25 +41,19 @@
       "rule": "one-vision",
       "refused": [
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "changes": [
             {
               "copy": "example/planning-vision.md",
               "to": "example/vision-2.md"
             }
           ],
-          "also": [
-            "wrong-place at example/vision-2.md"
-          ]
+          "also": ["wrong-place at example/vision-2.md"]
         },
         {
-          "at": [
-            "all plans"
-          ],
+          "at": ["all plans"],
           "says": {
-            "all plans": "The repository `another` has 0 visions, and a repository has exactly one, in `planning-vision.ttl` or, where it is a page, `planning-vision.md`. The file goes in the folder of plans, and is made from the template `.agent/skills/planning/plan/assets/minuteabouts/plans/planning-vision.ttl.template`. It stands only once the human engineer has agreed to it, so ask them for it first."
+            "all plans": "The repository `another` has 0 visions, and a repository has exactly one, in `planning-vision.ttl`. The file goes in the folder of plans, and is made from the template `.agent/skills/planning/plan/assets/minuteabouts/plans/planning-vision.ttl.template`. It stands only once the human engineer has agreed to it, so ask them for it first."
           },
           "changes": [
             {
@@ -70,10 +61,7 @@
             },
             {
               "listOf": "example",
-              "readWith": [
-                "example",
-                "another"
-              ]
+              "readWith": ["example", "another"]
             }
           ]
         }
@@ -90,9 +78,7 @@
       "rule": "initiative-vision-elsewhere",
       "refused": [
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "do": "another repository is read, and has its vision"
@@ -102,7 +88,8 @@
               "from": "    plan: {vision}\n",
               "to": "    plan: {new1}\n"
             }
-          ]
+          ],
+          "also": ["plan-not-in-folder at example/initiatives/borrowing.md"]
         }
       ],
       "twins": [
@@ -119,11 +106,6 @@
             "in": "another/initiatives/lending.md",
             "from": "    plan: {vision}\n",
             "to": "    plan: {new1}\n"
-          },
-          {
-            "in": "another/initiatives/lending.md",
-            "from": "priority: 1\n",
-            "to": "priority: 2\n"
           }
         ]
       ]
@@ -132,9 +114,7 @@
       "rule": "theme-not-listed",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -161,9 +141,7 @@
       "rule": "path-to-vision",
       "refused": [
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -179,13 +157,12 @@
             "path-to-vision at example/work-plans/label.md",
             "path-to-vision at example/work-plans/list.md",
             "path-to-vision at example/work-plans/sign.md",
-            "path-to-vision at example/job-cards/which-names.md"
+            "path-to-vision at example/job-cards/which-names.md",
+            "path-to-vision at example/work-plans/loans.md"
           ]
         },
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "do": "a repair by itself of the notice of opening hours"
@@ -195,10 +172,7 @@
             },
             {
               "listOf": "example",
-              "readWith": [
-                "example",
-                "another"
-              ]
+              "readWith": ["example", "another"]
             },
             {
               "move": "example/opening-hours.md",
@@ -213,9 +187,7 @@
               "place": "another/docs/guide.md"
             }
           ],
-          "also": [
-            "one-vision at all plans"
-          ]
+          "also": ["one-vision at all plans"]
         }
       ],
       "twins": [
@@ -237,9 +209,7 @@
       "rule": "link-to-itself",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -249,9 +219,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -280,9 +248,7 @@
       "rule": "kind-of-parent",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -306,9 +272,7 @@
       "rule": "advances-parent",
       "refused": [
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "copy": "example/strategic-plans/first-loans.md",
@@ -317,13 +281,13 @@
             },
             {
               "in": "example/strategic-plans/second.md",
-              "from": "state: active\nplace: 1",
-              "to": "state: sketch\nplace: 2"
+              "from": "state: active",
+              "to": "state: sketch"
             },
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "    criterion: {strat-c}\n",
-              "to": "    criterion: b0000009-0000-7000-8000-00000000000b\n"
+              "to": "    criterion: b000000a-0000-7000-8000-00000000000b\n"
             }
           ]
         }
@@ -342,12 +306,14 @@
       "rule": "thing-of-another",
       "refused": [
         {
-          "at": [
-            "example/opening-hours.md"
-          ],
+          "at": ["example/opening-hours.md"],
           "changes": [
             {
               "do": "another repository is read, and has its vision"
+            },
+            {
+              "plansOf": "another",
+              "lieIn": ".agent/plans/turtle/"
             },
             {
               "in": "example/opening-hours.md",
@@ -374,9 +340,7 @@
       "rule": "request-not-there",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -386,9 +350,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
@@ -406,9 +368,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -421,14 +381,10 @@
               "to": "title: Put up the sign\nrequests:\n  - id: {new3}\n    request: 99999999-9999-4999-8999-99999999999d\n"
             }
           ],
-          "also": [
-            "request-link-request at example/work-plans/sign.md"
-          ]
+          "also": ["request-link-request at example/work-plans/sign.md"]
         },
         {
-          "at": [
-            "example/planning-vision.md"
-          ],
+          "at": ["example/planning-vision.md"],
           "changes": [
             {
               "in": "example/planning-vision.md",
@@ -438,9 +394,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -450,14 +404,28 @@
           ]
         },
         {
-          "at": [
-            "example/0001-by-name.md"
-          ],
+          "at": ["example/0001-by-name.md"],
           "changes": [
             {
               "in": "example/0001-by-name.md",
               "from": "title: Tools stand by name\n",
               "to": "title: Tools stand by name\nrequests:\n  - id: {new1}\n    request: {new2}\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "remove": "example/find-by-name.md"
+            },
+            {
+              "remove": "example/find-by-number.md"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
             }
           ]
         }
@@ -468,19 +436,6 @@
             "in": "example/work-plans/list.md",
             "from": "title: List the tools\n",
             "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
-          }
-        ],
-        [
-          {
-            "remove": "example/find-by-name.md"
-          },
-          {
-            "remove": "example/find-by-number.md"
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "title: List the tools\n",
-            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
           }
         ],
         [

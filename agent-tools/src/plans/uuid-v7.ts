@@ -8,6 +8,8 @@
  * @packageDocumentation
  */
 
+import { PLAN_BASE } from './vocabulary.js';
+
 /** What an id is made from: the time, and a source of chance. */
 export interface Mint {
   /** The time in milliseconds since 1970. */
@@ -17,6 +19,13 @@ export interface Mint {
 }
 
 const TIME_DIGITS = 12;
+
+/** Version 7, in lower case alone, since an address in upper case is another address. */
+const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/u;
+
+/** Whether an address is the base of all that plans and goals name, and then an id with nothing after it. */
+export const isIdAddress = (address: string): boolean =>
+  address.startsWith(PLAN_BASE) && ID.test(address.slice(PLAN_BASE.length));
 
 /** The mark, in the digits of an id after its fourth hyphen and after the one digit that is fixed. */
 const MARK = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-8([0-9a-f]{3})-([0-9a-f]{12})$/u;
