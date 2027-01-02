@@ -4,7 +4,9 @@
       "rule": "request-replaced-later",
       "refused": [
         {
-          "at": ["example/find-by-name.md"],
+          "at": [
+            "example/find-by-name.md"
+          ],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -14,7 +16,9 @@
           ]
         },
         {
-          "at": ["example/find-by-name.md"],
+          "at": [
+            "example/find-by-name.md"
+          ],
           "changes": [
             {
               "in": "example/find-by-name.md",
@@ -29,7 +33,9 @@
           ]
         },
         {
-          "at": ["example/find-by-number.md"],
+          "at": [
+            "example/find-by-number.md"
+          ],
           "changes": [
             {
               "in": "example/find-by-number.md",
@@ -39,7 +45,9 @@
           ]
         },
         {
-          "at": ["example/find-by-number.md"],
+          "at": [
+            "example/find-by-number.md"
+          ],
           "changes": [
             {
               "in": "example/find-by-number.md",
@@ -49,7 +57,9 @@
           ]
         },
         {
-          "at": ["example/find-by-number.md"],
+          "at": [
+            "example/find-by-number.md"
+          ],
           "changes": [
             {
               "in": "example/find-by-number.md",
@@ -69,7 +79,9 @@
           ]
         },
         {
-          "at": ["example/find-by-number.md"],
+          "at": [
+            "example/find-by-number.md"
+          ],
           "changes": [
             {
               "in": "example/find-by-number.md",
@@ -89,7 +101,9 @@
           ]
         },
         {
-          "at": ["example/find-by-number.md"],
+          "at": [
+            "example/find-by-number.md"
+          ],
           "changes": [
             {
               "in": "example/find-by-number.md",
@@ -100,6 +114,123 @@
               "in": "example/find-by-name.md",
               "from": "at: 2026-01-05T10:30:00Z",
               "to": "at: 2026-01-06T00:45:00+01:00"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-number.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-number.md",
+              "from": "at: 2026-01-02T09:00:00Z",
+              "to": "on: 2026-01-05"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-number.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-number.md",
+              "from": "at: 2026-01-02T09:00:00Z",
+              "to": "on: 2026-01-05"
+            },
+            {
+              "in": "example/find-by-name.md",
+              "from": "at: 2026-01-03T09:00:00Z",
+              "to": "at: 2026-01-05T00:00:00Z"
+            },
+            {
+              "in": "example/find-by-name.md",
+              "from": "at: 2026-01-05T10:30:00Z",
+              "to": "at: 2026-01-05T00:00:00Z"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-number.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-number.md",
+              "from": "at: 2026-01-02T09:00:00Z",
+              "to": "at: 2026-01-02T23:59:59Z"
+            },
+            {
+              "in": "example/find-by-name.md",
+              "from": "at: 2026-01-03T09:00:00Z",
+              "to": "on: 2026-01-02"
+            },
+            {
+              "in": "example/find-by-name.md",
+              "from": "at: 2026-01-05T10:30:00Z",
+              "to": "on: 2026-01-02"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-number.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-number.md",
+              "from": "at: 2026-01-02T09:00:00Z",
+              "to": "on: 2026-01-02"
+            },
+            {
+              "in": "example/find-by-name.md",
+              "from": "at: 2026-01-03T09:00:00Z",
+              "to": "on: 2026-01-02"
+            },
+            {
+              "in": "example/find-by-name.md",
+              "from": "at: 2026-01-05T10:30:00Z",
+              "to": "on: 2026-01-02"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-number.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-number.md",
+              "from": "at: 2026-01-02T09:00:00Z",
+              "to": "at: 2026-01-02T00:00:00Z"
+            },
+            {
+              "in": "example/find-by-name.md",
+              "from": "at: 2026-01-03T09:00:00Z",
+              "to": "on: 2026-01-02"
+            },
+            {
+              "in": "example/find-by-name.md",
+              "from": "at: 2026-01-05T10:30:00Z",
+              "to": "on: 2026-01-02"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-number.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-number.md",
+              "from": "at: 2026-01-02T09:00:00Z",
+              "to": "on: 2026-01-05"
+            },
+            {
+              "in": "example/find-by-name.md",
+              "from": "at: 2026-01-05T10:30:00Z",
+              "to": "at: 2026-01-05T23:59:59.999999999Z"
             }
           ]
         }
@@ -116,41 +247,17 @@
           {
             "in": "example/find-by-number.md",
             "from": "at: 2026-01-02T09:00:00Z",
-            "to": "on: 2026-01-05"
-          }
-        ],
-        [
-          {
-            "in": "example/find-by-number.md",
-            "from": "at: 2026-01-02T09:00:00Z",
-            "to": "on: 2026-01-05"
-          },
-          {
-            "in": "example/find-by-name.md",
-            "from": "at: 2026-01-03T09:00:00Z",
-            "to": "at: 2026-01-05T00:00:00Z"
-          },
-          {
-            "in": "example/find-by-name.md",
-            "from": "at: 2026-01-05T10:30:00Z",
-            "to": "at: 2026-01-05T00:00:00Z"
-          }
-        ],
-        [
-          {
-            "in": "example/find-by-number.md",
-            "from": "at: 2026-01-02T09:00:00Z",
-            "to": "at: 2026-01-02T23:59:59Z"
-          },
-          {
-            "in": "example/find-by-name.md",
-            "from": "at: 2026-01-03T09:00:00Z",
             "to": "on: 2026-01-02"
           },
           {
             "in": "example/find-by-name.md",
+            "from": "at: 2026-01-03T09:00:00Z",
+            "to": "on: 2026-01-03"
+          },
+          {
+            "in": "example/find-by-name.md",
             "from": "at: 2026-01-05T10:30:00Z",
-            "to": "on: 2026-01-02"
+            "to": "on: 2026-01-03"
           }
         ],
         [
@@ -162,12 +269,12 @@
           {
             "in": "example/find-by-name.md",
             "from": "at: 2026-01-03T09:00:00Z",
-            "to": "on: 2026-01-02"
+            "to": "at: 2026-01-03T00:00:00Z"
           },
           {
             "in": "example/find-by-name.md",
             "from": "at: 2026-01-05T10:30:00Z",
-            "to": "on: 2026-01-02"
+            "to": "at: 2026-01-03T00:00:00Z"
           }
         ],
         [
@@ -179,12 +286,12 @@
           {
             "in": "example/find-by-name.md",
             "from": "at: 2026-01-03T09:00:00Z",
-            "to": "on: 2026-01-02"
+            "to": "on: 2026-01-03"
           },
           {
             "in": "example/find-by-name.md",
             "from": "at: 2026-01-05T10:30:00Z",
-            "to": "on: 2026-01-02"
+            "to": "on: 2026-01-03"
           }
         ]
       ]

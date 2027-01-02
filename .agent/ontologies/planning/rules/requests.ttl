@@ -8,5 +8,5 @@
 
 rule:request-replaced-later a plan:Rule ;
   dcterms:identifier "01a2b0de-6d9b-785b-844a-5ddb6156bfec" ;
-  rdfs:comment "Compares the times of the wordings of a request that was replaced with those of the request that took its place. A day alone is compared by its day, and the same day passes, since the order is not known." ;
+  rdfs:comment "Compares the times of the wordings of a request that was replaced with those of the request that took its place. A day alone counts as the end of that day for the first, and as its start for the second, so the same day is refused where one has no time." ;
   sh:severity sh:Violation .
