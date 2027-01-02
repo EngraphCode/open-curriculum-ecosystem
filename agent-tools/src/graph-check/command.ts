@@ -27,6 +27,8 @@ that begin with a dot too. A file that git ignores is not found, even by its own
 
 A rule can ask whether a path is there in the checkout, now or at the commit. For that the terms of the ontology
 declare <https://example.org/oce/graph-check#fileThere>, for files and links, or the same with \`folderThere\`.
+A file that git ignores is not told as there. What was there at the commit is told only where the ontology also
+declares a graph for what was there before, as an \`sd:Graph\`.
 
 The last line says how many files there were, now and at the commit, and how many rules ran.
 Ends with 0 where no error is found, 1 with any error, and 2 where nothing could be checked.`;

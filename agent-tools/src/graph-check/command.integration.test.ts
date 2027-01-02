@@ -38,8 +38,10 @@ type Texts = Readonly<Record<string, string>>;
 interface Repository {
   readonly now: Texts;
   readonly then?: Texts;
-  /** Files that git knows and that are gone from the disk. */
+  /** Files that git knows and that are gone from the disk, whether or not a folder has taken their place. */
   readonly gone?: readonly string[];
+  /** Those of them whose place a folder has taken, all of whose files git ignores. */
+  readonly giveWay?: readonly string[];
   /** Files that the disk does not give, now. */
   readonly shut?: readonly string[];
   /** Files that are links at the commit. */
@@ -57,6 +59,7 @@ function run(
     now,
     then = now,
     gone = [],
+    giveWay,
     shut = [],
     linked = [],
     ontology = ONTOLOGY,
@@ -72,7 +75,8 @@ function run(
       'ls-files -z --cached --others --exclude-standard',
       listOf([...Object.keys(now), ...gone, ...shut]),
     ],
-    ['ls-files -z --deleted', listOf(gone)],
+    ['ls-files -z --deleted', listOf(gone.filter((name) => !giveWay?.includes(name)))],
+    ['diff-files --name-only --diff-filter=D -z', listOf(gone)],
     [
       `ls-tree -r -z --full-tree ${COMMIT}`,
       listOf([
@@ -170,12 +174,14 @@ SELECT ?subject ?severity ?message WHERE {
 }`;
 
 it('tells the rules which files of the whole checkout are there, now and at the commit', async () => {
-  const names = '"tracked", "untracked", "gone", "ignored", "nested", "nested/", "link"';
+  const names =
+    '"tracked", "untracked", "gone", "gave-way", "ignored", "nested", "nested/", "link"';
   const book = { 'shelf/emma.ttl': `${PREFIXES}b:emma b:printedIn ${names} .` };
   const { output } = await run({
     now: { ...book, tracked: '', untracked: '', 'nested/': '' },
-    then: { ...book, tracked: '', gone: '' },
-    gone: ['gone'],
+    then: { ...book, tracked: '', gone: '', 'gave-way': '' },
+    gone: ['gone', 'gave-way'],
+    giveWay: ['gave-way'],
     linked: ['link'],
     ontology: {
       ...ONTOLOGY,
@@ -191,6 +197,7 @@ it('tells the rules which files of the whole checkout are there, now and at the 
   expect(new Set(said)).toStrictEqual(
     new Set([
       'not now gone',
+      'not now gave-way',
       'not now ignored',
       'not now nested',
       'not now nested/',
