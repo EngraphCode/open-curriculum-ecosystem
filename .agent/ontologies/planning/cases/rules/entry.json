@@ -269,7 +269,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:Entry a owl:Class ;",
-              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:orderUndecided true , false .\n\nplan:Entry a owl:Class ;"
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:orderUndecided true .\n\nplan:Entry a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -282,7 +282,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:Entry a owl:Class ;",
-              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:orderUndecided false .\n\nplan:Entry a owl:Class ;"
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:orderMeans plan:cannotTell .\n\nplan:Entry a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -562,7 +562,7 @@
           {
             "ontology": "planning.ttl",
             "from": "plan:Entry a owl:Class ;",
-            "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:orderUndecided true ; plan:tellsNoWait [ a plan:ToldNoWait ; plan:firstThing plan:ownersYes ; plan:thenThing <https://example.org/oce/planning/{book}> ] .\n\nplan:Entry a owl:Class ;"
+            "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsNoWait [ a plan:ToldNoWait ; plan:firstThing plan:ownersYes ; plan:thenThing <https://example.org/oce/planning/{book}> ] .\n\nplan:Entry a owl:Class ;"
           },
           {
             "stampOntology": true
@@ -641,7 +641,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:ToldWait a owl:Class ;",
-              "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:ownersYes , plan:unnamed ; plan:thenThing <https://example.org/oce/planning/{book}> ; plan:holdsBack plan:toStart .\n\nplan:ToldWait a owl:Class ;"
+              "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:ownersYes , plan:outsideEvent ; plan:thenThing <https://example.org/oce/planning/{book}> ; plan:holdsBack plan:toStart .\n\nplan:ToldWait a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -654,7 +654,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:ToldWait a owl:Class ;",
-              "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:ownersYes ; plan:thenThing <https://example.org/oce/planning/{book}> , plan:unnamed ; plan:holdsBack plan:toStart .\n\nplan:ToldWait a owl:Class ;"
+              "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:ownersYes ; plan:thenThing <https://example.org/oce/planning/{book}> , plan:outsideEvent ; plan:holdsBack plan:toStart .\n\nplan:ToldWait a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -712,6 +712,19 @@
               "stampOntology": true
             }
           ]
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#aWait)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:ToldWait a owl:Class ;",
+              "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:ownersYes ; plan:thenThing <https://example.org/oce/planning/{book}> ; plan:holdsBack plan:cannotTell .\n\nplan:ToldWait a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [
@@ -729,7 +742,7 @@
           {
             "ontology": "planning.ttl",
             "from": "plan:ToldWait a owl:Class ;",
-            "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:unnamed ; plan:thenThing plan:unnamed ; plan:holdsBack plan:cannotTell .\n\nplan:ToldWait a owl:Class ;"
+            "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:outsideEvent ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:byChoice .\nplan:bWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{shelf}> ; plan:thenThing <https://example.org/oce/planning/{book}> ; plan:holdsBack plan:toStart .\n\nplan:ToldWait a owl:Class ;"
           },
           {
             "stampOntology": true
@@ -772,7 +785,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:ToldNoWait a owl:Class ;",
-              "to": "plan:noWait a plan:ToldNoWait ; plan:firstThing plan:ownersYes , plan:unnamed ; plan:thenThing <https://example.org/oce/planning/{book}> .\n\nplan:ToldNoWait a owl:Class ;"
+              "to": "plan:noWait a plan:ToldNoWait ; plan:firstThing plan:ownersYes , plan:outsideEvent ; plan:thenThing <https://example.org/oce/planning/{book}> .\n\nplan:ToldNoWait a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -785,7 +798,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:ToldNoWait a owl:Class ;",
-              "to": "plan:noWait a plan:ToldNoWait ; plan:firstThing plan:ownersYes ; plan:thenThing <https://example.org/oce/planning/{book}> , plan:unnamed .\n\nplan:ToldNoWait a owl:Class ;"
+              "to": "plan:noWait a plan:ToldNoWait ; plan:firstThing plan:ownersYes ; plan:thenThing <https://example.org/oce/planning/{book}> , plan:outsideEvent .\n\nplan:ToldNoWait a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -847,7 +860,7 @@
           {
             "ontology": "planning.ttl",
             "from": "plan:ToldNoWait a owl:Class ;",
-            "to": "plan:noWait a plan:ToldNoWait ; plan:firstThing plan:unnamed ; plan:thenThing plan:cannotTell .\n\nplan:ToldNoWait a owl:Class ;"
+            "to": "plan:noWait a plan:ToldNoWait ; plan:firstThing plan:outsideEvent ; plan:thenThing plan:ownersYes .\n\nplan:ToldNoWait a owl:Class ;"
           },
           {
             "stampOntology": true
@@ -888,7 +901,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:ToldWait a owl:Class ;",
-              "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:unnamed ; plan:firstWithin <https://example.org/oce/planning/{shelf}> ; plan:thenThing <https://example.org/oce/planning/{book}> ; plan:holdsBack plan:toStart .\nplan:bWait a plan:ToldWait ; plan:firstThing plan:ownersYes ; plan:thenThing <https://example.org/oce/planning/{book}> ; plan:thenWithin <https://example.org/oce/planning/{shelf}> ; plan:holdsBack plan:toStart .\nplan:aNoWait a plan:ToldNoWait ; plan:firstThing plan:outsideEvent ; plan:firstWithin <https://example.org/oce/planning/{shelf}> ; plan:thenThing <https://example.org/oce/planning/{book}> .\nplan:bNoWait a plan:ToldNoWait ; plan:firstThing <https://example.org/oce/planning/{shelf}> ; plan:thenThing plan:cannotTell ; plan:thenWithin <https://example.org/oce/planning/{book}> .\n\nplan:ToldWait a owl:Class ;"
+              "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:outsideEvent ; plan:firstWithin <https://example.org/oce/planning/{shelf}> ; plan:thenThing <https://example.org/oce/planning/{book}> ; plan:holdsBack plan:toStart .\nplan:bWait a plan:ToldWait ; plan:firstThing plan:ownersYes ; plan:thenThing <https://example.org/oce/planning/{book}> ; plan:thenWithin <https://example.org/oce/planning/{shelf}> ; plan:holdsBack plan:toStart .\nplan:aNoWait a plan:ToldNoWait ; plan:firstThing plan:outsideEvent ; plan:firstWithin <https://example.org/oce/planning/{shelf}> ; plan:thenThing <https://example.org/oce/planning/{book}> .\nplan:bNoWait a plan:ToldNoWait ; plan:firstThing <https://example.org/oce/planning/{shelf}> ; plan:thenThing plan:ownersYes ; plan:thenWithin <https://example.org/oce/planning/{book}> .\n\nplan:ToldWait a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -1012,6 +1025,42 @@
               "stampOntology": true
             }
           ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWait)",
+            "in no plan (https://example.org/oce/planning#bWait)",
+            "in no plan (https://example.org/oce/planning#aNoWait)",
+            "in no plan (https://example.org/oce/planning#bNoWait)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:ToldWait a owl:Class ;",
+              "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:unnamed ; plan:thenThing <https://example.org/oce/planning/{book}> ; plan:holdsBack plan:toStart .\nplan:bWait a plan:ToldWait ; plan:firstThing plan:ownersYes ; plan:thenThing plan:unnamed ; plan:holdsBack plan:toStart .\nplan:aNoWait a plan:ToldNoWait ; plan:firstThing plan:unnamed ; plan:thenThing <https://example.org/oce/planning/{book}> .\nplan:bNoWait a plan:ToldNoWait ; plan:firstThing <https://example.org/oce/planning/{shelf}> ; plan:thenThing plan:unnamed .\n\nplan:ToldWait a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWait)",
+            "in no plan (https://example.org/oce/planning#bWait)",
+            "in no plan (https://example.org/oce/planning#aNoWait)",
+            "in no plan (https://example.org/oce/planning#bNoWait)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:ToldWait a owl:Class ;",
+              "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:cannotTell ; plan:thenThing <https://example.org/oce/planning/{book}> ; plan:holdsBack plan:toStart .\nplan:bWait a plan:ToldWait ; plan:firstThing plan:ownersYes ; plan:thenThing plan:cannotTell ; plan:holdsBack plan:toStart .\nplan:aNoWait a plan:ToldNoWait ; plan:firstThing plan:cannotTell ; plan:thenThing <https://example.org/oce/planning/{book}> .\nplan:bNoWait a plan:ToldNoWait ; plan:firstThing <https://example.org/oce/planning/{shelf}> ; plan:thenThing plan:cannotTell .\n\nplan:ToldWait a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [
@@ -1020,7 +1069,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:ToldWait a owl:Class ;",
-              "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:ownersYes ; plan:thenThing <https://example.org/oce/planning/{shelf-c}> ; plan:holdsBack plan:toStart .\nplan:bWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new1}> ; plan:thenThing plan:unnamed ; plan:holdsBack plan:toStart .\nplan:aNoWait a plan:ToldNoWait ; plan:firstThing plan:cannotTell ; plan:thenThing <https://example.org/oce/planning/{shelf-c}> .\nplan:bNoWait a plan:ToldNoWait ; plan:firstThing <https://example.org/oce/planning/{shelf}> ; plan:thenThing plan:outsideEvent .\n\nplan:ToldWait a owl:Class ;"
+              "to": "plan:aWait a plan:ToldWait ; plan:firstThing plan:ownersYes ; plan:thenThing <https://example.org/oce/planning/{shelf-c}> ; plan:holdsBack plan:toStart .\nplan:bWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new1}> ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\nplan:aNoWait a plan:ToldNoWait ; plan:firstThing plan:ownersYes ; plan:thenThing <https://example.org/oce/planning/{shelf-c}> .\nplan:bNoWait a plan:ToldNoWait ; plan:firstThing <https://example.org/oce/planning/{shelf}> ; plan:thenThing plan:outsideEvent .\n\nplan:ToldWait a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -1136,6 +1185,19 @@
               "stampOntology": true
             }
           ]
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#anOrder)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:ListOrder a owl:Class ;",
+              "to": "plan:anOrder a plan:ListOrder ; plan:orderIn <https://example.org/oce/planning/{book}> ; plan:orderOf plan:hasCriterion ; plan:orderMeans plan:cannotTell .\n\nplan:ListOrder a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [
@@ -1153,7 +1215,7 @@
           {
             "ontology": "planning.ttl",
             "from": "plan:ListOrder a owl:Class ;",
-            "to": "plan:anOrder a plan:ListOrder ; plan:orderIn <https://example.org/oce/planning/{book}> ; plan:orderOf plan:hasCriterion ; plan:orderMeans plan:cannotTell .\n\nplan:ListOrder a owl:Class ;"
+            "to": "plan:anOrder a plan:ListOrder ; plan:orderIn <https://example.org/oce/planning/{book}> ; plan:orderOf plan:hasCriterion ; plan:orderMeans plan:noMeaning .\n\nplan:ListOrder a owl:Class ;"
           },
           {
             "stampOntology": true

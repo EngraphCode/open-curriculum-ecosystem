@@ -1678,13 +1678,6 @@ plan:tellsNoWait a owl:ObjectProperty ;
   rdfs:domain plan:Entry ;
   rdfs:range plan:ToldNoWait .
 
-plan:orderUndecided a owl:DatatypeProperty ;
-  dcterms:identifier "01a2c3b3-ee5e-7183-a0cc-76d4ed5a0c42" ;
-  rdfs:label "order undecided"@en ;
-  skos:definition "That the entry speaks of an order that nobody has decided yet. It is left out of every other entry."@en ;
-  rdfs:domain plan:Entry ;
-  rdfs:range xsd:boolean .
-
 # What an entry does in the plan.
 
 plan:EntryKind a owl:Class ;
@@ -1888,11 +1881,6 @@ plan:outsideEvent a plan:WaitEnd ;
   rdfs:label "outside event"@en ;
   skos:definition "An event or a state outside all plans, which somebody could see has happened or holds. Among these is an act of the human engineer that is no yes, signature, answer or order, such as reading a page."@en .
 
-plan:unnamed a plan:WaitEnd ;
-  dcterms:identifier "01a2c318-5344-7247-8381-ef4bf0322c78" ;
-  rdfs:label "unnamed"@en ;
-  skos:definition "Something that nobody can name. None of the other ends says what it is, and nobody knows of a plan or a job card with an id that it belongs to."@en .
-
 # What the order of a list says.
 
 plan:ListOrder a owl:Class ;
@@ -1948,13 +1936,6 @@ plan:noMeaning a plan:OrderMeaning ;
   dcterms:identifier "01a2c318-5344-74bb-8971-7907a418b445" ;
   rdfs:label "no meaning"@en ;
   skos:definition "The items could stand in any order."@en .
-
-# A value of three of these lists.
-
-plan:cannotTell a plan:HeldPart , plan:WaitEnd , plan:OrderMeaning ;
-  dcterms:identifier "01a2c318-5344-744d-8d34-9c2a3d5caa99" ;
-  rdfs:label "cannot tell"@en ;
-  skos:definition "It is not clear."@en .
 
 # ---------------- what main held
 

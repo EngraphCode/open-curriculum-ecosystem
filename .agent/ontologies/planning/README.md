@@ -284,7 +284,8 @@ It does not say:
 - **what meets it.** A wait is met by `done` alone, and the boundary between two stages by a job that was stopped too.
   `starts-too-early` holds this for each plan that has started or is done, also where `main` has it so already;
 - **whether a plan is named, or follows from its delivery plan or a stage.** `waits-for-dropped` and
-  `one-relation-each` ask for what is named, so they read `plan:waitsFor` and `plan:measuredBy` themselves;
+  `one-relation-each` ask for what is named, so they read `plan:waitsFor` and `plan:measuredBy` themselves, and the first also
+  the waits that entries tell;
 - **the order by `plan:place`** of the pull requests of one stage. `wait-cycle` compares it with what must end first.
 
 ## Comparing two places
@@ -359,23 +360,27 @@ after the last entry of the field. `plan:readAs` says what it does in the plan, 
 
 An entry leads to each wait by `plan:tellsWait`, and to each `plan:ToldNoWait` by `plan:tellsNoWait`. Both name their two things
 by `plan:firstThing` and `plan:thenThing`: in the one `thenThing` waits for `firstThing`, and in the other it does not. A
-`plan:ToldNoWait` has no `plan:holdsBack`. It is no `plan:ToldWait`, so a query for waits does not find it. `plan:orderUndecided`
-is true on an entry that speaks of an order which nobody has decided yet, and is left out of every other.
+`plan:ToldNoWait` has no `plan:holdsBack`. It is no `plan:ToldWait`, so a query for waits does not find it.
 
 Each of the two things is the address of a thing, which may be the plan itself, or a `plan:WaitEnd` where it is no id.
 A step or a part that has an address of its own, such as a criterion, is that address too, where it is known which one it
 is. Where nobody has said which one, it is `plan:withinPlan`.
-None is left out, and what is held back is `plan:cannotTell` where that is not clear. The ends of a wait are:
+None is left out, nor is what is held back. The ends of a wait are:
 
 | End                 | The thing is                                                                                                                                             |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `plan:withinPlan`   | A step, a part, a goal or a moment of a plan or a job card that has an id, where the thing has no address of its own, or nobody has said which one it is |
 | `plan:outsideEvent` | An event or a state outside all plans, which somebody could see has happened or holds                                                                    |
 | `plan:ownersYes`    | The human engineer's yes, signature, answer or order                                                                                                     |
-| `plan:unnamed`      | Something that nobody can name                                                                                                                           |
-| `plan:cannotTell`   | Not clear, nor is it clear in which plan or job card it lies                                                                                             |
 
 An act of the human engineer that is no yes, signature, answer or order, such as reading a page, is a `plan:outsideEvent`.
+
+No word says that a thing cannot be named, that it is not clear what is held back, or that an order is not decided. Where that
+is so, the text is changed until it says what is known, or the sentence goes.
+
+`waits-for-dropped` refuses a wait for a plan that was stopped or retired, or for a part of one, in a field of a plan and in its text
+alike. It asks every plan but one that was itself stopped or retired, which never runs: a plan that is `done` or `met` is asked too. A
+wait that a text tells, and that no entry marks by `plan:tellsWait`, is seen by no program, and only a reader can find it.
 
 Beside `plan:withinPlan` the wait itself has the id of that plan or job card, once: by `plan:firstWithin` for
 `plan:firstThing`, and by `plan:thenWithin` for `plan:thenThing`. So a query can follow a wait from plan to plan.

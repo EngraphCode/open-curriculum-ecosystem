@@ -17,7 +17,7 @@ rule:entry-whole a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:text plan:entryOf plan:ofField plan:place plan:layoutBefore plan:layoutAfter plan:readAs plan:tellsWait plan:orderMeans plan:inOrder
-    plan:tellsNoWait plan:orderUndecided
+    plan:tellsNoWait
   ) ;
   sh:node [ sh:property
     [ sh:path plan:text ; sh:minCount 1 ; sh:maxCount 1 ] ,
@@ -30,10 +30,9 @@ rule:entry-whole a sh:NodeShape ;
     [ sh:path plan:tellsWait ; sh:class plan:ToldWait ] ,
     [ sh:path plan:orderMeans ; sh:maxCount 1 ; sh:class plan:OrderMeaning ] ,
     [ sh:path plan:inOrder ; sh:maxCount 1 ] ,
-    [ sh:path plan:tellsNoWait ; sh:class plan:ToldNoWait ] ,
-    [ sh:path plan:orderUndecided ; sh:in ( true ) ] ] ;
+    [ sh:path plan:tellsNoWait ; sh:class plan:ToldNoWait ] ] ;
   sh:severity sh:Violation ;
-  sh:message "An entry has one `plan:text`, one `plan:entryOf` and one `plan:ofField`, each of the two an address, and one `plan:place`. It has one `plan:layoutBefore` and one `plan:layoutAfter` at most. It may have `plan:readAs`, a `plan:EntryKind`; `plan:tellsWait`, a `plan:ToldWait`; `plan:tellsNoWait`, a `plan:ToldNoWait`; one `plan:orderMeans` at most, a `plan:OrderMeaning`; one `plan:inOrder` at most; and `plan:orderUndecided`, which is `true` and nothing else: leave it out where the entry speaks of no order that is still undecided. It has no other field." .
+  sh:message "An entry has one `plan:text`, one `plan:entryOf` and one `plan:ofField`, each of the two an address, and one `plan:place`. It has one `plan:layoutBefore` and one `plan:layoutAfter` at most. It may have `plan:readAs`, a `plan:EntryKind`; `plan:tellsWait`, a `plan:ToldWait`; `plan:tellsNoWait`, a `plan:ToldNoWait`; one `plan:orderMeans` at most, a `plan:OrderMeaning`; and one `plan:inOrder` at most. It has no other field. Where an order is not decided, or nobody can say what it means, change the text so that it says what is known, or take the sentence out." .
 
 rule:told-wait-whole a sh:NodeShape ;
   dcterms:identifier "01a2c318-5344-77db-874c-7ebc47c33bcc" ;
@@ -46,7 +45,7 @@ rule:told-wait-whole a sh:NodeShape ;
     [ sh:path plan:thenThing ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
     [ sh:path plan:holdsBack ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:HeldPart ] ] ;
   sh:severity sh:Violation ;
-  sh:message "A wait that an entry tells has one `plan:firstThing` and one `plan:thenThing`, each the address of a thing or a `plan:WaitEnd`, and one `plan:holdsBack`, a `plan:HeldPart`. Where nobody can name a thing, write `plan:unnamed`, and `plan:cannotTell` where it is not clear what the thing is, nor in which plan or job card it lies, or where it is not clear what is held back. Beside a thing that is `plan:withinPlan` stands `plan:firstWithin` or `plan:thenWithin`. It has no other field." .
+  sh:message "A wait that an entry tells has one `plan:firstThing` and one `plan:thenThing`, each the address of a thing or a `plan:WaitEnd`, and one `plan:holdsBack`, a `plan:HeldPart`. Name the thing: by its id, by `plan:withinPlan` with the id of its plan, as `plan:ownersYes` or as `plan:outsideEvent`. Where nobody can name it, change the text so that it says what is known, or take the sentence out. The same holds where nobody can say what is held back. Beside a thing that is `plan:withinPlan` stands `plan:firstWithin` or `plan:thenWithin`. It has no other field." .
 
 rule:told-no-wait-whole a sh:NodeShape ;
   dcterms:identifier "01a2c3b3-ee5e-7b19-88e5-cf670d58c82d" ;
@@ -58,7 +57,7 @@ rule:told-no-wait-whole a sh:NodeShape ;
     [ sh:path plan:firstThing ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
     [ sh:path plan:thenThing ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ] ;
   sh:severity sh:Violation ;
-  sh:message "What an entry tells not to wait has one `plan:firstThing` and one `plan:thenThing`, each the address of a thing or a `plan:WaitEnd`. Where nobody can name a thing, write `plan:unnamed`, and `plan:cannotTell` where it is not clear what the thing is, nor in which plan or job card it lies. Beside a thing that is `plan:withinPlan` stands `plan:firstWithin` or `plan:thenWithin`. It has no `plan:holdsBack`, since nothing is held back, and no other field." .
+  sh:message "What an entry tells not to wait has one `plan:firstThing` and one `plan:thenThing`, each the address of a thing or a `plan:WaitEnd`. Name the thing: by its id, by `plan:withinPlan` with the id of its plan, as `plan:ownersYes` or as `plan:outsideEvent`. Where nobody can name it, change the text so that it says what is known, or take the sentence out. Beside a thing that is `plan:withinPlan` stands `plan:firstWithin` or `plan:thenWithin`. It has no `plan:holdsBack`, since nothing is held back, and no other field." .
 
 rule:told-within-plan a sh:NodeShape ;
   dcterms:identifier "01a2c437-6fe1-73cb-827c-425af59dbdef" ;
@@ -84,7 +83,7 @@ rule:told-end-declared a sh:NodeShape ;
     [ sh:path plan:firstThing ; sh:or ( [ sh:class plan:WaitEnd ] [ sh:not [ sh:pattern "^https://example\\.org/oce/planning#" ] ] ) ] ,
     [ sh:path plan:thenThing ; sh:or ( [ sh:class plan:WaitEnd ] [ sh:not [ sh:pattern "^https://example\\.org/oce/planning#" ] ] ) ] ] ;
   sh:severity sh:Violation ;
-  sh:message "A `plan:firstThing` or a `plan:thenThing` that is written with `plan:` is one of the ends of a wait: `plan:withinPlan`, `plan:outsideEvent`, `plan:ownersYes`, `plan:unnamed` or `plan:cannotTell`. Look at the spelling, since no other word of the ontology may stand there. A thing with an id is named by its whole address, with no `#` in it." .
+  sh:message "A `plan:firstThing` or a `plan:thenThing` that is written with `plan:` is one of the ends of a wait: `plan:withinPlan`, `plan:outsideEvent` or `plan:ownersYes`. Look at the spelling, since no other word of the ontology may stand there. Name the thing: by its id, by `plan:withinPlan` with the id of its plan, as `plan:ownersYes` or as `plan:outsideEvent`. Where nobody can name it, change the text so that it says what is known, or take the sentence out. An id is the whole address, with no `#` in it." .
 
 rule:list-order-whole a sh:NodeShape ;
   dcterms:identifier "01a2c318-5344-782b-8cb1-3daf3f803d6d" ;
@@ -98,4 +97,4 @@ rule:list-order-whole a sh:NodeShape ;
     [ sh:path plan:orderMeans ; sh:maxCount 1 ; sh:class plan:OrderMeaning ] ,
     [ sh:path plan:inOrder ; sh:maxCount 1 ] ] ;
   sh:severity sh:Violation ;
-  sh:message "What is said of the order of a list may have one `plan:orderIn` at most, the address of the plan, one `plan:orderOf`, the property that holds the parts, one `plan:orderMeans`, a `plan:OrderMeaning`, and one `plan:inOrder`. It has no other field." .
+  sh:message "What is said of the order of a list may have one `plan:orderIn` at most, the address of the plan, one `plan:orderOf`, the property that holds the parts, one `plan:orderMeans`, a `plan:OrderMeaning`, and one `plan:inOrder`. It has no other field. Where nobody can say what the order means, put the list in an order that says something, or write `plan:noMeaning` where the items could stand in any order." .

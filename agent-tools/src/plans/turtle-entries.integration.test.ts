@@ -67,7 +67,7 @@ const IN_ENTRIES = planWith(String.raw`
   p:readAs p:asOrder ; p:tellsWait :wait .
 :i1 a p:Entry ; p:entryOf :${WORK_PLAN} ; p:ofField p:intent ; p:place 1 ; p:text "They agree:" .
 :i2 a p:Entry ; p:entryOf :${WORK_PLAN} ; p:ofField p:intent ; p:place 2 ;
-  p:layoutBefore "\n\n- " ; p:text "one *list*," ; p:orderUndecided true ; p:tellsNoWait :noWait .
+  p:layoutBefore "\n\n- " ; p:text "one *list*," ; p:tellsNoWait :noWait .
 :c1 a p:Entry ; p:entryOf :${CRITERION} ; p:ofField p:text ; p:place 1 ; p:text "The terms load." .
 :c2 a p:Entry ; p:entryOf :${CRITERION} ; p:ofField p:text ; p:place 2 ;
   p:layoutBefore " " ; p:text "All of them." .
@@ -102,7 +102,7 @@ rule:entry-whole a sh:NodeShape ;
   sh:targetClass plan:Entry ; sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:text plan:entryOf plan:ofField plan:place plan:layoutBefore plan:layoutAfter plan:readAs plan:tellsWait
-    plan:orderUndecided plan:tellsNoWait
+    plan:tellsNoWait
   ) ;
   sh:node [ sh:property
     [ sh:path plan:tellsWait ; sh:class plan:ToldWait ] ,
@@ -219,7 +219,6 @@ describe('a plan whose prose stands in entries', () => {
       'p:firstThing :meeting',
       `p:firstThing p:withinPlan ; p:firstWithin :${DELIVERY_PLAN}`,
     ],
-    ['an order that nobody has decided', ' ; p:orderUndecided true', ''],
     ['what does not wait', `p:firstThing :${DELIVERY_PLAN}`, 'p:firstThing :meeting'],
     ['the order of a list', 'p:inOrder false', 'p:inOrder true'],
   ])('keeps its marks where %s is another', async (_, from, to) => {
