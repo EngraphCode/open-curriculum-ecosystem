@@ -7,6 +7,7 @@ import { registerFiles } from './test-helpers/register.js';
 import { plans, runPlans, type Tree } from './test-helpers/run-plans.js';
 import { shapesFile } from './test-helpers/samples.js';
 import { PLAN_PREFIXES, workPlanTurtle } from './test-helpers/turtle-samples.js';
+import { withNoDrive } from './test-helpers/tree.js';
 
 const HOURS = '01900000-0000-7000-8000-000000000009';
 const LEAFLET = '01900000-0000-7000-8000-00000000000a';
@@ -38,7 +39,7 @@ async function run(files: Tree): Promise<{ readonly exitCode: number; readonly t
     '--records',
     'alpha=/records',
   );
-  return { exitCode, told: [...output, ...errors].join('\n') };
+  return { exitCode, told: withNoDrive([...output, ...errors].join('\n')) };
 }
 
 describe('a folder of records', () => {
