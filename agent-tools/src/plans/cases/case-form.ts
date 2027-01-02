@@ -109,9 +109,9 @@ const finding = refusal.refine(
 const twin = z.union([
   z.array(step).transform((changes) => ({
     changes,
-    also: Array<string>(),
-    alsoAsks: Array<string>(),
-    notCertain: Array<string>(),
+    also: new Array<string>(),
+    alsoAsks: new Array<string>(),
+    notCertain: new Array<string>(),
   })),
   z
     .strictObject({
