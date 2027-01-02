@@ -29,8 +29,5 @@ rule:step-not-declared a plan:Rule ;
 
 rule:written-and-started a plan:Rule ;
   dcterms:identifier "01a2aeed-37c4-74d9-800c-35b5b669dd2b" ;
-  rdfs:comment "Compares the state of each written delivery plan with the states of its work plans." ;
-  plan:meansState plan:written ;
+  rdfs:comment "Compares the state of each delivery plan that has not started with the states of its work plans." ;
   sh:severity sh:Violation .
-[] a owl:Axiom ; owl:annotatedSource rule:written-and-started ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:written ;
-  plan:meansStateBecause "Only `written` says that the plan is whole and has not started. One that is `named` is not compared." .
