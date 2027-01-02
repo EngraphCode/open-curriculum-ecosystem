@@ -1321,6 +1321,41 @@
           }
         ]
       ]
+    },
+    {
+      "rule": "id-held-twice",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "<https://example.org/oce/graph-check/file/example/work-plans/list.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/list.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000038> .\n<https://example.org/oce/graph-check/file/example/work-plans/sign.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/sign.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000038> .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "example/work-plans/list.md": "`example/work-plans/list.ttl` and `example/work-plans/sign.ttl` each say something of the one id `01a2b000-0000-7000-8000-000000000038`. An id is of one thing, and each thing stands in one file. Give the newer of the two a new id from `pnpm agent-tools:plans --ids <number>`, and keep the other, which may be named elsewhere."
+          }
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "<https://example.org/oce/graph-check/file/example/work-plans/list.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/list.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000038> .\n<https://example.org/oce/graph-check/file/example/work-plans/sign.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/sign.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000040> .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
     }
   ]
 }

@@ -29,6 +29,7 @@ owl:onProperty a plan:BorrowedTerm ; rdfs:comment "The property that a restricti
 owl:unionOf a plan:BorrowedTerm ; rdfs:comment "The classes that a domain or a range joins." .
 owl:versionIRI a plan:BorrowedTerm ; rdfs:comment "The version of the ontology." .
 own:holds a plan:BorrowedTerm ; rdfs:comment "Which file says something of a thing. The check of a graph gives it." .
+own:path a plan:BorrowedTerm ; rdfs:comment "The path of a file. The check of a graph gives it." .
 rdf:first a plan:BorrowedTerm ; rdfs:comment "The member that a cell of a list holds." .
 rdf:nil a plan:BorrowedTerm ; rdfs:comment "The end of a list." .
 rdf:rest a plan:BorrowedTerm ; rdfs:comment "The cell that follows in a list." .
