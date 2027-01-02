@@ -3,6 +3,8 @@
  * ontology about the books of a lending library and a git and a disk that are held in memory.
  */
 
+import path from 'node:path';
+
 import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
@@ -16,12 +18,17 @@ const PREFIXES = `@prefix b: <https://example.org/books#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 `;
 
+/** The folder `/rules`, as the computer that this runs on names it. */
+const RULES = path.resolve('/rules');
+const inRules = (name: string): string => path.posix.join(RULES, name);
+
+/** The files of the ontology, each by its path from that folder. */
 const ONTOLOGY = {
-  '/rules/books.ttl': `${PREFIXES}b:asItWas a sd:Graph .`,
-  '/rules/cases/broken.ttl': 'this is no Turtle',
-  '/rules/shapes/book.ttl': `${PREFIXES}rule:book a sh:NodeShape ; sh:targetClass b:Book ; sh:property rule:has-title .
+  'books.ttl': `${PREFIXES}b:asItWas a sd:Graph .`,
+  'cases/broken.ttl': 'this is no Turtle',
+  'shapes/book.ttl': `${PREFIXES}rule:book a sh:NodeShape ; sh:targetClass b:Book ; sh:property rule:has-title .
 rule:has-title a sh:PropertyShape ; sh:path b:title ; sh:minCount 1 ; sh:message "A book\\nhas a title." .`,
-  '/rules/queries/rules/lost.rq': `PREFIX b: <https://example.org/books#>
+  'queries/rules/lost.rq': `PREFIX b: <https://example.org/books#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT ?subject ?severity ?message WHERE {
   GRAPH b:asItWas { ?subject a b:Book } FILTER NOT EXISTS { ?subject a b:Book }
@@ -91,8 +98,9 @@ function run(
     const answer = answers.get(args.join(' '));
     return answer === undefined ? err(new Error(`git has no ${args.join(' ')}`)) : ok(answer);
   };
+  const links = ontologyLinks.map(inRules);
   const disk = new Map([
-    ...Object.entries(ontology),
+    ...Object.entries(ontology).map(([name, text]): [string, string] => [inRules(name), text]),
     ...Object.entries(now).map(([name, text]): [string, string] => [`/repo/${name}`, text]),
   ]);
   return runGraphCheck({
@@ -104,11 +112,11 @@ function run(
       list: (folder) =>
         Promise.resolve(
           ok(
-            [...disk.keys(), ...ontologyLinks]
+            [...disk.keys(), ...links]
               .filter((name) => name.startsWith(`${folder}/`))
               .map((name) => ({
                 path: name.slice(folder.length + 1),
-                isLink: ontologyLinks.includes(name),
+                isLink: links.includes(name),
               })),
           ),
         ),
@@ -185,9 +193,9 @@ it('tells the rules which files of the whole checkout are there, now and at the 
     linked: ['link'],
     ontology: {
       ...ONTOLOGY,
-      '/rules/there.ttl': `${PREFIXES}<https://example.org/oce/graph-check#fileThere> a b:Term .`,
-      '/rules/queries/rules/now.rq': pathsNotIn('?any own:fileThere ?path', 'not now'),
-      '/rules/queries/rules/then.rq': pathsNotIn(
+      'there.ttl': `${PREFIXES}<https://example.org/oce/graph-check#fileThere> a b:Term .`,
+      'queries/rules/now.rq': pathsNotIn('?any own:fileThere ?path', 'not now'),
+      'queries/rules/then.rq': pathsNotIn(
         'GRAPH b:asItWas { ?any own:fileThere ?path }',
         'not then',
       ),
@@ -222,10 +230,10 @@ it('names each file that the disk refuses, and each link, and checks the others'
 });
 
 it('says that nothing was compared, where the ontology declares no graph for it', async () => {
-  const { '/rules/shapes/book.ttl': shapes } = ONTOLOGY;
+  const { 'shapes/book.ttl': shapes } = ONTOLOGY;
   const { output } = await run({
     now: { 'shelf/emma.ttl': EMMA },
-    ontology: { '/rules/shapes/book.ttl': shapes },
+    ontology: { 'shapes/book.ttl': shapes },
   });
   expect(output).toStrictEqual([
     '1 file of today, none at the commit aaaaaaaaa, since the ontology declares no graph for it, 1 rule run: 0 errors, 0 warnings.',
@@ -257,13 +265,13 @@ it('says which glob finds no file', async () => {
 });
 
 describe('ends with 2, and says why, where nothing can be checked', () => {
-  it.each(['/rules/shapes/more.ttl', '/rules/queries/more'])(
+  it.each(['shapes/more.ttl', 'queries/more'])(
     'when %s of the ontology is a link',
     async (link) => {
       const now = { 'shelf/emma.ttl': EMMA };
       const { exitCode, errors } = await run({ now, ontologyLinks: [link] });
       expect(exitCode).toBe(2);
-      expect(errors.join('\n')).toContain(`${link.slice('/rules/'.length)} is a link`);
+      expect(errors.join('\n')).toContain(`${link} is a link`);
     },
   );
 

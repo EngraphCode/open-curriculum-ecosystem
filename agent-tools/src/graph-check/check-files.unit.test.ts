@@ -119,6 +119,11 @@ it('tells a thing with no address by what leads to it', async () => {
   expect(found).toMatchObject([{ subject: `${BOOKS}emma > hasLoan > hasFine`, files: ['a.ttl'] }]);
 });
 
+it('places a finding where something is said of its subject, and not where that is only named', async () => {
+  const found = await findingsOf([GOOD], [rule('class', '?subject a owl:Class .')]);
+  expect(found).toMatchObject([{ subject: `${BOOKS}Book`, files: ['books.ttl'] }]);
+});
+
 it('names the file of a finding that is about a file', async () => {
   const empty: TextFile = { path: 'shelf/empty.ttl', text: '' };
   const asks = rule(
