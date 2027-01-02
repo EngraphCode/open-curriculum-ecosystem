@@ -679,7 +679,8 @@
             {
               "stampOntology": true
             }
-          ]
+          ],
+          "also": ["told-end-declared at in no plan (https://example.org/oce/planning#aWait)"]
         },
         {
           "at": ["in no plan (https://example.org/oce/planning#aWait)"],
@@ -692,7 +693,8 @@
             {
               "stampOntology": true
             }
-          ]
+          ],
+          "also": ["told-end-declared at in no plan (https://example.org/oce/planning#aWait)"]
         },
         {
           "at": ["in no plan (https://example.org/oce/planning#aWait)"],
@@ -849,7 +851,8 @@
             {
               "stampOntology": true
             }
-          ]
+          ],
+          "also": ["told-end-declared at in no plan (https://example.org/oce/planning#noWait)"]
         },
         {
           "at": ["in no plan (https://example.org/oce/planning#noWait)"],
@@ -862,7 +865,8 @@
             {
               "stampOntology": true
             }
-          ]
+          ],
+          "also": ["told-end-declared at in no plan (https://example.org/oce/planning#noWait)"]
         },
         {
           "at": ["in no plan (https://example.org/oce/planning#noWait)"],
