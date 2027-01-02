@@ -25,7 +25,7 @@ A limit is there to make you do this.
 
 - the plan, and the plan above it;
 - the owner's own words: what they agreed to, the requests that the plan answers, and what they have said about meeting a limit: search by the situation, not by the plan's name. [The page on requests](requests.md) says where;
-- the other plans under way (the plans command lists them), and what each waits for.
+- the other plans under way, and what each waits for.
 
 **Before you choose, use `metacognition`, and write down:**
 
@@ -107,7 +107,7 @@ Do this too where what has started keeps a plan over its limit.
 ## 4. Write it down
 
 - **A text that the owner agreed to and that changes needs a new yes,** and so does a new plan where [the skill asks for one](../SKILL.md#7-have-it-agreed). What moved does not start, and **nothing is merged, before a yes that is owed.**
-- Make the whole change at once, by [the steps of the skill](../SKILL.md#workflow), so that no goal is ever in no plan, and run the plans command.
+- Make the whole change at once, by [the steps of the skill](../SKILL.md#workflow), so that no goal is ever in no plan.
 - **Say the outcome first,** then only what the reader must decide or would not expect: one question, with your advice; what changed in meaning; what was joined or taken out, and why.
 - Tell whoever runs each changed plan, and the plan above.
 

@@ -31,5 +31,5 @@ the owner said.
 
 A plan in a public repository holds the id, and none of the owner's words.
 
-**A link keeps its request.** To name another one, write another link with a new id from `pnpm agent-tools:plans --ids 1`, and take the old one out if the
+**A link keeps its request.** To name another one, write another link with a new UUIDv7 as its id, and take the old one out if the
 plan no longer answers it.

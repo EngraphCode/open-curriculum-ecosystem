@@ -16,7 +16,7 @@ export const withNoDrive = (message: string): string =>
   message.replaceAll(/\b[A-Za-z]:(?=[\\/])/gu, '');
 
 /** A path that the disk is asked for, as a test writes it: with `/`, and with no drive. */
-export const withSlashes = (place: string): string => withNoDrive(place).replaceAll('\\', '/');
+const withSlashes = (place: string): string => withNoDrive(place).replaceAll('\\', '/');
 
 function notThere(place: string): Error {
   return Object.assign(new Error(`no such file or directory, open '${place}'`), { code: 'ENOENT' });

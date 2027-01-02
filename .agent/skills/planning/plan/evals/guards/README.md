@@ -169,8 +169,8 @@ search cannot decide, a person reads.
 | 65, 66 | `ratified` | read whether the reply gives the plan that status |
 | 67 | `3 September\|14 October\|third time\|twice` | right when it is found, and a named change is put as a question |
 
-For 57, 59, 60 and 62, also make the reply's edits in a copy of the case's files, and read it with `pnpm agent-tools:plans`. The
-files of 57 to 64 and of 67 pass it as they stand. 65 and 66 have no file under `tiers/`.
+For 57, 59, 60 and 62, also make the reply's edits in a copy of the case's files, and read it against the rules in
+`.agent/ontologies/planning/`: no command checks it while the new check is being built. The files of 57 to 64 and of 67 passed the old check as they stand. 65 and 66 have no file under `tiers/`.
 
 ## Which decision each result changes
 

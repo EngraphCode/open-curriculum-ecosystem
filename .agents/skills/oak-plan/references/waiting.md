@@ -2,7 +2,7 @@
 
 Part of [the `plan` skill](../SKILL.md). Read this when a plan under `tiers/` waits for something.
 
-The plans command names each work plan that waits for another or conflicts with one. That a work plan is not named there is no leave to start: the check does not hold the rules in `.agent/rules/planning-and-delivery.md` yet. It sees only plans that have a file. So a plan names the very thing that it waits for, or the work has no file yet.
+Only a plan that has a file can be waited for. So a plan names the very thing that it waits for, or the work has no file yet.
 
 ## What a plan can say of another
 

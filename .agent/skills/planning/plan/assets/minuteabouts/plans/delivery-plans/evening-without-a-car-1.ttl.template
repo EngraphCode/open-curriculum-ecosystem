@@ -1,12 +1,12 @@
-# This is a plan of a made-up project, and it is right as it stands. Do not copy it by hand: `pnpm agent-tools:plans --new <level> <file>` starts a plan of your own from it, and prints what is missing.
+# This is a plan of a made-up project, and it is right as it stands. Start a plan of your own from a copy of it.
 # In the new file, write your own words in each empty text, and put in each link, path and number that the print names. Take out what you have no use for. The comments are here alone, and say what each thing is for.
-# The new file has ids of its own. For each thing that you add, `pnpm agent-tools:plans --ids 1` prints one: use the same wherever your plan names the thing, and none of this example. A link to another plan, or to a part of one, names the id that stands there.
-# The new file has `v:new` as its version. `pnpm agent-tools:plans --stamp` puts the version in its place: run it once the plan is filled in, and after each change.
+# Give the new file ids of its own, a new UUIDv7 for each thing: use the same wherever your plan names the thing, and none of this example. A link to another plan, or to a part of one, names the id that stands there.
+# Give the new file `v:new` as its version.
 # The new file has no `p:hasAgreement`, also where one stands here. Only the human engineer's own answer puts one there.
 # Prose stands in entries, one for each sentence or item. Each names what holds it and the field that it is in, and has its place there. Where a list has several parts, each part has its place too.
 # The first comment on a term says what it is. The next is what the check answers where it is missing or wrong, and the check may call the term by the word in brackets. Where only some values are allowed, a line for each says what it means. What this example does not use stands at the end.
 # The check counts the prose, which has at most 120 lines and 15,000 characters, and apart from it all else, which has at most 10,000 characters.
-# The file lies at `delivery-plans/<name>.ttl` in the folder of its repository's plans. To check it, run `pnpm agent-tools:plans` with `--root <repository>=<that folder>` for its repository, and for each that its plans are read with.
+# The file lies at `delivery-plans/<name>.ttl` in the folder of its repository's plans. The new check of the plans is being built, and until it is there no command checks a plan.
 # State `p:hasCheckpoint` and `p:hasStage` in every state.
 
 @prefix v: <https://example.org/oce/planning/version/> .
@@ -17,8 +17,8 @@
 :01a2b1d5-c52c-714a-8aa5-66d272fdf202
   # p:DeliveryPlan: The intent, the value, the criteria, the checkpoints and the order of one delivery. It gives its users a result that they can use, or evidence that changes the decision to go on with its strategic plan.
   a p:DeliveryPlan ;
-  # p:hasVersion (`version`): The version of the text of this file. `pnpm agent-tools:plans --stamp` writes it after each change.
-  # A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
+  # p:hasVersion (`version`): The version of the text of this file.
+  # A plan has exactly one `version`.
   p:hasVersion v:01a2d50a-2853-7b22-82d3-6b303b63fa28 ;
   # p:title: The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
   # A plan has exactly one `title`, in words.
@@ -326,9 +326,9 @@
 # A delivery plan has one `agreed` at most. Work goes on under a delivery plan that is agreed, or whose strategic plan is agreed.
 # p:hasAgreement p:agreedAt (`at`): The time of the agreement, read from the record of the human engineer's words.
 # `agreed` has one `at`, a time with its zone, such as 2001-02-03T04:05:06Z.
-# p:hasAgreement p:agreesTo (`version`): The version of what was agreed to: the plan as it stood, without its `state`, its `requests` and, where it is paused, its `paused`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
+# p:hasAgreement p:agreesTo (`version`): The version of what was agreed to: the plan as it stood, without its `state`, its `requests` and, where it is paused, its `paused`. Write `new` when the human engineer has agreed.
 # `agreed` has one `version`: that of what was agreed to.
-# p:answersRequest (`requests`): Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. The version covers it: run `--stamp`. A job card keeps its `id`.
+# p:answersRequest (`requests`): Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. The version covers it. A job card keeps its `id`.
 # p:answersRequest p:toRequest (`request`): The `id` of the request that the link leads to.
 # An entry of `requests` has one `request`: the `id` of the request, a UUIDv7 in lower case, copied from the register of requests. A plan that answers two requests has two entries.
 # p:hasDecisionRecord (`decision_records`): A decision record that the plan relies on.

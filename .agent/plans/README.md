@@ -9,8 +9,8 @@ which records the desired outcome and its owner-held proof (the
 repository attests completion only up to its own boundary) — the full
 contract of such a node is the [plan-node schema](plan-node-schema.md).
 A plan under `.agent/plans/tiers/` is governed by the shapes and rule
-queries in `.agent/ontologies/planning/`; `pnpm agent-tools:plans` checks it
-and prints what is in progress, and what waits for what.
+queries in `.agent/ontologies/planning/`. The new check is being built, and until
+it is there no command checks a plan.
 
 The skill [`plan`](../skills/planning/plan/SKILL-CANONICAL.md) says where a new plan goes.
 A `*.plan.md` node is of one of three types: **strategic** (the outcome and

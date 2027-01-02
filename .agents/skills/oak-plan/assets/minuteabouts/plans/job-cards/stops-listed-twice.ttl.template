@@ -1,12 +1,12 @@
-# This is a plan of a made-up project, and it is right as it stands. Do not copy it by hand: `pnpm agent-tools:plans --new <level> <file>` starts a plan of your own from it, and prints what is missing.
+# This is a plan of a made-up project, and it is right as it stands. Start a plan of your own from a copy of it.
 # In the new file, write your own words in each empty text, and put in each link, path and number that the print names. Take out what you have no use for. The comments are here alone, and say what each thing is for.
-# The new file has ids of its own. For each thing that you add, `pnpm agent-tools:plans --ids 1` prints one: use the same wherever your plan names the thing, and none of this example. A link to another plan, or to a part of one, names the id that stands there.
-# The new file has `v:new` as its version. `pnpm agent-tools:plans --stamp` puts the version in its place: run it once the plan is filled in, and after each change.
+# Give the new file ids of its own, a new UUIDv7 for each thing: use the same wherever your plan names the thing, and none of this example. A link to another plan, or to a part of one, names the id that stands there.
+# Give the new file `v:new` as its version.
 # The new file has no `p:hasAgreement`, also where one stands here. Only the human engineer's own answer puts one there.
 # Prose stands in entries, one for each sentence or item. Each names what holds it and the field that it is in, and has its place there. Where a list has several parts, each part has its place too.
 # The first comment on a term says what it is. The next is what the check answers where it is missing or wrong, and the check may call the term by the word in brackets. Where only some values are allowed, a line for each says what it means. What this example does not use stands at the end.
 # The check counts the prose, which has at most 60 lines and 4,000 characters, and apart from it all else, which has at most 5,000 characters.
-# The file lies at `job-cards/<name>.ttl` in the folder of its repository's plans. To check it, run `pnpm agent-tools:plans` with `--root <repository>=<that folder>` for its repository, and for each that its plans are read with.
+# The file lies at `job-cards/<name>.ttl` in the folder of its repository's plans. The new check of the plans is being built, and until it is there no command checks a plan.
 # Where a card falls short, take its file out where the main branch does not have it, and write a better card with an id of its own. A card with a step that writes code or a test names the skill `write-code` in `p:hasDocument`, as `open-curriculum-ecosystem/.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md`, and that step tells the runner to read it first.
 
 @prefix v: <https://example.org/oce/planning/version/> .
@@ -17,8 +17,8 @@
 :01a2d0fd-6ba9-70a5-88b8-2b23c1b0d002
   # p:JobCard: A closed list of steps for near-deterministic work: one thing to recognise, and nothing to choose, so that whoever runs it needs no judgement of their own. It is decision complete and action complete: whoever runs it needs only the card and what it names, chooses nothing and starts nobody. Nothing in it is ever changed but its `requests`, and it is replaced by another card.
   a p:JobCard ;
-  # p:hasVersion (`version`): The version of the text of this file. `pnpm agent-tools:plans --stamp` writes it after each change.
-  # A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
+  # p:hasVersion (`version`): The version of the text of this file.
+  # A plan has exactly one `version`.
   p:hasVersion v:01a2d50a-2853-7124-895e-3fa3d4e2b365 ;
   # p:title: The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
   # A plan has exactly one `title`, in words.
@@ -287,7 +287,7 @@
 # p:hasStoppingCriterion (`stopping_criteria`): What ends the work before its criteria are met. A delivery plan has at least one. In any other plan give one where something could show that the work is not worth finishing, and otherwise take the field out.
 # p:hasStoppingCriterion p:text: The words of the criterion or of the entry.
 # A stopping criterion has one `text`: what ends the work early.
-# p:answersRequest (`requests`): Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. The version covers it: run `--stamp`. A job card keeps its `id`.
+# p:answersRequest (`requests`): Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Where it answers none, take the field out. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. The version covers it. A job card keeps its `id`.
 # p:answersRequest p:toRequest (`request`): The `id` of the request that the link leads to.
 # An entry of `requests` has one `request`: the `id` of the request, a UUIDv7 in lower case, copied from the register of requests. A plan that answers two requests has two entries.
 # p:hasDocument p:atCommit (`at_commit`): The commit at which the file or the folder beside it is meant, as all forty of its hexadecimal digits. With it, git holds the file at that commit in the repository that the path names, wherever the file is now. Without it, the file is meant as it is now.
