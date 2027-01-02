@@ -3,8 +3,10 @@
  * least one label in square brackets and then its canonical id, six hex characters in code type.
  * No label and no id stands twice, over all the rule files together.
  *
- * The formatter starts every item at the top level in the first column, so an indented item is a
- * part of a rule, and is not read. Neither is a line of the frontmatter or of a code fence.
+ * An item at the top level starts in the first or the second column, since one space does not put
+ * it inside the item above. One that is indented further is read as a part of a rule, and needs no
+ * ids. A line of the frontmatter or of a code fence is no item. A file with no item at the top
+ * level is refused, since whatever rules it holds have no ids.
  *
  * @packageDocumentation
  */
@@ -27,12 +29,15 @@ interface RuleItem {
   readonly place: string;
 }
 
-const ITEM = /^(?:[-*+]|\d{1,9}[.)])(?:\s|$)/u;
-const NUMBERED_ITEM = /^\d/u;
-const ITEM_WITH_IDS = /^[-*+] (?<labels>(?:\[[a-z]+-\d{3}\] )+)(?<canonical>`[\da-f]{6}`)(?:\s|$)/u;
+const ITEM = /^ ?(?:[-*+]|\d{1,9}[.)])(?:\s|$)/u;
+const NUMBERED_ITEM = /^ ?\d/u;
+const ITEM_WITH_IDS =
+  /^ ?[-*+] (?<labels>(?:\[[a-z]+-\d{3}\] )+)(?<canonical>`[\da-f]{6}`)(?:\s|$)/u;
 
-const NO_IDS =
-  'this rule does not begin with its two ids; write it as - [abc-001] `1a2b3c` and then its text, with the next free number and six random hex characters (`openssl rand -hex 3`)';
+const FORM =
+  '- [abc-001] `1a2b3c` and then its text, with the next free number and six random hex characters (`openssl rand -hex 3`)';
+const NO_IDS = `this rule does not begin with its two ids; write it as ${FORM}`;
+const NO_ITEM = `this file has no item, so its rules have no ids; write each rule as ${FORM}`;
 const NUMBERED =
   'this rule has a number, which changes when rules move; begin it with "- " and its two ids';
 const USED_ALREADY =
@@ -70,28 +75,36 @@ function idsOf(line: string): readonly string[] {
   return ids === undefined ? [] : [ids.canonical ?? '', ...(ids.labels ?? '').trimEnd().split(' ')];
 }
 
+/** What is wrong with the ids of one item, given the place of each id before it, to which its own are added. */
+function itemIssues({ line, place }: RuleItem, placeOfId: Map<string, string>): readonly string[] {
+  const ids = idsOf(line);
+  if (ids.length === 0) {
+    return [`${place}: ${NUMBERED_ITEM.test(line) ? NUMBERED : NO_IDS}`];
+  }
+  const issues: string[] = [];
+  for (const id of ids) {
+    const first = placeOfId.get(id);
+    if (first === undefined) {
+      placeOfId.set(id, place);
+    } else {
+      issues.push(`${place}: ${id} is used at ${first} ${USED_ALREADY}`);
+    }
+  }
+  return issues;
+}
+
 /**
  * What is wrong with the ids of the rules.
  *
  * @param rules - Every rule file.
- * @returns One issue for each fault, naming the file, the line and what to do.
+ * @returns One issue for each fault, naming the file, the line where it has one, and what to do.
  */
 export function ruleIdIssues(rules: readonly RuleText[]): readonly string[] {
-  const issues: string[] = [];
   const placeOfId = new Map<string, string>();
-  for (const { line, place } of rules.flatMap(itemsOf)) {
-    const ids = idsOf(line);
-    if (ids.length === 0) {
-      issues.push(`${place}: ${NUMBERED_ITEM.test(line) ? NUMBERED : NO_IDS}`);
-    }
-    for (const id of ids) {
-      const first = placeOfId.get(id);
-      if (first === undefined) {
-        placeOfId.set(id, place);
-      } else {
-        issues.push(`${place}: ${id} is used at ${first} ${USED_ALREADY}`);
-      }
-    }
-  }
-  return issues;
+  return rules.flatMap((rule) => {
+    const items = itemsOf(rule);
+    return items.length === 0
+      ? [`${rule.path}: ${NO_ITEM}`]
+      : items.flatMap((item) => itemIssues(item, placeOfId));
+  });
 }
