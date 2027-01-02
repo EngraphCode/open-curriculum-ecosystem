@@ -1,5 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix own: <https://example.org/oce/graph-check#> .
 @prefix plan: <https://example.org/oce/planning#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -27,6 +28,7 @@ owl:inverseOf a plan:BorrowedTerm ; rdfs:comment "A second name for a property r
 owl:onProperty a plan:BorrowedTerm ; rdfs:comment "The property that a restriction on a level is about." .
 owl:unionOf a plan:BorrowedTerm ; rdfs:comment "The classes that a domain or a range joins." .
 owl:versionIRI a plan:BorrowedTerm ; rdfs:comment "The version of the ontology." .
+own:holds a plan:BorrowedTerm ; rdfs:comment "Which file says something of a thing. The check of a graph gives it." .
 rdf:first a plan:BorrowedTerm ; rdfs:comment "The member that a cell of a list holds." .
 rdf:nil a plan:BorrowedTerm ; rdfs:comment "The end of a list." .
 rdf:rest a plan:BorrowedTerm ; rdfs:comment "The cell that follows in a list." .

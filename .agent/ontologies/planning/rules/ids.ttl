@@ -17,6 +17,11 @@ rule:id-changed a plan:Rule ;
   rdfs:comment "Compares the id of each plan with the id that the same file, or the one that it was moved from, had on the main branch, and with the id of each plan of the same level that main has, that is gone, and whose title or a part of which, but for the link to the parent, this plan has." ;
   sh:severity sh:Violation .
 
+rule:id-form a plan:Rule ;
+  dcterms:identifier "01a2d606-ac56-7900-897a-c307a787a062" ;
+  rdfs:comment "Reads the address of each thing that a file says something of, and refuses a part that has none." ;
+  sh:severity sh:Violation .
+
 rule:id-reused a plan:Rule ;
   dcterms:identifier "01a2b07e-257d-755a-8831-7eedf4501ead" ;
   rdfs:comment "Compares each plan with the one that has its id on the main branch: they are two plans where the levels differ, or where the title and the file do and neither a criterion nor a decision has the id and the words that it had. A path that is read or updated, or a link, says nothing of which plan this is, since many plans have the same. A part that has the id of a plan there is refused too." ;
