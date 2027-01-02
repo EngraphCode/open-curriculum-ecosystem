@@ -39,7 +39,7 @@ export interface Checking {
   readonly now: number;
 }
 
-/** The made-up project is in no git, so it holds nothing at any commit. */
+/** The made-up project is in no git, so it holds nothing at any commit, and no file of it is listed. */
 const NO_GIT: GitRunner = () => err(new Error('The made-up project is in no git.'));
 
 /**
@@ -72,10 +72,11 @@ export async function faultsOf(
     return ok(unread);
   }
   const only = { repository: PROJECT, readWith: [PROJECT] };
+  const project = { top: path.join(cwd, PROJECT_FOLDER), files: [] };
   const checked = await checkPlans(
     { repositories: [PROJECT], plans, records: [], main: [], lists: { today: [only], onMain: [] } },
     ontology,
-    placesIn(new Map([[PROJECT, path.join(cwd, PROJECT_FOLDER)]]), fileSystem, words, NO_GIT),
+    placesIn(new Map([[PROJECT, project]]), fileSystem, words, NO_GIT),
     new Date(now).toISOString(),
   );
   return checked.ok

@@ -4,7 +4,7 @@ import { ok, unwrap } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { readOntology } from './build-graph.js';
-import { placesIn } from './find-places.js';
+import { listCheckouts, placesIn } from './find-places.js';
 import { planWordsOf } from './plan-words.js';
 import { gitOver } from './test-helpers/git.js';
 import { ontologyFiles } from './test-helpers/samples.js';
@@ -18,23 +18,45 @@ const HELD = {
   [`${COMMIT}^{commit}:old`]: ok('tree\n'),
 };
 
+const PLAN_PAGE = '---\ntype: WorkPlan\n---\n';
+/** What git lists of the checkout: what is there, a link, and a file that this change takes out. */
+const LISTED = {
+  '/work/alpha/src/One.ts': '',
+  '/work/alpha/src/deep/page.md': '# Another page',
+  '/work/alpha/docs/page.md': '# A page',
+  '/work/alpha/docs/plan.md': PLAN_PAGE,
+  '/work/alpha/docs/deep/plan.ttl': workPlanTurtle(),
+  '/work/alpha/docs/deep/deeper/old.md': PLAN_PAGE,
+  '/work/alpha/docs-2/plan.md': PLAN_PAGE,
+  '/work/alpha/caf\u00E9/deep/plan.md': PLAN_PAGE,
+  '/work/alpha/terms.ttl': '<a:a> <a:b> "c" .',
+};
+const LINK = '/work/alpha/linked/deep/plan.md';
+const git = gitOver({
+  tops: ['/work/alpha/'],
+  files: { ...LISTED, [LINK]: '', '/work/alpha/docs/gone.md': '' },
+  says: HELD,
+});
+
 const finder = placesIn(
-  new Map([['alpha', '/work/alpha']]),
-  treeOf({
-    '/work/alpha/src/One.ts': '',
-    '/work/alpha/docs/page.md': '# A page',
-    '/work/alpha/docs/plan.md': '---\ntype: WorkPlan\n---\n',
-    '/work/alpha/docs/deep/plan.ttl': workPlanTurtle(),
-    '/work/alpha/terms.ttl': '<a:a> <a:b> "c" .',
-  }),
+  unwrap(listCheckouts(new Map([['alpha', '/work/alpha']]), git)),
+  treeOf({ ...LISTED, '/work/alpha/docs/deep/ignored-by-git.md': PLAN_PAGE }, [LINK]),
   planWordsOf(unwrap(readOntology(ontologyFiles))),
-  gitOver({ tops: ['/work/alpha/'], files: {}, says: HELD }),
+  git,
 );
 
 describe('the plans at a place', () => {
   it.each<[string, readonly string[]]>([
     ['alpha/docs/plan.md', ['alpha/docs/plan.md']],
-    ['alpha/docs/', ['alpha/docs/plan.md']],
+    [
+      'alpha/docs/',
+      ['alpha/docs/plan.md', 'alpha/docs/deep/plan.ttl', 'alpha/docs/deep/deeper/old.md'],
+    ],
+    ['alpha/docs/deep/deeper/', ['alpha/docs/deep/deeper/old.md']],
+    ['alpha/cafe\u0301/', ['alpha/caf\u00E9/deep/plan.md']],
+    ['alpha/linked/', ['alpha/linked/deep/plan.md']],
+    ['alpha/src/', []],
+    ['beta/docs/', []],
     ['alpha/docs/deep/plan.ttl', ['alpha/docs/deep/plan.ttl']],
     ['alpha/docs/page.md', []],
     ['alpha/terms.ttl', []],

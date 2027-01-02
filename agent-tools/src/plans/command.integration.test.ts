@@ -1,5 +1,6 @@
 /** Proves, from source, what the plans command prints and how it ends, over a tree in memory. */
 
+import { err } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import type { PlanFileSystem } from './file-system.js';
@@ -508,6 +509,20 @@ describe('a check that cannot be made', () => {
 
     expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
     expect(errors.join('\n').startsWith(said)).toBe(true);
+  });
+
+  it('ends with 2 where git does not list the files of a repository that plans name files of', async () => {
+    const files = { ...lists, ...all, '/beta/docs/page.md': '# A page' };
+    const git = noPlansBefore(files);
+    const { exitCode, errors } = await runWith(
+      treeOf(files),
+      (args, cwd, input) =>
+        cwd.endsWith('beta') ? err(new Error('not a git repository')) : git(args, cwd, input),
+      [...ROOT, '--files', 'beta=/beta'],
+    );
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toContain('no-list-of-files');
   });
 
   it('ends with 2 where git does not have the commit to compare with', async () => {
