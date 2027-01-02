@@ -3,7 +3,7 @@
  *
  * One that cannot be read there must not hold back the branch that mends it, nor let that branch lose what the file held.
  * So its newest older version that can be read stands in its place. It is told in every case, and blocks only where it is
- * not known whether there was such a version.
+ * not known which version that is, since what a newer one held could then be lost unseen.
  *
  * @packageDocumentation
  */
@@ -36,6 +36,20 @@ const NO_HISTORY: readonly OlderVersion[] = [{ unknown: 'none was given to look 
 /** A commit as a person reads it. */
 export const shortId = (commit: string): string => commit.slice(0, 9);
 
+/** Let an older version stand in the place of a file. It may not be the newest where a newer one is unknown. */
+const inPlace = (file: ReadFile, commit: string, unknown: string | undefined): Settled =>
+  unknown === undefined
+    ? {
+        file,
+        severity: 'warning',
+        says: `What is compared is its newest version that can be read, of the commit ${commit}.`,
+      }
+    : {
+        file,
+        severity: 'error',
+        says: `What is compared is its version of the commit ${commit}. A newer one could not be had, and what that one held could be lost unseen: ${unknown}`,
+      };
+
 /** Find what to compare with in the place of a file that cannot be read, in its versions, newest first. */
 async function settle(file: ReadFile, versions: Iterable<OlderVersion>): Promise<Settled> {
   let unknown: string | undefined;
@@ -46,15 +60,14 @@ async function settle(file: ReadFile, versions: Iterable<OlderVersion>): Promise
     }
     const [read] = await readFiles([version.file]);
     if (read !== undefined && read.notRead === undefined) {
-      const says = `What is compared is its newest version that can be read, of the commit ${shortId(version.commit)}.`;
-      return { file: read, severity: 'warning', says };
+      return inPlace(read, shortId(version.commit), unknown);
     }
   }
   return unknown === undefined
     ? {
         file,
         severity: 'warning',
-        says: 'No older version of it can be read either, so it held nothing that could be lost.',
+        says: 'No version at this path can be read, so nothing was compared for it.',
       }
     : {
         file,

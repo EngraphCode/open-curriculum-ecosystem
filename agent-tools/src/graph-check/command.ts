@@ -30,8 +30,10 @@ A rule can ask whether a path is there in the checkout, now or at the commit. Fo
 declare <https://example.org/oce/graph-check#fileThere>, for files and links, or the same with \`folderThere\`.
 
 A file that cannot be read today is an error. One that cannot be read at the commit is compared by its newest version
-before it that can, and a warning names the commit of that one. So a branch can mend it, and not lose what it held. It is
-an error only where the history that git has does not show whether there is one: then fetch the whole history.
+before it that can, and a warning names the commit of that one. So a branch can mend it, and not lose what it held.
+Where no version at its path can be read, nothing is compared for it, and the warning says so. It is an error only where
+git does not show which version is the newest that can be read. The error says why: a clone without the whole history,
+for one, which is then to be fetched.
 
 The last line says how many files there were, now and at the commit, and how many rules ran.
 Ends with 0 where no error is found, 1 with any error, and 2 where nothing could be checked.`;

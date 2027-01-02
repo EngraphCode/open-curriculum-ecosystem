@@ -18,7 +18,7 @@ export interface RefusedFile {
 }
 
 /**
- * One step back through the versions of a file: a version and its commit, or why it is not known what an older one held.
+ * One step back through the versions of a file: a version and its commit, or why it is not known what one or more held.
  */
 export type OlderVersion =
   { readonly commit: string; readonly file: TextFile | RefusedFile } | { readonly unknown: string };

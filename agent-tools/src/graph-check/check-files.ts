@@ -102,7 +102,8 @@ function ontologyOf(files: readonly TextFile[]): Promise<Result<Ontology, Ontolo
  *
  * A file that cannot be read today, and a rule that cannot be run, are errors too, and the rest is checked. One that
  * cannot be read at the commit to compare with is compared by its newest older version that can. That is a warning,
- * and an error only where it is not known whether there is such a version.
+ * also where no version can be read and nothing is compared for it. It is an error only where it is not known which
+ * version is the newest that can be read.
  *
  * This gives an error itself only where the ontology cannot be used at all.
  */

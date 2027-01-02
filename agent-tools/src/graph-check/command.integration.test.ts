@@ -48,6 +48,8 @@ interface Repository {
   readonly older?: Readonly<Record<string, readonly (string | undefined)[]>>;
   /** Whether the clone lacks a part of the history. */
   readonly isShallow?: boolean;
+  /** What git is asked about the history and gives no answer to. */
+  readonly unanswered?: readonly string[];
   /** More files of the ontology, and links in its folder. */
   readonly ontology?: Texts;
   readonly ontologyLinks?: readonly string[];
@@ -84,8 +86,9 @@ function historiesOf({
   linked = [],
   older = {},
   isShallow = false,
+  unanswered = [],
 }: Repository): readonly [string, string][] {
-  return [
+  const answers: [string, string][] = [
     ...Object.entries(then).flatMap(([name, text]): [string, string][] => [
       standsAt(COMMIT, name),
       [`show ${COMMIT}:${name}`, text],
@@ -94,6 +97,7 @@ function historiesOf({
     ...[...Object.keys(then), ...linked].flatMap((name) => historyOf(name, older[name] ?? [])),
     ['rev-parse --is-shallow-repository', `${String(isShallow)}\n`],
   ];
+  return answers.filter(([asked]) => !unanswered.includes(asked));
 }
 
 /** Run the command in a repository, over every Turtle file of its shelves. */
@@ -308,6 +312,21 @@ describe('where a file cannot be read at the commit', () => {
     });
     expect(await run({ now, then, isShallow: true, older: { [name]: [EMMA] } })).toMatchObject({
       exitCode: 0,
+    });
+  });
+
+  it.each([
+    ['its history', `log --first-parent --format=%H ${COMMIT} -- ${name}`],
+    ['a newer version than one that can be read', `show ${'1'.repeat(40)}:${name}`],
+  ])('ends with 1 and the words of git, where git does not give %s', async (_, asked) => {
+    const older = { [name]: [EMMA, EMMA] };
+    const now = { [name]: EMMA };
+    expect(await run({ now, then, older, unanswered: [asked] })).toMatchObject({
+      exitCode: 1,
+      output: [
+        expect.stringContaining(`git has no ${asked}`),
+        expect.stringContaining('1 error, 0 warnings.'),
+      ],
     });
   });
 });

@@ -445,17 +445,28 @@ describe('a file that cannot be read at the commit to compare with', () => {
     ]);
   });
 
-  it('is compared by an older version that can be read, also where a newer one could not be had', async () => {
+  it('is an error that says why, where a newer version could not be had, and the rules get the older one', async () => {
     const found = await mended([{ unknown: 'git is shut.' }, older]);
     expect(found).toMatchObject([
-      { severity: 'warning', message: saying('ddddddddd') },
-      { rule: `${RULES}lost` },
+      {
+        rule: OWN_RULES.fileNotRead,
+        severity: 'error',
+        files: [path],
+        message: saying(
+          'ddddddddd. A newer one could not be had, and what that one held could be lost unseen: git is shut.',
+        ),
+      },
+      { rule: `${RULES}lost`, subject: `${BOOKS}persuasion` },
     ]);
   });
 
-  it('held nothing that could be lost, where no version could ever be read, and a rule can ask for it', async () => {
+  it('is not compared, where no version at its path can be read, which a warning says and a rule can ask', async () => {
     expect(await mended(unreadable)).toMatchObject([
-      { rule: OWN_RULES.fileNotRead, severity: 'warning', message: saying('nothing') },
+      {
+        rule: OWN_RULES.fileNotRead,
+        severity: 'warning',
+        message: saying('No version at this path can be read, so nothing was compared for it.'),
+      },
       { rule: `${RULES}unread-then`, files: [path] },
     ]);
   });
