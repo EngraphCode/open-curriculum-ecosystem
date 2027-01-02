@@ -34,8 +34,8 @@ import {
  * a folder of plans of which one has a proof of a kind that the rule refuses. Then: the case is
  * accepted; a case that is no fault is refused; and the `plans` command prints the one line of the
  * fault, and stamps a plan, which keeps its permissions, beside one that is closed to it and is
- * left as it was, with nothing beside it. The links stand beside the repository, since none is
- * allowed in one.
+ * left as it was, with nothing beside it. No link is allowed in a repository, so one stands beside it,
+ * and the other is laid in it after every other run over it.
  */
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
@@ -120,13 +120,22 @@ function layPlans(): void {
   put('../new/.agent/plans/repositories.json', JSON.stringify(LISTS));
   git('init', '--quiet', '../new');
   symlinkSync(join(root, 'plans'), join(base, 'linked-root'));
-  put('../with-link/delivery-plan.ttl', deliveryPlanTurtle);
-  symlinkSync(join(root, 'plans', 'work-plan.ttl'), join(base, 'with-link', 'work-plan.ttl'));
 }
 
 /** The plans command over one root, whose plans had no ids in the one commit that there is. */
 const check = (folder: string): SpawnSyncReturns<string> =>
   run(PLANS, '--root', `alpha=${folder}`, '--against', 'HEAD');
+
+/** Check a folder in which one plan is a link: it is an error beside that of a plan that can be read. */
+function checkWithLink(): readonly string[] {
+  put('with-link/delivery-plan.ttl', deliveryPlanTurtle);
+  symlinkSync(join(root, 'plans', 'work-plan.ttl'), join(root, 'with-link', 'work-plan.ttl'));
+  const ran = check('with-link');
+  return [
+    ...judge('a link in a root', ran, 1, '- alpha/with-link/work-plan.ttl: link: '),
+    ...judge('a plan beside a link', ran, 1, FAULT),
+  ];
+}
 
 /** Stamp two plans of which one is closed to writing, and say what is wrong with what is left. */
 function stampBeside(): readonly string[] {
@@ -172,7 +181,7 @@ function findFaults(): readonly string[] {
     ...judge('a wrong case', refused, 1, 'is not refused by proof-kind at alpha/work-plan.md'),
     ...judge('the plans command', check('plans'), 1, `Errors (1)\n${FAULT}\n`),
     ...judge('a root that is a link', check('../linked-root'), 1, FAULT),
-    ...judge('a link in a root', check('../with-link'), 2, 'link: '),
+    ...checkWithLink(),
     ...stampBeside(),
     ...[PLANS, CASES].flatMap((artefact) => [
       ...judge(`${artefact} --help`, run(artefact, '--help'), 0, 'Usage: '),
