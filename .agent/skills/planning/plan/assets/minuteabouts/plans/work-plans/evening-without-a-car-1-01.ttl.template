@@ -252,7 +252,7 @@
 # p:reconsiderWhen (`reconsider_when`): What would change the decision to drop the plan, as something that a reader could see has happened.
 # A plan with `state: stopped` or `state: retired` has exactly one `reconsider_when`, and any other plan has none.
 # Such as `The service opens again.`.
-# p:leavesUnmet (`unmet`): Each criterion of this plan that is not met, in a plan that is stopped. Any other plan has none.
+# p:leavesUnmet (`unmet`): Each criterion of this plan that is not met, in a plan that is stopped or an initiative that is retired. Any other plan has none.
 # p:leavesUnmet p:toCriterion (`criterion`): The `id` of the criterion that the link leads to.
 # A link has one `criterion`: the `id` of the criterion that it leads to.
 # p:restores: What upkeep puts right or keeps, in place of `serves`: a criterion of a strategic plan, or a thing in use.

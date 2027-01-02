@@ -23,5 +23,5 @@ rule:enters-with-nothing a plan:Rule ;
 
 rule:stopped-names-unmet a plan:Rule ;
   dcterms:identifier "01a2b139-29cd-7936-bcd5-16116005625a" ;
-  rdfs:comment "Compares the criteria that each strategic plan, delivery plan and work plan names in `unmet` with its own, and with whether it was stopped." ;
+  rdfs:comment "Compares the criteria that each initiative, strategic plan, delivery plan and work plan names in `unmet` with its own, and with whether it was stopped or retired." ;
   sh:severity sh:Violation .

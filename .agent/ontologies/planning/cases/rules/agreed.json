@@ -2556,7 +2556,7 @@
             {
               "in": "example/initiatives/more.md",
               "from": "state: inactive\n",
-              "to": "state: retired\n{{why it was dropped}}"
+              "to": "state: retired\n{{why it was dropped}}unmet:\n  - id: {new8}\n    criterion: b000000a-0000-7000-8000-000000000006\n"
             }
           ]
         },
@@ -2574,7 +2574,7 @@
             {
               "in": "example/initiatives/more.md",
               "from": "state: active\n",
-              "to": "state: retired\n{{why it was dropped}}"
+              "to": "state: retired\n{{why it was dropped}}unmet:\n  - id: {new8}\n    criterion: b000000a-0000-7000-8000-000000000006\n"
             }
           ]
         },
@@ -2708,7 +2708,7 @@
             {
               "in": "example/initiatives/more.md",
               "from": "state: active\n",
-              "to": "state: retired\n{{why it was dropped}}"
+              "to": "state: retired\n{{why it was dropped}}unmet:\n  - id: {new8}\n    criterion: b000000a-0000-7000-8000-000000000006\n"
             }
           ]
         },
@@ -2869,7 +2869,7 @@
             {
               "in": "example/initiatives/more.md",
               "from": "state: active\n",
-              "to": "state: retired\n{{why it was dropped}}"
+              "to": "state: retired\n{{why it was dropped}}unmet:\n  - id: {new8}\n    criterion: b000000a-0000-7000-8000-000000000006\n"
             },
             {
               "mainHeldThis": true
@@ -3162,7 +3162,7 @@
           {
             "in": "example/initiatives/more.md",
             "from": "state: active\n",
-            "to": "state: retired\n{{why it was dropped}}"
+            "to": "state: retired\n{{why it was dropped}}unmet:\n  - id: {new8}\n    criterion: b000000a-0000-7000-8000-000000000006\n"
           },
           {
             "agree": "example/initiatives/more.md"
@@ -3356,7 +3356,7 @@
           {
             "in": "example/initiatives/more.md",
             "from": "state: active\n",
-            "to": "state: retired\n{{why it was dropped}}"
+            "to": "state: retired\n{{why it was dropped}}unmet:\n  - id: {new8}\n    criterion: b000000a-0000-7000-8000-000000000006\n"
           },
           {
             "mainHeldThis": true

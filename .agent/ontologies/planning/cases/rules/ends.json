@@ -855,7 +855,9 @@
               "to": "state: open\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
             }
           ]
-        }
+        },
+{"at": ["example/initiatives/more.md"], "changes": [{"do": "a second initiative"}, {"in": "example/initiatives/more.md", "from": "state: active\n", "to": "state: retired\n{{why it was dropped}}"}, {"in": "example/initiatives/more.md", "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n", "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"}, {"agree": "example/initiatives/more.md"}], "says": {"example/initiatives/more.md": "This plan is `retired`, and it does not say which of its criteria are not met. Name each in `unmet`, with an `id` for the entry and the `id` of the criterion in `criterion`. If every criterion is met, the plan is `met`."}},
+{"at": ["example/initiatives/more.md"], "changes": [{"do": "a second initiative"}, {"in": "example/initiatives/more.md", "from": "state: active\n", "to": "state: active\nunmet:\n  - id: {new8}\n    criterion: b000000a-0000-7000-8000-000000000006\n"}], "says": {"example/initiatives/more.md": "This plan has `unmet`, and it is not `retired`. Take `unmet` out. If the work was dropped, make the plan `retired`, with `why_dropped` and `reconsider_when`."}}
       ],
       "twins": [
         [
@@ -936,7 +938,7 @@
           {
             "in": "example/initiatives/more.md",
             "from": "state: active\n",
-            "to": "state: retired\n{{why it was dropped}}"
+            "to": "state: retired\n{{why it was dropped}}unmet:\n  - id: {new8}\n    criterion: b000000a-0000-7000-8000-000000000006\n"
           },
           {
             "in": "example/initiatives/more.md",
