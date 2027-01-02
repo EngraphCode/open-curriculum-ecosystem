@@ -17,7 +17,7 @@ import type { GoalsOfRun } from './load-run.js';
 import { readMain, type Reading } from './main-plans.js';
 import type { OnMain } from './on-main.js';
 import { eachIdOnce } from './one-id-on-main.js';
-import { PASSED_OVER } from './plan-lists.js';
+import { LIST_PATH, PASSED_OVER } from './plan-lists.js';
 import type { ReadRegisters } from './plan-line.js';
 import type { ReadLists } from './print-lists.js';
 import type { Asked } from './read-flags.js';
@@ -111,13 +111,28 @@ const unreadOf = (all: readonly Read[]): Pick<PlanSet, 'unread' | 'unreadOnMain'
   ),
 });
 
-/** What cannot be read in the folders of records, but for what was found in a checkout of plans before. */
-function unreadRecords(
-  { unread }: Pick<PlanSet, 'unread'>,
-  ofRecords: readonly UnreadIn[],
-): readonly UnreadIn[] {
-  const known = new Set((unread ?? []).map(fileOf));
-  return ofRecords.filter((one) => !known.has(fileOf(one)));
+/** A file by its name, whichever way the disk or git spells its accents. */
+const nameOf = (file: Pick<UnreadIn, 'repository' | 'path'>): string =>
+  fileOf(file).normalize('NFC');
+
+/** The files of a repository that were found before its records: its plans, those that cannot be read, and its goals, lists and register. */
+const foundBefore = ({
+  repository,
+  plans,
+  unread,
+  goals,
+  lists: { lists },
+}: Read): readonly string[] =>
+  [
+    ...[...plans, ...unread, ...goals].map(({ path }) => path),
+    LIST_PATH,
+    ...(lists.register_of_requests === undefined ? [] : [lists.register_of_requests]),
+  ].map((path) => nameOf({ repository, path }));
+
+/** What is no record in the folders of records, but for what was found as something else, or told, before. */
+function unreadRecords(all: readonly Read[], ofRecords: readonly UnreadIn[]): readonly UnreadIn[] {
+  const known = new Set(all.flatMap(foundBefore));
+  return ofRecords.filter((one) => !known.has(nameOf(one)));
 }
 
 /** The plans of every repository as one set, with the records, and with what main held of them. */
@@ -171,7 +186,7 @@ export async function gather(
     ...asked.files.map(({ repository, folder }) => [repository, folder] as const),
   ]);
   const plans = planSetOf(all, records.value.records, onMain.value);
-  const unread = [...(plans.unread ?? []), ...unreadRecords(plans, records.value.unread)];
+  const unread = [...(plans.unread ?? []), ...unreadRecords(all, records.value.unread)];
   return ok({
     plans: { ...plans, unread },
     places: placesIn(checkouts, fileSystem, sources.words, sources.runGit),

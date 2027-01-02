@@ -287,7 +287,6 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       ...plans,
       [`${IN}/shapes/things.ttl`]: shapes.text,
       '/records/hours.md': `---\nid: ${CRITERION}\ntype: ThingInUse\n---\n`,
-      '/records/other.md': 'no record',
     };
 
     const { output } = await runPlans(
@@ -299,7 +298,6 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
     );
 
     expect(output.join('\n')).toContain('- alpha/records/hours.md: ');
-    expect(output.join('\n')).not.toContain('other.md');
   });
 
   it('tells the fault of a record from that of a plan with the same name in its own folder', async () => {

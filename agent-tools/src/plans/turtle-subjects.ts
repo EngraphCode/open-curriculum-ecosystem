@@ -12,8 +12,11 @@ import { PLAN, PLAN_BASE, RDF_TYPE } from './vocabulary.js';
 /** The statements of one file, by what each is about. */
 export type Said = ReadonlyMap<string, readonly Quad[]>;
 
-/** What is no plan, and may have a field of one. */
-const RECORDS: ReadonlySet<string> = new Set([`${PLAN}DecisionRecord`, `${PLAN}ThingInUse`]);
+/** The classes of a record, which is no plan, and may have a field of one. */
+export const RECORD_CLASSES: ReadonlySet<string> = new Set([
+  `${PLAN}DecisionRecord`,
+  `${PLAN}ThingInUse`,
+]);
 
 /** Whether something of the file is said to be one of these. */
 export const isA = (own: readonly Quad[], ...types: readonly string[]): boolean =>
@@ -83,7 +86,9 @@ export function isUntyped(said: Said, { onlyInPlans, holding }: PageTerms): bool
   const ofRecords = new Set<string>();
   for (const [address, own] of said) {
     if (
-      own.some(({ predicate, object }) => predicate.value === RDF_TYPE && RECORDS.has(object.value))
+      own.some(
+        ({ predicate, object }) => predicate.value === RDF_TYPE && RECORD_CLASSES.has(object.value),
+      )
     ) {
       reach(address, said, ofRecords, ({ predicate }) => holding.has(predicate.value));
     }

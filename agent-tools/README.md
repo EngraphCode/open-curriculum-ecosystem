@@ -115,7 +115,9 @@ name no file, or one that is not there and that no plan writes. `--map` adds wha
 what. By itself it reads this repository's own plans. For another repository's,
 give `--root <repository>=<whole path>`, with the folder that holds them.
 `--files` gives the checkout of a repository whose files the plans name, and
-`--records` a folder of decision records or things in use. The command compares
+`--records` a folder of decision records or things in use. Each file there is one of these, as a page of Markdown or
+as Turtle, or is refused, also a `README.md`. Only a file that the run reads as something else, such as a plan, stays
+out of that, and a page in `records/non-compliant-plans/`. The command compares
 the plans with those of `origin/main` where the branch left it, and prints that commit. A plan there in an older
 form is read as far as it goes, and the print names what could not be compared. One that cannot be read is
 an error while main has it so, also once it is mended, since nobody can compare it with what it was. Only a page of

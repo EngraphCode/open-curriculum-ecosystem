@@ -61,7 +61,8 @@ Options (none is required):
   --files <repository>=<checkout>  The checkout of another repository, in which the files that the
                                    plans name are looked for. That of each root is found by itself.
   --records <repository>=<folder>  A folder that holds decision records or things in use of a
-                                   repository. May be given more than once.
+                                   repository, each a page of Markdown or Turtle. Any other file in
+                                   it is refused. May be given more than once.
   --against <branch>               Main, by the name of its branch: main, where the repository has no
                                    remote. Where ${MAIN} is known, it has to be at the same commit.
                                    The plans are compared with those at the commit where the branch
