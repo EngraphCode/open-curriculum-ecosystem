@@ -105,6 +105,18 @@ pnpm agent-tools context-cost --glob '.agent/directives/*.md'
 pnpm agent-tools --log-json agent-identity --seed example-session-id-001
 ```
 
+`pnpm agent-tools:graph-check --ontology <folder> [--against <commit or branch>] '<glob>'...` checks any Turtle
+files against every rule of an ontology, and prints every error of every file in one run, each with its file, its rule,
+its subject and its message. It knows no rule itself. A file that cannot be read, now or at the commit to compare with,
+and a rule that cannot be run are errors like any other. A glob finds names that begin with a dot too, and no file that
+git ignores. The last line says how many files there were now and at the commit, and how many rules ran. It ends
+with 0 where no error is found, 1 with any error, and 2 where nothing could be checked.
+What each folder of an ontology is for is told in
+[`read-ontology.ts`](src/graph-check/read-ontology.ts), and the facts that a rule can ask for beside the files in
+[`read-files.ts`](src/graph-check/read-files.ts). Among these is which files and folders are there in the whole
+checkout, now and at the commit: each of the two is given only where the terms of the ontology declare its word,
+`fileThere` or `folderThere`. Nothing uses the command yet: `pnpm agent-tools:plans` is what counts for plans.
+
 `pnpm agent-tools:plans` checks plan files against the rules of the planning
 ontology. It prints which folder each repository's plans are read from, and what
 is wrong, from the vision down: a plan stands before those that it is above, and what is wrong in
