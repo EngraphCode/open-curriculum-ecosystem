@@ -2808,7 +2808,7 @@
             }
           ],
           "says": {
-            "example/initiatives/borrowing.md": "This plan is now `active`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. If they agree, write that in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`. If not, an active strategic plan becomes a `sketch`, and an active initiative `inactive`."
+            "example/initiatives/borrowing.md": "This plan is now `active`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. If they agree, write that in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`. If not, an active strategic plan becomes a `sketch`, or `stopped` if a plan under it has started, and an active initiative `inactive`."
           }
         },
         {
@@ -2824,7 +2824,7 @@
             }
           ],
           "says": {
-            "example/strategic-plans/first-loans.md": "This plan is now `active`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. If they agree, write that in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`. If not, an active strategic plan becomes a `sketch`, and an active initiative `inactive`."
+            "example/strategic-plans/first-loans.md": "This plan is now `active`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. If they agree, write that in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`. If not, an active strategic plan becomes a `sketch`, or `stopped` if a plan under it has started, and an active initiative `inactive`."
           }
         },
         {
@@ -2852,7 +2852,7 @@
             }
           ],
           "says": {
-            "example/strategic-plans/first-loans.md": "This plan is now `done`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. If they agree, write that in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`. If not, an active strategic plan becomes a `sketch`, and an active initiative `inactive`."
+            "example/strategic-plans/first-loans.md": "This plan is now `done`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. If they agree, write that in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`. If not, an active strategic plan becomes a `sketch`, or `stopped` if a plan under it has started, and an active initiative `inactive`."
           }
         },
         {
@@ -2876,7 +2876,7 @@
             }
           ],
           "says": {
-            "example/initiatives/more.md": "This plan is now `retired`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. If they agree, write that in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`. If not, an active strategic plan becomes a `sketch`, and an active initiative `inactive`."
+            "example/initiatives/more.md": "This plan is now `retired`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. If they agree, write that in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`. If not, an active strategic plan becomes a `sketch`, or `stopped` if a plan under it has started, and an active initiative `inactive`."
           }
         },
         {
@@ -2900,7 +2900,7 @@
             }
           ],
           "says": {
-            "example/strategic-plans/first-loans.md": "This plan is now `done`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. If they agree, write that in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`. If not, an active strategic plan becomes a `sketch`, and an active initiative `inactive`."
+            "example/strategic-plans/first-loans.md": "This plan is now `done`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. If they agree, write that in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`. If not, an active strategic plan becomes a `sketch`, or `stopped` if a plan under it has started, and an active initiative `inactive`."
           }
         },
         {
@@ -2929,7 +2929,7 @@
             }
           ],
           "says": {
-            "example/strategic-plans/first-loans.md": "This plan is now `done`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. If they agree, write that in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`. If not, an active strategic plan becomes a `sketch`, and an active initiative `inactive`."
+            "example/strategic-plans/first-loans.md": "This plan is now `done`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. If they agree, write that in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`. If not, an active strategic plan becomes a `sketch`, or `stopped` if a plan under it has started, and an active initiative `inactive`."
           }
         }
       ],
