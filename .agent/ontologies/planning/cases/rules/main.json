@@ -200,7 +200,8 @@
               "remove": "example/work-plans/rail.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md",
+"enters-with-nothing at example/strategic-plans/yard.md"]
         },
         {
           "at": [
@@ -311,7 +312,8 @@
             "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)"
           ],
           "also": [
-            "agreement-replaced at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)"
+            "agreement-replaced at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)",
+"enters-with-nothing at example/initiatives/more.md"
           ],
           "changes": [
             {
