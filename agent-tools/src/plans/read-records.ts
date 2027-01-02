@@ -10,6 +10,7 @@ import path, { posix } from 'node:path';
 import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
+import { withSlashes } from '../core/path-separators.js';
 import type { CouldNotRunError } from './command-result.js';
 import { LEFT_BY_MACOS, type TextFile } from './file-system.js';
 import { isMarkdown, isRecordText } from './find-plans.js';
@@ -113,7 +114,7 @@ async function readFolder(
   const files: TextFile[] = [];
   const unread: Unread[] = [...read.value.unread];
   for (const file of read.value.files) {
-    const record = await recordIn(file, words.page, path.join(folder, file.path));
+    const record = await recordIn(file, words.page, withSlashes(path.join(folder, file.path)));
     if (record.ok) {
       files.push(record.value);
     } else {
