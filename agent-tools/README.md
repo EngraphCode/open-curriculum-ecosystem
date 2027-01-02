@@ -129,8 +129,9 @@ form is read as far as it goes, and the print names what could not be compared. 
 an error, also once it is mended here, since nobody can compare it with what it was. If main has been mended since, merge
 main into the branch. On main itself the plans are compared with those before its last merge, so there the error ends with
 the next merge after the mend. While a file that git tracks is changed there and in no commit, they are compared with those
-of its last commit. A file that git was told to say nothing of (`git update-index --assume-unchanged` or
-`--skip-worktree`) counts as changed there, since git hides it if it is.
+of its last commit. Where git tells of no change there and was told to say nothing of a file (`git update-index
+--assume-unchanged` or `--skip-worktree`), the command does nothing but say how to undo that, since nobody can tell
+whether main is as committed.
 A local main that is ahead of `origin/main` is compared as a branch is, with main where it left that.
 A commit that main has only by a branch that it merged is refused where it is checked out by its id or
 as `main`, since main never stood there. Only a page of Markdown is told no more once it is moved, unchanged, to

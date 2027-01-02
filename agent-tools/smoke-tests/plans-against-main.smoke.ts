@@ -23,7 +23,7 @@ import { hermeticGitEnv } from './hermetic-git-env';
  * words of the refusal, also in a clone of another branch alone. While a merge of main waits to be committed,
  * it is the main that it brings, also where main is the second of two branches that are merged at once, and a tag
  * called `MERGE_HEAD` is no merge. On main, or with a commit of it checked out by its id, a change in no commit
- * is held against that commit, also one that git was told to hide. A commit that main has only by a branch that it
+ * is held against that commit. Where git was told to say nothing of a file there, changed or not, the run is refused. A commit that main has only by a branch that it
  * merged is refused.
  */
 
@@ -139,23 +139,34 @@ function onMainByOtherNames(): readonly string[] {
   return [...same, ...tagged, ...head];
 }
 
+/** Say what is wrong on main while git is told to say nothing of this file, in each of the two ways. */
+function hiddenOnMain(what: string, file: string): readonly string[] {
+  return ['assume-unchanged', 'skip-worktree'].flatMap((mark) => {
+    git('update-index', `--${mark}`, file);
+    const faults = judge(
+      `${what} on main that git hides by ${mark}`,
+      'main',
+      2,
+      `hidden-from-git: Git was told to say nothing of ${file} in `,
+    );
+    git('update-index', `--no-${mark}`, file);
+    return faults;
+  });
+}
+
 /** Say what is wrong where main has a change in no commit: on its branch, and by the id of its commit. */
 function onMainWithAChange(): readonly string[] {
   const held = 'retitled: on main it was Lire at work-plan.ttl';
   put(WORK_PLAN, titled('Relire'));
   const onMain = judge('a change on main in no commit', 'main', 1, held);
-  const hidden = ['assume-unchanged', 'skip-worktree'].flatMap((mark) => {
-    git('update-index', `--${mark}`, WORK_PLAN);
-    const faults = judge(`a change on main that git hides by ${mark}`, 'main', 1, held);
-    git('update-index', `--no-${mark}`, WORK_PLAN);
-    return faults;
-  });
+  const hidden = hiddenOnMain('a change', WORK_PLAN);
   git('switch', '--quiet', '--detach');
   const detached = judge('a change in no commit, with no branch', 'main', 1, held);
   put(WORK_PLAN, titled('Lire'));
   const unchanged = judge('a commit of main with no branch', 'main', 1, FAULT);
   git('switch', '--quiet', 'main');
-  return [...onMain, ...hidden, ...detached, ...unchanged];
+  const asCommitted = hiddenOnMain('a file as it was committed', 'a page.md');
+  return [...onMain, ...hidden, ...detached, ...unchanged, ...asCommitted];
 }
 
 /** Say what is wrong at a commit that main has by a merged branch alone, and on a branch while it merges main. */

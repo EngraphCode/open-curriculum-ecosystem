@@ -64,15 +64,26 @@ describe('the main that main itself is compared with', () => {
     ['as absent', 'S'],
     ['as both', 's'],
   ])(
-    'is its last commit where git was told to take a file %s, since a change of it is hidden',
+    'is not told where git was told to take a file %s, and how to undo that is',
     async (_, letter) => {
-      const listed = ok(`H a-file\0${letter} b-file\0`);
+      const listed = ok(`H a-file\0${letter} b file\0`);
 
-      expect(await find({ ...ON_MAIN, '-v': listed })).toStrictEqual(
-        ok({ commit: 'head', stood: 'checked-out' }),
+      const { name, message } = unwrapErr(await find({ ...ON_MAIN, '-v': listed }));
+
+      expect(name).toBe('hidden-from-git');
+      expect(message).toMatch(
+        /nothing of b file in \/alpha, .*`git update-index --no-assume-unchanged "b file"`.*`--no-skip-worktree`.*`git sparse-checkout disable`/u,
       );
     },
   );
+
+  it('is its last commit where git tells of a change, also beside a file that it was told to hide', async () => {
+    const changed = { '--name-only': ok('a-file\n'), '-v': ok('H a-file\0h b-file\0') };
+
+    expect(await find({ ...ON_MAIN, ...changed })).toStrictEqual(
+      ok({ commit: 'head', stood: 'checked-out' }),
+    );
+  });
 
   it('is the one before its last merge where no file is hidden, whatever the files are called', async () => {
     const listed = ok('H S file\0H h file\0');

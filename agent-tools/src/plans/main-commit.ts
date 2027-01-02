@@ -138,8 +138,7 @@ async function ends(
  * - `where-left`: where the history of the checkout left that of main. It is so on a branch, and on a local main
  *   that is ahead of `origin/main`.
  * - `before-merge`: before the last merge of main, which is itself checked out as it was committed.
- * - `checked-out`: it is the commit of main that is checked out, with a change in no commit or with a file of which git
- *   was told to hide a change.
+ * - `checked-out`: it is the commit of main that is checked out, with a change in no commit.
  */
 export type Stood = 'where-left' | 'before-merge' | 'checked-out';
 
@@ -151,9 +150,9 @@ export interface CommitOfMain {
 }
 
 /**
- * What main itself is compared with: the commit before its last merge. With a change in no commit, or one that git may
- * hide, it is the one that is checked out, as on a new branch, since a plan which that merge brought was not there
- * before it.
+ * What main itself is compared with: the commit before its last merge. With a change in no commit it is the one that
+ * is checked out, as on a new branch, since a plan which that merge brought was not there before it. Refused where
+ * git may hide a change.
  */
 function forMainItself(compared: Compared, both: Ends): Result<CommitOfMain, CouldNotRunError> {
   const { head } = both;

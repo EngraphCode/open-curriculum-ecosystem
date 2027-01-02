@@ -45,9 +45,17 @@ export async function findMerging(
 /** How git lists a file that it was told to take as unchanged, by a small letter, or as absent, by an `S`. */
 const IS_HIDDEN = /^[a-zS] /u;
 
+/** Refuse main while git was told to say nothing of a file there, and say how to undo that. */
+const refuseHidden = ({ top }: Compared, file: string): Result<never, CouldNotRunError> =>
+  refuse(
+    'hidden-from-git',
+    `Git was told to say nothing of ${file} in ${top}, so it cannot be told whether main is as committed. Run \`git update-index --no-assume-unchanged "${file}"\` there, then the same with \`--no-skip-worktree\` (if sparse, \`git sparse-checkout disable\`), and run this again.`,
+  );
+
 /**
- * Whether a file that git tracks is changed since the commit that is checked out. One that git was told to say nothing
- * of, by `git update-index --assume-unchanged` or `--skip-worktree`, counts as changed, since git hides it if it is.
+ * Whether a file that git tracks is changed since the commit that is checked out. Refused where git tells of no change
+ * and was told to say nothing of a file, by `git update-index --assume-unchanged` or `--skip-worktree`, since it hides
+ * a change of that file too.
  */
 export function isChanged(compared: Compared, head: string): Result<boolean, CouldNotRunError> {
   const changed = ask(compared, ['diff', '--name-only', head, '--'], 'what is in no commit yet');
@@ -55,5 +63,9 @@ export function isChanged(compared: Compared, head: string): Result<boolean, Cou
     return map(changed, () => true);
   }
   const listed = ask(compared, ['ls-files', '-v', '-z'], 'which files it was told to hide');
-  return map(listed, (files) => files.split('\0').some((file) => IS_HIDDEN.test(file)));
+  if (!listed.ok) {
+    return listed;
+  }
+  const hidden = listed.value.split('\0').find((file) => IS_HIDDEN.test(file));
+  return hidden === undefined ? ok(false) : refuseHidden(compared, hidden.slice('h '.length));
 }
