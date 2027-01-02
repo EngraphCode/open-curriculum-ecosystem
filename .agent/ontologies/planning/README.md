@@ -172,7 +172,7 @@ in `planning.ttl` says from when it stays as the main branch has it, with the re
 | ------------------ | ------------------------------------------------------------------------------ |
 | `plan:always`      | From when the main branch has it                                               |
 | `plan:onceStarted` | Where the main branch has the plan as started, also where it is opened again   |
-| `plan:onceEnded`   | Where the plan has ended with what it promised, both there and here            |
+| `plan:onceEnded`   | Where the plan has ended, stopped ones too, both there and here                |
 | `plan:never`       | Not by this. The reason names another rule where one holds it to something     |
 
 The one rule `stays-as-main-has-it` compares them all, and its message says the `plan:whenLate` of the line. Of a link it

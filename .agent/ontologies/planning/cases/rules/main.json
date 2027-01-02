@@ -676,7 +676,7 @@
             }
           ],
           "says": {
-            "example/work-plans/label.md": "On the main branch this plan has ended with what it promised, and it stays as it was accepted. Here stands \"Each tool has a label.\" as the `criteria`, and the main branch does not have it so. The plan was accepted by its criteria. Put back what the main branch has. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan. A criterion of new work has an `id` of its own."
+            "example/work-plans/label.md": "On the main branch this plan has ended, and it stays as it was then. Here stands \"Each tool has a label.\" as the `criteria`, and the main branch does not have it so. The plan ended with these criteria. Put back what the main branch has. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan. A criterion of new work has an `id` of its own."
           }
         },
         {
@@ -697,7 +697,7 @@
             }
           ],
           "says": {
-            "example/work-plans/label.md": "On the main branch this plan has ended with what it promised, and it stays as it was accepted. The main branch has \"Each tool has a label.\" as the `criteria`, and here that is gone or changed. The plan was accepted by its criteria. Put back what the main branch has. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan. A criterion of new work has an `id` of its own."
+            "example/work-plans/label.md": "On the main branch this plan has ended, and it stays as it was then. The main branch has \"Each tool has a label.\" as the `criteria`, and here that is gone or changed. The plan ended with these criteria. Put back what the main branch has. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan. A criterion of new work has an `id` of its own."
           }
         },
         {
@@ -1201,7 +1201,8 @@
               "to": "        runs: example/tests/lending.test.ts\n"
             }
           ]
-        }
+        },
+{"at": ["example/work-plans/sign.md"], "changes": [{"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"}, {"mainHeldThis": true}, {"in": "example/work-plans/sign.md", "from": "text: The page holds every tool.", "to": "text: The page holds each tool."}]}
       ],
       "twins": [
         [
@@ -1453,21 +1454,6 @@
         ],
         [
           {
-            "in": "example/work-plans/sign.md",
-            "from": "state: open\n",
-            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "text: The page holds every tool.",
-            "to": "text: The page holds each tool."
-          }
-        ],
-        [
-          {
             "in": "example/delivery-plans/shelf.md",
             "from": "{{shelf agreed}}",
             "to": ""
@@ -1487,24 +1473,12 @@
             "from": "state: done\n",
             "to": "state: reopened\n"
           },
-          {
-            "in": "example/work-plans/label.md",
-            "from": "criteria:\n",
-            "to": "criteria:\n{{a second criterion}}"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/work-plans/label.md",
-            "from": "state: reopened\n",
-            "to": "state: done\n"
-          }
+          {"in": "example/work-plans/label.md", "from": "criteria:\n", "to": "criteria:\n{{a second criterion}}"},
+          {"mainHeldThis": true},
+{"in": "example/work-plans/label.md", "from": "state: reopened\n", "to": "state: done\n"}
         ],
         [
-          {
-            "place": "example/tests/loans.test.ts"
-          },
+          {"place": "example/tests/loans.test.ts"},
           {
             "in": "example/work-plans/label.md",
             "from": "        runs: example/tests/page.test.ts\n",
@@ -1513,18 +1487,11 @@
           {
             "mainHeldThis": true
           },
-          {
-            "noPlace": "example/tests/loans.test.ts"
-          },
-          {
-            "place": "example/tests/lending.test.ts"
-          },
-          {
-            "in": "example/work-plans/label.md",
-            "from": "        runs: example/tests/loans.test.ts\n",
-            "to": "        runs: example/tests/lending.test.ts\n"
-          }
-        ]
+          {"noPlace": "example/tests/loans.test.ts"},
+{"place": "example/tests/lending.test.ts"},
+{"in": "example/work-plans/label.md", "from": "        runs: example/tests/loans.test.ts\n", "to": "        runs: example/tests/lending.test.ts\n"}
+        ],
+        [{"in": "example/work-plans/sign.md", "from": "criteria:\n", "to": "criteria:\n{{a second criterion}}"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"}, {"mainHeldThis": true}, {"in": "example/work-plans/sign.md", "from": "    criterion: {sign-c}\n", "to": "    criterion: {sign-c}\n  - id: {new7}\n    criterion: {new5}\n"}]
       ]
     }
   ]

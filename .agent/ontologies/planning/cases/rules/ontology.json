@@ -2414,7 +2414,7 @@
           "changes": [
             {
               "ontology": "planning.ttl",
-              "from": "plan:runsStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7487-bcaf-3677f5a1f4a4\" ; plan:ofProperty plan:runs ; plan:staysFrom plan:onceEnded ; plan:followsFile true ;\n  plan:fieldName \"`runs` of a proof\" ;\n  plan:staysBecause \"The file was there when the plan was accepted.\" ;\n  plan:whenLate \"Where the file has moved, give the path that it has now, or leave the path and say in `at_commit` at which commit it was there. While the file is there, its path stays. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan.\" .\n",
+              "from": "plan:runsStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7487-bcaf-3677f5a1f4a4\" ; plan:ofProperty plan:runs ; plan:staysFrom plan:onceEnded ; plan:followsFile true ;\n  plan:fieldName \"`runs` of a proof\" ;\n  plan:staysBecause \"The plan ended with this file as its proof.\" ;\n  plan:whenLate \"Where the file has moved, give the path that it has now, or leave the path and say in `at_commit` at which commit it was there. While the file is there, its path stays. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan.\" .\n",
               "to": ""
             },
             {
@@ -2485,7 +2485,7 @@
           "changes": [
             {
               "ontology": "planning.ttl",
-              "from": "plan:textStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-79de-9193-46bf8d2f8a86\" ; plan:ofProperty plan:text ; plan:ofHolder plan:Criterion ; plan:staysFrom plan:onceEnded ;\n  plan:fieldName \"`text` of a criterion\" ;\n  plan:staysBecause \"The plan was accepted by these words.\" ;\n  plan:whenLate \"A slip of spelling stays as it is. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan.\" .\n",
+              "from": "plan:textStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-79de-9193-46bf8d2f8a86\" ; plan:ofProperty plan:text ; plan:ofHolder plan:Criterion ; plan:staysFrom plan:onceEnded ;\n  plan:fieldName \"`text` of a criterion\" ;\n  plan:staysBecause \"The plan ended with these words.\" ;\n  plan:whenLate \"A slip of spelling stays as it is. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan.\" .\n",
               "to": ""
             },
             {

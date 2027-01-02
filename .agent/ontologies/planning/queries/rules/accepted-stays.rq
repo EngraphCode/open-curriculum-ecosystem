@@ -1,4 +1,4 @@
-# Compares the criteria of each plan that ends here with what it promised with those that the main branch has for the same plan: the text of each, and what each of its proofs is and shows.
+# Compares the criteria of each plan that ends here, one that is stopped or retired too, with those that the main branch has for the same plan: the text of each, and what each of its proofs is and shows.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -8,7 +8,6 @@ SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   ?subject plan:state ?now .
   ?now rdf:type/rdfs:subClassOf* plan:EndedState .
-  FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:DroppedState }
   GRAPH plan:onMain { ?subject plan:state ?was }
   # From then on, `stays-as-main-has-it` holds it.
   FILTER NOT EXISTS { ?was rdf:type/rdfs:subClassOf* plan:EndedState }

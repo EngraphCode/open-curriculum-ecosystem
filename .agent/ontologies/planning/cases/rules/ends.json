@@ -206,7 +206,9 @@
             }
           ],
           "also": ["stays-as-main-has-it at example/work-plans/label.md"]
-        }
+        },
+{"at": ["example/work-plans/sign.md"], "changes": [{"in": "example/work-plans/sign.md", "from": "criteria:\n", "to": "criteria:\n{{a second criterion}}"}, {"mainHeldThis": true}, {"in": "example/work-plans/sign.md", "from": "{{a second criterion}}", "to": ""}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"}]},
+{"at": ["example/work-plans/sign.md"], "changes": [{"mainHeldThis": true}, {"in": "example/work-plans/sign.md", "from": "text: The page holds every tool.", "to": "text: The page holds each tool."}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"}]}
       ],
       "twins": [
         {
@@ -319,66 +321,19 @@
             "to": "criteria:\n{{a second criterion}}"
           }
         ],
+        [{"mainHeldThis": true}, {"in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n"}],
         [
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "criteria:\n",
-            "to": "criteria:\n{{a second criterion}}"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "{{a second criterion}}",
-            "to": ""
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "state: open\n",
-            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
-          }
-        ],
-        [
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          }
-        ],
-        [
-          {
-            "in": "example/work-plans/list.md",
-            "from": "        runs: example/tests/page.test.ts\n",
-            "to": "        runs: example/tests/tools.test.ts\n"
-          },
+          {"in": "example/work-plans/list.md", "from": "        runs: example/tests/page.test.ts\n", "to": "        runs: example/tests/tools.test.ts\n"},
           {
             "in": "example/work-plans/list.md",
             "from": "  - example/shelf/list.md\n",
             "to": "  - example/shelf/list.md\n  - example/tests/tools.test.ts\n"
           },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "        runs: example/tests/tools.test.ts\n",
-            "to": "        runs: example/tests/page.test.ts\n"
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          }
-        ]
+          {"mainHeldThis": true},
+{"in": "example/work-plans/list.md", "from": "        runs: example/tests/tools.test.ts\n", "to": "        runs: example/tests/page.test.ts\n"},
+{"in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n"}
+        ],
+        [{"mainHeldThis": true}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"}]
       ]
     },
     {

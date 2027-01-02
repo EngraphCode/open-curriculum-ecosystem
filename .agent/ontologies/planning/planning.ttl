@@ -2180,7 +2180,7 @@ plan:onceStarted a plan:Moment ;
 plan:onceEnded a plan:Moment ;
   dcterms:identifier "01a2b15f-8f59-7280-b23c-d9fae5d9695e" ;
   rdfs:label "once ended"@en ;
-  skos:definition "While the plan has ended with what it promised, there and here. A plan that was dropped was not accepted, and one that is opened again may change."@en .
+  skos:definition "While the plan has ended, there and here, stopped and retired ones included. One that is opened again may change."@en .
 
 plan:never a plan:Moment ;
   dcterms:identifier "01a2b15f-8f59-7497-9895-9d35b1ddb30f" ;
@@ -2271,35 +2271,35 @@ plan:advancesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7941-a074-
   plan:staysBecause "A repair may restore a criterion that finished work advanced, so what the work was started for is not lost, and nothing is added once it has ended." ;
   plan:whenLate "If the work is to bring about another criterion of the same strategic plan too, add that beside those that are there, before the plan ends. If the plan has ended, write another delivery plan for it. If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are." .
 
-# Once the plan has ended with what it promised.
+# Once the plan has ended.
 
 plan:hasCriterionStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7194-9267-c934150bba4d" ; plan:ofProperty plan:hasCriterion ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`criteria`" ;
-  plan:staysBecause "The plan was accepted by its criteria." ;
+  plan:staysBecause "The plan ended with these criteria." ;
   plan:whenLate "If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan. A criterion of new work has an `id` of its own." .
 plan:textStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-79de-9193-46bf8d2f8a86" ; plan:ofProperty plan:text ; plan:ofHolder plan:Criterion ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`text` of a criterion" ;
-  plan:staysBecause "The plan was accepted by these words." ;
+  plan:staysBecause "The plan ended with these words." ;
   plan:whenLate "A slip of spelling stays as it is. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 plan:hasProofStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7c9d-8d20-656f3c7246ed" ; plan:ofProperty plan:hasProof ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`proofs` of a criterion" ;
-  plan:staysBecause "The plan was accepted by its proofs." ;
+  plan:staysBecause "The plan ended with these proofs." ;
   plan:whenLate "If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 plan:proofKindStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-76f3-82f5-648c92188e57" ; plan:ofProperty plan:proofKind ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`kind` of a proof" ;
-  plan:staysBecause "The plan was accepted by proofs of this kind." ;
+  plan:staysBecause "The plan ended with a proof of this kind." ;
   plan:whenLate "If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 plan:showsStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-76d9-858d-beb658e6a215" ; plan:ofProperty plan:shows ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`shows` of a proof" ;
-  plan:staysBecause "The plan was accepted by what its proofs show." ;
+  plan:staysBecause "The plan ended with proofs that show this." ;
   plan:whenLate "A slip of spelling stays as it is. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 plan:runsStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7487-bcaf-3677f5a1f4a4" ; plan:ofProperty plan:runs ; plan:staysFrom plan:onceEnded ; plan:followsFile true ;
   plan:fieldName "`runs` of a proof" ;
-  plan:staysBecause "The file was there when the plan was accepted." ;
+  plan:staysBecause "The plan ended with this file as its proof." ;
   plan:whenLate "Where the file has moved, give the path that it has now, or leave the path and say in `at_commit` at which commit it was there. While the file is there, its path stays. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 plan:commandStays a plan:Staying ; dcterms:identifier "01a2b2ce-c411-7a99-b60a-0b4ac54b7d3d" ; plan:ofProperty plan:command ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`command` of a proof" ;
-  plan:staysBecause "The plan was accepted by what this command gave." ;
+  plan:staysBecause "The plan ended with this command as its proof." ;
   plan:whenLate "A command that would not run now stays too. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 
 # Never. What another rule holds it to is said here.
