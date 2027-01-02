@@ -1,4 +1,7 @@
-# Compares the criteria of each plan that ends here, one that is stopped or retired too, with those that the main branch has for the same plan: the text of each, and what each of its proofs is and shows.
+# Compares the criteria of each plan that ends here, one that is stopped or retired too, with those that the main branch has for the same plan: which there are, the text of each, which proofs it has, and what each proof is and shows.
+# A criterion or a proof that only one side has is told once, and nothing more is told of what is said of it.
+# A text that stands in entries is compared entry by entry: each has to be there at the same place, with the same words and the same layout beside them. One that moved to another place is told at both.
+# A field as one text is asked for too. It is there for the pages of the cases, and goes with them.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -11,34 +14,58 @@ WHERE {
   GRAPH plan:onMain { ?subject plan:state ?was }
   # From then on, `stays-as-main-has-it` holds it.
   FILTER NOT EXISTS { ?was rdf:type/rdfs:subClassOf* plan:EndedState }
+  # The plan, each of its criteria and each proof of these that both sides have.
+  GRAPH plan:onMain { ?subject (plan:hasCriterion/plan:hasProof?)? ?holder }
+  ?subject (plan:hasCriterion/plan:hasProof?)? ?holder .
   {
-    GRAPH plan:onMain {
-      ?subject plan:hasCriterion ?criterion .
-      ?criterion plan:text ?text ; plan:hasProof ?proof .
-      ?proof plan:proofKind ?kind ; plan:shows ?shows .
+    VALUES ?property { plan:hasCriterion plan:text plan:hasProof plan:proofKind plan:shows }
+    GRAPH plan:onMain { ?holder ?property ?value }
+    FILTER NOT EXISTS { ?holder ?property ?value }
+    OPTIONAL {
+      ?holder ?property ?instead .
+      FILTER(?property IN (plan:text, plan:proofKind, plan:shows))
+      OPTIONAL { ?instead rdfs:label ?insteadName }
     }
-    FILTER NOT EXISTS {
-      ?subject plan:hasCriterion ?criterion .
-      ?criterion plan:text ?text ; plan:hasProof ?proof .
-      ?proof plan:proofKind ?kind ; plan:shows ?shows .
-    }
-    BIND("the main branch has this, and here it is gone or changed" AS ?found)
+    BIND(true AS ?lost)
   } UNION {
-    ?subject plan:hasCriterion ?criterion .
-    ?criterion plan:text ?text ; plan:hasProof ?proof .
-    ?proof plan:proofKind ?kind ; plan:shows ?shows .
-    FILTER NOT EXISTS {
-      GRAPH plan:onMain {
-        ?subject plan:hasCriterion ?criterion .
-        ?criterion plan:text ?text ; plan:hasProof ?proof .
-        ?proof plan:proofKind ?kind ; plan:shows ?shows .
-      }
-    }
-    BIND("this is here, and the main branch does not have it so" AS ?found)
+    VALUES ?property { plan:hasCriterion plan:text plan:hasProof plan:proofKind plan:shows }
+    ?holder ?property ?value .
+    FILTER NOT EXISTS { GRAPH plan:onMain { ?holder ?property ?value } }
+    BIND(false AS ?lost)
+  } UNION {
+    VALUES ?property { plan:text plan:shows }
+    VALUES ?piece { plan:text plan:layoutBefore plan:layoutAfter }
+    GRAPH plan:onMain { ?entry plan:entryOf ?holder ; plan:ofField ?property ; plan:place ?place ; ?piece ?value }
+    FILTER NOT EXISTS { ?same plan:entryOf ?holder ; plan:ofField ?property ; plan:place ?place ; ?piece ?value }
+    OPTIONAL { ?other plan:entryOf ?holder ; plan:ofField ?property ; plan:place ?place ; ?piece ?instead }
+    BIND(true AS ?lost)
+  } UNION {
+    VALUES ?property { plan:text plan:shows }
+    VALUES ?piece { plan:text plan:layoutBefore plan:layoutAfter }
+    ?entry plan:entryOf ?holder ; plan:ofField ?property ; plan:place ?place ; ?piece ?value .
+    FILTER NOT EXISTS { GRAPH plan:onMain { ?same plan:entryOf ?holder ; plan:ofField ?property ; plan:place ?place ; ?piece ?value } }
+    BIND(false AS ?lost)
   }
+  VALUES (?property ?field) {
+    (plan:hasCriterion "a criterion")
+    (plan:text "the `text` of a criterion")
+    (plan:hasProof "a proof of a criterion")
+    (plan:proofKind "the `kind` of a proof")
+    (plan:shows "the `shows` of a proof")
+  }
+  # A criterion and a proof are named by their words, and a kind by its own.
+  OPTIONAL { GRAPH plan:onMain { ?value plan:text|plan:shows ?said } }
+  OPTIONAL { ?value plan:text|plan:shows|rdfs:label ?says }
+  OPTIONAL { GRAPH plan:onMain { ?opening plan:entryOf ?value ; plan:ofField ?in ; plan:place 1 ; plan:text ?opened } FILTER(?in IN (plan:text, plan:shows)) }
+  OPTIONAL { ?first plan:entryOf ?value ; plan:ofField ?within ; plan:place 1 ; plan:text ?opens . FILTER(?within IN (plan:text, plan:shows)) }
+  BIND(COALESCE(STR(?said), STR(?says), STR(?opened), STR(?opens), STR(?value)) AS ?shown)
+  BIND(COALESCE(STR(?insteadName), STR(?instead)) AS ?stands)
+  BIND(IF(?piece = plan:layoutBefore, "the layout before an entry in ", IF(?piece = plan:layoutAfter, "the layout after an entry in ", "")) AS ?beside)
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT(
-    "This plan ends here, and it ends with the criteria and the proofs that the main branch has for it. ",
-    "But ", ?found, ": the criterion \"", ?text, "\", with the proof \"", ?shows, "\". Put the criterion and its proofs back, word for word. ",
+    "This plan ends here, and it ends with the criteria and the proofs that the main branch has for it. But ",
+    IF(?lost, "the main branch has \"", "here stands \""), ?shown, "\" as ", COALESCE(?beside, ""), ?field,
+    IF(!?lost, ", and the main branch does not have it so", IF(BOUND(?stands), CONCAT(", and here stands \"", ?stands, "\" in its place"), ", and here that is gone")),
+    ". Put the criterion and its proofs back, word for word. ",
     "If one of them has to change, merge that first, with the plan as it was, and end the plan in a later change.") AS ?message)
 }
