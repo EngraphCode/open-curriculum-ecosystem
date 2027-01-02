@@ -7,7 +7,7 @@
 
 import { err, type Result } from '@oaknational/result';
 
-import type { CouldNotRunError } from '../plans/command-result.js';
+import type { CouldNotRunError } from '../core/command-result.js';
 
 /**
  * Say that a file could not be checked, and why.

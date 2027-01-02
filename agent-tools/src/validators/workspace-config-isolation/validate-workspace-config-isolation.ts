@@ -11,11 +11,9 @@
  * owner ruling 2026-08-09: dependency checks run on a dependency
  * resolver). This bin owns what that resolver cannot see: literal
  * `import.meta.url` path arithmetic (containment-checked lexically),
- * the refusal channel for non-literal constructs, turbo's
+ * the refusal channel for non-literal constructs, and turbo's
  * `$TURBO_ROOT$` inputs (a stale input silently hashes zero files;
- * turbo emits no warning), and the inputs of the task that runs the
- * planning cases, which have to name every file that its run reads (one
- * left out would replay a stale pass). Predicate semantics live in the
+ * turbo emits no warning). Predicate semantics live in the
  * helpers module; this bin only performs I/O and composes them.
  *
  * Wired into root `repo-validators:check` (the push hook, through
@@ -24,8 +22,7 @@
  * static-checks job installs without building, so this file imports only
  * the workspace packages that the install's bootstrap builds.
  *
- * Exit 0 = clean; exit 1 = at least one escape, stale turbo input or read
- * that the inputs do not name;
+ * Exit 0 = clean; exit 1 = at least one escape or stale turbo input;
  * exit 2 = refusal — an unanalysable construct, unreadable input (a failed
  * tracked-file listing included), or a degenerate scan set (the scan never
  * silently skips and never reports success over nothing checked).
@@ -42,10 +39,7 @@ import { resolveRepoRoot } from '../../core/repo-root.js';
 import { writeErrorLine, writeLine } from '../../core/terminal-output.js';
 import { describeGitReadFailure, listTrackedFiles } from '../../core/repository-paths.js';
 
-import { findPlanningRunReads } from '../planning-ontology/planning-run-reads.js';
-
 import { findConfigEscapes, type EscapeFinding, type UnanalysableFinding } from './containment.js';
-import { findUnnamedReads, type PackageTask } from './task-inputs.js';
 import { scanTurboRootInputs } from './turbo-inputs.js';
 import {
   expandWorkspaceGlobs,
@@ -55,11 +49,6 @@ import {
 } from './workspace-topology.js';
 
 const repoRoot = resolveRepoRoot(import.meta.url);
-
-const PLANNING_CASES: PackageTask = {
-  name: '@oaknational/agent-tools#validate-planning-ontology',
-  packageFolder: 'agent-tools',
-};
 
 function readRepoFile(relativePath: string): string {
   try {
@@ -124,16 +113,6 @@ const turboJsonText = readRepoFile('turbo.json');
 const turboScan = scanTurboRootInputs({ turboJsonText, trackedFiles });
 const turboFindings = turboScan.findings;
 
-const planningReads = await findPlanningRunReads(repoRoot);
-const unnamedReads = planningReads.ok
-  ? findUnnamedReads({
-      turboJsonText,
-      task: PLANNING_CASES,
-      reads: planningReads.value,
-      trackedFiles,
-    })
-  : planningReads;
-
 // Every refusal class prints before the single exit 2, so one refusal
 // never masks another (the scan refuses rather than guessing, and it
 // refuses COMPLETELY rather than serially).
@@ -166,16 +145,11 @@ if (unanalysable.length > 0) {
     writeErrorLine(`  ${finding.file}:${String(finding.line)}  ${finding.reason}`);
   }
 }
-if (!unnamedReads.ok) {
-  writeErrorLine(
-    `✖ the inputs of ${PLANNING_CASES.name} could not be held to its run: ${unnamedReads.error}`,
-  );
-}
-if (refusalCount > 0 || !unnamedReads.ok) {
+if (refusalCount > 0) {
   process.exit(2);
 }
 
-if (escapes.length === 0 && turboFindings.length === 0 && unnamedReads.value.length === 0) {
+if (escapes.length === 0 && turboFindings.length === 0) {
   // The turbo clause derives its claim from the scan's own count — the
   // one bare-prose predecessor over-claimed "every positive turbo input"
   // while only $TURBO_ROOT$ entries were ever evaluated (MCP-553).
@@ -183,8 +157,7 @@ if (escapes.length === 0 && turboFindings.length === 0 && unnamedReads.value.len
     `✓ workspace-config resolver-invisible legs hold (${String(configFiles.length)} config ` +
       `files, ${String(workspaceDirs.length)} workspaces: path arithmetic contained, no ` +
       `unanalysable constructs, ${String(turboScan.positives)} positive $TURBO_ROOT$ ` +
-      `inputs each matching ≥1 tracked file, the inputs of ${PLANNING_CASES.name} name ` +
-      'every file that its run reads; static-import containment is enforced by ' +
+      'inputs each matching ≥1 tracked file; static-import containment is enforced by ' +
       'the dependency-cruiser boundary rules)',
   );
   process.exit(0);
@@ -219,20 +192,6 @@ if (turboFindings.length > 0) {
       'tracked content. If the entry deliberately targets generated/untracked files, that is ' +
       'itself a cache-key determinism defect (turbo walks the filesystem, so the hash would ' +
       'flip with build state) — restructure the input rather than exempting it.',
-  );
-}
-
-if (unnamedReads.value.length > 0) {
-  writeErrorLine(
-    `✖ ${String(unnamedReads.value.length)} file(s) that the run of ${PLANNING_CASES.name} reads ` +
-      'and its inputs in turbo.json do not name:',
-  );
-  for (const file of unnamedReads.value) {
-    writeErrorLine(`  ${file}`);
-  }
-  writeErrorLine(
-    'An edit to one would replay the last pass from the cache. Name each in the inputs of that ' +
-      'task, by its folder where the run reads most of it, or have the run not read it.',
   );
 }
 

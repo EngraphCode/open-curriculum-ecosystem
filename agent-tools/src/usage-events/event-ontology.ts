@@ -12,16 +12,15 @@ import { check, type RuleQuery } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
 import { getJsonValue, isJsonObject, parseJsonTextResult } from '../core/json.js';
-import { toRuleQuery } from '../plans/build-graph.js';
-import { readTurtle } from '../plans/read-turtle.js';
-import { noRuleIn, type CouldNotRunError } from '../plans/command-result.js';
+import { readTurtle } from '../rdf/read-turtle.js';
+import { noRuleIn, type CouldNotRunError } from '../core/command-result.js';
 import {
   readOne,
-  type PlanFileSystem,
+  type ReadingFileSystem,
   type ReadError,
   type TextFile,
-} from '../plans/file-system.js';
-import { QUERY_ENDING, readRuleFolder } from '../plans/read-ontology.js';
+} from '../core/read-files.js';
+import { QUERY_ENDING, readRuleFolder, toRuleQuery } from '../rdf/rule-files.js';
 import { RULE_BASE } from './vocabulary.js';
 
 /** Where the ontology is, from the repository's root. */
@@ -54,7 +53,7 @@ function readContext({ path: file, text }: TextFile): Result<JsonLdContext, Coul
 
 /** Read a folder of rules, which has to hold one at least. */
 async function readRules(
-  fileSystem: PlanFileSystem,
+  fileSystem: ReadingFileSystem,
   folder: string,
   ending: string,
 ): Promise<Result<readonly TextFile[], CouldNotRunError>> {
@@ -64,7 +63,7 @@ async function readRules(
 
 /** Read the files of these names, and stop at the first that cannot be read. */
 async function readNamed(
-  fileSystem: PlanFileSystem,
+  fileSystem: ReadingFileSystem,
   folder: string,
   names: readonly string[],
 ): Promise<Result<readonly TextFile[], ReadError>> {
@@ -94,7 +93,7 @@ async function tryRules(ontology: EventOntology): Promise<Result<EventOntology, 
 /** Read the ontology of the repository at `cwd`. */
 export async function readEventOntology(
   cwd: string,
-  fileSystem: PlanFileSystem,
+  fileSystem: ReadingFileSystem,
 ): Promise<Result<EventOntology, CouldNotRunError>> {
   const folder = path.join(cwd, ONTOLOGY_FOLDER);
   const contextFile = await readOne(fileSystem, folder, 'context.jsonld');

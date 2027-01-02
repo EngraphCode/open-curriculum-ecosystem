@@ -23,9 +23,9 @@ import { err, ok, type Result } from '@oaknational/result';
 import { parse as parseYaml } from 'yaml';
 import { z } from 'zod';
 
-import { readTurtle } from '../../plans/read-turtle.js';
-import type { TextFile } from '../../plans/file-system.js';
-import { RDFS_LABEL } from '../../plans/vocabulary.js';
+import { readTurtle } from '../../rdf/read-turtle.js';
+import type { TextFile } from '../../core/read-files.js';
+import { RDFS_LABEL } from '../../rdf/vocabulary.js';
 import { FRONTMATTER_FENCE_LINE } from '../../rule-declarations/frontmatter-lines.js';
 import { line } from '../../subagent-declarations/declaration-scalars.js';
 import { readSubagentDeclaration } from '../../subagent-declarations/read-subagent-declaration.js';

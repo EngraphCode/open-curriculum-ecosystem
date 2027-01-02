@@ -9,7 +9,7 @@
 import { unwrapOrThrow } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { treeOf } from '../plans/test-helpers/tree.js';
+import { treeOf } from '../core/test-helpers/file-tree.js';
 import { checkEvent, refusalLine } from './check-event.js';
 import { readEventOntology } from './event-ontology.js';
 import { AGENT_EVENT } from './test-helpers/sample-event.js';

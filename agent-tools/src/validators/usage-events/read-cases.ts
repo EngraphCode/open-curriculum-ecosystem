@@ -12,12 +12,12 @@ import { z } from 'zod';
 
 import {
   LEFT_BY_MACOS,
-  type PlanFileSystem,
+  type ReadingFileSystem,
   type ReadError,
   type TextFile,
-} from '../../plans/file-system.js';
-import { readTree } from '../../plans/read-tree.js';
-import { readJson } from '../../plans/read-json.js';
+} from '../../core/read-files.js';
+import { readTree } from '../../core/read-tree.js';
+import { readJson } from '../../core/read-json.js';
 import { ONTOLOGY_FOLDER } from '../../usage-events/event-ontology.js';
 import { RULES, type RuleName } from '../../usage-events/types.js';
 
@@ -70,7 +70,7 @@ function filesUnder(files: readonly TextFile[], folder: string): readonly TextFi
 /** Read every case of the repository at `cwd`. */
 export async function readCases(
   cwd: string,
-  fileSystem: PlanFileSystem,
+  fileSystem: ReadingFileSystem,
 ): Promise<Result<Cases, ReadError>> {
   const files = await readTree(
     fileSystem,

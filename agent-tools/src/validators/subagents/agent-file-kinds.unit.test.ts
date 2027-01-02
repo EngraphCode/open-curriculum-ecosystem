@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { TextFile } from '../../plans/file-system.js';
+import type { TextFile } from '../../core/read-files.js';
 
 import { getAgentFileKindIssues } from './agent-file-kinds.js';
 

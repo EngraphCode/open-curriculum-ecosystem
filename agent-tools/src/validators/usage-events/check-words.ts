@@ -10,8 +10,8 @@
 
 import type { Quad } from '@oaknational/graph-core/term';
 
-import { RDF_TYPE, RDFS_LABEL } from '../../plans/vocabulary.js';
-import { wordsOf } from '../../plans/words.js';
+import { RDF_TYPE, RDFS_LABEL } from '../../rdf/vocabulary.js';
+import { wordsOf } from '../../rdf/context-words.js';
 import type { EventOntology } from '../../usage-events/event-ontology.js';
 import { USAGE } from '../../usage-events/vocabulary.js';
 

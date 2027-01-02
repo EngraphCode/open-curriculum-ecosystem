@@ -7,7 +7,7 @@
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
 import type { JsonObject } from '../../core/json.js';
-import type { CommandResult } from '../../plans/command-result.js';
+import type { CommandResult } from '../../core/command-result.js';
 import { harness } from '../../skill-use/test-helpers/in-memory-seams.js';
 import { runSessionCost } from '../command.js';
 

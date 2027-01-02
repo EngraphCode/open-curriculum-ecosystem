@@ -12,7 +12,7 @@ import { err, ok, type Result } from '@oaknational/result';
 import { errorCodeOf } from '../core/error-code.js';
 import { requireIsoDateTimeResult } from '../core/iso-date-time.js';
 import { parseFlags } from '../core/parse-flags.js';
-import { couldNotRun, wronglyCalled, type CommandResult } from '../plans/command-result.js';
+import { couldNotRun, wronglyCalled, type CommandResult } from '../core/command-result.js';
 import type { SkillUseFileSystem } from '../skill-use/file-system.js';
 import { countSession, type Window } from './count-session.js';
 import { printCount } from './print-count.js';

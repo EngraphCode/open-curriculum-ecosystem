@@ -12,7 +12,7 @@ import { ok, type Result } from '@oaknational/result';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
 import { getJsonValue, isJsonObject } from '../core/json.js';
-import type { CouldNotRunError } from '../plans/command-result.js';
+import type { CouldNotRunError } from '../core/command-result.js';
 import { couldNotCheck } from './could-not-check.js';
 import type { EventFields } from './read-event.js';
 import { EVENT_BASE, HELD_IN } from './vocabulary.js';

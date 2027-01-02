@@ -10,9 +10,9 @@ import { posix } from 'node:path';
 import { check, type Finding } from '@oaknational/graph-validate';
 import { ok, type Result } from '@oaknational/result';
 
-import type { CouldNotRunError } from '../plans/command-result.js';
-import type { TextFile } from '../plans/file-system.js';
-import { onOneLine } from '../plans/print.js';
+import type { CouldNotRunError } from '../core/command-result.js';
+import type { TextFile } from '../core/read-files.js';
+import { onOneLine } from '../core/on-one-line.js';
 import { couldNotCheck } from './could-not-check.js';
 import { isPlain, toGraph } from './event-graph.js';
 import type { EventOntology } from './event-ontology.js';
