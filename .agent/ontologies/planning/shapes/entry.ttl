@@ -8,11 +8,12 @@
 # What an entry of the prose of a plan holds, with what it tells to wait or not to wait, and what is said of the order of a list.
 # Of an entry, only what a program needs to put the prose together again is asked for. A wait, and what is told not to wait,
 # name both their things, and a wait what it holds back. A thing that is within a plan has the id of that plan beside it. A thing
-# that is a word of the ontology is a declared end of a wait. Any other field may be missing.
+# that is a word of the ontology is a declared end of a wait. The order of a list says what it means. Where an order is ranked or
+# done in turn, `plan:inOrder` says whether the items stand in it. Any other field may be missing.
 
 rule:entry-whole a sh:NodeShape ;
   dcterms:identifier "01a2c318-5344-7b46-8925-ec270af5dec0" ;
-  rdfs:comment "Counts the text, the holder, the field, the place, the layouts and the order of each entry, reads the kinds of its values, and compares each thing that is said of it with what may be said of one." ;
+  rdfs:comment "Counts the text, the holder, the field, the place, the layouts and the order of each entry, reads the kinds of its values, reads whether `plan:inOrder` stands beside an order that is ranked or done in turn, and compares each thing that is said of it with what may be said of one." ;
   sh:targetClass plan:Entry ;
   sh:closed true ;
   sh:ignoredProperties (
@@ -30,9 +31,13 @@ rule:entry-whole a sh:NodeShape ;
     [ sh:path plan:tellsWait ; sh:class plan:ToldWait ] ,
     [ sh:path plan:orderMeans ; sh:maxCount 1 ; sh:class plan:OrderMeaning ] ,
     [ sh:path plan:inOrder ; sh:maxCount 1 ] ,
-    [ sh:path plan:tellsNoWait ; sh:class plan:ToldNoWait ] ] ;
+    [ sh:path plan:tellsNoWait ; sh:class plan:ToldNoWait ] ] ,
+    [ sh:or (
+      [ sh:property [ sh:path plan:inOrder ; sh:minCount 1 ] ]
+      [ sh:not [ sh:path plan:orderMeans ; sh:hasValue plan:ranked ] , [ sh:path plan:orderMeans ; sh:hasValue plan:doneInTurn ] ]
+    ) ] ;
   sh:severity sh:Violation ;
-  sh:message "An entry has one `plan:text`, one `plan:entryOf` and one `plan:ofField`, each of the two an address, and one `plan:place`. It has one `plan:layoutBefore` and one `plan:layoutAfter` at most. It may have `plan:readAs`, a `plan:EntryKind`; `plan:tellsWait`, a `plan:ToldWait`; `plan:tellsNoWait`, a `plan:ToldNoWait`; one `plan:orderMeans` at most, a `plan:OrderMeaning`; and one `plan:inOrder` at most. It has no other field. Where an order is not decided, or nobody can say what it means, change the text so that it says what is known, or take the sentence out." .
+  sh:message "An entry has one `plan:text`, one `plan:entryOf` and one `plan:ofField`, each of the two an address, and one `plan:place`. It has one `plan:layoutBefore` and one `plan:layoutAfter` at most. It may have `plan:readAs`, a `plan:EntryKind`; `plan:tellsWait`, a `plan:ToldWait`; `plan:tellsNoWait`, a `plan:ToldNoWait`; one `plan:orderMeans` at most, a `plan:OrderMeaning`; and one `plan:inOrder` at most, which it must have where the order is `plan:ranked` or `plan:doneInTurn`: `true` where the items stand in that order, and `false` where they do not. It has no other field. Where an order is not decided, or nobody can say what it means, change the text so that it says what is known, or take the sentence out." .
 
 rule:told-wait-whole a sh:NodeShape ;
   dcterms:identifier "01a2c318-5344-77db-874c-7ebc47c33bcc" ;
@@ -87,14 +92,18 @@ rule:told-end-declared a sh:NodeShape ;
 
 rule:list-order-whole a sh:NodeShape ;
   dcterms:identifier "01a2c318-5344-782b-8cb1-3daf3f803d6d" ;
-  rdfs:comment "Counts and reads the kinds of the values of what is said of the order of each list, and compares each thing that is said of it with what may be said of one." ;
+  rdfs:comment "Counts and reads the kinds of the values of what is said of the order of each list, reads whether `plan:inOrder` stands beside an order that is ranked or done in turn, and compares each thing that is said of it with what may be said of one." ;
   sh:targetClass plan:ListOrder ;
   sh:closed true ;
   sh:ignoredProperties ( rdf:type plan:orderIn plan:orderOf plan:orderMeans plan:inOrder ) ;
   sh:node [ sh:property
     [ sh:path plan:orderIn ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
     [ sh:path plan:orderOf ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
-    [ sh:path plan:orderMeans ; sh:maxCount 1 ; sh:class plan:OrderMeaning ] ,
-    [ sh:path plan:inOrder ; sh:maxCount 1 ] ] ;
+    [ sh:path plan:orderMeans ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:OrderMeaning ] ,
+    [ sh:path plan:inOrder ; sh:maxCount 1 ] ] ,
+    [ sh:or (
+      [ sh:property [ sh:path plan:inOrder ; sh:minCount 1 ] ]
+      [ sh:not [ sh:path plan:orderMeans ; sh:hasValue plan:ranked ] , [ sh:path plan:orderMeans ; sh:hasValue plan:doneInTurn ] ]
+    ) ] ;
   sh:severity sh:Violation ;
-  sh:message "What is said of the order of a list may have one `plan:orderIn` at most, the address of the plan, one `plan:orderOf`, the property that holds the parts, one `plan:orderMeans`, a `plan:OrderMeaning`, and one `plan:inOrder`. It has no other field. Where nobody can say what the order means, put the list in an order that says something, or write `plan:noMeaning` where the items could stand in any order." .
+  sh:message "What is said of the order of a list has one `plan:orderMeans`, a `plan:OrderMeaning`. Where that is `plan:ranked` or `plan:doneInTurn`, it has one `plan:inOrder` too: `true` where the items stand in that order, and `false` where they do not. It may have one `plan:orderIn` at most, the address of the plan, and one `plan:orderOf`, the property that holds the parts. It has no other field. Where nobody can say what the order means, put the list in an order that says something, or write `plan:noMeaning` where the items could stand in any order." .

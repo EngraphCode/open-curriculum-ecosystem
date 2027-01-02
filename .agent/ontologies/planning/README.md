@@ -379,8 +379,10 @@ No word says that a thing cannot be named, that it is not clear what is held bac
 is so, the text is changed until it says what is known, or the sentence goes.
 
 `waits-for-dropped` refuses a wait for a plan that was stopped or retired, or for a part of one, in a field of a plan and in its text
-alike. It asks every plan but one that was itself stopped or retired, which never runs: a plan that is `done` or `met` is asked too. A
-wait that a text tells, and that no entry marks by `plan:tellsWait`, is seen by no program, and only a reader can find it.
+alike. An entry of that plan is a part of it here. The rule asks every plan, also one that is `done` or `met`. A plan that was itself
+stopped or retired never runs, so what it says of itself is let off: its fields, and a wait in its text where the thing that waits is
+that plan, a part of it or an entry of it. What it says of another plan is refused as anywhere else. A wait that a text tells, and that
+no entry marks by `plan:tellsWait`, is seen by no program, and only a reader can find it.
 
 Beside `plan:withinPlan` the wait itself has the id of that plan or job card, once: by `plan:firstWithin` for
 `plan:firstThing`, and by `plan:thenWithin` for `plan:thenThing`. So a query can follow a wait from plan to plan.
@@ -395,12 +397,13 @@ no declared `plan:WaitEnd`, such as a misspelt one. An id that nothing has is re
 
 `plan:orderMeans` and `plan:inOrder` say what the order of a list means, and whether its items stand in it. Of a list in
 the prose the entry says it that leads in to the list, or the first item where nothing does. Of a list of parts a
-`plan:ListOrder` says it.
+`plan:ListOrder` says it. Beside `plan:ranked` and `plan:doneInTurn`, `plan:inOrder` is always there. Beside `plan:noMeaning` it is left out.
 
 `shapes/entry.ttl` asks of an entry its text, its field, whose field it is and its place, of a wait its two things and
 what it holds back, and of a `plan:ToldNoWait` its two things. Where a thing of either is `plan:withinPlan`, it asks for
-the id of that plan or job card. Of all four classes it asks that their values are of the right kind. Whatever else is
-missing is let pass. One passing case reads an entry as all 19 kinds, each a `plan:EntryKind`, so it fails if one of them
+the id of that plan or job card. Of a `plan:ListOrder` it asks what the order means. Of that and of an entry it asks for
+`plan:inOrder` where the order is ranked or done in turn. Of all four classes it asks that their values are of the right kind.
+Whatever else is missing is let pass. One passing case reads an entry as all 19 kinds, each a `plan:EntryKind`, so it fails if one of them
 is no longer declared. And 19 cases each show that one kind is refused where the meaning of an order belongs.
 
 **No field of a plan in Turtle holds a block of prose.** `plan:isProse` says in `planning.ttl` of each field whose value is a

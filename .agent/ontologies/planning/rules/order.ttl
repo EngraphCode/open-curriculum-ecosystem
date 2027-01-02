@@ -24,7 +24,7 @@ rule:wait-cycle a plan:Rule ;
 
 rule:waits-for-dropped a plan:Rule ;
   dcterms:identifier "01a2aea3-130d-7d44-afe6-b7cb14b33b03" ;
-  rdfs:comment "Reads the state of each plan that another plan waits for, in a field or in its text, unless that other plan was stopped itself." ;
+  rdfs:comment "Reads the state of each plan that another plan waits for, in a field or in its text, but for what a plan that was stopped says of itself." ;
   sh:severity sh:Violation .
 
 rule:starts-too-early a plan:Rule ;

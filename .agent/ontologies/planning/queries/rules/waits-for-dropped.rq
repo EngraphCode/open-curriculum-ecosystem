@@ -1,7 +1,8 @@
-# Reads the state of each plan that another plan waits for, in a field or in its text, unless that other plan was stopped itself.
-# A plan that was stopped never runs, so it waits for nothing. One that is `done` or `met` is asked too, since what it says still has to be true.
-# A wait in a text may be for a part of the stopped plan, such as a criterion, or for something within it, and may stand in a part of the plan that tells it.
+# Reads the state of each plan that another plan waits for, in a field or in its text. It asks every plan: one that is `done` or `met` too, since what it says still has to be true, and one that was stopped.
+# A plan that was stopped never runs, so it waits for nothing. Of such a plan, only what it says of itself is let off: its fields, and a wait in its text where what waits is the plan, a part of it or an entry of it. What it says of another plan is asked as in any plan.
+# A wait in a text may be for a part of the stopped plan, such as a criterion, for an entry of it, or for something within it, and may stand in a part of the plan that tells it.
 # An entry whose plan is not found is named itself, so that no such wait is passed over.
+# What a plan holds is worked out once, each time in braces of its own, and `MINUS` takes out what is let off. `NOT EXISTS`, or the same words with no braces, would be worked out again for every wait.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -11,47 +12,80 @@ SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   {
     ?subject (plan:waitsFor|(plan:hasDecision/plan:measuredBy))/plan:toPlan ?other .
+    MINUS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
     BIND("This plan waits" AS ?says)
     BIND("Take the wait out" AS ?cure)
   } UNION {
-    ?entry plan:tellsWait/(plan:firstThing|plan:firstWithin) ?first .
     {
-      ?first plan:filePath ?its .
-      BIND(?first AS ?other)
-    } UNION {
-      ?holds rdfs:subPropertyOf plan:holds .
-      ?other plan:filePath ?its ; ?holds ?first .
-    } UNION {
-      ?holds rdfs:subPropertyOf plan:holds .
-      ?within rdfs:subPropertyOf plan:holds .
-      ?other plan:filePath ?its ; ?holds ?between .
-      ?between ?within ?first .
-    } UNION {
-      ?other plan:hasGain ?first .
+      SELECT DISTINCT ?other ?first
+      WHERE {
+        {
+          ?other plan:filePath ?its .
+          BIND(?other AS ?first)
+        } UNION {
+          ?holds rdfs:subPropertyOf plan:holds .
+          ?other plan:filePath ?its ; ?holds ?first .
+        } UNION {
+          ?holds rdfs:subPropertyOf plan:holds .
+          ?within rdfs:subPropertyOf plan:holds .
+          ?other plan:filePath ?its ; ?holds ?between .
+          ?between ?within ?first .
+        } UNION {
+          ?other plan:hasGain ?first .
+        }
+      }
     }
+    ?entry plan:tellsWait ?wait .
+    ?wait (plan:firstThing|plan:firstWithin)/plan:entryOf? ?first .
     OPTIONAL {
-      ?entry plan:entryOf ?holder .
-      {
-        ?holder plan:filePath ?own .
-        BIND(?holder AS ?plan)
-      } UNION {
-        ?has rdfs:subPropertyOf plan:holds .
-        ?plan plan:filePath ?own ; ?has ?holder .
-      } UNION {
-        ?has rdfs:subPropertyOf plan:holds .
-        ?inside rdfs:subPropertyOf plan:holds .
-        ?plan plan:filePath ?own ; ?has ?part .
-        ?part ?inside ?holder .
-      } UNION {
-        ?plan plan:hasGain ?holder .
+      SELECT DISTINCT ?entry ?plan
+      WHERE {
+        ?entry plan:tellsWait ?told ; plan:entryOf ?holder .
+        {
+          ?plan plan:filePath ?own .
+          BIND(?plan AS ?holder)
+        } UNION {
+          ?has rdfs:subPropertyOf plan:holds .
+          ?plan plan:filePath ?own ; ?has ?holder .
+        } UNION {
+          ?has rdfs:subPropertyOf plan:holds .
+          ?inside rdfs:subPropertyOf plan:holds .
+          ?plan plan:filePath ?own ; ?has ?part .
+          ?part ?inside ?holder .
+        } UNION {
+          ?plan plan:hasGain ?holder .
+        }
       }
     }
     BIND(COALESCE(?plan, ?entry) AS ?subject)
+    # What a plan that was stopped says of itself.
+    MINUS {
+      {
+        SELECT DISTINCT ?subject ?then
+        WHERE {
+          ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState .
+          {
+            ?subject plan:filePath ?mine .
+            BIND(?subject AS ?then)
+          } UNION {
+            ?keeps rdfs:subPropertyOf plan:holds .
+            ?subject plan:filePath ?mine ; ?keeps ?then .
+          } UNION {
+            ?keeps rdfs:subPropertyOf plan:holds .
+            ?inner rdfs:subPropertyOf plan:holds .
+            ?subject plan:filePath ?mine ; ?keeps ?piece .
+            ?piece ?inner ?then .
+          } UNION {
+            ?subject plan:hasGain ?then .
+          }
+        }
+      }
+      ?wait (plan:thenThing|plan:thenWithin)/plan:entryOf? ?then .
+    }
     BIND("The text of this plan says that something waits" AS ?says)
     BIND("Change the text and take the wait out" AS ?cure)
   }
   ?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState .
-  FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
   OPTIONAL { ?other plan:title ?title }
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT(?says, " for the plan \"", COALESCE(?title, STR(?other)), "\", and that was stopped. ", ?cure, " or, if this plan has not ended, stop it too.") AS ?message)

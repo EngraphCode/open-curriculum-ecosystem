@@ -217,7 +217,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:Entry a owl:Class ;",
-              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:orderMeans plan:ranked , plan:doneInTurn .\n\nplan:Entry a owl:Class ;"
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:orderMeans plan:ranked , plan:doneInTurn ; plan:inOrder true .\n\nplan:Entry a owl:Class ;"
             },
             {
               "stampOntology": true
@@ -535,6 +535,32 @@
               "stampOntology": true
             }
           ]
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:orderMeans plan:ranked .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#anEntry)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:orderMeans plan:doneInTurn .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [
@@ -573,6 +599,16 @@
             "ontology": "planning.ttl",
             "from": "plan:Entry a owl:Class ;",
             "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:readAs plan:asWhy , plan:asResult , plan:asImpact , plan:asGoal , plan:asProof , plan:asStop , plan:asOrder , plan:asStep , plan:asSettled , plan:asReason , plan:asElsewhere , plan:asOpenQuestion , plan:asAttribution , plan:asFact , plan:asMeaning , plan:asEstimate , plan:asPartToCome , plan:asLabel , plan:asSaysAgain .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:orderMeans plan:noMeaning .\n\nplan:Entry a owl:Class ;"
           },
           {
             "stampOntology": true
@@ -1198,6 +1234,58 @@
               "stampOntology": true
             }
           ]
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#anOrder)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:ListOrder a owl:Class ;",
+              "to": "plan:anOrder a plan:ListOrder ; plan:orderIn <https://example.org/oce/planning/{book}> ; plan:orderOf plan:hasCriterion ; plan:orderMeans plan:ranked .\n\nplan:ListOrder a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#anOrder)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:ListOrder a owl:Class ;",
+              "to": "plan:anOrder a plan:ListOrder ; plan:orderIn <https://example.org/oce/planning/{book}> ; plan:orderOf plan:hasCriterion ; plan:orderMeans plan:doneInTurn .\n\nplan:ListOrder a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#anOrder)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:ListOrder a owl:Class ;",
+              "to": "plan:anOrder a plan:ListOrder ; plan:orderIn <https://example.org/oce/planning/{book}> ; plan:orderOf plan:hasCriterion .\n\nplan:ListOrder a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#anOrder)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:ListOrder a owl:Class ;",
+              "to": "plan:anOrder a plan:ListOrder ; plan:orderIn <https://example.org/oce/planning/{book}> ; plan:orderOf plan:hasCriterion ; plan:inOrder true .\n\nplan:ListOrder a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [
@@ -1216,6 +1304,16 @@
             "ontology": "planning.ttl",
             "from": "plan:ListOrder a owl:Class ;",
             "to": "plan:anOrder a plan:ListOrder ; plan:orderIn <https://example.org/oce/planning/{book}> ; plan:orderOf plan:hasCriterion ; plan:orderMeans plan:noMeaning .\n\nplan:ListOrder a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:ListOrder a owl:Class ;",
+            "to": "plan:anOrder a plan:ListOrder ; plan:orderIn <https://example.org/oce/planning/{book}> ; plan:orderOf plan:hasCriterion ; plan:orderMeans plan:doneInTurn ; plan:inOrder false .\n\nplan:ListOrder a owl:Class ;"
           },
           {
             "stampOntology": true

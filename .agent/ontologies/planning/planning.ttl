@@ -1912,7 +1912,7 @@ plan:orderMeans a owl:ObjectProperty ;
 plan:inOrder a owl:DatatypeProperty ;
   dcterms:identifier "01a2c318-5344-7a0d-8c27-4d71635b7f6e" ;
   rdfs:label "in order"@en ;
-  skos:definition "Whether the items stand in the order that `orderMeans` says. It is left out where that is not clear, and where the order means nothing."@en ;
+  skos:definition "Whether the items stand in the order that `orderMeans` says. It stands beside `ranked` and `doneInTurn`, and is left out where the order means nothing."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Entry plan:ListOrder ) ] ;
   rdfs:range xsd:boolean .
 
