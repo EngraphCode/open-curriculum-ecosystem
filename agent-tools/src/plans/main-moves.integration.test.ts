@@ -114,7 +114,7 @@ describe('a file of main that one commit moved and a later one edited', () => {
     const now = 'records/non-compliant-plans/work-plan.md';
     const result = await run(was, { [now]: 'edited' }, { steps: [{ [was]: now }] });
 
-    expect(print(result)).toContain('here it is gone. Move it, unchanged');
+    expect(print(result)).toContain('here it is gone. Move it, with the text that main has');
   });
 
   it('is gone where no commit moved it, and another file is new', async () => {

@@ -118,6 +118,34 @@ describe('parseJsonLdCompatible', () => {
     expect(result.error.message).toContain(REMOTE_CONTEXT);
   });
 
+  describe('a statement whose address is no address', () => {
+    const SPACED: JsonLdDocument = { '@id': 'https://example.test/a b', '@type': SCHEMA_PERSON };
+
+    it('is left out, by default', async () => {
+      const result = await parseJsonLdCompatible(SPACED);
+
+      expect(result).toMatchObject({ ok: true, value: { dataset: { size: 0 } } });
+    });
+
+    it('fails the document where it is read in safe mode, and the reason is given', async () => {
+      const result = await parseJsonLdCompatible(SPACED, { safe: true });
+
+      expect(result).toMatchObject({
+        ok: false,
+        error: {
+          kind: 'jsonld-to-rdf-failed',
+          message: 'Safe mode validation error. Relative @id reference found.',
+        },
+      });
+    });
+
+    it('does not fail a document that has none, in safe mode', async () => {
+      const result = await parseJsonLdCompatible(PERSON_JSONLD_FIXTURE, { safe: true });
+
+      expect(result).toMatchObject({ ok: true, value: { dataset: { size: 3 } } });
+    });
+  });
+
   it('populates sourceMap with a json-pointer entry for every emitted quad of the root @id', async () => {
     const result = await parseJsonLdCompatible(PERSON_JSONLD_FIXTURE);
 

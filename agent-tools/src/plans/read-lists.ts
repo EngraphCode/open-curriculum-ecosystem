@@ -12,8 +12,8 @@ import { withSlashes } from '../core/path-separators.js';
 import { readFilesOf } from './checkout-files.js';
 import type { CouldNotRunError } from './command-result.js';
 import type { PlanFile, PlanFileSystem } from './file-system.js';
-import { hasLatePlan, isMarkdown, isMoreThanWords, tellPlan } from './find-plans.js';
-import { isNotRead, listsOf } from './plan-lists.js';
+import { isMarkdown, isPlanPage } from './find-plans.js';
+import { isNotRead, listsOf, PASSED_OVER } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import type { ReadLists } from './print-lists.js';
 import type { Checkout, Root } from './read-roots.js';
@@ -46,14 +46,20 @@ export function checkoutOf(
   return ok({ top, plansFolder: prefix });
 }
 
+/** A page of Markdown that is refused, and whether it lies in the folder of plans. */
+interface RefusedPage {
+  readonly file: PlanFile;
+  readonly isInFolder: boolean;
+}
+
 /** What the files of a checkout are. */
 interface Survey {
   /** Every plan that is to be read and lies outside the folder of plans, by its path from the top. */
   readonly elsewhere: readonly PlanFile[];
-  /** How many plans lie in the folder that is passed over. */
+  /** How many pages of Markdown lie in the folder that is passed over, whatever they say. */
   readonly passedOver: number;
-  /** Each page of Markdown that is taken for a plan, which only Turtle is. */
-  readonly pages: readonly PlanFile[];
+  /** Each page of Markdown that is refused: every one in the folder of plans, and elsewhere one that is a plan. */
+  readonly pages: readonly RefusedPage[];
 }
 
 /** The same, with every file that it was made from, and those that cannot be read. */
@@ -68,36 +74,35 @@ interface Files {
   readonly others: readonly PlanFile[];
 }
 
-/** Say of each file what it is. */
-function survey({ inFolder, others }: Files, plansFolder: string, words: PlanWords): Survey {
+/**
+ * Say of each file what it is. A page of Markdown in the folder of plans is refused whatever it is called and
+ * whatever it says, since an old plan that lost its head would else be checked by nobody.
+ */
+function survey({ inFolder, others }: Files, words: PlanWords): Survey {
   const isRead = new Set(inFolder);
-  const isPlan = ({ text }: PlanFile): boolean => tellPlan(text, words) !== undefined;
-  /** A page in the folder of plans is one of them, unless it is a README with words about them. */
-  const isPlanPage = (file: PlanFile): boolean => {
-    const isHere = file.path.startsWith(plansFolder);
-    return (
-      isRead.has(file) ||
-      hasLatePlan(file.text, words, isHere) ||
-      (isHere ? isMoreThanWords(file.text, words) : isPlan(file))
-    );
-  };
   const all = [...inFolder, ...others];
   const read = all.filter(({ path }) => !isNotRead(path));
   return {
-    passedOver: all.filter((file) => isNotRead(file.path) && isPlan(file)).length,
+    passedOver: all.filter(({ path }) => isNotRead(path)).length,
     elsewhere: read.filter((file) => !isMarkdown(file.path) && !isRead.has(file)),
-    pages: read.filter((file) => isMarkdown(file.path) && isPlanPage(file)),
+    pages: read
+      .filter((file) => isMarkdown(file.path))
+      .map((file) => ({ file, isInFolder: isRead.has(file) }))
+      .filter(({ file, isInFolder }) => isInFolder || isPlanPage(file.text, words)),
   };
 }
 
-/** Say of a page that is taken for a plan what to do with it. */
-const notTurtle = ({ path, text }: PlanFile): Unread => ({
+const NOT_TURTLE = 'A plan is Turtle, in a file whose name ends in .ttl, and this one is Markdown.';
+
+/** Say of a page that is refused what to do with it. */
+const notTurtle = ({ file: { path, text }, isInFolder }: RefusedPage): Unread => ({
   path,
   text,
   error: {
     name: 'plan-not-turtle',
-    message:
-      'A plan is Turtle, in a file whose name ends in .ttl, and this one is Markdown. Write it as Turtle at the same path but for the ending, and take the Markdown file out. If it is no plan, move it out of the folder of plans. Elsewhere, take out of it the `type` or the field that only a plan has, or put an example in a code fence.',
+    message: isInFolder
+      ? `${NOT_TURTLE} Write it as a plan in Turtle, or move it out of the folder of plans. The Turtle stands at the same path but for the ending, and the Markdown file goes. Where you move one that main has too, move it, with the text that main has, to \`${PASSED_OVER}\`, leave no other new copy of it, and stage it: the plans of main are compared.`
+      : `${NOT_TURTLE} Write it as Turtle at the same path but for the ending, and take the Markdown file out. If it is no plan, take out of it the \`type\` or the field that only a plan has, or put an example in a code fence.`,
   },
 });
 
@@ -110,9 +115,9 @@ export interface FromCheckout extends Pick<ReadFiles, 'unread'> {
   readonly texts: readonly PlanFile[];
 }
 
-/** Survey the files of a checkout. Each plan that is a page of Markdown is among those that cannot be read. */
+/** Survey the files of a checkout. Each page of Markdown that is refused is among those that cannot be read. */
 async function surveyOf(
-  { top, plansFolder }: Checkout,
+  { top }: Checkout,
   inFolder: FolderRead,
   sources: Sources,
 ): Promise<Result<Surveyed, CouldNotRunError>> {
@@ -121,8 +126,8 @@ async function surveyOf(
     return files;
   }
   const { unread, inFolder: own, others } = files.value;
-  const found = survey({ inFolder: own, others }, plansFolder, sources.words);
-  const pages = new Set(found.pages);
+  const found = survey({ inFolder: own, others }, sources.words);
+  const pages = new Set(found.pages.map(({ file }) => file));
   return ok({
     ...found,
     inFolder: own.filter((file) => !pages.has(file)),

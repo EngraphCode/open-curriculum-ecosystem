@@ -133,14 +133,19 @@ of its last commit. Where git tells of no change there and was told to say nothi
 whether main is as committed.
 A local main that is ahead of `origin/main` is compared as a branch is, with main where it left that.
 A commit that main has only by a branch that it merged is refused where it is checked out by its id or
-as `main`, since main never stood there. Only a page of Markdown is told no more once it is moved, unchanged, to
-`records/non-compliant-plans/`, and the move counts once its new place is staged with `git add`. `--against` is for a
+as `main`, since main never stood there. Only a page of Markdown is told no more once it is moved, with the text that
+main has, to `records/non-compliant-plans/`, and the move counts once its new place is staged with `git add` and no other
+new file has that text. `--against` is for a
 repository with no remote: there it takes the branch `main`, and no other. Where there is a remote, the plans are compared
 with `origin/main` alone, as it was last fetched. Until it has been fetched the command does nothing but say how to fetch
 it, and a branch that is given is refused where it stands at another commit. A plan of today that cannot be
-read, or that is in Markdown, is an error too, which also says what is wrong with it on main. So is a file that
+read, or that is in Markdown, is an error too, which also says what is wrong with it on main. So is every page of
+Markdown in the folder of plans, a `README.md` too, also one that does not say that it is a plan: words about the plans stand
+outside that folder. So is a file that
 the disk does not give, one that is not UTF-8, one with another ending in the folder of plans, and a symbolic link, which is
-never followed. The rules get what can be read of each such file. What they find in it, in each plan that is linked with it,
+never followed. So, wherever it lies, is a file of Turtle that cannot be read, and the same data in another form (`.nt`, `.nq`,
+`.trig`, `.n3`, `.jsonld`, `.rdf` or `.owl`) that holds a plan or cannot be read. Outside the folder of plans a file with any
+other ending is not looked into. The rules get what can be read of each such file. What they find in it, in each plan that is linked with it,
 and in each that stands below it at any depth, may follow from what could not be read. So it is no error: the print has it
 under "Not certain until the files above are mended", with the files that it may follow from, and the other counts then say
 "at least". The print names each such file, and says of which ones no rule has judged

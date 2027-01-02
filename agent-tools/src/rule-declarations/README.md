@@ -5,7 +5,8 @@ frontmatter (`classification`, `description`, `trigger`, `globs`). The declarati
 source for the rules index and the Claude and `.agents` adapters:
 `pnpm portability:fix` renders them from it and `pnpm portability:check` recomputes them byte
 for byte, so none is ever edited by hand. This module owns the declaration shape, its reader
-and the renderers; the validator leg and its drift check live in `validators/portability/`.
+and the renderers; the validator leg, its drift check and the check of the rules' ids live in
+`validators/portability/`.
 
 - [`rule-declaration.ts`](rule-declaration.ts) — the closed declaration shape;
   [`read-rule-declaration.ts`](read-rule-declaration.ts) reads it from a rule's frontmatter.

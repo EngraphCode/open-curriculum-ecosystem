@@ -6,6 +6,11 @@
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
 # What stands inside a plan, and inside a part of one.
+# A plan in Turtle holds its prose in entries, so a rule on a field of prose here asks for an entry of that field: one with words in
+# it where the pattern is `\\p{L}`, and one that is not empty where it is `\\S`.
+# Where the text of the field is there, it decides alone, and no entry makes up for it. That half of each rule is there for the plans
+# of the cases, which are pages, with a text and no entry, and it goes with them.
+# A closed list that has prose in it also says of which fields its holder may have entries: those of the list that hold prose.
 
 rule:repository-no-other a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa5e-7b49-84a0-3911b496a385" ;
@@ -18,11 +23,17 @@ rule:repository-no-other a sh:NodeShape ;
   sh:severity sh:Violation ;
   sh:message "This repository has a field that belongs elsewhere. It has its `id` and no other, since the place of the file says which repository it is. Take the rest out." .
 
-rule:criterion-text a sh:PropertyShape ;
+rule:criterion-text a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa5e-74ff-8bec-1d061d92340b" ;
   rdfs:comment "Reads `text` of each criterion." ;
   sh:targetClass plan:Criterion ;
-  sh:path plan:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
+  sh:or (
+    [ sh:path plan:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ]
+    [ sh:property [ sh:path plan:text ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ;
+        sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:text ] , [ sh:path plan:text ; sh:pattern "\\p{L}" ] ] ;
+        sh:qualifiedMinCount 1 ] ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "A criterion has one `text`: what is true once the plan is complete, in words." .
 
@@ -42,8 +53,10 @@ rule:criterion-no-other a sh:NodeShape ;
   sh:ignoredProperties (
     rdf:type plan:text plan:hasProof
   ) ;
+  sh:node [ sh:property [ sh:path ( [ sh:inversePath plan:entryOf ] plan:ofField ) ;
+    sh:in ( plan:text ) ] ] ;
   sh:severity sh:Violation ;
-  sh:message "This criterion has a field that belongs elsewhere. It has `id`, `text`, `proofs` and no other." .
+  sh:message "This criterion has a field that belongs elsewhere. It has `id`, `text`, `proofs` and no other. Only prose stands in entries: write any other field on the part itself." .
 
 rule:decision-question a sh:PropertyShape ;
   dcterms:identifier "01a2aea3-12fe-787f-8a6e-17e68b1f3022" ;
@@ -53,11 +66,17 @@ rule:decision-question a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "A decision has one `question`: what had to be decided." .
 
-rule:decision-answer a sh:PropertyShape ;
+rule:decision-answer a sh:NodeShape ;
   dcterms:identifier "01a2aea3-12fe-7bd9-afdf-77f0b996d053" ;
   rdfs:comment "Reads `answer` of each decision." ;
   sh:targetClass plan:Decision ;
-  sh:path plan:answer ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:or (
+    [ sh:path plan:answer ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ]
+    [ sh:property [ sh:path plan:answer ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ;
+        sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:answer ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
+        sh:qualifiedMinCount 1 ] ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "A decision has one `answer`: what is decided or, where a measurement settles it, what is decided for each result." .
 
@@ -85,14 +104,22 @@ rule:decision-no-other a sh:NodeShape ;
   sh:ignoredProperties (
     rdf:type plan:question plan:answer plan:measuredBy
   ) ;
+  sh:node [ sh:property [ sh:path ( [ sh:inversePath plan:entryOf ] plan:ofField ) ;
+    sh:in ( plan:answer ) ] ] ;
   sh:severity sh:Violation ;
-  sh:message "This decision has a field that belongs elsewhere. It has `id`, `question`, `answer`, `measured_by` and no other." .
+  sh:message "This decision has a field that belongs elsewhere. It has `id`, `question`, `answer`, `measured_by` and no other. Only prose stands in entries: write any other field on the part itself." .
 
-rule:stopping-criterion-text a sh:PropertyShape ;
+rule:stopping-criterion-text a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa5f-7be8-9723-dcfb68d2525b" ;
   rdfs:comment "Reads `text` of each stopping criterion." ;
   sh:targetClass plan:StoppingCriterion ;
-  sh:path plan:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:or (
+    [ sh:path plan:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ]
+    [ sh:property [ sh:path plan:text ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ;
+        sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:text ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
+        sh:qualifiedMinCount 1 ] ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "A stopping criterion has one `text`: what ends the work early." .
 
@@ -104,8 +131,10 @@ rule:stopping-criterion-no-other a sh:NodeShape ;
   sh:ignoredProperties (
     rdf:type plan:text
   ) ;
+  sh:node [ sh:property [ sh:path ( [ sh:inversePath plan:entryOf ] plan:ofField ) ;
+    sh:in ( plan:text ) ] ] ;
   sh:severity sh:Violation ;
-  sh:message "This stopping criterion has a field that belongs elsewhere. It has `id`, `text` and no other." .
+  sh:message "This stopping criterion has a field that belongs elsewhere. It has `id`, `text` and no other. Only prose stands in entries: write any other field on the part itself." .
 
 rule:proof-kind a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa60-7712-afab-5dba64b7cf6a" ;
@@ -115,11 +144,17 @@ rule:proof-kind a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "The `kind` of a proof is one of: `test`, `lint`, `tool`, `observation`, `human judgement`." .
 
-rule:proof-shows a sh:PropertyShape ;
+rule:proof-shows a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa60-7fea-8c4b-1ba549f6fbae" ;
   rdfs:comment "Reads `shows` of each proof." ;
   sh:targetClass plan:Proof ;
-  sh:path plan:shows ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
+  sh:or (
+    [ sh:path plan:shows ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ]
+    [ sh:property [ sh:path plan:shows ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ;
+        sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:shows ] , [ sh:path plan:text ; sh:pattern "\\p{L}" ] ] ;
+        sh:qualifiedMinCount 1 ] ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "A proof has one `shows`: what will be seen if the criterion is met, in words." .
 
@@ -155,8 +190,10 @@ rule:proof-no-other a sh:NodeShape ;
   sh:ignoredProperties (
     rdf:type plan:proofKind plan:shows plan:runs plan:atCommit plan:command
   ) ;
+  sh:node [ sh:property [ sh:path ( [ sh:inversePath plan:entryOf ] plan:ofField ) ;
+    sh:in ( plan:shows ) ] ] ;
   sh:severity sh:Violation ;
-  sh:message "This proof has a field that belongs elsewhere. It has `id`, `kind`, `shows`, `runs`, `at_commit`, `command` and no other." .
+  sh:message "This proof has a field that belongs elsewhere. It has `id`, `kind`, `shows`, `runs`, `at_commit`, `command` and no other. Only prose stands in entries: write any other field on the part itself." .
 
 rule:agreement-at a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa60-7adf-8acc-d69794dade7e" ;
@@ -339,27 +376,48 @@ rule:step-place a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "Each has one `place`, a whole number from 1, without quotes." .
 
-rule:step-precondition a sh:PropertyShape ;
+rule:step-precondition a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa63-7ca9-9bab-0674a0694ae5" ;
   rdfs:comment "Reads `precondition` of each step." ;
   sh:targetClass plan:Step ;
-  sh:path plan:precondition ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:or (
+    [ sh:path plan:precondition ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ]
+    [ sh:property [ sh:path plan:precondition ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ;
+        sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:precondition ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
+        sh:qualifiedMinCount 1 ] ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "A step has one `precondition`: what is true before it." .
 
-rule:step-action a sh:PropertyShape ;
+rule:step-action a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa63-7185-a3da-457b870b94fd" ;
   rdfs:comment "Reads `action` of each step." ;
   sh:targetClass plan:Step ;
-  sh:path plan:action ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:or (
+    [ sh:path plan:action ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ]
+    [ sh:property [ sh:path plan:action ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ;
+        sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:action ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
+        sh:qualifiedMinCount 1 ] ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "A step has one `action`: what is done." .
 
-rule:step-recognises a sh:PropertyShape ;
+rule:step-recognises a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa63-7f29-9a71-a5bb876a7580" ;
   rdfs:comment "Reads `recognises` of each step." ;
   sh:targetClass plan:Step ;
-  sh:path plan:recognises ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:or (
+    [ sh:path plan:recognises ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ]
+    [ sh:property
+      [ sh:path plan:recognises ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ; sh:qualifiedValueShape [ sh:path plan:ofField ; sh:hasValue plan:recognises ] ; sh:qualifiedMaxCount 0 ] ]
+    [ sh:property [ sh:path plan:recognises ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ;
+        sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:recognises ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
+        sh:qualifiedMinCount 1 ] ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "A step has one `recognises` at most: what the agent has to recognise, and no program could." .
 
@@ -368,11 +426,18 @@ rule:step-at-most a sh:NodeShape ;
   rdfs:comment "Compares whether the step recognises something with whether it has a number in `at_most`, and compares that number with its least value." ;
   sh:targetClass plan:Step ;
   sh:or (
-    [ sh:property
-      [ sh:path plan:recognises ; sh:minCount 1 ] ,
-      [ sh:path plan:atMost ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ] ]
+    [ sh:or (
+        [ sh:path plan:recognises ; sh:minCount 1 ]
+        [ sh:path [ sh:inversePath plan:entryOf ] ;
+          sh:qualifiedValueShape [ sh:path plan:ofField ; sh:hasValue plan:recognises ] ;
+          sh:qualifiedMinCount 1 ]
+      ) ;
+      sh:property [ sh:path plan:atMost ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ] ]
     [ sh:property
       [ sh:path plan:recognises ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ;
+        sh:qualifiedValueShape [ sh:path plan:ofField ; sh:hasValue plan:recognises ] ;
+        sh:qualifiedMaxCount 0 ] ,
       [ sh:path plan:atMost ; sh:maxCount 0 ] ]
   ) ;
   sh:severity sh:Violation ;
@@ -398,19 +463,31 @@ rule:step-command a sh:NodeShape ;
   sh:severity sh:Violation ;
   sh:message "A step has one `command` at most: the whole line, as it is typed at the root of the card's own repository, with no `cd`. A step with a `script` has one, which runs that script. Each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. A file inside a folder that `documents` names counts as named." .
 
-rule:step-expected a sh:PropertyShape ;
+rule:step-expected a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa64-79a6-aa61-7c0f81dd33d4" ;
   rdfs:comment "Reads `expected` of each step." ;
   sh:targetClass plan:Step ;
-  sh:path plan:expected ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:or (
+    [ sh:path plan:expected ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ]
+    [ sh:property [ sh:path plan:expected ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ;
+        sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:expected ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
+        sh:qualifiedMinCount 1 ] ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "A step has one `expected`: the state that it leaves." .
 
-rule:step-evidence a sh:PropertyShape ;
+rule:step-evidence a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa64-7055-84d4-ccd5d2a68b0f" ;
   rdfs:comment "Reads `evidence` of each step." ;
   sh:targetClass plan:Step ;
-  sh:path plan:evidence ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:or (
+    [ sh:path plan:evidence ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ]
+    [ sh:property [ sh:path plan:evidence ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ;
+        sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:evidence ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
+        sh:qualifiedMinCount 1 ] ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "A step has one `evidence`: what comes back from it." .
 
@@ -422,8 +499,10 @@ rule:step-no-other a sh:NodeShape ;
   sh:ignoredProperties (
     rdf:type plan:place plan:precondition plan:action plan:recognises plan:atMost plan:script plan:atCommit plan:command plan:expected plan:evidence
   ) ;
+  sh:node [ sh:property [ sh:path ( [ sh:inversePath plan:entryOf ] plan:ofField ) ;
+    sh:in ( plan:precondition plan:action plan:recognises plan:expected plan:evidence ) ] ] ;
   sh:severity sh:Violation ;
-  sh:message "This step has a field that belongs elsewhere. It has `id`, `place`, `precondition`, `action`, `recognises`, `at_most`, `script`, `at_commit`, `command`, `expected`, `evidence` and no other." .
+  sh:message "This step has a field that belongs elsewhere. It has `id`, `place`, `precondition`, `action`, `recognises`, `at_most`, `script`, `at_commit`, `command`, `expected`, `evidence` and no other. Only prose stands in entries: write any other field on the part itself." .
 
 rule:plan-link-plan a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa64-7900-8b65-aad61cae9aab" ;

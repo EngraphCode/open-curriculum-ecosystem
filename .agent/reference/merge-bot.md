@@ -85,11 +85,13 @@ local reviews the bot posted among them:
   thread reply) are not reviews. With no review the verdict is
   `SILENT-WAIT-NO-REVIEWER` and the command refuses, unless it is given that
   reason (below).
-- **A local review is a review.** A reviewer run off GitHub (a sub-agent
-  reviewer in the seat's own session) leaves its report with
-  `merge-bot pull-request local-review --pr <n> --reviewer <name> --commit <full-id> --file <report>`,
-  which posts it as the bot under a fixed head naming the reviewer and that
-  commit, the one the reviewer read. On a pull request the bot itself opened, the bot's comment is
+- **A local review is a review.** Agent reviewers run off GitHub (sub-agents
+  in the seat's own session) report to whoever is responsible for the work, who
+  judges each finding and posts one review in their own name, with every
+  finding that matters, who asked for changes, and what was decided and why:
+  `merge-bot pull-request local-review --pr <n> --reviewer <name> --commit <full-id> --file <review>`.
+  It is posted as the bot under a fixed head naming who wrote it and the
+  commit they read. On a pull request the bot itself opened, the bot's comment is
   the review. The command reads such a comment as a review leg only when
   the bot's own App wrote it (the author's type is `Bot` and its login the
   bot's slug), it was never edited and is not minimised, it names exactly
@@ -120,8 +122,7 @@ local reviews the bot posted among them:
     commit a rewritten history dropped, refuses as `CHANGES-REQUESTED` until
     a local review of the head is posted after it under the same
     `--reviewer` name; that review then speaks. The command compares the
-    name alone, so a fresh agent of the same kind that makes the re-reading
-    posts under that name too. The refusal names the reviewer, the commit
+    name alone. The refusal names the reviewer, the commit
     and what ends it. Any other local review a push has unbound, or of a dropped commit, binds nothing.
   - One by the bot that is edited, minimised or misshapen refuses as
     `UNCLASSIFIED-EVIDENCE` until a local review of the head is posted
@@ -921,22 +922,18 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
   enough for `ready` on the bot's own draft in a public repository. GitHub has
   been seen to refuse it in a private repository, and on a draft that somebody
   else opened.
-- `local-review` posts a reviewer's report under the fixed head the merge
-  command reads as a local review (a first line
+- `local-review` posts the one review of whoever is responsible for the
+  work, under the fixed head the merge command reads as a local review (a first line
   `**Local review (agent comment)**`, the reviewer, `**Reviewed commit:**`
-  with the full sha given as `--commit`, then the report whole). `--commit`
-  is the commit the reviewer read: note its full id when the review starts,
+  with the full sha given as `--commit`, then the review whole). `--commit`
+  is the commit its writer read: note its full id when the reading starts,
   and never take it from HEAD when posting, since a mend committed after the
-  reading was not read. Commit what the reviewer is to read before the
-  review starts: no commit id is true of uncommitted work. `--reviewer` is
-  a lowercase slug: the kind of agent that wrote the report (`code-expert`),
-  never another's. Any other agent of that kind adds a number
-  (`code-expert-2`). Whoever of that kind re-reads an earlier review's
-  findings, a fresh agent included, keeps that review's name, number
-  included. Each run posts one comment, and the latest by each reviewer
-  speaks. The report ends with its one verdict line from the set, from column zero; a reviewer whose
-  template ends with a `**Status**:` line is briefed to end with the
-  verdict line instead. Before the mint it refuses (exit 3), naming what it
+  reading was not read. Commit what is to be read before the
+  reading starts: no commit id is true of uncommitted work. `--reviewer` is
+  the name of whoever is responsible for the work, as a lowercase slug, and
+  never a reviewer's. Each run posts one comment, and the latest under each
+  name speaks. It ends with one verdict line from the set, from column zero,
+  which is its writer's own. Before the mint it refuses (exit 3), naming what it
   found, a report that is empty; that holds the home directory, the
   checkout's absolute root or a path the machine-local-path policy names
   (named by kind, not path); that holds an `@` (write a scoped package or

@@ -104,14 +104,9 @@ Use `focused` when:
 
 Multi-reviewer tranches converge in 2–3 rounds (each round can introduce its
 own regressions needing one more); budget for that shape rather than a single
-pass. Convergence of independent reviewers on the same finding is the
-strongest act-decisively signal a review can produce — treat it as a verdict,
-not one more input (corpus-proven across w-window sessions, 2026-05→06;
-re-proven across the R0 arc 2026-07-07/08: a path-traversal defect found
-independently by security-expert and code-expert; two must-fix classes each
-found by 2+ seats; a lossy "duplicates merged" claim caught independently by
-both review seats). Convergence validates a DIAGNOSIS at most, never a
-prescription — the prescribed cure still runs through the gates first-hand.
+pass. Several reviewers saying the same does not make it true
+(`.agent/rules/ways-of-working.md`, `a547d7`): it is a reason to open the thing
+they speak of first. A prescribed cure still runs through the gates first-hand.
 
 **Measured dispatch economics** (R0 arc, 2026-07-06→08, tranche-scale
 doctrine/tooling batches): 48–160k tokens per reviewer seat, 2–11 minutes in
@@ -130,11 +125,12 @@ counts only when the lenses were genuinely distinct and the brief non-leading
 §Non-leading reviewer prompts); convergence on a shared handed premise
 counts for nothing.
 
-**Conflicting verdicts resolve by authority scope, not reviewer tier.** A
+**Conflicting verdicts are weighed by scope, not reviewer tier, and whoever is
+responsible for the work decides.** A
 domain specialist (a host's data-model or protocol reviewer on its domain's
 semantics, `accessibility-expert` on WCAG conformance, `security-expert` on
-exploitability) has final say over the generalist architecture reviewers on
-the domain's semantics — the generalists stay authoritative on repo
+exploitability) weighs more than the generalist architecture reviewers on
+the domain's semantics, and the generalists weigh more on repo
 boundaries and structure. When two generalists give opposite *lens-correct*
 verdicts, the conflict usually lives in the governing ADR/PDR, not the
 reviewers: amend the decision record to the position the evidence supports
@@ -702,13 +698,13 @@ standing requirement, 2026-06-10):
   Valid points can sit next to a misframed one — separate them, keep the
   valid, drop the misframed.
 - **A reviewer's prescribed MECHANISM is a hypothesis to run through the
-  gates; the BEHAVIOUR it protects is the binding part.** A prescribed cure
+  gates; the BEHAVIOUR it protects is the part to judge.** A prescribed cure
   can itself violate a gate (twice in one day, 2026-07-02: a "hold state in a
   ref read during render" prescription forbidden by `react-hooks/refs`; an
   "inline the keys" prescription tripping `react/no-array-index-key`). Run
-  the gate's lens over the prescription before implementing; keep the
-  protected behaviour, amend the mechanism, and flag the deviation in the
-  re-review.
+  the gate's lens over the prescription before implementing; keep a
+  behaviour worth protecting, amend the mechanism, and write down the
+  deviation.
 - **Specialist review validates correctness WITHIN a frame; it cannot catch
   a wrong frame.** Reviewer approval (even three-reviewer approval) does not
   answer "is this the right thing to build at all" — that question stays with

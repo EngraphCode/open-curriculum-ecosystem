@@ -160,7 +160,7 @@ describe('what the command writes', () => {
       ...ontologyTree,
       '/docs/a.ttl': newPlan(1),
       '/records/non-compliant-plans/b.md': '---\ntype: WorkPlan\n---\n',
-      '/plans/README.md': 'Words.',
+      '/plans/.DS_Store': 'left by macOS',
       '/.agent/plans/repositories.json': JSON.stringify({
         read_with: ['alpha'],
       }),
@@ -179,7 +179,7 @@ describe('what the command writes', () => {
     });
     expect(output).toStrictEqual([
       'alpha: read with alpha',
-      'alpha: passed over, 1 in records/non-compliant-plans/',
+      'alpha: passed over, 1 page in records/non-compliant-plans/',
       'Stamped 1 of 1 plans',
       '- alpha/docs/a.ttl',
     ]);

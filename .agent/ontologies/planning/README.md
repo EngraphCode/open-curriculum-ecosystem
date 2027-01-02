@@ -104,8 +104,16 @@ The templates and the plans of the cases are no plans of a repository, and are k
 holds them to every rule as the plans of one project. A plan ends in `.ttl`, and a page in Markdown in `.md`, so neither is read as one. In the folder of plans a file with any other ending
 is refused, so a plan cannot be hidden there by its name. A case names a page without `.case`.
 
-**A plan that is a Markdown page is refused,** wherever it lies, by the one error `plan-not-turtle`, before any rule is run. The
-cases are still pages, and the rules are told the path of a case's page with the ending `.ttl`.
+**A plan that is a Markdown page is refused,** wherever it lies, by the one error `plan-not-turtle`, before any rule is run. In the
+folder of plans, every page of Markdown is, whatever it is called. The cases are still pages, and the rules are told the
+path of a case's page with the ending `.ttl`.
+
+**So is a plan in another form of the same data,** which is a file whose name ends in `.nt`, `.nq`, `.trig`, `.n3`, `.jsonld`, `.rdf`
+or `.owl`. In the folder of plans a file with such an ending is refused unread, as `stray-file`. Outside it, each of these is parsed
+and judged by what it says, and so is each file of Turtle, wherever it lies, however it writes its addresses. One that cannot be
+read is refused, since nobody can tell whether it holds a plan: as `bad-turtle` where it is Turtle, and else as `form-not-read`.
+No program here reads `.rdf` and `.owl`. Outside the folder of plans a file with any other ending, such as `.json` or `.turtle`,
+is not looked into.
 
 The families of the rules that are queries:
 
@@ -378,6 +386,11 @@ for these terms.
 An entry says in which field of which plan or part it stands, by `plan:ofField` and `plan:entryOf`, and its
 `plan:place` among the entries of that field. `plan:layoutBefore` is the layout before it, and `plan:layoutAfter` what stands
 after the last entry of the field. `plan:readAs` says what it does in the plan, by a `plan:EntryKind`.
+
+`shapes/plan.ttl` and `shapes/gain.ttl` show how a rule asks for a field of prose, such as `plan:why`: it looks for an entry of
+that field with words in it or, in a rule that asks for less, one that is not empty. Where the text of the field is there, it
+decides alone, and no entry makes up for it. That half is there for the plans of the cases, which are pages, with a text and
+no entry, and it goes with them. A rule that lets no such field stand refuses its text and its entries alike.
 
 An entry leads to each wait by `plan:tellsWait`, and to each `plan:ToldNoWait` by `plan:tellsNoWait`. Both name their two things
 by `plan:firstThing` and `plan:thenThing`: in the one `thenThing` waits for `firstThing`, and in the other it does not. A

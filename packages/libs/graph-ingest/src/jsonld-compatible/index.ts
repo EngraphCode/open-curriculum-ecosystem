@@ -95,17 +95,30 @@ export interface JsonLdParseOutput {
   readonly sourceMap: SourceMap;
 }
 
+/** How a document is read by {@link parseJsonLdCompatible}. */
+export interface JsonLdParseOptions {
+  /**
+   * Whether the document fails where the processor would leave a part of it out, such as a statement
+   * about an address with a space in it. By default the processor leaves it out in silence.
+   */
+  readonly safe?: boolean;
+}
+
 const ROOT_POINTER: JsonPointer = { raw: '' };
 const ROOT_LOCATION: SourceLocation = { kind: 'json-pointer', pointer: ROOT_POINTER };
 
 async function jsonldDocumentToNquads(
   document: JsonLdDocument,
+  safe: boolean,
 ): Promise<Result<string, JsonLdParseError>> {
+  // The types of the library do not know `safe`, so it is not given in place.
+  const options = {
+    format: 'application/n-quads',
+    documentLoader: noRemoteDocumentLoader,
+    safe,
+  } as const;
   try {
-    const rdf = await jsonLdRuntime.toRDF(document, {
-      format: 'application/n-quads',
-      documentLoader: noRemoteDocumentLoader,
-    });
+    const rdf = await jsonLdRuntime.toRDF(document, options);
     if (typeof rdf !== 'string') {
       return err({
         kind: 'jsonld-to-rdf-failed',
@@ -152,8 +165,9 @@ function assembleParseOutput(
  */
 export async function parseJsonLdCompatible(
   document: JsonLdDocument,
+  { safe = false }: JsonLdParseOptions = {},
 ): Promise<Result<JsonLdParseOutput, JsonLdParseError>> {
-  const nquadsResult = await jsonldDocumentToNquads(document);
+  const nquadsResult = await jsonldDocumentToNquads(document, safe);
   if (!nquadsResult.ok) {
     return nquadsResult;
   }

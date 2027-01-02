@@ -6,6 +6,11 @@
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
 # What a vision holds.
+# A plan in Turtle holds its prose in entries, so a rule on a field of prose here asks for an entry of that field: one with words in
+# it where the pattern is `\\p{L}`, and one that is not empty where it is `\\S`.
+# Where the text of the field is there, it decides alone, and no entry makes up for it. That half of each rule is there for the plans
+# of the cases, which are pages, with a text and no entry, and it goes with them.
+# A closed list also says of which fields the holder may have entries: those of the list that hold prose.
 
 rule:vision-repository a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa55-7146-86f1-1d14da25fb06" ;
@@ -23,19 +28,31 @@ rule:vision-agreed a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "A vision stands only by the word of the human engineer. Give the time at which they agreed to it, once, in `agreed`. Until they have agreed, leave `agreed` out, put the page to them, and keep it off the main branch: this error stands until then." .
 
-rule:vision-section-why a sh:PropertyShape ;
+rule:vision-section-why a sh:NodeShape ;
   dcterms:identifier "01a2bc44-9066-7231-86ec-2254447461da" ;
   rdfs:comment "Reads the text under `## Why`." ;
   sh:targetClass plan:Vision ;
-  sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
+  sh:or (
+    [ sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ]
+    [ sh:property [ sh:path plan:why ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ;
+        sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:why ] , [ sh:path plan:text ; sh:pattern "\\p{L}" ] ] ;
+        sh:qualifiedMinCount 1 ] ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "Under `## Why`, write why this repository is there. Say what people would have to live with, or go without, if nobody worked on it." .
 
-rule:vision-section-the-vision a sh:PropertyShape ;
+rule:vision-section-the-vision a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa55-713e-9108-663b4316a9a7" ;
   rdfs:comment "Reads the text under `## The vision`." ;
   sh:targetClass plan:Vision ;
-  sh:path plan:theVision ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:or (
+    [ sh:path plan:theVision ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ]
+    [ sh:property [ sh:path plan:theVision ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ;
+        sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:theVision ] , [ sh:path plan:text ; sh:pattern "\\S" ] ] ;
+        sh:qualifiedMinCount 1 ] ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "The page has the heading `## The vision`, with what the repository is for under it." .
 
@@ -61,5 +78,7 @@ rule:vision-no-other a sh:NodeShape ;
     plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
     plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath
   ) ;
+  sh:node [ sh:property [ sh:path ( [ sh:inversePath plan:entryOf ] plan:ofField ) ;
+    sh:in ( plan:why plan:theVision plan:whoGains plan:impact plan:summary ) ] ] ;
   sh:severity sh:Violation ;
-  sh:message "This vision has a field or a heading that belongs to another level. The template of its level has all that it may hold. Take the rest out, or put it in the plan that it belongs to." .
+  sh:message "This vision has a field or a heading that belongs to another level. The template of its level has all that it may hold. Take the rest out, or put it in the plan that it belongs to. Only prose stands in entries: write any other field on the plan itself." .

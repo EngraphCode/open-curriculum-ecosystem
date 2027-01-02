@@ -399,9 +399,10 @@ reviewer's leg as the tool reads it on the tip, SATISFIED or UNOWED (the
 reviewer reviewed an earlier commit and no round is asked of them since). A
 review is requested on a tip only for a stated reason, never to fill a leg.
 Where a review is wanted and the vendor is unavailable, do not request it,
-since a request that ends unanswered is refused. A subagent review posted with
-`merge-bot pull-request local-review` is then the review the pull request lands
-on (pr-lifecycle §review-round state machine item 3). It binds the head it
+since a request that ends unanswered is refused. The review that whoever
+is responsible for the work posts with `merge-bot pull-request local-review`, on
+what subagent reviewers found, is then the one the pull request lands on
+(pr-lifecycle §review-round state machine item 3). It binds the head it
 read. A push that changes the content, a cure included, unbinds it, and the new
 head is reviewed again. The seat then runs the front door
 again (pr-lifecycle §merge boundary;
