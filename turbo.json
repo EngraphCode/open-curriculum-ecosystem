@@ -630,6 +630,7 @@
         "src/core/error-code.ts",
         "src/core/json.ts",
         "src/core/parse-flags.ts",
+        "src/core/path-separators.ts",
         "src/core/schema-parse.ts",
         "src/core/terminal-output.ts",
         // tsx takes its configuration from the folder it is started in, which is the repository's root.
