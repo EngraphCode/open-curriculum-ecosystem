@@ -8,6 +8,7 @@
 # What stands inside a plan, and inside a part of one.
 # A rule on a field of prose takes the text of the field, or an entry of it. The text is there for the pages of the cases,
 # and goes with them.
+# A closed list also says of which fields the holder may have entries: those of the list that hold prose.
 
 rule:repository-no-other a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa5e-7b49-84a0-3911b496a385" ;
@@ -49,6 +50,8 @@ rule:criterion-no-other a sh:NodeShape ;
   sh:ignoredProperties (
     rdf:type plan:text plan:hasProof
   ) ;
+  sh:node [ sh:property [ sh:path ( [ sh:inversePath plan:entryOf ] plan:ofField ) ;
+    sh:in ( plan:text ) ] ] ;
   sh:severity sh:Violation ;
   sh:message "This criterion has a field that belongs elsewhere. It has `id`, `text`, `proofs` and no other." .
 
@@ -97,6 +100,8 @@ rule:decision-no-other a sh:NodeShape ;
   sh:ignoredProperties (
     rdf:type plan:question plan:answer plan:measuredBy
   ) ;
+  sh:node [ sh:property [ sh:path ( [ sh:inversePath plan:entryOf ] plan:ofField ) ;
+    sh:in ( plan:answer ) ] ] ;
   sh:severity sh:Violation ;
   sh:message "This decision has a field that belongs elsewhere. It has `id`, `question`, `answer`, `measured_by` and no other." .
 
@@ -121,6 +126,8 @@ rule:stopping-criterion-no-other a sh:NodeShape ;
   sh:ignoredProperties (
     rdf:type plan:text
   ) ;
+  sh:node [ sh:property [ sh:path ( [ sh:inversePath plan:entryOf ] plan:ofField ) ;
+    sh:in ( plan:text ) ] ] ;
   sh:severity sh:Violation ;
   sh:message "This stopping criterion has a field that belongs elsewhere. It has `id`, `text` and no other." .
 
@@ -177,6 +184,8 @@ rule:proof-no-other a sh:NodeShape ;
   sh:ignoredProperties (
     rdf:type plan:proofKind plan:shows plan:runs plan:atCommit plan:command
   ) ;
+  sh:node [ sh:property [ sh:path ( [ sh:inversePath plan:entryOf ] plan:ofField ) ;
+    sh:in ( plan:shows ) ] ] ;
   sh:severity sh:Violation ;
   sh:message "This proof has a field that belongs elsewhere. It has `id`, `kind`, `shows`, `runs`, `at_commit`, `command` and no other." .
 
@@ -479,6 +488,8 @@ rule:step-no-other a sh:NodeShape ;
   sh:ignoredProperties (
     rdf:type plan:place plan:precondition plan:action plan:recognises plan:atMost plan:script plan:atCommit plan:command plan:expected plan:evidence
   ) ;
+  sh:node [ sh:property [ sh:path ( [ sh:inversePath plan:entryOf ] plan:ofField ) ;
+    sh:in ( plan:precondition plan:action plan:recognises plan:expected plan:evidence ) ] ] ;
   sh:severity sh:Violation ;
   sh:message "This step has a field that belongs elsewhere. It has `id`, `place`, `precondition`, `action`, `recognises`, `at_most`, `script`, `at_commit`, `command`, `expected`, `evidence` and no other." .
 
