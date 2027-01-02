@@ -8,6 +8,9 @@ import { addressesIn, addressOf, isWord, readOpening } from './query-addresses.j
 import { readQuery, type QueryPart } from './query-text.js';
 import type { GraphError } from './types.js';
 
+/** The property that says what a node is. A query may write it as the word `a`. */
+export const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
+
 /** One statement that a relation makes of each row: two variables, and the address between them. */
 interface MadeStatement {
   readonly subject: string;
@@ -18,7 +21,7 @@ interface MadeStatement {
 /** A relation, read. */
 export interface RelationText {
   readonly makes: readonly [MadeStatement, ...MadeStatement[]];
-  /** Every address that the query asks for, each whole. */
+  /** Every address that the query asks for, each whole. The word `a` is that of `rdf:type`. */
   readonly reads: ReadonlySet<string>;
   /** The query as a `SELECT` of the variables of what it makes. */
   readonly select: string;
@@ -39,12 +42,19 @@ const isVariable = (part: QueryPart | undefined): part is QueryPart =>
 /** The name of a variable, which `?a` and `$a` both have. */
 const nameOf = ({ text }: QueryPart): string => text.slice(1);
 
+/** Whether a part is the word that stands for `rdf:type`, which is so in small letters only. */
+const isTypeWord = ({ kind, text }: QueryPart): boolean => kind === 'word' && text === 'a';
+
+/** The address of a property, where a part stands for one. */
+const propertyOf = (part: QueryPart, prefixes: ReadonlyMap<string, string>): string | undefined =>
+  isTypeWord(part) ? RDF_TYPE : addressOf(part, prefixes);
+
 /** One statement between the braces, where its three parts are what they have to be. */
 function madeOf(
   [subject, relation, object, stop]: readonly QueryPart[],
   prefixes: ReadonlyMap<string, string>,
 ): MadeStatement | undefined {
-  const predicate = relation === undefined ? undefined : addressOf(relation, prefixes);
+  const predicate = relation === undefined ? undefined : propertyOf(relation, prefixes);
   const isEnded = stop === undefined || stop.text === '.';
   return isEnded && predicate !== undefined && isVariable(subject) && isVariable(object)
     ? { subject: nameOf(subject), predicate, object: nameOf(object) }
@@ -74,6 +84,16 @@ const variablesOf = (makes: RelationText['makes']): readonly string[] => [
 ];
 
 const textOf = (parts: readonly QueryPart[]): string => parts.map(({ text }) => text).join('');
+
+/** Every address that these parts ask for. */
+const readsOf = (
+  asked: readonly QueryPart[],
+  prefixes: ReadonlyMap<string, string>,
+): ReadonlySet<string> =>
+  new Set([
+    ...addressesIn(asked, prefixes),
+    ...asked.filter((part) => isTypeWord(part)).map(() => RDF_TYPE),
+  ]);
 
 /** Read the text of a relation, or say what is wrong with its form. */
 export function readRelationText(text: string): Result<RelationText, GraphError> {
@@ -107,7 +127,7 @@ export function readRelationText(text: string): Result<RelationText, GraphError>
   const columns = variables.map((name) => `?${name}`);
   return ok({
     makes: makes.value,
-    reads: addressesIn(asked, prefixes),
+    reads: readsOf(asked, prefixes),
     select: `${[...before, 'SELECT DISTINCT', ...columns].join(' ')} ${textOf(asked)}`,
   });
 }

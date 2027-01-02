@@ -137,24 +137,6 @@ describe('a derived relation', () => {
       'urn:value:now',
     ],
     [
-      'asks for what another makes',
-      [BEFORE, 'CONSTRUCT { ?a ex:after ?b } { ?b ex:before ?a }'],
-      'relation-feeds-relation',
-      'The relation r2 asks for',
-    ],
-    [
-      'asks for what a later one makes',
-      ['CONSTRUCT { ?a ex:after ?b } { ?b ex:before ?a }', BEFORE],
-      'relation-feeds-relation',
-      'the relation r2 makes',
-    ],
-    [
-      'asks for what it makes itself',
-      ['CONSTRUCT { ?a ex:after ?b } { ?a ex:waits|ex:after ?b }'],
-      'relation-feeds-relation',
-      'it makes itself',
-    ],
-    [
       'makes a statement of a variable that it does not ask for',
       ['CONSTRUCT { ?a ex:after ?c } { ?a ex:waits ?b }'],
       'bad-relation',

@@ -23,7 +23,8 @@ const DECLARED = `
 plan:serves a owl:ObjectProperty .
 plan:supports a owl:ObjectProperty .
 plan:carries a owl:ObjectProperty .
-plan:title a owl:DatatypeProperty .`;
+plan:title a owl:DatatypeProperty .
+plan:carriedName a owl:DatatypeProperty .`;
 
 /** A delivery plan may have what the sample has, and nothing else. */
 const CLOSED = `
@@ -86,6 +87,14 @@ describe('a derived relation', () => {
 
     expect(output).toContain('derived by carries.rq: 1 fact');
     expect(output).toContain('derived by idle.rq: 0 facts');
+  });
+
+  it('may be a text', async () => {
+    const names = `${PREFIX}CONSTRUCT { ?above plan:carriedName ?title } WHERE { ?below plan:serves ?above ; plan:title ?title }`;
+    const { errors, output } = await run({ 'names.rq': names });
+
+    expect(errors).toStrictEqual([]);
+    expect(output).toContain('derived by names.rq: 1 fact');
   });
 
   it.each([
@@ -166,12 +175,12 @@ describe('a derived relation', () => {
       /^term-not-declared: .*#caries/u,
     ],
     [
-      'makes what is declared to hold a text',
+      'makes a text that a plan states',
       { 'carries.rq': RELATION.replace('plan:carries', 'plan:title') },
-      /^term-not-declared: .*#title/u,
+      /^bad-relation: The relation carries\.rq: .*#title.*`title`/u,
     ],
     [
-      'asks for what another makes',
+      'asks for what another makes, which asks for what it makes',
       {
         'a.rq': `${PREFIX}CONSTRUCT { ?a plan:serves ?b } WHERE { ?b plan:carries ?a }`,
         'carries.rq': RELATION,
