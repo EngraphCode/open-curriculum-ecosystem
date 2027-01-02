@@ -63,7 +63,9 @@ Options (none is required):
                                    plans name are looked for. That of each root is found by itself.
   --records <repository>=<folder>  A folder that holds decision records or things in use of a
                                    repository, each a page of Markdown or Turtle. Any other file in
-                                   it is refused. May be given more than once.
+                                   it is refused, but for .DS_Store, what is neither Turtle nor a
+                                   record in records/non-compliant-plans/, and what is read as
+                                   something else, such as a plan. May be given more than once.
   --against <branch>               Main, by the name of its branch: main, where the repository has no
                                    remote, and no other there. Where it has one, ${MAIN} has to
                                    be fetched, and a branch that is given to be at the same commit.

@@ -141,15 +141,17 @@ export function tellPlan(
 export const isMoreThanWords = (text: string, words: PlanWords): boolean =>
   typesIn(readTop(text)).length > 0 || tellPlan(text, words) !== undefined;
 
-/**
- * Whether a text has a front matter that something stands before, which gives a level of plan or,
- * where any type is refused, a type.
- */
+/** The words of the `type` of each front matter that something stands before. */
+const lateTypesIn = (text: string): readonly string[] =>
+  lateFrontMatters(laidBare(text)).flatMap(({ typed }) => typesIn(readYaml(typed)));
+
+/** Whether a text has such a front matter that gives a level of plan or, where any type is refused, a type. */
 export const hasLatePlan = (text: string, { levels }: PlanWords, isAnyRefused: boolean): boolean =>
-  lateFrontMatters(laidBare(text)).some(({ typed }) => {
-    const types = typesIn(readYaml(typed));
-    return isAnyRefused ? types.length > 0 : types.some((type) => levels.has(type));
-  });
+  lateTypesIn(text).some((type) => isAnyRefused || levels.has(type));
+
+/** Whether a text has such a front matter that gives the type of a record. */
+export const hasLateRecord = (text: string): boolean =>
+  lateTypesIn(text).some((type) => RECORDS.has(type));
 
 /** Whether a file holds a plan, in whatever form and with whatever fault, by what is in it. */
 export function holdsPlan({ path: file, text }: TextFile, words: PlanWords): boolean {

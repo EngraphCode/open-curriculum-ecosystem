@@ -118,8 +118,10 @@ give `--root <repository>=<whole path>`, with the folder that holds them.
 `--files` gives the checkout of a repository whose files the plans name. A folder that a plan names is searched to its
 bottom, among the files that git lists, and may hold no plan that was not read.
 `--records` gives a folder of decision records or things in use. Each file there is one of these, as a page of Markdown or
-as Turtle, or is refused, also a `README.md`. Only a file that the run reads as something else, such as a plan, stays
-out of that, and a page in `records/non-compliant-plans/`. The command compares
+as Turtle, or is refused, also a `README.md`, and a page with a second record further down. Three things are passed over:
+`.DS_Store`, which macOS makes by itself; what is neither Turtle nor a record in `records/non-compliant-plans/`, since the
+human engineer had that one folder left out of the check; and a file that the run reads as something else, such as a plan.
+The command compares
 the plans with those of `origin/main` where the branch left it, and prints that commit. A plan there in an older
 form is read as far as it goes, and the print names what could not be compared. One that cannot be read there is
 an error, also once it is mended here, since nobody can compare it with what it was. If main has been mended since, merge

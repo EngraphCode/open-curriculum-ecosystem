@@ -13,7 +13,7 @@ import { err, ok, type Result } from '@oaknational/result';
 import { withSlashes } from '../core/path-separators.js';
 import type { CouldNotRunError } from './command-result.js';
 import { LEFT_BY_MACOS, type TextFile } from './file-system.js';
-import { isMarkdown, isRecordText } from './find-plans.js';
+import { hasLateRecord, isMarkdown, isRecordText } from './find-plans.js';
 import type { PageTerms } from './page-terms.js';
 import { isNotRead } from './plan-lists.js';
 import { checkoutOf, type Sources } from './read-lists.js';
@@ -94,7 +94,12 @@ async function recordIn(
   if (isTurtle(file.path)) {
     return recordInTurtle(file, page, place);
   }
-  return isRecordText(file.text) ? ok(file) : noRecord(place);
+  if (!isRecordText(file.text)) {
+    return noRecord(place);
+  }
+  return hasLateRecord(file.text)
+    ? badRecord(place, 'It holds another record further down. Give each a file of its own.')
+    : ok(file);
 }
 
 /** Read each file of one folder of records, by its path from there. */
@@ -128,8 +133,8 @@ async function readFolder(
  * Read every decision record and thing in use under each folder: each page of Markdown and each file of
  * Turtle, at any depth, that gives one of the two as its type. Every other file is given with why it is none,
  * also a page of words about the records, since a record whose type is missing looks the same. Only what macOS
- * leaves there is passed over, and what lies in the folder of old pages. Whoever has read a file of these as
- * something else, such as a plan, takes it out.
+ * leaves there is passed over, and what is neither Turtle nor a record in the folder of old pages. Whoever has
+ * read a file of these as something else, such as a plan, takes it out.
  */
 export async function readRecords(
   roots: readonly Root[],

@@ -46,6 +46,7 @@ describe('a folder of records', () => {
   it.each([
     ['a page', 'hours.md', PAGE],
     ['a page with another ending', 'deep/hours.markdown', PAGE],
+    ['a page with a line across it', 'hours.md', `${PAGE}\n---\n\nFrom nine.\n`],
     ['Turtle', 'hours.ttl', TURTLE],
     ['Turtle at any depth, in capitals', 'deep/HOURS.TTL', TURTLE],
   ])('gives the rules a record that is %s', async (_, file, text) => {
@@ -63,6 +64,12 @@ describe('a folder of records', () => {
     ['a file with another ending', 'hours.txt', PAGE, NO_RECORD],
     ['Turtle that holds no record', 'hours.ttl', '<https://a.example/b> a <c:d> .', NO_RECORD],
     ['a file that is no Turtle', 'hours.ttl', 'a b', 'bad-turtle: '],
+    [
+      'a page with a second record further down',
+      'hours.md',
+      `${PAGE}\n${PAGE.replace(HOURS, LEAFLET).replace('ThingInUse', 'DecisionRecord')}`,
+      'bad-record: /records/hours.md: It holds another record further down. ',
+    ],
     [
       'two records in one file',
       'hours.ttl',
