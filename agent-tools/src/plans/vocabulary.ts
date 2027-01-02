@@ -53,6 +53,7 @@ export const SHACL = 'http://www.w3.org/ns/shacl#';
 export const OWL_CLASS = 'http://www.w3.org/2002/07/owl#Class';
 export const OWL_UNION_OF = 'http://www.w3.org/2002/07/owl#unionOf';
 export const OWL_OBJECT_PROPERTY = 'http://www.w3.org/2002/07/owl#ObjectProperty';
+export const OWL_DATATYPE_PROPERTY = 'http://www.w3.org/2002/07/owl#DatatypeProperty';
 const XSD = 'http://www.w3.org/2001/XMLSchema#';
 export const XSD_BOOLEAN = `${XSD}boolean`;
 export const XSD_DATE_TIME = `${XSD}dateTime`;

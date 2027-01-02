@@ -69,13 +69,22 @@ function toEngineObject(term: ObjectTerm): EngineStatement['object'] {
     : term;
 }
 
-/** Put a statement into the engine, in the graph that it belongs to. */
-function addTo(store: Store, { subject, predicate, object, graph }: Quad): GraphError | undefined {
+/** Turn a statement into what the engine reads, in the graph that it belongs to. */
+const toEngineStatement = ({ subject, predicate, object, graph }: Quad): EngineStatement => ({
+  termType: 'Quad',
+  subject,
+  predicate,
+  object: toEngineObject(object),
+  graph,
+});
+
+/** Put a statement into the engine. */
+function addTo(store: Store, statement: Quad): GraphError | undefined {
   try {
-    store.add({ termType: 'Quad', subject, predicate, object: toEngineObject(object), graph });
+    store.add(toEngineStatement(statement));
     return undefined;
   } catch (error) {
-    const place = `${predicate.value} on ${subject.value}`;
+    const place = `${statement.predicate.value} on ${statement.subject.value}`;
     return engineFailure(error, `The statement of ${place} cannot be held`, 'bad-term');
   }
 }
@@ -114,4 +123,29 @@ export function withGraph<T, E>(
     const graph = fillGraph(store, data);
     return graph.ok ? use(graph.value) : graph;
   });
+}
+
+/**
+ * Put more statements into a graph while `use` lasts, and then take them out. One that the graph
+ * held already stays.
+ */
+export function withMore<T>(
+  graph: OpenGraph,
+  more: readonly Quad[],
+  use: () => Result<T, GraphError>,
+): Result<T, GraphError> {
+  const store = OpenGraph.storeOf(graph);
+  try {
+    const added = more.map(toEngineStatement).filter((statement) => !store.has(statement));
+    for (const statement of added) {
+      store.add(statement);
+    }
+    const result = use();
+    for (const statement of added) {
+      store.delete(statement);
+    }
+    return result;
+  } catch (error) {
+    return err(engineFailure(error, 'What a relation made could not be put into the graph'));
+  }
 }

@@ -57,6 +57,13 @@ export function isNode(term: HeldTerm | undefined): term is SubjectTerm {
   return term?.termType === 'NamedNode' || term?.termType === 'BlankNode';
 }
 
+/**
+ * Whether a value is a text or a number, and no node or whole statement.
+ */
+export function isText(term: HeldTerm | undefined): term is Literal {
+  return term?.termType === 'Literal';
+}
+
 /** Turn an engine's statement into a term, or into `undefined` where a part of it cannot be one. */
 function fromEngineStatement(term: EngineTerm): TripleTerm | undefined {
   const [subject, predicate, object] = [term.subject, term.predicate, term.object].map((part) =>

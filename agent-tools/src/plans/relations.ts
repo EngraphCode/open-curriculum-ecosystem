@@ -22,7 +22,7 @@ import { err, ok, type Result } from '@oaknational/result';
 import { madeBy } from './derived-places.js';
 import type { TextFile } from './file-system.js';
 import { RELATIONS } from './read-ontology.js';
-import { OWL_OBJECT_PROPERTY, PLAN, RDF_TYPE } from './vocabulary.js';
+import { OWL_DATATYPE_PROPERTY, OWL_OBJECT_PROPERTY, PLAN, RDF_TYPE } from './vocabulary.js';
 
 /**
  * What a relation may name: a term of the ontology only where the ontology says what it is, and an
@@ -30,16 +30,16 @@ import { OWL_OBJECT_PROPERTY, PLAN, RDF_TYPE } from './vocabulary.js';
  */
 function vocabularyOf(terms: readonly Quad[]): Vocabulary {
   const types = terms.filter(({ predicate }) => predicate.value === RDF_TYPE);
+  const ownOf = (type: string): ReadonlySet<string> =>
+    new Set(
+      types
+        .filter(({ subject, object }) => object.value === type && subject.value.startsWith(PLAN))
+        .map(({ subject }) => subject.value),
+    );
   return {
     terms: new Set(types.map(({ subject }) => subject.value)),
-    relations: new Set(
-      types
-        .filter(
-          ({ subject, object }) =>
-            object.value === OWL_OBJECT_PROPERTY && subject.value.startsWith(PLAN),
-        )
-        .map(({ subject }) => subject.value),
-    ),
+    relations: ownOf(OWL_OBJECT_PROPERTY),
+    texts: ownOf(OWL_DATATYPE_PROPERTY),
   };
 }
 
