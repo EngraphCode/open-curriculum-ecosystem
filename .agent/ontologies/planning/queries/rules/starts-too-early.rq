@@ -31,7 +31,7 @@ WHERE {
     IF(?isDropped, ", and a stopped plan never meets a wait that names it", ""),
     ". Put the `state` back to what it was, or make a new plan `written` or `open`, and ",
     IF(?isDropped, "let it wait for the plan that gives what that one was to give.",
-      IF(?isNamed, "go on when that one is `done`.", "go on when that one is `done` or `stopped`. It stands in an earlier stage of the delivery plan.")),
+      IF(?isNamed, "go on when that one is `done`.", "go on when that one is `done` or `stopped`. It stands in an earlier stage of the delivery plan. If this plan had started before that one was put there, put that one in the stage of this plan or in a later one.")),
     IF(?isNamed, " If this work needs nothing of that one, the wait is not true: take it out where it stands, in this plan or in its delivery plan.", ""),
-    IF(?isAgain, " The main branch has that one as ended: put its `state` back to that, and write what is still to do as a new plan.", "")) AS ?message)
+    IF(?isAgain && !?isDropped, " The main branch has that one as ended: put its `state` back to that, and write what is still to do as a new plan.", "")) AS ?message)
 }
