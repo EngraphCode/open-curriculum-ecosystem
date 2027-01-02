@@ -1729,7 +1729,26 @@
             "write": "example/goals/2027-01-05-b.ttl",
             "text": "@prefix g: <https://example.org/oce/planning/01a2d100-0000-7000-8000-0000000000> .\n@prefix h: <https://example.org/oce/planning/01a2d000-0000-7000-8000-0000000000> .\n@prefix : <https://example.org/oce/planning/> .\n@prefix plan: <https://example.org/oce/planning#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\ng:00 a plan:GoalSet ;\n  plan:replacesGoalSet h:00 ;\n  plan:hasGoal g:01 , g:02 ;\n  plan:hasGoalSignature g:51 , g:52 .\n\ng:01 a plan:Goal ; plan:goalPlace 1 ;\n  plan:hasGoalStatement g:11 , g:12 ;\n  plan:metWhen g:13 ;\n  plan:carriedBy g:14 .\ng:11 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Anybody finds a tool by its name.\" .\ng:12 a plan:GoalStatement ; plan:goalPlace 2 ; plan:goalText \"Nobody has to ask.\" .\ng:13 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"A new visitor finds three tools alone.\" .\ng:14 a plan:GoalCarrier ; plan:carryingPlan :{strat} ; plan:carriesInPart true .\n\ng:02 a plan:Goal ; plan:goalPlace 2 ;\n  plan:hasGoalStatement g:21 ;\n  plan:metWhen g:23 .\ng:21 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"Every tool comes back.\" .\ng:23 a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"No tool is missing for a month.\" .\n\ng:51 a plan:GoalSignature ; plan:signedAs plan:humanEngineer ; plan:signedBy \"Ada\" ;\n  plan:signedAt \"2027-01-05T20:00:00Z\"^^xsd:dateTime ; plan:signedWords \"Yes, to both.\" ;\n  plan:coversGoal g:01 , g:02 ; plan:signedMark \"new\" .\ng:52 a plan:GoalSignature ; plan:signedAs plan:leadCoordinator ; plan:signedBy \"Bo\" ;\n  plan:signedAt \"2027-01-05T20:01:00Z\"^^xsd:dateTime ;\n  plan:hasObjection \"No plan carries the second goal.\" ;\n  plan:coversGoal g:01 ; plan:signedMark \"new\" .\n"
           }
-        ]
+        ],
+        {
+          "changes": [
+            {
+              "do": "goals"
+            },
+            {
+              "in": "example/goals/2027-01-04.ttl",
+              "from": " a plan:GoalSet ;\n",
+              "to": " a plan:GoalSet\n"
+            }
+          ],
+          "also": [
+            "bad-goals at example/goals/2027-01-04.ttl"
+          ],
+          "notCertain": [
+            "goal-set-replaces-earlier at example/goals/2027-01-05.ttl",
+            "relationship-range at example/goals/2027-01-05.ttl"
+          ]
+        }
       ]
     },
     {
