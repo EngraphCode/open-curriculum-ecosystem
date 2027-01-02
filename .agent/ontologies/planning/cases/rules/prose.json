@@ -550,7 +550,7 @@
             {
               "ontology": "planning.ttl",
               "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
-              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"| Drill | Borer |\\n\" .\n"
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"| Drill | Borer |\\nOne tool.\" .\n"
             },
             {
               "stampOntology": true
@@ -1142,6 +1142,474 @@
           "says": {
             "in no plan (https://example.org/oce/planning#cardWhy)": "This entry is not the words of one statement alone, since its `plan:text` has a quotation beside a text. Give each heading, each paragraph, each quotation, each item of a list and each row of a table an entry of its own, the head row too, and put the line breaks, the marks of a heading, a quotation and a list, a rule and the line of dashes of a table into `plan:layoutBefore`, or after the last entry of the field into `plan:layoutAfter`. A quotation of more than one line keeps its mark on each. Put a block of code into a file and name that file, or say one short command in a sentence, between single backticks."
           }
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhy)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"### \" ; plan:text \"Two names\\nNo program can tell.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/planning#cardWhy)": "This entry is not the words of one statement alone, since its `plan:text`, read with the marks or the indent that stand before it on the same line, has a heading. Give each heading, each paragraph, each quotation, each item of a list and each row of a table an entry of its own, the head row too, and put the line breaks, the marks of a heading, a quotation and a list, a rule and the line of dashes of a table into `plan:layoutBefore`, or after the last entry of the field into `plan:layoutAfter`. A quotation of more than one line keeps its mark on each. Put a block of code into a file and name that file, or say one short command in a sentence, between single backticks."
+          }
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhy)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"> \" ; plan:text \"No program can tell,\\nand nobody said so.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/planning#cardWhy)": "This entry is not the words of one statement alone, since its `plan:text`, read with the marks or the indent that stand before it on the same line, has a quotation beside a text. Give each heading, each paragraph, each quotation, each item of a list and each row of a table an entry of its own, the head row too, and put the line breaks, the marks of a heading, a quotation and a list, a rule and the line of dashes of a table into `plan:layoutBefore`, or after the last entry of the field into `plan:layoutAfter`. A quotation of more than one line keeps its mark on each. Put a block of code into a file and name that file, or say one short command in a sentence, between single backticks."
+          }
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhyBelow)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n\\n    \" ; plan:text \"print names\\n    print pairs\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/planning#cardWhyBelow)": "This entry is not the words of one statement alone, since its `plan:text`, read with the marks or the indent that stand before it on the same line, has a block of code. Give each heading, each paragraph, each quotation, each item of a list and each row of a table an entry of its own, the head row too, and put the line breaks, the marks of a heading, a quotation and a list, a rule and the line of dashes of a table into `plan:layoutBefore`, or after the last entry of the field into `plan:layoutAfter`. A quotation of more than one line keeps its mark on each. Put a block of code into a file and name that file, or say one short command in a sentence, between single backticks."
+          }
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhy)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"\\t\" ; plan:text \"print names\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhyBelow)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"### \" ; plan:text \"Two names\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n    \" ; plan:text \"print names\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhyBelow)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"- \" ; plan:text \"No program can tell.\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n\\n      \" ; plan:text \"print names\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhyLast)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"- \" ; plan:text \"No program can tell.\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n\\n\" ; plan:text \"Nobody said so.\" .\nplan:cardWhyLast a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 3 ; plan:layoutBefore \"\\n\\n    \" ; plan:text \"print names\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhy)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"1. \" ; plan:text \"Two names may be one tool;\\n2. no program can tell.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/planning#cardWhy)": "This entry is not the words of one statement alone, since its `plan:text`, read with the marks or the indent that stand before it on the same line, has a list. Give each heading, each paragraph, each quotation, each item of a list and each row of a table an entry of its own, the head row too, and put the line breaks, the marks of a heading, a quotation and a list, a rule and the line of dashes of a table into `plan:layoutBefore`, or after the last entry of the field into `plan:layoutAfter`. A quotation of more than one line keeps its mark on each. Put a block of code into a file and name that file, or say one short command in a sentence, between single backticks."
+          }
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhy)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"<h1>Two names</h1>\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/planning#cardWhy)": "This entry is not the words of one statement alone, since its `plan:text` has a tag of HTML that sets a heading, a paragraph, a quotation, code, a list, a table or a rule. Write it with the marks of Markdown. Put a tag that the text only names between single backticks. Give each heading, each paragraph, each quotation, each item of a list and each row of a table an entry of its own, the head row too, and put the line breaks, the marks of a heading, a quotation and a list, a rule and the line of dashes of a table into `plan:layoutBefore`, or after the last entry of the field into `plan:layoutAfter`. A quotation of more than one line keeps its mark on each. Put a block of code into a file and name that file, or say one short command in a sentence, between single backticks."
+          }
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhy)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Run this:\\n<PRE>print names</PRE>\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhy)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"\\\\`<ul><li>two names</li><li>one tool</li></ul>\\\\`\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhyLast)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"- \" ; plan:text \"No program can tell.\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n\\n> \" ; plan:text \"Somebody said so.\" .\nplan:cardWhyLast a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 3 ; plan:layoutBefore \"\\n\\n    \" ; plan:text \"print names\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhyLast)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"10. \" ; plan:text \"No program can tell.\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n\\n  > \" ; plan:text \"Somebody said so.\" .\nplan:cardWhyLast a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 3 ; plan:layoutBefore \"\\n\\n    \" ; plan:text \"print names\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhyBelow)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"10. > \" ; plan:text \"No program can tell.\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n\\n        \" ; plan:text \"print names\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhyBelow)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"### \" ; plan:text \"Two names.\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \" \" ; plan:text \"One tool\\nNo program can tell.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/planning#cardWhyBelow)": "This entry is not the words of one statement alone, since its `plan:text`, read with the marks or the indent that stand before it on the same line, has a heading. Give each heading, each paragraph, each quotation, each item of a list and each row of a table an entry of its own, the head row too, and put the line breaks, the marks of a heading, a quotation and a list, a rule and the line of dashes of a table into `plan:layoutBefore`, or after the last entry of the field into `plan:layoutAfter`. A quotation of more than one line keeps its mark on each. Put a block of code into a file and name that file, or say one short command in a sentence, between single backticks."
+          }
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhyBelow)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"> \" ; plan:text \"No program can tell.\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \" \" ; plan:text \"Nobody said so,\\nand nobody asked.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/planning#cardWhyBelow)": "This entry is not the words of one statement alone, since its `plan:text`, read with the marks or the indent that stand before it on the same line, has a quotation beside a text. Give each heading, each paragraph, each quotation, each item of a list and each row of a table an entry of its own, the head row too, and put the line breaks, the marks of a heading, a quotation and a list, a rule and the line of dashes of a table into `plan:layoutBefore`, or after the last entry of the field into `plan:layoutAfter`. A quotation of more than one line keeps its mark on each. Put a block of code into a file and name that file, or say one short command in a sentence, between single backticks."
+          }
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhy)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" ; plan:layoutAfter \"\\n\\n### \" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:text \"Two names\\nNo program can tell.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/planning#cardWhy)": "Another entry of its field stands below this one, and `plan:layoutAfter` holds only what stands after the last. Put it at the start of the `plan:layoutBefore` of the next entry."
+          }
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhy)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\\n\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n    \" ; plan:text \"print names\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/planning#cardWhy)": "This entry is not the words of one statement alone, since its `plan:text` has a line break at its end. Give each heading, each paragraph, each quotation, each item of a list and each row of a table an entry of its own, the head row too, and put the line breaks, the marks of a heading, a quotation and a list, a rule and the line of dashes of a table into `plan:layoutBefore`, or after the last entry of the field into `plan:layoutAfter`. A quotation of more than one line keeps its mark on each. Put a block of code into a file and name that file, or say one short command in a sentence, between single backticks."
+          }
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhy)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"-     \" ; plan:text \"print names\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/planning#cardWhy)": "This entry is not the words of one statement alone, since its `plan:text`, read with the marks or the indent that stand before it on the same line, has a block of code. Give each heading, each paragraph, each quotation, each item of a list and each row of a table an entry of its own, the head row too, and put the line breaks, the marks of a heading, a quotation and a list, a rule and the line of dashes of a table into `plan:layoutBefore`, or after the last entry of the field into `plan:layoutAfter`. A quotation of more than one line keeps its mark on each. Put a block of code into a file and name that file, or say one short command in a sentence, between single backticks."
+          }
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhyBelow)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n>     \" ; plan:text \"print names\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/planning#cardWhyBelow)": "This entry is not the words of one statement alone, since its `plan:text`, read with the marks or the indent that stand before it on the same line, has a block of code. Give each heading, each paragraph, each quotation, each item of a list and each row of a table an entry of its own, the head row too, and put the line breaks, the marks of a heading, a quotation and a list, a rule and the line of dashes of a table into `plan:layoutBefore`, or after the last entry of the field into `plan:layoutAfter`. A quotation of more than one line keeps its mark on each. Put a block of code into a file and name that file, or say one short command in a sentence, between single backticks."
+          }
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhy)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"- \" ; plan:text \"Two names may be one tool;\\n2. no program can tell.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/planning#cardWhy)": "This entry is not the words of one statement alone, since its `plan:text`, read with the marks or the indent that stand before it on the same line, has a list. Give each heading, each paragraph, each quotation, each item of a list and each row of a table an entry of its own, the head row too, and put the line breaks, the marks of a heading, a quotation and a list, a rule and the line of dashes of a table into `plan:layoutBefore`, or after the last entry of the field into `plan:layoutAfter`. A quotation of more than one line keeps its mark on each. Put a block of code into a file and name that file, or say one short command in a sentence, between single backticks."
+          }
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhy)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Run this: <code>print names</code>\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhyLast)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"- \" ; plan:text \"No program can tell.\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n\\n  > \" ; plan:text \"Somebody said so.\" .\nplan:cardWhyLast a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 3 ; plan:layoutBefore \"\\n  >\\n  >     \" ; plan:text \"print names\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#cardWhyLast)"
+          ],
+          "changes": [
+            {
+              "do": "the job card is Turtle, and its prose stands in entries"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+              "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"1. \" ; plan:text \"No program can tell.\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n\\n   > - \" ; plan:text \"Somebody said so.\" .\nplan:cardWhyLast a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 3 ; plan:layoutBefore \"\\n   >\\n   >       \" ; plan:text \"print names\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [
@@ -1418,6 +1886,227 @@
             "ontology": "planning.ttl",
             "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
             "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"- \" ; plan:text \"Two names may be one tool:\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n    - \" ; plan:text \"no program can tell.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"> \" ; plan:text \"No program can tell,\\n> and nobody said so.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"- > \" ; plan:text \"No program can tell,\\n  > and nobody said so.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"- \" ; plan:text \"No program can tell.\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n\\n    \" ; plan:text \"Nobody said so,\\n    and nobody asked.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n    \" ; plan:text \"Nobody said so.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"3. \" ; plan:text \"The list was last put right in\\n   2026. Nobody can tell.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Put `<h1>` before a heading, \\\\<pre> before a block of code, and <plan>/gain/1 for a gain.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"- \" ; plan:text \"No program can tell.\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n\\n  > \" ; plan:text \"Somebody said so.\" .\nplan:cardWhyLast a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 3 ; plan:layoutBefore \"\\n\\n    \" ; plan:text \"Nobody asked.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"  - \" ; plan:text \"No program can tell.\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n\\n    > \" ; plan:text \"Somebody said so.\" .\nplan:cardWhyLast a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 3 ; plan:layoutBefore \"\\n\\n      \" ; plan:text \"Nobody asked.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"10. > \" ; plan:text \"No program can tell.\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n\\n    \" ; plan:text \"Nobody said so.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"10. ### \" ; plan:text \"Two names\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n\\n    \" ; plan:text \"Nobody said so.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"> \" ; plan:text \"No program can tell.\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \" \" ; plan:text \"Nobody said so,\\n> and nobody asked.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" ; plan:layoutAfter \"\\n\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"-    \" ; plan:text \"No program can tell.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"> \" ; plan:text \"No program can tell,\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n>     \" ; plan:text \"and nobody said so.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"- \" ; plan:text \"The list was last put right in\\n  2026. Nobody can tell.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Put `<code>` before a command.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "do": "the job card is Turtle, and its prose stands in entries"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"No program can tell.\" .\n",
+            "to": "plan:cardWhy a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 1 ; plan:layoutBefore \"> - \" ; plan:text \"No program can tell.\" .\nplan:cardWhyBelow a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 2 ; plan:layoutBefore \"\\n>\\n>\\t\" ; plan:text \"Somebody said so.\" .\nplan:cardWhyLast a plan:Entry ; plan:entryOf <https://example.org/oce/planning/01a2b929-0c4e-771c-82c0-3172a0bebaa2> ; plan:ofField plan:why ; plan:place 3 ; plan:layoutBefore \"\\n>\\n>     \" ; plan:text \"Nobody asked.\" .\n"
           },
           {
             "stampOntology": true
