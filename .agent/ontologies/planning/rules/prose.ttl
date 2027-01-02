@@ -25,3 +25,8 @@ rule:tag-of-html a plan:Rule ;
   dcterms:identifier "01a2d606-ac56-7700-a3e0-090ad6c1fc7f" ;
   rdfs:comment "Looks in the text of each entry for a tag of HTML, and for a comment of it with no end, outside code." ;
   sh:severity sh:Violation .
+
+rule:heading-in-a-field a plan:Rule ;
+  dcterms:identifier "01a2d606-ac56-7dd3-9c36-5cb1ad79e5e2" ;
+  rdfs:comment "Looks in the layout of each entry for a heading of the first or the second level." ;
+  sh:severity sh:Violation .
