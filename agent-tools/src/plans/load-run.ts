@@ -19,7 +19,7 @@ import {
   type GoalsRead,
 } from './goals/read-goals.js';
 import { loadPlans } from './load-plans.js';
-import { CANNOT_BE_COMPARED, goneHere } from './main-unread.js';
+import { sayUnread } from './main-unread.js';
 import { fileOf } from './places.js';
 import { readInPart } from './read-in-part.js';
 import type { PlanSet } from './read-roots.js';
@@ -69,20 +69,23 @@ interface LoadedRun {
 }
 
 /** Read the goals of main. A fault in one is told as that of main, an error while the commit that is compared has it so. */
-function readGoalsThen(
+export function readGoalsThen(
   files: readonly GoalFileThen[],
   today: readonly GoalFile[],
   terms: readonly Quad[],
 ): Result<GoalsRead, readonly GoalFault[]> {
   const now = new Set(today.map(fileOf));
-  const gone = new Set(
-    files.filter((file) => file.isGone === true && !now.has(fileOf(file))).map(fileOf),
+  const said = new Map(
+    files.map((file) => {
+      const isGone = file.isGone === true && !now.has(fileOf(file));
+      return [fileOf(file), sayUnread(file.path, file.stood, isGone)];
+    }),
   );
   return mapErr(readGoals(files, terms), (faults) =>
     faults.map((fault) => ({
       ...fault,
       isOnMain: true,
-      message: `${gone.has(fileOf(fault)) ? goneHere(fault.path) : CANNOT_BE_COMPARED} There: ${fault.message}`,
+      message: `${said.get(fileOf(fault)) ?? ''} There: ${fault.message}`,
     })),
   );
 }

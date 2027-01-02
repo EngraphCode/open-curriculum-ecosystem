@@ -10,6 +10,7 @@ import type { Quad } from '@oaknational/graph-core/term';
 import type { PlanOrigin, PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
+import type { Stood } from '../main-commit.js';
 import { fileOf } from '../places.js';
 import { readTurtle } from '../read-turtle.js';
 import { reach, saidIn, shown, type Said } from '../turtle-subjects.js';
@@ -22,6 +23,8 @@ export type GoalFile = Pick<PlanText, 'repository' | 'path' | 'text'>;
 
 /** A file of goals as main has it. */
 export interface GoalFileThen extends GoalFile {
+  /** Which main it is of. */
+  readonly stood: Stood;
   /** True where git says that it is gone since, and was not moved. */
   readonly isGone?: boolean;
 }

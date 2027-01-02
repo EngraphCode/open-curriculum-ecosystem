@@ -23,6 +23,12 @@ export function goalsThen(
 ): Result<readonly GoalFileThen[], CouldNotRunError> {
   const files = [...past.files.keys()].filter((file) => isGoalFile(file, plansFolder));
   return map(textsThen(past, files), (texts) =>
-    [...texts].map(([path, text]) => ({ repository, path, text, isGone: past.gone.has(path) })),
+    [...texts].map(([path, text]) => ({
+      repository,
+      path,
+      text,
+      stood: past.stood,
+      isGone: past.gone.has(path),
+    })),
   );
 }

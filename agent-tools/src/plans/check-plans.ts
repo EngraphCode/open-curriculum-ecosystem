@@ -21,6 +21,7 @@ import { dataOf } from './main-facts.js';
 import type { PlaceFinder } from './find-places.js';
 import { inWords } from './in-words.js';
 import { linkedWithLeftOut, outWhole, withoutUnread } from './linked-with-unread.js';
+import { readGoalsThen } from './load-run.js';
 import { fileOf, placeInFile, placesOf, type Place } from './places.js';
 import type { NoTermError } from './run-facts.js';
 import { faultsOfFiles, toLoaderFault, toUnreadFault, toUnreadOnMain } from './told-of-reading.js';
@@ -38,6 +39,8 @@ export interface PlanFault extends Place {
   readonly field?: string;
   /** The rule's query gave a row that it could not fill: the fault is in the query, and in no plan. */
   readonly notFilled?: true;
+  /** It is of a file as main has it, and nothing is wrong in reading that of today. */
+  readonly isOnMain?: true;
 }
 
 /** What the rules find, in its two kinds. */
@@ -105,6 +108,24 @@ async function buildFromReadable(
   const rest = { ...withoutFiles(run, out), isPartOfSet: true };
   const isSame = run.isPartOfSet === true && countOfFiles(rest) === countOfFiles(run);
   return isSame ? ok({ ofReading, run }) : buildFromReadable(rest, ontology, places, ofReading);
+}
+
+/**
+ * What is known to be wrong before anything is loaded: each file of today and of main that cannot be read. Goals whose
+ * file of today cannot be read are left out as main has them too, so what is wrong with those there is told here.
+ */
+function toldFromTheStart(
+  { unread = [], unreadOnMain = [], goals = [], goalsOnMain = [] }: RunSet,
+  { terms }: Pick<PlanningOntology, 'terms'>,
+): readonly OfReading<PlanFault>[] {
+  const unreadToday = new Set(unread.map(fileOf));
+  const leftOut = goalsOnMain.filter((file) => unreadToday.has(fileOf(file)));
+  const then = readGoalsThen(leftOut, goals, terms);
+  return [
+    ...unread.map((file) => ({ fault: toUnreadFault(file) })),
+    ...unreadOnMain.map(toUnreadOnMain),
+    ...(then.ok ? [] : then.error.map(toLoaderFault)),
+  ];
 }
 
 function toRuleFaults(finding: Finding, graph: PlanningGraph): readonly PlanFault[] {
@@ -190,11 +211,7 @@ export async function checkPlans(
   places: PlaceFinder,
   now?: string,
 ): Promise<Result<PlanCheck, RulesError>> {
-  const { unread = [], unreadOnMain = [] } = runSet;
-  const told = [
-    ...unread.map((file) => ({ fault: toUnreadFault(file) })),
-    ...unreadOnMain.map(toUnreadOnMain),
-  ];
+  const told = toldFromTheStart(runSet, ontology);
   const built = await buildFromReadable(withoutUnread(runSet), ontology, places, told);
   if (!built.ok) {
     return built;

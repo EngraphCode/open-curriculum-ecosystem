@@ -44,19 +44,33 @@ interface Run extends CommandResult {
 }
 
 /** Run over `alpha`, with these files on main and those today. */
-async function run(onMain: Tree, today: Tree, ...flags: readonly string[]): Promise<Run> {
+const run = async (onMain: Tree, today: Tree, ...flags: readonly string[]): Promise<Run> =>
+  runWith(onMain, today, [], ...flags);
+
+/** The same, where these of the files of today are saved in another encoding than UTF-8. */
+async function runWith(
+  onMain: Tree,
+  today: Tree,
+  notUtf8: readonly string[],
+  ...flags: readonly string[]
+): Promise<Run> {
   const there = Object.entries({ ...LISTS, ...today });
   const files = {
     ...ontology,
     ...Object.fromEntries(there.map(([file, text]) => [`/alpha/${file}`, text])),
   };
+  const tree = treeOf(files);
   const written: Record<string, string> = {};
   const result = await runPlansCommand({
     argv: ['--root', `alpha=/alpha/${PLANS}`, ...flags],
     cwd: '/repo',
     mint: { now: Date.parse(NOW), digits: (count) => '0'.repeat(count) },
     fileSystem: {
-      ...treeOf(files),
+      ...tree,
+      readFile: async (file) =>
+        notUtf8.some((one) => withSlashes(file) === `/alpha/${one}`)
+          ? Uint8Array.of(0xe9)
+          : tree.readFile(file),
       writeFile: async (file, text) => {
         written[withSlashes(file)] = text;
       },
@@ -116,9 +130,19 @@ describe('the plans command over a file of goals', () => {
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toContain(
-      `alpha/${FILE}: bad-goals: Main, where this branch left it (on main itself: before its last merge), has this file so that it cannot be read, so nobody can compare it with what it was. If main has been mended since, merge main into this branch, or, on main itself, wait for the next merge. There: The file has 0 sets of goals.`,
+      `alpha/${FILE}: bad-goals: Main, where this checkout left it, has this file so that it cannot be read, so nobody can compare it with what it was. If main has been mended since, merge it in here. There: The file has 0 sets of goals.`,
     );
     expect(output.join('\n')).not.toContain('--against');
+  });
+
+  it('says so too where that of today is not saved as UTF-8', async () => {
+    const { exitCode, output } = await runWith({ [FILE]: '' }, { [FILE]: GOALS }, [FILE]);
+    const told = output.filter((line) => line.startsWith(`- alpha/${FILE}: `));
+
+    expect(exitCode).toBe(1);
+    expect(told).toStrictEqual([
+      expect.stringMatching(/: not-utf-8: .* Main, .* There: The file has 0 sets of goals\./u),
+    ]);
   });
 
   it('says of one of main that cannot be read and is gone here to put it back', async () => {
@@ -126,7 +150,7 @@ describe('the plans command over a file of goals', () => {
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toContain(
-      `alpha/${FILE}: bad-goals: Main, where this branch left it (on main itself: before its last merge), has the file "${FILE}" so that it cannot be read, and here it is gone. Put it back. It stays an error, also once it is mended here. A move counts once its new place is staged with \`git add\`. If main has been mended since, merge main into this branch, or, on main itself, wait for the next merge. There: The file has 0 sets of goals.`,
+      `alpha/${FILE}: bad-goals: Main, where this checkout left it, has the file "${FILE}" so that it cannot be read, and here it is gone. Put it back. It stays an error, also once it is mended here. If main has been mended since, merge it in here. There: The file has 0 sets of goals.`,
     );
   });
 

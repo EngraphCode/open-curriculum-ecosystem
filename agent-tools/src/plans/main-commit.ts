@@ -136,12 +136,21 @@ function ends(compared: Compared): Result<Ends, CouldNotRunError> {
     : head;
 }
 
+/**
+ * Where the commit that a checkout is compared with stands.
+ *
+ * - `where-left`: where the history of the checkout left that of main. It is so on a branch, and on a local main
+ *   that is ahead of `origin/main`.
+ * - `before-merge`: before the last merge of main, which is itself checked out as it was committed.
+ * - `checked-out`: it is the commit of main that is checked out, with a change in no commit.
+ */
+export type Stood = 'where-left' | 'before-merge' | 'checked-out';
+
 /** The commit that a checkout is compared with. */
 export interface CommitOfMain {
   /** Nothing in one case: main itself is at the first commit that there is. */
   readonly commit: string | undefined;
-  /** Whether main itself is checked out as it was committed, so that the commit is the one before its last merge. */
-  readonly isMainItself: boolean;
+  readonly stood: Stood;
 }
 
 /**
@@ -159,8 +168,11 @@ function forMainItself(compared: Compared, both: Ends): Result<CommitOfMain, Cou
     return changed;
   }
   return changed.value === ''
-    ? map(beforeMerge(compared, head, parents.value), (commit) => ({ commit, isMainItself: true }))
-    : ok({ commit: head, isMainItself: false });
+    ? map(beforeMerge(compared, head, parents.value), (commit) => ({
+        commit,
+        stood: 'before-merge',
+      }))
+    : ok({ commit: head, stood: 'checked-out' });
 }
 
 /**
@@ -183,7 +195,7 @@ export function commitOfMain(compared: Compared): Result<CommitOfMain, CouldNotR
   if (!base.ok) {
     return base;
   }
-  const asBranch = ok({ commit: base.value, isMainItself: false });
+  const asBranch = ok<CommitOfMain>({ commit: base.value, stood: 'where-left' });
   if (base.value !== found.value.head) {
     return asBranch;
   }

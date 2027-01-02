@@ -83,11 +83,12 @@ export async function readMain(
   if (!found.ok) {
     return found;
   }
-  const { commit, isMainItself } = found.value;
+  const { commit, stood } = found.value;
+  const isMainItself = stood === 'before-merge';
   if (commit === undefined) {
     return ok(nothingOnMain(today.repository, isMainItself));
   }
-  const past = pastOf(compared, commit);
+  const past = pastOf(compared, commit, stood);
   if (!past.ok) {
     return past;
   }
