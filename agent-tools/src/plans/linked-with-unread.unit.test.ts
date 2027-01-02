@@ -42,8 +42,11 @@ const FILES: readonly (readonly [string, readonly string[]])[] = [
   ['beside.ttl', [BESIDE, `${BESIDE}-link`]],
 ];
 
-/** The files that are named, where the initiative is left out and the other plans have these links. */
-function namedWith(stated: PlanningGraph['stated']): readonly string[] {
+/**
+ * The files that are named, where the initiative is left out and the other plans have these links. The files
+ * of the graph are these, among them the initiative where it was read in part.
+ */
+function namedWith(stated: PlanningGraph['stated'], files = FILES): readonly string[] {
   const run: RunSet = {
     repositories: ['alpha'],
     plans: [],
@@ -65,7 +68,7 @@ function namedWith(stated: PlanningGraph['stated']): readonly string[] {
     derived: [],
     onMain: [],
     origins: new Map(
-      FILES.flatMap(([path, ids]) =>
+      files.flatMap(([path, ids]) =>
         ids.map((id) => [`${PLAN_BASE}${id}`, { repository: 'alpha', path }] as const),
       ),
     ),
@@ -86,6 +89,21 @@ describe('the files that are linked with one that is left out', () => {
     ).toStrictEqual([
       'alpha/delivery.ttl',
       'alpha/repair.ttl',
+      'alpha/strategic.ttl',
+      'alpha/vision.ttl',
+    ]);
+  });
+
+  it('are the same where it was read in part, and it is not one of them', () => {
+    const stated = [
+      ...link(INITIATIVE, SERVES, VISION),
+      ...link(STRATEGIC, SERVES, INITIATIVE),
+      ...link(DELIVERY, SERVES, STRATEGIC),
+    ];
+    const inPart = ['initiative.ttl', [INITIATIVE, `${INITIATIVE}-link`]] as const;
+
+    expect(namedWith(stated, [...FILES, inPart])).toStrictEqual([
+      'alpha/delivery.ttl',
       'alpha/strategic.ttl',
       'alpha/vision.ttl',
     ]);

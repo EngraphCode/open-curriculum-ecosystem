@@ -115,29 +115,22 @@ rule:delivery-plan-stopping-criteria a sh:PropertyShape ;
 
 rule:delivery-plan-checkpoints a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa59-7487-9466-239863d52a99" ;
-  rdfs:comment "Counts the checkpoints of each kind, and reads the state of the plan." ;
+  rdfs:comment "Counts the checkpoints of each kind. Every delivery plan is asked, in every state." ;
   sh:targetClass plan:DeliveryPlan ;
-  sh:or (
-    [ sh:property
-      [ sh:path plan:state ; sh:minCount 1 ; sh:in ( plan:named plan:stopped ) ] ,
-      [ sh:path plan:hasCheckpoint ; sh:maxCount 0 ] ]
-    [ sh:not [ sh:path plan:state ; sh:minCount 1 ; sh:in ( plan:named ) ] ; sh:property [ sh:path plan:hasCheckpoint ; sh:qualifiedValueShape [ sh:path plan:checkpointKind ; sh:hasValue plan:afterFirstWorkPlan ] ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ] , [ sh:path plan:hasCheckpoint ; sh:qualifiedValueShape [ sh:path plan:checkpointKind ; sh:hasValue plan:tripwire ] ; sh:qualifiedMinCount 1 ] , [ sh:path plan:hasCheckpoint ; sh:qualifiedValueShape [ sh:path plan:checkpointKind ; sh:hasValue plan:beforePullRequest ] ; sh:qualifiedMinCount 1 ] ]
-  ) ;
+  sh:node [ sh:property
+    [ sh:path plan:hasCheckpoint ; sh:qualifiedValueShape [ sh:path plan:checkpointKind ; sh:hasValue plan:afterFirstWorkPlan ] ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ] ,
+    [ sh:path plan:hasCheckpoint ; sh:qualifiedValueShape [ sh:path plan:checkpointKind ; sh:hasValue plan:tripwire ] ; sh:qualifiedMinCount 1 ] ,
+    [ sh:path plan:hasCheckpoint ; sh:qualifiedValueShape [ sh:path plan:checkpointKind ; sh:hasValue plan:beforePullRequest ] ; sh:qualifiedMinCount 1 ] ] ;
   sh:severity sh:Violation ;
-  sh:message "A delivery plan states its `checkpoints`: one `after first work plan`, at least one `tripwire`, and one `before pull request` for each pull request. One with `state: named` has none yet, and one that is stopped before it is written in full has none." .
+  sh:message "Every delivery plan states its `checkpoints`, in every state: one `after first work plan`, at least one `tripwire`, and one `before pull request` for each pull request." .
 
-rule:delivery-plan-stages a sh:NodeShape ;
+rule:delivery-plan-stages a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa59-7a0b-9f8c-c62636164161" ;
-  rdfs:comment "Counts the stages, and reads the state of the plan." ;
+  rdfs:comment "Counts the stages. Every delivery plan is asked, in every state." ;
   sh:targetClass plan:DeliveryPlan ;
-  sh:or (
-    [ sh:property
-      [ sh:path plan:state ; sh:minCount 1 ; sh:in ( plan:named plan:stopped ) ] ,
-      [ sh:path plan:hasStage ; sh:maxCount 0 ] ]
-    [ sh:not [ sh:path plan:state ; sh:minCount 1 ; sh:in ( plan:named ) ] ; sh:property [ sh:path plan:hasStage ; sh:minCount 1 ] ]
-  ) ;
+  sh:path plan:hasStage ; sh:minCount 1 ;
   sh:severity sh:Violation ;
-  sh:message "A delivery plan has at least one of `stages`. One with `state: named` has none yet, and one that is stopped before it is written in full has none. Over two, the plan is not refused, and the check asks for a step back." .
+  sh:message "Every delivery plan has at least one of `stages`, in every state. Over two, the plan is not refused, and the check asks for a step back." .
 
 rule:delivery-plan-stages-size a sh:PropertyShape ;
   dcterms:identifier "01a2d106-847d-726b-8a3b-6fe44146e7ad" ;

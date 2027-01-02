@@ -7,18 +7,6 @@
 # A rule that is a query has this beside the rest that is said of it, in `rules/`. An answer is `answer:<name>`, and a
 # relation is `https://example.org/oce/planning-relations#<name>`.
 
-rule:delivery-plan-checkpoints plan:meansState plan:named , plan:stopped .
-[] a owl:Axiom ; owl:annotatedSource rule:delivery-plan-checkpoints ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:named ;
-  plan:meansStateBecause "A delivery plan that is only named may be without its checkpoints, which are written with the rest of it." .
-[] a owl:Axiom ; owl:annotatedSource rule:delivery-plan-checkpoints ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:stopped ;
-  plan:meansStateBecause "A delivery plan may be stopped before it was written in full, and is then without its checkpoints." .
-
-rule:delivery-plan-stages plan:meansState plan:named , plan:stopped .
-[] a owl:Axiom ; owl:annotatedSource rule:delivery-plan-stages ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:named ;
-  plan:meansStateBecause "A delivery plan that is only named may be without its stages, which are written with the rest of it." .
-[] a owl:Axiom ; owl:annotatedSource rule:delivery-plan-stages ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:stopped ;
-  plan:meansStateBecause "A delivery plan may be stopped before it was written in full, and is then without its stages." .
-
 answer:events plan:meansState plan:open , plan:reopened , plan:live , plan:yielded , plan:done .
 [] a owl:Axiom ; owl:annotatedSource answer:events ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:open ;
   plan:meansStateBecause "A repair that is `open` is to be carried out now, so a third is told while there is time to ask why." .

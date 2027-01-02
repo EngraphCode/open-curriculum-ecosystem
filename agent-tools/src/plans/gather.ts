@@ -79,7 +79,7 @@ async function withMain(
   });
   const unread = found.unread.map((one) => {
     const idBefore = idKnownOf(one, ids.get(one.path), sources.words);
-    return { repository, ...one, ...(idBefore !== undefined && { idBefore }) };
+    return { ...planIn(repository, checkout, one), ...(idBefore !== undefined && { idBefore }) };
   });
   return ok({
     repository,

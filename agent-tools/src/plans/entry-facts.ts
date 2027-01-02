@@ -53,11 +53,25 @@ function addressesIn({ setAside = [], gains = [] }: PlanWithEntries): ReadonlySe
   );
 }
 
+/** The files that say something of an address, by the address. */
+type FilesByAddress = ReadonlyMap<string, ReadonlyMap<string, PlanOrigin>>;
+
+/** Tell each file of an address that another file has too, in the words that the loader has for the id of two plans. */
+export const toldTwice = (shared: FilesByAddress): readonly FileFault[] =>
+  [...shared].flatMap(([address, files]) => {
+    const id = address.startsWith(PLAN_BASE) ? address.slice(PLAN_BASE.length) : address;
+    return [...files].flatMap(([file, origin]): readonly FileFault[] => {
+      const others = [...files.keys()].filter((other) => other !== file);
+      const message = `The id ${id} is taken by ${others.join(' and ')} as well.`;
+      return others.length === 0 ? [] : [{ name: 'duplicate-id', key: id, message, ...origin }];
+    });
+  });
+
 /** The files that say something of each address, by the address, where one of them has it for what no page has. */
 function filesOfEntries(
   plans: readonly PlanWithEntries[],
   origins: ReadonlyMap<string, PlanOrigin>,
-): ReadonlyMap<string, ReadonlyMap<string, PlanOrigin>> {
+): FilesByAddress {
   const files = new Map<string, Map<string, PlanOrigin>>();
   for (const plan of plans) {
     const origin = { repository: plan.repository, path: plan.path };
@@ -74,8 +88,7 @@ function filesOfEntries(
 /**
  * Refuse each address of an entry, a wait, what does not wait, the order of a list or a gain that another file has
  * too, for one of its own, for a plan or a part of one, or for a gain whose address is made. All that is said of an address meets in
- * the graph, so the two would be read as one thing. Each file has its fault, in the words that the loader has for
- * the id of two plans.
+ * the graph, so the two would be read as one thing. Each file has its fault.
  *
  * @param loaded - what the pages say, with the file of every plan and of every part of one
  */
@@ -84,12 +97,5 @@ export const entriesTwice = (
   loaded: Pick<FrontMatterGraph, 'quads' | 'origins'>,
 ): readonly FileFault[] => {
   const holders = new Map([...madeOrigins(plans, loaded), ...loaded.origins]);
-  return [...filesOfEntries(plans, holders)].flatMap(([address, files]) => {
-    const id = address.startsWith(PLAN_BASE) ? address.slice(PLAN_BASE.length) : address;
-    return [...files].flatMap(([file, origin]): readonly FileFault[] => {
-      const others = [...files.keys()].filter((other) => other !== file);
-      const message = `The id ${id} is taken by ${others.join(' and ')} as well.`;
-      return others.length === 0 ? [] : [{ name: 'duplicate-id', key: id, message, ...origin }];
-    });
-  });
+  return toldTwice(filesOfEntries(plans, holders));
 };

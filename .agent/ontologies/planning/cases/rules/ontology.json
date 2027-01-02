@@ -1497,12 +1497,12 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning-shapes#delivery-plan-stages)"],
+          "at": ["in no plan (https://example.org/oce/planning-answers#yielded)"],
           "changes": [
             {
               "ontology": "states-meant.ttl",
-              "from": "rule:delivery-plan-stages plan:meansState ",
-              "to": "[] a owl:Axiom ; owl:annotatedSource rule:delivery-plan-stages ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;\n  plan:meansStateBecause \"It has its live place.\" .\n\nrule:delivery-plan-stages plan:meansState plan:live , "
+              "from": "answer:yielded plan:meansState ",
+              "to": "[] a owl:Axiom ; owl:annotatedSource answer:yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;\n  plan:meansStateBecause \"It has its live place.\" .\n\nanswer:yielded plan:meansState plan:live , "
             },
             {
               "stampOntology": true

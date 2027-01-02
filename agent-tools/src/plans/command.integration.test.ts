@@ -101,6 +101,28 @@ WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
     ]);
   });
 
+  it('does not name among them a plan that has a fault and was read in part, and names it as such', async () => {
+    const { output } = await runPlans(
+      {
+        ...ontologyTree,
+        ...plans,
+        '/plans/delivery-plan.ttl': unread('1'),
+        [`${IN}/queries/answers/without-an-agreement.rq`]: `PREFIX plan: <https://example.org/oce/planning#>
+SELECT ?plan ?title ("maintenance" AS ?kind) ("open" AS ?state) (?plan AS ?thing) (?title AS ?thingTitle) (false AS ?covered)
+WHERE { ?plan plan:title ?title }`,
+      },
+      '--root',
+      'alpha=/plans',
+    );
+
+    expect(output.filter((line) => line.startsWith('- '))).toStrictEqual([
+      expect.stringMatching(/^- alpha\/plans\/delivery-plan\.ttl: unknown-key: /u),
+      '- The terms (alpha/plans/delivery-plan.ttl)',
+      '- Write the terms (alpha/plans/work-plan.ttl)',
+      '- Write the terms (alpha/plans/work-plan.ttl): maintenance, open. It restores Write the terms (alpha/plans/work-plan.ttl)',
+    ]);
+  });
+
   it('gives the answers where no rule is broken, with what serves what where it is asked for', async () => {
     const files = { ...ontologyTree, ...plans };
 

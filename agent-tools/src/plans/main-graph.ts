@@ -6,17 +6,12 @@
  */
 
 import type { Quad } from '@oaknational/graph-core/term';
-import type {
-  FileFault,
-  FrontMatterGraph,
-  FrontMatterOptions,
-  PlanText,
-} from '@oaknational/graph-ingest/front-matter';
-import { err, ok, type Result } from '@oaknational/result';
+import type { FrontMatterGraph, FrontMatterOptions } from '@oaknational/graph-ingest/front-matter';
+import { ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
 import type { Untold } from './find-plans.js';
-import { loadPlans } from './load-plans.js';
+import { loadAsFar } from './load-as-far.js';
 import { ANOTHER_COMMIT } from './main-commit.js';
 import type { Past } from './main-files.js';
 import { planIn, type Checkout } from './read-roots.js';
@@ -65,34 +60,6 @@ interface LoadedThen {
   readonly unread: readonly Unread[];
 }
 
-/** Load the plans of main, and then without each that cannot be read, until all that are left can be. */
-async function loadThen(
-  files: readonly PlanText[],
-  forms: FrontMatterOptions,
-  toUnread: (fault: FileFault) => Unread,
-): Promise<Result<LoadedThen, CouldNotRunError>> {
-  const loaded = await loadPlans(files, { ...forms, asFarAsItGoes: true });
-  if (loaded.ok) {
-    return ok({ graph: loaded.value, unread: [] });
-  }
-  const faults: FileFault[] = [];
-  for (const error of loaded.error) {
-    if (!('path' in error)) {
-      return err(error);
-    }
-    faults.push(error);
-  }
-  const out = new Set(faults.map(({ path }) => path));
-  const rest = await loadThen(
-    files.filter(({ path }) => !out.has(path)),
-    forms,
-    toUnread,
-  );
-  return rest.ok
-    ? ok({ ...rest.value, unread: [...faults.map(toUnread), ...rest.value.unread] })
-    : rest;
-}
-
 /** Read what the plans of main say, as far as it goes, and name with the rest a type that is not known. */
 export async function graphThen(
   past: Past,
@@ -102,15 +69,16 @@ export async function graphThen(
 ): Promise<Result<LoadedThen, CouldNotRunError>> {
   const { repository, checkout } = today;
   const files = [...then.texts].map(([path, text]) => planIn(repository, checkout, { path, text }));
-  const loaded = await loadThen(files, forms, ({ path, message }) => {
-    const type = then.untold.get(path);
-    return unreadable(past, path, type === undefined ? message : `${type} ${message}`);
-  });
+  const loaded = await loadAsFar(files, forms);
   if (!loaded.ok) {
     return loaded;
   }
-  const { graph } = loaded.value;
-  const unread = [...then.unread, ...loaded.value.unread];
+  const { graph, faults } = loaded.value;
+  const notRead = faults.map(({ path, message }) => {
+    const type = then.untold.get(path);
+    return unreadable(past, path, type === undefined ? message : `${type} ${message}`);
+  });
+  const unread = [...then.unread, ...notRead];
   const out = new Set(unread.map(({ path }) => path));
   const untold = new Map([...then.untold].filter(([path]) => !out.has(path)));
   const noType = [...untold].map(([path, message]) => ({

@@ -76,6 +76,21 @@ export const idsGivenIn = (text: string): readonly string[] =>
     .flatMap(({ value }) => (isScalar(value) ? idsStandingIn(String(value.value)) : []));
 
 /**
+ * The ids by which a file is known: those that its text gives its plan, and that of main only where it gives
+ * none, since another plan may stand in its place.
+ */
+export function idsOfFile({
+  idBefore,
+  text = '',
+}: {
+  readonly idBefore?: string;
+  readonly text?: string;
+}): readonly string[] {
+  const given = idsGivenIn(text);
+  return given.length > 0 || idBefore === undefined ? given : [idBefore];
+}
+
+/**
  * The id by which a file that cannot be read is known: the one that its text gives its plan, and the one
  * that its path had on main only where the text gives none. Of several in one text, that of the path is meant.
  */

@@ -8,7 +8,7 @@ import type { Quad } from '@oaknational/graph-core/term';
 import type { FrontMatterGraph, PlanOrigin } from '@oaknational/graph-ingest/front-matter';
 
 import type { RunSet } from './build-graph.js';
-import { idsGivenIn } from './find-plans.js';
+import { idsGivenIn, idsOfFile } from './find-plans.js';
 import { fileOf } from './places.js';
 import { PLAN_BASE } from './vocabulary.js';
 
@@ -52,20 +52,12 @@ export function addressesOf(
   );
 }
 
-/**
- * The ids of the plans that are left out: those that stand in the files now, and that of main only for a file
- * that gives none, since another plan may stand in its place. None that a plan which stays has now.
- */
+/** The ids of the plans that are left out. None that a plan which stays has now. */
 function idsGone(
-  out: readonly (Pick<OutFile, 'idBefore'> & { readonly text?: string })[],
+  out: readonly Parameters<typeof idsOfFile>[0][],
   stay: RunSet['plans'],
 ): ReadonlySet<string> {
-  const ids = new Set(
-    out.flatMap(({ idBefore, text = '' }) => {
-      const given = idsGivenIn(text);
-      return given.length > 0 || idBefore === undefined ? given : [idBefore];
-    }),
-  );
+  const ids = new Set(out.flatMap(idsOfFile));
   const now = ids.size === 0 ? [] : stay.flatMap(({ text }) => idsGivenIn(text));
   const stands = new Set(now);
   return new Set([...ids].filter((id) => !stands.has(id)));
@@ -82,18 +74,21 @@ export interface OutFile extends PlanOrigin {
 /**
  * Leave files out of a run. What main held of a plan of today that is left out goes with it, since the
  * plan would otherwise be taken for one that is gone. It stays where another file has that plan now.
+ * Each plan and each record that goes is kept apart, for what can be read of it.
  */
 export function withoutFiles(run: RunSet, out: readonly OutFile[]): RunSet {
   const today = new Set(out.filter(({ isOnMain }) => isOnMain !== true).map(fileOf));
   const either = new Set(out.map(fileOf));
   const stays = (file: PlanOrigin): boolean => !today.has(fileOf(file));
-  const { records, main, goals = [], goalsOnMain = [] } = run;
+  const { records, main, goals = [], goalsOnMain = [], withFault = [] } = run;
   const plans = run.plans.filter(stays);
-  const ids = idsGone([...out, ...run.plans.filter((plan) => !stays(plan))], plans);
+  const gone = run.plans.filter((plan) => !stays(plan));
+  const ids = idsGone([...out, ...gone], plans);
   return {
     ...run,
     plans,
     records: records.filter(stays),
+    withFault: [...withFault, ...gone, ...records.filter((record) => !stays(record))],
     goals: goals.filter(stays),
     goalsOnMain: goalsOnMain.filter((file) => !either.has(fileOf(file))),
     main: ids.size === 0 ? main : main.map((graph) => withoutIds(graph, addressesOf(graph, ids))),
