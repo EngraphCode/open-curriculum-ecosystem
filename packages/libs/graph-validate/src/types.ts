@@ -63,11 +63,14 @@ export interface Finding {
  *   address that asks for one.
  * - `unused-value`: a value is given that no query asks for.
  * - `bad-row`: a query returns what is no term of a graph; or a rule query returns
- *   other columns than its three; or an answer of a relation has no node where it needs one.
+ *   other columns than its three; or an answer of a relation has no node where it needs one,
+ *   or no text or number where it needs that.
  * - `bad-relation`: a relation is no `CONSTRUCT` of statements between two variables that
  *   it asks for.
  * - `term-not-declared`: a relation names an address that the vocabulary does not have.
- * - `relation-feeds-relation`: a relation asks for what a relation makes.
+ * - `relation-feeds-relation`: relations ask for what each other make, in a ring, or one for what it
+ *   makes itself; or one is to run, and another that makes what it asks for did not run before it.
+ * - `relation-held-twice`: two relations have one name.
  * - `engine-failed`: an engine threw, for a query that it cannot read as for any
  *   other reason; `cause` holds what it threw.
  */
@@ -91,6 +94,7 @@ export type GraphErrorName =
   | 'bad-relation'
   | 'term-not-declared'
   | 'relation-feeds-relation'
+  | 'relation-held-twice'
   | 'engine-failed';
 
 /**
@@ -100,4 +104,6 @@ export interface GraphError {
   readonly name: GraphErrorName;
   readonly message: string;
   readonly cause?: Error;
+  /** The name of the relation that it is about, where it is about a single one. */
+  readonly relation?: string;
 }

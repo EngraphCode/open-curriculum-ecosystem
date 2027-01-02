@@ -31,7 +31,7 @@ import { lastWord, readTurtle, type ReadFile } from './read-turtle.js';
 import { OWN_RULES, type Finding, type OntologyError, type TextFile } from './types.js';
 
 const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
-const OBJECT_PROPERTY = 'http://www.w3.org/2002/07/owl#ObjectProperty';
+const OWL = 'http://www.w3.org/2002/07/owl#';
 const NODE_SHAPE = 'http://www.w3.org/ns/shacl#NodeShape';
 const NAMED_GRAPH = 'http://www.w3.org/ns/sparql-service-description#Graph';
 const DATE_TIME = 'http://www.w3.org/2001/XMLSchema#dateTime';
@@ -132,7 +132,7 @@ async function readRules(
   return { rules, notRun: faults };
 }
 
-/** Read each relation by itself, and then all together, since none may ask for what another makes. */
+/** Read each relation by itself, and then all together, since each has to come after those that make what it asks for. */
 function readRelations(
   files: readonly TextFile[],
   vocabulary: Vocabulary,
@@ -232,7 +232,8 @@ export async function readOntology(
   const shapes = await readShapes(graphs.value.shapes);
   const { relations, notRun: notDerived } = readRelations(queries.filter(isRelation), {
     terms: new Set(typed(terms)),
-    relations: new Set(typed(terms, OBJECT_PROPERTY)),
+    relations: new Set(typed(terms, `${OWL}ObjectProperty`)),
+    texts: new Set(typed(terms, `${OWL}DatatypeProperty`)),
   });
   const rules = await readRules(
     queries.filter((query) => !isRelation(query)),

@@ -26,6 +26,10 @@ declare module 'oxigraph' {
      * engine makes for a caller stands in its memory, as a store does, so none is made.
      */
     add(statement: EngineStatement): void;
+    /** Whether the store holds a statement, in the same form. */
+    has(statement: EngineStatement): boolean;
+    /** Take a statement out, in the same form. */
+    delete(statement: EngineStatement): void;
     /** Give the store's memory back. */
     free(): void;
   }
