@@ -1,10 +1,63 @@
-# Reads what the program found wrong with a path in a field of a plan, of a record or of a part of one.
+# Looks at each path that a plan, a record or a part of one names, and says what is wrong in the way that it is written.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  ?fault plan:faultOf ?subject ;
-    plan:placeFault ?message .
+  {
+    # What the program says of a path, with the line that it stands on. Of this only two things need the files themselves: that there is nothing of a name with braces in it, and that what is run is a folder where its path has no slash at the end. The rest is asked below, and goes from here with the program.
+    ?fault plan:faultOf ?subject ;
+      plan:placeFault ?message .
+  } UNION {
+    SELECT ?subject ?message
+    WHERE {
+      VALUES ?field { plan:path plan:writes plan:runs plan:script }
+      ?subject ?field ?path .
+      # A path that the program looked at has a place, and its faults are told above.
+      FILTER NOT EXISTS { ?place plan:placeName ?path }
+      # Characters that nobody sees, and white space that is no plain space. The query engine knows an older Unicode, so it also refuses a character that is newer than that.
+      BIND(REGEX(?path, "[\\p{Default_Ignorable_Code_Point}\\p{C}\\p{Zl}\\p{Zp}\\u2800]|[^ \\P{Zs}]") AS ?isUnseen)
+      # The number of the first of them, worked out from its bytes, which `ENCODE_FOR_URI` writes as `%E2%80%8B`.
+      BIND(IF(?isUnseen, ENCODE_FOR_URI(REPLACE(?path, "^.*?([\\p{Default_Ignorable_Code_Point}\\p{C}\\p{Zl}\\p{Zp}\\u2800]|[^ \\P{Zs}]).*$", "$1", "s")), "") AS ?bytes)
+      BIND("0123456789ABCDEF" AS ?digits)
+      BIND(16 * STRLEN(STRBEFORE(?digits, SUBSTR(?bytes, 2, 1))) + STRLEN(STRBEFORE(?digits, SUBSTR(?bytes, 3, 1))) AS ?first)
+      BIND(16 * STRLEN(STRBEFORE(?digits, SUBSTR(?bytes, 5, 1))) + STRLEN(STRBEFORE(?digits, SUBSTR(?bytes, 6, 1))) - 128 AS ?second)
+      BIND(16 * STRLEN(STRBEFORE(?digits, SUBSTR(?bytes, 8, 1))) + STRLEN(STRBEFORE(?digits, SUBSTR(?bytes, 9, 1))) - 128 AS ?third)
+      BIND(16 * STRLEN(STRBEFORE(?digits, SUBSTR(?bytes, 11, 1))) + STRLEN(STRBEFORE(?digits, SUBSTR(?bytes, 12, 1))) - 128 AS ?fourth)
+      BIND(
+        IF(STRLEN(?bytes) <= 3, ?first,
+        IF(STRLEN(?bytes) = 6, (?first - 192) * 64 + ?second,
+        IF(STRLEN(?bytes) = 9, (?first - 224) * 4096 + ?second * 64 + ?third,
+        (?first - 240) * 262144 + ?second * 4096 + ?third * 64 + ?fourth))) AS ?number)
+      # The same number with sixteen digits, and at least four of them.
+      BIND(xsd:integer(FLOOR(?number / 16)) AS ?by16)
+      BIND(xsd:integer(FLOOR(?number / 256)) AS ?by256)
+      BIND(xsd:integer(FLOOR(?number / 4096)) AS ?by4096)
+      BIND(xsd:integer(FLOOR(?number / 65536)) AS ?by65536)
+      BIND(xsd:integer(FLOOR(?number / 1048576)) AS ?by1048576)
+      BIND(REPLACE(CONCAT(
+        SUBSTR(?digits, ?by1048576 + 1, 1),
+        SUBSTR(?digits, ?by65536 - 16 * ?by1048576 + 1, 1),
+        SUBSTR(?digits, ?by4096 - 16 * ?by65536 + 1, 1),
+        SUBSTR(?digits, ?by256 - 16 * ?by4096 + 1, 1),
+        SUBSTR(?digits, ?by16 - 16 * ?by256 + 1, 1),
+        SUBSTR(?digits, ?number - 16 * ?by16 + 1, 1)), "^0{1,2}", "") AS ?unseen)
+      # The first fault that fits is told. The names of a path are what stands between its slashes, and one slash at the end is that of a folder.
+      BIND(
+        IF(?isUnseen, CONCAT("holds the character U+", ?unseen, ", which nobody sees. Take it out, or type the path again"),
+        IF(REGEX(?path, "(^|/) | (/|$)"), "has a space where a name in it starts or ends. Take the space out",
+        IF(REGEX(?path, "[*?\\\\]"), "holds `*`, `?` or a back stroke, so it is a pattern or no path. Name each file, or their folder, with `/` between the names",
+        IF(REGEX(?path, "%[0-9A-Fa-f]{2}"), "holds a percent code, which stands for another character. Type that character",
+        IF(!REGEX(?path, "^[A-Za-z0-9][A-Za-z0-9._-]*(/|$)"), "does not start with the name of a repository. Write the repository, `/`, and the path from there",
+        IF(!REGEX(?path, "/."), "names a repository and nothing in it. Add the path of the file or the folder",
+        IF(REGEX(?path, "/([.]{0,2}/|[.]{1,2}$)"), "goes up, stays in place, or has two slashes together. Give the path as it is from the root of the repository",
+        IF(REGEX(?path, "[#:]"), "holds `#` or `:`, which leads to a place in a file. Name the whole file, and nothing after its name",
+        IF(?field IN (plan:runs, plan:script) && STRENDS(?path, "/"), "is a folder, and what is run is a file. Name the file",
+        ""))))))))) AS ?wrong)
+      FILTER(?wrong != "")
+      BIND(CONCAT("`", ?path, "` ", ?wrong, ".") AS ?message)
+    }
+  }
   BIND(sh:Violation AS ?severity)
 }
