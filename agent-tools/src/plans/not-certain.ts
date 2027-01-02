@@ -56,9 +56,7 @@ export function doubtIn(
   for (const file of graph.inPart ?? []) {
     at.set(fileOf(file), [placeInFile(file, graph)]);
   }
-  for (const [place, unread] of unreadOfNoFile(graph, at)) {
-    at.set(place, unread);
-  }
+  unreadOfNoFile(graph, at).forEach((unread, place) => at.set(place, unread));
   return { at, ofMainAlone: withNoId };
 }
 
