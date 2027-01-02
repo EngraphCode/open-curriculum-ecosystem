@@ -144,6 +144,12 @@ const FAULTS: readonly (readonly [string, (text: string) => string])[] = [
   ['two gains exchange their ids', exchanged],
 ];
 
+/** A text of more than one line, by where it stands. The one is beside the page of the plan, and the other is in it. */
+const OF_LINES: readonly (readonly [string, readonly [string, string]])[] = [
+  ['round an entry', [TELLS, `; p:layoutAfter """\n""" ${TELLS}`]],
+  ['in a part', ['"The terms load."', '"""The terms load.\nThey are read."""']],
+];
+
 /** A rule that finds each plan whose version is not of the mark of its text, and each whose mark is not that which main has. */
 const RULE = {
   [`/repo/${ONTOLOGY}/queries/rules/mark-differs.rq`]: `PREFIX plan: <${PLAN}>
@@ -211,6 +217,16 @@ describe('the version of a plan in Turtle', () => {
     expect(given(await stamped(turned), 'hasVersion')).toBe(
       given(await stamped(TEXT), 'hasVersion'),
     );
+  });
+
+  it.each(OF_LINES)('is the same where a line %s ends in another way', async (_, lines) => {
+    const before = await stamped(changed(TEXT, [lines]));
+    const windows = before.replaceAll('\n', '\r\n');
+    const returns = before.replaceAll('\n', '\r');
+
+    expect(given(await stamped(windows), 'hasVersion')).toBe(given(before, 'hasVersion'));
+    expect(given(await stamped(returns), 'hasVersion')).toBe(given(before, 'hasVersion'));
+    expect(await found(windows, before)).toStrictEqual([]);
   });
 
   it('is of the mark that the check works out, for the plan of today and for that of main', async () => {

@@ -4,7 +4,8 @@
  * They are worked out from the statements that the loader makes of a plan, its page's sections
  * among them, and from the form that it gives of what a reader sees of the page. So the order and
  * the layout in which the front matter was typed make no difference, and nor does how the page's
- * Markdown was typed. Nothing else is left out unless it is named here.
+ * Markdown was typed. Nor does the way in which a line ends in any text, since git may give a file
+ * the line ends of Windows. Nothing else is left out unless it is named here.
  *
  * @packageDocumentation
  */
@@ -51,6 +52,9 @@ export interface Marks {
 type PageParts = readonly (readonly [property: string, form: string])[];
 
 const digestOf = (said: unknown): string => markOfExactText(JSON.stringify(said));
+
+/** A text with each of its line ends as one sign, whichever its file has. */
+const withOneLineEnd = (text: string): string => text.replaceAll(/\r\n?/gu, '\n');
 
 /** Works out the marks of what the loader has made into statements. */
 class Marker {
@@ -172,7 +176,7 @@ class Marker {
     const field = this.#terms.names.ofTerm(predicate.value);
     if (object.termType === 'Literal') {
       const { value, datatype, language } = object;
-      return [field, value, datatype.value, language];
+      return [field, withOneLineEnd(value), datatype.value, language];
     }
     if (object.termType === 'BlankNode') {
       // A nameless node, as in a list, has another name at each reading.
