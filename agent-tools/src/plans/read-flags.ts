@@ -64,10 +64,11 @@ Options (none is required):
                                    repository, each a page of Markdown or Turtle. Any other file in
                                    it is refused. May be given more than once.
   --against <branch>               Main, by the name of its branch: main, where the repository has no
-                                   remote. Where ${MAIN} is known, it has to be at the same commit.
+                                   remote, and no other there. Where it has one, ${MAIN} has to
+                                   be fetched, and a branch that is given to be at the same commit.
                                    The plans are compared with those at the commit where the branch
                                    that is checked out left it or, on main itself, at the commit
-                                   before the merge. Default: ${MAIN}
+                                   before the merge, whatever branch is given. Default: ${MAIN}
   --requests                       Print every request too, in the words that it was asked in: first the
                                    open ones that no plan that was read names, or only plans that were
                                    stopped or retired, then those that a plan or a decision record

@@ -124,8 +124,9 @@ an error, also once it is mended here, since nobody can compare it with what it 
 main into the branch. On main itself the plans are compared with those before its last merge, so there the error ends with
 the next merge after the mend. Only a page of Markdown is told no more once it is moved, unchanged, to
 `records/non-compliant-plans/`, and the move counts once its new place is staged with `git add`. `--against` is for a
-repository with no remote: it takes main by the name of its branch. Where `origin/main` is known, a branch that stands at
-another commit is refused. Where it is not, any branch is taken, also one at an older commit of main. A plan of today that cannot be
+repository with no remote: there it takes the branch `main`, and no other. Where there is a remote, the plans are compared
+with `origin/main` alone, as it was last fetched. Until it has been fetched the command does nothing but say how to fetch
+it, and a branch that is given is refused where it stands at another commit. A plan of today that cannot be
 read, or that is in Markdown, is an error too, which also says what is wrong with it on main. So is a file that
 the disk does not give, one that is not UTF-8, one with another ending in the folder of plans, and a symbolic link, which is
 never followed. The rules get what can be read of each such file. What they find in it is not told. Nothing else that is

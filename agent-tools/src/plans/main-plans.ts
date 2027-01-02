@@ -8,8 +8,9 @@
 import type { FrontMatterOptions } from '@oaknational/graph-ingest/front-matter';
 import { ok, type Result } from '@oaknational/result';
 
+import type { Compared } from './ask-of-main.js';
 import type { CouldNotRunError } from './command-result.js';
-import { commitOfMain, type Compared } from './main-commit.js';
+import { commitOfMain } from './main-commit.js';
 import { pastOf, type Past } from './main-files.js';
 import { filesThen, type Today } from './main-found.js';
 import { graphThen, idsIn, NOTHING } from './main-graph.js';

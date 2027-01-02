@@ -1,6 +1,6 @@
 /** Runs the plans command from source over a tree in memory, and keeps what it writes. */
 
-import { err } from '@oaknational/result';
+import { ok } from '@oaknational/result';
 
 import type { GitRunner } from '../../coordination/git.js';
 import type { CommandResult } from '../command-result.js';
@@ -28,13 +28,9 @@ export const lists = {
 
 /** Git over a commit that holds no plan. */
 export const noPlansBefore = (files: Tree): GitRunner => gitOver({ tops: ['/', '/repo/'], files });
-/** Git that does not have the commit to compare with. */
-export const noCommit =
-  (files: Tree): GitRunner =>
-  (args, cwd) =>
-    args.includes('--verify')
-      ? err(new Error('unknown revision'))
-      : noPlansBefore(files)(args, cwd);
+/** Git of a clone that does not have the commit to compare with, since no branch was fetched. */
+export const noCommit = (files: Tree): GitRunner =>
+  gitOver({ tops: ['/', '/repo/'], files, says: { 'for-each-ref': ok('') } });
 
 /** The two sample plans, in the folder of a root. */
 export const plans = {

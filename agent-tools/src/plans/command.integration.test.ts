@@ -514,8 +514,6 @@ describe('a check that cannot be made', () => {
     const { exitCode, errors } = await runWith(treeOf({ ...lists, ...all }), noCommit(all), ROOT);
 
     expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toMatch(
-      /^no-main-branch: .*git fetch origin.*no remote.*`--against main`.*no commit yet, make the first one/u,
-    );
+    expect(errors.join('\n')).toMatch(/^origin-main-not-fetched: .*git fetch origin/u);
   });
 });

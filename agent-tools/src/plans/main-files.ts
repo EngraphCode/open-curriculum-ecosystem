@@ -6,8 +6,8 @@
 
 import { ok, type Result } from '@oaknational/result';
 
+import { gitFails, type Compared } from './ask-of-main.js';
 import type { CouldNotRunError } from './command-result.js';
-import { gitFails, type Compared } from './main-commit.js';
 
 /** A commit of main, with how today's files differ from it. */
 export interface Past {

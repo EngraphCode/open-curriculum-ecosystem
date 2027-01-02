@@ -16,8 +16,10 @@ import { hermeticGitEnv } from './hermetic-git-env';
  * Main holds two plans and a page that is none, with letters that are no ASCII and a null in it. A
  * rule refuses a plan whose title is another than on main. Then: a branch with nothing changed
  * passes; one plan that is changed is refused, and the other is not, also where git has been told to
- * say nothing of the change; on main, by any name of it, the change that was merged is seen; no
+ * say nothing of the change; on main, by any name of it, the change that was merged is seen, also by
+ * another branch that stands there, and where a tag or another branch shares a name; no
  * commit is taken for main by its id, a tag or `HEAD`, and no branch that is not where origin/main is.
+ * With no remote, only the branch `main` is taken. With one, nothing is until origin/main is fetched.
  */
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
@@ -97,8 +99,36 @@ function layMain(): void {
   commit('the plans');
 }
 
-function findFaults(): readonly string[] {
-  layMain();
+/** Say what is wrong where origin/main is not known: first with no remote, then with one, and then once it is fetched. */
+function beforeFetch(): readonly string[] {
+  git('branch', 'early', 'main');
+  git('branch', 'origin/main', 'main');
+  const names = ['early', 'origin/main'];
+  const noRemote = names.flatMap((name) =>
+    judge(`${name} with no remote`, name, 2, 'no-main-branch: '),
+  );
+  git('remote', 'add', 'origin', '.');
+  const fetchMain = 'fetch origin +refs/heads/main:refs/remotes/origin/main';
+  const notFetched = ['main', 'early', 'origin/main'].flatMap((name) =>
+    judge(`${name} before it is fetched`, name, 2, `\`git ${fetchMain}\``),
+  );
+  git(...fetchMain.split(' '));
+  return [...noRemote, ...notFetched, ...judge('main once fetched', 'origin/main', 1, FAULT)];
+}
+
+/** Say what is wrong on main where another branch stands at its commit, and where a tag has the name of a branch or of `HEAD`. */
+function onMainByOtherNames(): readonly string[] {
+  git('branch', 'same');
+  const same = judge('main itself, as another branch at its commit', 'same', 1, FAULT);
+  git('update-ref', 'refs/tags/main', 'refs/heads/main~1');
+  const tagged = judge('main itself, where a tag has its name', 'main', 1, FAULT);
+  git('update-ref', 'refs/tags/HEAD', 'refs/heads/main~1');
+  const head = judge('main itself, where a tag is called HEAD', 'refs/heads/main', 1, FAULT);
+  return [...same, ...tagged, ...head];
+}
+
+/** Say what is wrong on a branch, before and after it changes a plan. */
+function onBranchOfWork(): readonly string[] {
   git('switch', '--quiet', '--create', 'work');
   const unchanged = judge(
     'a branch with nothing changed',
@@ -112,6 +142,12 @@ function findFaults(): readonly string[] {
   git('update-index', '--no-assume-unchanged', WORK_PLAN);
   commit('another title');
   const changed = judge('a plan that a branch changed', 'main', 1, FAULT);
+  return [...unchanged, ...unsaid, ...changed, ...beforeFetch()];
+}
+
+function findFaults(): readonly string[] {
+  layMain();
+  const onBranch = onBranchOfWork();
   git('switch', '--quiet', 'main');
   git('merge', '--quiet', '--no-ff', '--message', 'the merge', 'work');
   git('update-ref', 'refs/remotes/origin/main', 'HEAD');
@@ -121,7 +157,8 @@ function findFaults(): readonly string[] {
   const others = ['main~1', git('rev-parse', 'HEAD'), git('rev-parse', 'main~1'), 'v1', 'HEAD'];
   const noBranch = others.flatMap((name) => judge(`main as ${name}`, name, 2, 'not-a-branch: '));
   const behind = judge('a branch that is older than main', 'work', 2, 'not-at-origin-main: ');
-  return [...unchanged, ...unsaid, ...changed, ...merged, ...noBranch, ...behind];
+  const onMain = [...merged, ...noBranch, ...behind, ...onMainByOtherNames()];
+  return [...onBranch, ...onMain];
 }
 
 try {

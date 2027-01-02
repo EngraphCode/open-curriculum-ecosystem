@@ -70,7 +70,8 @@ async function run({ today = {}, says = {}, onMain = {} }: Setting): Promise<Com
 }
 
 const NOT_READ: readonly (readonly [string, NonNullable<GitTree['says']>, string])[] = [
-  ['main is not there', { 'origin/main^{commit}': endedWith(128) }, 'no-main-branch'],
+  ['main is not there', { 'for-each-ref': ok(''), remote: ok('') }, 'no-main-branch'],
+  ['main was not fetched', { 'for-each-ref': ok('') }, 'origin-main-not-fetched'],
   ['the clone is shallow', { '--is-shallow-repository': ok('true\n') }, 'shallow-clone'],
   ['nothing is in common with main', { 'merge-base': endedWith(1) }, 'no-merge-base'],
   ['the branch left main at two commits', { 'merge-base': ok('one\ntwo\n') }, 'many-merge-bases'],

@@ -114,14 +114,25 @@ async function comparedWith(says: Setting['says'], against?: string): Promise<re
 }
 
 const AT_MAIN = { 'merge-base': ok('head\n') };
-const ORIGIN_AT_HEAD = { 'for-each-ref': ok('head\n') };
+/** What git says where these branches stand at these commits. */
+const standing = (branches: Tree): Setting['says'] => ({
+  'for-each-ref': ok(
+    Object.entries(branches)
+      .map(([name, commit]) => `${commit} ${name}\n`)
+      .join(''),
+  ),
+});
 const ON_MAIN = {
   ...AT_MAIN,
-  ...ORIGIN_AT_HEAD,
-  'origin/main^{commit}': ok('head\n'),
+  ...standing({
+    'refs/heads/main': 'head',
+    'refs/heads/new': 'head',
+    'refs/remotes/origin/feature/main': 'head',
+    'refs/remotes/origin/main': 'head',
+  }),
   HEAD: ok('refs/heads/main\n'),
 };
-const DETACHED = { ...ON_MAIN, HEAD: ok('HEAD\n') };
+const DETACHED = { ...ON_MAIN, HEAD: endedWith(1) };
 
 describe('the commit of main that plans are compared with', () => {
   it.each<[string, Setting['says'], string]>([
@@ -138,57 +149,50 @@ describe('the commit of main that plans are compared with', () => {
       { ...ON_MAIN, 'rev-list': ok('head only\n') },
       'only',
     ],
+    [
+      'where a branch here is called origin/main too, still that of the remote',
+      standing({ 'refs/heads/origin/main': 'old', 'refs/remotes/origin/main': 'tip' }),
+      'base',
+    ],
   ])('is, %s', async (_, says, commit) => {
     expect(await comparedWith(says)).toStrictEqual([commit]);
   });
 
-  it.each<[string, string, string]>([
-    ['refs/remotes/origin/main', 'refs/remotes/origin/main\n', 'first'],
-    ['remotes/origin/main', 'refs/remotes/origin/main\n', 'first'],
-    ['refs/heads/main', 'refs/heads/main\n', 'first'],
-    ['main', 'refs/heads/main\n', 'first'],
-    ['origin/feature/main', 'refs/remotes/origin/feature/main\n', 'head'],
+  it.each([
+    'refs/remotes/origin/main',
+    'remotes/origin/main',
+    'refs/heads/main',
+    'heads/main',
+    'main',
+    'origin/feature/main',
+    'new',
   ])(
-    'is the one before the merge where %s names the branch that is checked out, since that branch is main itself',
-    async (against, fullName, commit) => {
-      const named = {
-        ...ORIGIN_AT_HEAD,
-        [`${against}^{commit}`]: ok('head\n'),
-        [against]: ok(fullName),
-      };
-
-      expect(
-        await comparedWith({ ...AT_MAIN, HEAD: ok('refs/heads/main\n'), ...named }, against),
-      ).toStrictEqual([commit]);
+    'is on main the one before the merge where %s is given, since any other would be main itself',
+    async (against) => {
+      expect(await comparedWith(ON_MAIN, against)).toStrictEqual(['first']);
     },
   );
 
-  it.each<[string, string, string, string]>([
-    ['the id of an older commit of main', 'abc', '\n', 'old'],
-    ['a tag on an older commit of main', 'v1', 'refs/tags/v1\n', 'old'],
-    ['a commit counted back from main', 'main~3', '\n', 'old'],
-    ['the id of the last commit of main', 'abc', '\n', 'tip'],
-    ['the id of the commit that is checked out', 'abc', '\n', 'head'],
-    ['what is checked out, whatever it is', 'HEAD', 'refs/heads/work\n', 'head'],
-    ['the branch before this one, whatever it is', '@{-1}', 'refs/heads/main\n', 'tip'],
-  ])('is refused where main is given as %s', async (_, against, fullName, commit) => {
-    const says = {
-      HEAD: ok('refs/heads/work\n'),
-      'merge-base': ok(`${commit}\n`),
-      [`${against}^{commit}`]: ok(`${commit}\n`),
-      [against]: ok(fullName),
-    };
-    const { exitCode, errors } = await run({ says, against });
+  it.each([
+    ['the id of a commit', 'tip'],
+    ['a tag', 'v1'],
+    ['a tag by its whole name', 'refs/tags/v1'],
+    ['a commit counted back from main', 'origin/main~3'],
+    ['what is checked out, whatever it is', 'HEAD'],
+    ['the branch before this one, whatever it is', '@{-1}'],
+    ['a pattern', 'origin/*'],
+    ['nothing', ''],
+  ])('is refused where main is given as %s', async (_, against) => {
+    const { exitCode, errors } = await run({ against });
 
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toContain(`not-a-branch: \`--against\` is given "${against}", `);
-    expect(errors.join('\n')).toMatch(/Leave it out .*origin\/main.*`--against main`/u);
+    expect(errors.join('\n')).toMatch(/Leave it out .*origin\/main/u);
   });
 
-  const LOCAL_MAIN = { 'main^{commit}': ok('old\n'), main: ok('refs/heads/main\n') };
-
   it('is refused where a branch is given that stands at another commit than origin/main', async () => {
-    const { exitCode, errors } = await run({ says: LOCAL_MAIN, against: 'main' });
+    const says = standing({ 'refs/heads/main': 'old', 'refs/remotes/origin/main': 'tip' });
+    const { exitCode, errors } = await run({ says, against: 'main' });
 
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toMatch(
@@ -196,11 +200,38 @@ describe('the commit of main that plans are compared with', () => {
     );
   });
 
-  it('is found by any branch that is given where origin/main is not known', async () => {
-    const says = { ...LOCAL_MAIN, 'for-each-ref': ok('') };
-
-    expect(await comparedWith(says, 'main')).toStrictEqual(['base']);
+  /** What git says of a repository whose own branches are all that is known. */
+  const OWN_ALONE = standing({
+    'refs/heads/early': 'old',
+    'refs/heads/main': 'tip',
+    'refs/heads/origin/main': 'old',
   });
+
+  it.each(['main', 'early', 'origin/main'])(
+    'is refused where there is a remote and origin/main is not known, also where %s is given',
+    async (against) => {
+      const { exitCode, errors } = await run({ says: OWN_ALONE, against });
+
+      expect(exitCode).toBe(2);
+      expect(errors.join('\n')).toMatch(
+        /^origin-main-not-fetched: .*`git fetch origin \+refs\/heads\/main:refs\/remotes\/origin\/main`/u,
+      );
+    },
+  );
+
+  it('is found by the branch main in a repository with no remote', async () => {
+    expect(await comparedWith({ ...OWN_ALONE, remote: ok('') }, 'main')).toStrictEqual(['base']);
+  });
+
+  it.each(['early', 'origin/main'])(
+    'is refused in a repository with no remote where the branch %s is given, which is not main',
+    async (against) => {
+      const { exitCode, errors } = await run({ says: { ...OWN_ALONE, remote: ok('') }, against });
+
+      expect(exitCode).toBe(2);
+      expect(errors.join('\n')).toMatch(/^no-main-branch: .*`--against main`/u);
+    },
+  );
 
   it('is none where main begins with the commit that is checked out', async () => {
     expect(await comparedWith({ ...ON_MAIN, 'rev-list': ok('head\n') })).toStrictEqual([]);
@@ -209,8 +240,8 @@ describe('the commit of main that plans are compared with', () => {
   it.each<[string, Setting['says'], RegExp]>([
     [
       'main is not there',
-      { 'origin/main^{commit}': endedWith(128) },
-      /^no-main-branch: .*git fetch origin.*no remote.*`--against main`.*no commit yet, make the first one/u,
+      { ...standing({}), remote: ok('') },
+      /^no-main-branch: .*no remote.*`--against main`.*no commit yet, make the first one/u,
     ],
     [
       'the clone is shallow',
@@ -220,7 +251,7 @@ describe('the commit of main that plans are compared with', () => {
     [
       'nothing is in common with main',
       { 'merge-base': endedWith(1) },
-      /^no-merge-base: .*--against/u,
+      /^no-merge-base: .*Make the branch again from origin\/main/u,
     ],
     [
       'the branch left main at two commits',
@@ -244,8 +275,8 @@ describe('the commit of main that plans are compared with', () => {
     ['which commit is checked out', { 'HEAD^{commit}': endedWith(128) }],
     ['where the branch left main', { 'merge-base': endedWith(128) }],
     ['which branch is checked out', { ...AT_MAIN, HEAD: endedWith(128) }],
-    ['which branch main is', { '--symbolic-full-name': endedWith(128) }],
-    ['where origin/main stands', { 'for-each-ref': endedWith(128) }],
+    ['where its branches stand', { 'for-each-ref': endedWith(128) }],
+    ['which remotes it has', { ...standing({}), remote: endedWith(128) }],
     ['what was merged', { ...ON_MAIN, 'rev-list': endedWith(128) }],
     ['which files main had', { 'ls-tree': endedWith(128) }],
     ['what changed since', { diff: endedWith(128) }],
