@@ -20,3 +20,8 @@ rule:prose-not-in-entries a plan:Rule ;
   dcterms:identifier "01a2c3c4-536f-7469-8274-18706225c423" ;
   rdfs:comment "Looks for each text of a plan, of its parts and of its gains, in a field that `plan:isProse` marks, with no entry of that field beside it." ;
   sh:severity sh:Violation .
+
+rule:tag-of-html a plan:Rule ;
+  dcterms:identifier "01a2d606-ac56-7700-a3e0-090ad6c1fc7f" ;
+  rdfs:comment "Looks in the text of each entry for a tag of HTML, and for a comment of it with no end, outside code." ;
+  sh:severity sh:Violation .

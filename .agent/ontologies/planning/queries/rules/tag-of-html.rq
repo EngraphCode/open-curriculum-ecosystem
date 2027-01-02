@@ -1,0 +1,15 @@
+# Looks in the text of each entry for a tag of HTML, for a comment of it with no end, and for an instruction to a program. What stands in code, or after a backslash, is passed over, and so are an address between angle brackets and a comment that is closed.
+# `entry-holds-more` refuses the tags that make a heading, a paragraph, a list, a table or a rule.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:Entry ; plan:text ?text .
+  # Most texts have none of these signs, and need no second look.
+  FILTER(CONTAINS(STR(?text), "<"))
+  BIND(REPLACE(STR(?text), "\\\\[^\\n]|```([^`]|`{1,2}[^`])*```|``([^`]|`[^`])*``|`[^`]*`|<!--.*?-->", " ", "s") AS ?noCode)
+  FILTER(REGEX(?noCode, "<(!|[?]|/?[A-Za-z][A-Za-z0-9-]*(\\s[^<>]*)?/?>)"))
+  BIND(sh:Violation AS ?severity)
+  BIND("The `plan:text` of this entry has a tag of HTML, or a comment with no end. Where a plan is shown, it can hide words or change how they look, so that a person reads something else than a program. Write the words alone, with the marks of Markdown. Put a tag that the text only names between single backticks." AS ?message)
+}
