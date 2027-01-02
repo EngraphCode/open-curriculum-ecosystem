@@ -85,7 +85,7 @@
               "of": "example/delivery-plans/shelf.md"
             }
           ],
-          "also": ["agreed-text at example/delivery-plans/shelf.md"]
+          "also": ["agreed-text at example/delivery-plans/shelf.md", "relationship-range at example/delivery-plans/shelf.md"]
         }
       ],
       "twins": [
