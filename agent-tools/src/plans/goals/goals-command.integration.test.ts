@@ -116,7 +116,7 @@ describe('the plans command over a file of goals', () => {
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toContain(
-      `alpha/${FILE}: bad-goals: Main has this file so that it cannot be read, so nobody can compare it with what it was. There: The file has 0 sets of goals.`,
+      `alpha/${FILE}: bad-goals: Main, where this branch left it (on main itself: before its last merge), has this file so that it cannot be read, so nobody can compare it with what it was. If main has been mended since, merge main into this branch, or, on main itself, wait for the next merge. There: The file has 0 sets of goals.`,
     );
     expect(output.join('\n')).not.toContain('--against');
   });

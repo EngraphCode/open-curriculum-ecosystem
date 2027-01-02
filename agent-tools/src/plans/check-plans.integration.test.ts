@@ -138,7 +138,7 @@ describe('a check of plans', () => {
     const { faults } = unwrapOrThrow(result);
     expect(faults).toMatchObject([{ rule: 'bad-goals', place: 'alpha/goals/2026-01-01.ttl' }]);
     expect(faults[0]?.message).toMatch(
-      /^The file is not Turtle\. .*Main has this file so that it cannot be read.* There: /u,
+      /^The file is not Turtle\. .*Main, where this branch left it .*, has this file so that it cannot be read.* There: /u,
     );
   });
 
