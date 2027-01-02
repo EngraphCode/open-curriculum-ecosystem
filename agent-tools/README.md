@@ -150,7 +150,8 @@ are told. One refused from the start (Markdown, or Turtle with no page) is left 
 Only where Markdown has the id of an entry, a gain or the like of the file read whole are both told, and neither is believed.
 A link to an id that stands in no file, those with such a fault among them, is an error. While one of these gives no id, and
 main knew none at its path, nobody can say where such a link leads. So it is not certain then, and nor is what is found in
-its plan, in those below that, or of a plan that only main has. An error that rests on plans with no link to such a file may
+its plan, in those below that, or of a plan that only main has. What is found of a plan that stands in no file that was read
+is as certain as what is found in the files that name it. An error that rests on plans with no link to such a file may
 still follow from what could not be read, so the print says which errors to mend first, and names each plan that is linked
 with such a file, or that stands below it. A file with such a fault is known by the id that its text gives its plan, and by the one that
 its path had on main only where the text gives none: a started plan whose file holds another plan now is told as gone.

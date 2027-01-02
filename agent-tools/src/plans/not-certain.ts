@@ -8,6 +8,7 @@
 import type { Finding } from '@oaknational/graph-validate';
 
 import type { PlanningGraph } from './build-graph.js';
+import { unreadOfNoFile } from './in-no-file.js';
 import { filesBelowFiles, type LinkedWithUnread } from './linked-with-unread.js';
 import { fileOf, placeInFile, type Place } from './places.js';
 
@@ -32,7 +33,7 @@ const ALL_READ: BesideUnread = { linked: [], withNoId: [], nowhere: [] };
 
 /** From which files that could not be read whole a finding may follow. */
 export interface Doubt {
-  /** By the file in which it is found. */
+  /** By the file in which it is found, or by the place of what stands in none. */
   readonly at: ReadonlyMap<string, readonly Place[]>;
   /** The same for what is found of a plan that only main has. */
   readonly ofMainAlone: readonly Place[];
@@ -54,6 +55,9 @@ export function doubtIn(
   }
   for (const file of graph.inPart ?? []) {
     at.set(fileOf(file), [placeInFile(file, graph)]);
+  }
+  for (const [place, unread] of unreadOfNoFile(graph, at)) {
+    at.set(place, unread);
   }
   return { at, ofMainAlone: withNoId };
 }

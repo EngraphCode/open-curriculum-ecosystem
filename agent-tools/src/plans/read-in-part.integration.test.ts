@@ -90,12 +90,32 @@ const GONE_FROM_MAIN = ruleOf(
   'GRAPH plan:onMain { ?subject plan:title ?was } FILTER NOT EXISTS { ?subject plan:title ?is }',
 );
 
-const ontologyWith = (ruleQueries: typeof ontologyFiles.ruleQueries) =>
-  unwrapOrThrow(readOntology({ ...ontologyFiles, ruleQueries }));
+const ontologyWith = (ruleQueries: typeof ontologyFiles.ruleQueries, more = ontologyFiles) =>
+  unwrapOrThrow(readOntology({ ...more, ruleQueries }));
 
 /** What main held, where these were its files. */
 const heldBy = async (files: readonly PlanText[]) =>
   unwrap(await loadFrontMatter(files, formsOf(ontologyWith([]))));
+
+const CARRIES = `PREFIX plan: <${PLAN}> CONSTRUCT { ?above plan:carries ?below } WHERE { ?below plan:serves ?above }`;
+/** The ontology with a relation that is derived from what other plans say, so that it is known also of a plan that stands in no file. */
+const withCarries: typeof ontologyFiles = {
+  ...ontologyFiles,
+  terms: ontologyFiles.terms.map((file) =>
+    file.path === 'planning.ttl'
+      ? {
+          ...file,
+          text: `${file.text}plan:serves a owl:ObjectProperty . plan:carries a owl:ObjectProperty .`,
+        }
+      : file,
+  ),
+  versioned: [...ontologyFiles.versioned, { path: 'queries/relations/carries.rq', text: CARRIES }],
+};
+const CARRIED_BY_NONE = ruleOf(
+  'carried-by-none',
+  'Violation',
+  '?subject plan:carries ?below . FILTER NOT EXISTS { ?subject plan:title ?title }',
+);
 
 const namesOf = (found: readonly PlanFault[]): readonly string[] =>
   found.map(({ rule, place }) => `${rule} at ${place}`).toSorted(inOrder);
@@ -110,8 +130,8 @@ const doubtful = (found: PlanCheck['notCertain'] = []): readonly string[] =>
     .toSorted(inOrder);
 
 /** What is told of a run, each error and each review by its rule and its file, in the order of the names. */
-async function toldOf(run: Partial<RunSet>, ruleQueries = [PATH_TO_VISION]) {
-  const ontology = ontologyWith(ruleQueries);
+async function toldOf(run: Partial<RunSet>, ruleQueries = [PATH_TO_VISION], more = ontologyFiles) {
+  const ontology = ontologyWith(ruleQueries, more);
   const set = { repositories: ['alpha'], plans: [], records: [], main: [], lists: NO_LISTS };
   const found = unwrapOrThrow(await checkPlans({ ...set, ...run }, ontology, NO_PLACES, NOW));
   const { faults, toReview, readInPart = [], leftOutWhole = [], linkedWithUnread = [] } = found;
@@ -388,5 +408,42 @@ describe('a file that has a fault', () => {
 
     expect(notCertain.join('\n')).toContain('path-to-vision at alpha/work.md from ');
     expect(readInPart).toStrictEqual([]);
+  });
+});
+
+describe('what is found of a plan that stands in no file that was read', () => {
+  const inNoPlan = `carried-by-none at in no plan (${PLAN_BASE}${DELIVERY_PLAN})`;
+  const ofTurtle = { ...initiative(SERVES_VISION, 'initiative.ttl'), error: NO_PLAN };
+
+  it.each([
+    ['its id is known', ofTurtle, [vision]],
+    ['main has it too', ofTurtle, [vision, initiative('')]],
+    ['it gives no id', { ...withNoId, path: 'initiative.ttl', error: NO_PLAN }, [vision]],
+  ])(
+    'is not certain where a file that names it is linked with one that is not read, and %s',
+    async (_, file, held) => {
+      const run = { plans: [below], unread: [file], main: [await heldBy(held)] };
+      const { faults, notCertain } = await toldOf(run, [CARRIED_BY_NONE], withCarries);
+
+      expect(faults).toStrictEqual(['no-plan at alpha/initiative.ttl']);
+      expect(notCertain).toContain(`${inNoPlan} from alpha/initiative.ttl`);
+    },
+  );
+
+  it.each<[string, Partial<RunSet>]>([
+    ['every file is read', {}],
+    [
+      'the file that is not read has no link to one that names it',
+      { unread: [{ ...apart, path: 'apart.ttl', error: NO_PLAN }] },
+    ],
+  ])('is an error where %s', async (_, run) => {
+    const { faults, notCertain } = await toldOf(
+      { plans: [below], ...run },
+      [CARRIED_BY_NONE],
+      withCarries,
+    );
+
+    expect(faults).toContain(inNoPlan);
+    expect(notCertain).toStrictEqual([]);
   });
 });

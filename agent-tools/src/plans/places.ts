@@ -137,7 +137,8 @@ export const labelOf = (
     ({ subject, predicate }) => subject.value === address && predicate.value === RDFS_LABEL,
   )?.object.value;
 
-const inNoPlan = (value: string): string => `in no plan (${value})`;
+/** The place of a value that no plan holds. */
+export const inNoPlan = (value: string): string => `in no plan (${value})`;
 
 /** An address that no plan holds, told by its label, or by the last part of it. */
 const addressInNoPlan = (address: string, graph: PlanningGraph): Place => ({
