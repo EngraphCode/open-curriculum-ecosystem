@@ -27,7 +27,7 @@ The day and the hands stand in git, and not in the plan.
 
 **What a plan ended with stays as it was.** The criteria of a plan that main has as ended, dropped ones too, and their proofs, are not reworded, added to, taken out or moved to another plan. The path in `p:runs` stays too, also when its file moves or goes: whoever moves the file says in `p:atCommit` beside the path, in the same change, at which commit it was there, and where the plan has a `p:hasAgreement`, the owner is asked to agree to it again, since its text has changed. A slip of spelling stays as it is.
 
-**Work called done that turns out to miss a criterion is opened again:** a work plan is `reopened`, and a delivery plan `live`. Both have started, so both keep their `p:workKind` and what they serve or restore. Neither is opened again once a plan that has to wait for it has started or is done, since `starts-too-early` refuses that one then: what is still to do is a new plan, in the stage of the job that has started or in a later one.
+**Work called done that turns out to miss a criterion is opened again:** a work plan is `reopened`, and a delivery plan `live`. Both have started, so both keep their `p:workKind` and what they serve or restore. Neither is opened again once a plan that has to wait for it has started or is done, since `starts-too-early` refuses that one then: what is still to do is a new plan, in the stage of the job that has started or in a later one. A delivery plan also stays `done` once main has a plan, in any state, that `p:restores` a criterion which it `p:advances`, unless another delivery plan that is `done` advances that criterion too. What is left then goes into a new delivery plan.
 
 ## Did the owner agree to this criterion?
 

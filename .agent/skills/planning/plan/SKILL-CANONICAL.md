@@ -110,7 +110,7 @@ Before each commit that changes a plan, stage every change under its `tiers/`: w
 
 ### 7. Have it agreed
 
-**Ask for `p:hasAgreement` only on an initiative or a strategic plan that becomes `active`, a plan with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first. Write it only from the owner's answer, with `v:new`: the yes covers that text, so a change needs a new one. Only `p:state`, `p:answersRequest` and `p:hasPause` may change without one. An agreed outline on `main` may gain `p:hasCheckpoint` and `p:hasStage`, and nothing else. A yes to a sketch, or to an `inactive` initiative, started nothing: ask again. A yes to a vision, an initiative or a delivery plan alone starts nothing. Under an agreed strategic plan nothing needs its own.
+**Ask for `p:hasAgreement` only on an initiative or a strategic plan that becomes `active`, a plan with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first. Write it only from the owner's answer, with `v:new`: the yes covers that text, so a change needs a new one. Only `p:state`, `p:answersRequest` and `p:hasPause` may change without one. A yes to a sketch, or to an `inactive` initiative, started nothing: ask again. A yes to a vision, an initiative or a delivery plan alone starts nothing. Under an agreed strategic plan nothing needs its own.
 
 ### 8. Change it, and end it
 
