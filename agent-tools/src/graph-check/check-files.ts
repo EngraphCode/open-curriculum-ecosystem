@@ -155,11 +155,12 @@ export async function checkFiles(
       ...now.notRun,
       ...before.notRun,
       ...ran.notRun,
-      ...ran.found.map(({ rule, severity, subject, message }) => ({
+      ...ran.found.map(({ rule, severity, subject, message, path }) => ({
         rule,
         severity,
         ...placeOf(subject),
         message,
+        ...(path !== undefined && { property: path }),
       })),
     ],
   });

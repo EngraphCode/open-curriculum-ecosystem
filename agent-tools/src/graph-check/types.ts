@@ -32,6 +32,8 @@ export interface Finding {
   /** Where the subject stands. A file of the ontology has its path from the ontology's folder. */
   readonly files: readonly string[];
   readonly message: string;
+  /** The address of the property at fault, where a shape names one. */
+  readonly property?: string;
 }
 
 /** The ontology cannot be used at all, so nothing was checked. */

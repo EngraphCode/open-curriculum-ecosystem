@@ -70,13 +70,14 @@ const noTitle = {
   subject: `${BOOKS}untitled`,
   files: ['shelf/no-title.ttl'],
   message: 'A book has a title.',
+  property: `${BOOKS}title`,
 };
 
 it('finds nothing in files that break no rule', async () => {
   expect(await findingsOf([GOOD])).toStrictEqual([]);
 });
 
-it('names the rule, the subject, its file and the message of what a shape finds', async () => {
+it('names the rule, the subject, its file, the property and the message of what a shape finds', async () => {
   expect(await findingsOf([GOOD, NO_TITLE])).toStrictEqual([noTitle]);
 });
 

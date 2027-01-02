@@ -13,6 +13,7 @@ import type { GitRunner } from '../coordination/git.js';
 import type { CommandRun } from '../core/terminal-output.js';
 import { checkFiles } from './check-files.js';
 import { findFiles, readOntologyFolder, type Disk } from './find-files.js';
+import { lastWord } from './read-turtle.js';
 import type { Finding } from './types.js';
 
 const USAGE = `graph-check --ontology <folder> [--against <commit or branch>] <glob>...
@@ -68,8 +69,14 @@ const couldNotRun = (...errors: readonly string[]): CommandRun => ({
 });
 
 /** A finding as one line, whatever its parts hold. */
-const lineOf = ({ rule, severity, subject, files, message }: Finding): string =>
-  [severity, files.join(', ') || '(no file)', rule, subject, message]
+const lineOf = ({ rule, severity, subject, files, message, property }: Finding): string =>
+  [
+    severity,
+    files.join(', ') || '(no file)',
+    rule,
+    property === undefined ? subject : `${subject} > ${lastWord(property)}`,
+    message,
+  ]
     .join(': ')
     .replaceAll(/[\r\n]+/gu, ' ');
 
