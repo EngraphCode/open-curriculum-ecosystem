@@ -6,6 +6,11 @@
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
 # What an initiative holds.
+# A plan in Turtle holds its prose in entries, so a rule on a field of prose here asks for an entry of that field: one with words in
+# it where the pattern is `\\p{L}`, and one that is not empty where it is `\\S`.
+# Where the text of the field is there, it decides alone, and no entry makes up for it. That half of each rule is there for the plans
+# of the cases, which are pages, with a text and no entry, and it goes with them.
+# A closed list also says of which fields the holder may have entries: those of the list that hold prose.
 
 rule:initiative-serves a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa55-7a56-82bc-43ca5d2931b6" ;
@@ -41,11 +46,17 @@ rule:initiative-criteria a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "It has at least one of `criteria`, with its `id`, its `text` and its `proofs`." .
 
-rule:initiative-section-why a sh:PropertyShape ;
+rule:initiative-section-why a sh:NodeShape ;
   dcterms:identifier "01a2bc44-9066-7061-830e-20428968aa50" ;
   rdfs:comment "Reads the text under `## Why`." ;
   sh:targetClass plan:Initiative ;
-  sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
+  sh:or (
+    [ sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ]
+    [ sh:property [ sh:path plan:why ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ;
+        sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:why ] , [ sh:path plan:text ; sh:pattern "\\p{L}" ] ] ;
+        sh:qualifiedMinCount 1 ] ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "Under `## Why`, write why this change is wanted. Say what is wrong or missing for people, and what goes on, or gets worse, for as long as nothing changes." .
 
@@ -71,5 +82,7 @@ rule:initiative-no-other a sh:NodeShape ;
     plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
     plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath
   ) ;
+  sh:node [ sh:property [ sh:path ( [ sh:inversePath plan:entryOf ] plan:ofField ) ;
+    sh:in ( plan:whyDropped plan:reconsiderWhen plan:why plan:whoGains plan:impact plan:summary ) ] ] ;
   sh:severity sh:Violation ;
-  sh:message "This initiative has a field or a heading that belongs to another level. The template of its level has all that it may hold. Take the rest out, or put it in the plan that it belongs to." .
+  sh:message "This initiative has a field or a heading that belongs to another level. The template of its level has all that it may hold. Take the rest out, or put it in the plan that it belongs to. Only prose stands in entries: write any other field on the plan itself." .

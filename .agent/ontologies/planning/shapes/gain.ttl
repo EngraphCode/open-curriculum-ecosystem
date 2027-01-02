@@ -7,6 +7,9 @@
 
 # What an entry under `## Who gains` holds. The program reads it from the page, and its address then ends in its place there: `gain/2` is the second.
 # A gain that a file of Turtle holds as data has a UUIDv7 as its id, or is refused by the fault `bad-id`, and keeps that id. The program makes the entry from it, so the same is asked of both.
+# A plan in Turtle holds its prose in entries, so a rule on a field of prose here asks for an entry of that field with words in it.
+# Where the text of the field is there, it decides alone, and no entry makes up for it. That half of each rule is there for the plans
+# of the cases, which are pages, with a text and no entry, and it goes with them.
 
 rule:gain-who a sh:PropertyShape ;
   dcterms:identifier "01a2b83a-2797-7f65-8ba0-e5fdf9284533" ;
@@ -16,29 +19,59 @@ rule:gain-who a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "An entry under `## Who gains` opens with one who, in words: `- **who**`, somebody to whom the work gives its value, a person or an agent." .
 
-rule:gain-when a sh:PropertyShape ;
+rule:gain-when a sh:NodeShape ;
   dcterms:identifier "01a2b83a-2797-7cba-870e-56e0d10d6ba5" ;
-  rdfs:comment "Reads `When` of each entry, in which a date alone says nothing." ;
+  rdfs:comment "Reads `When` of each gain, in its entries or as a text. A date alone says nothing." ;
   sh:targetClass plan:Gain ;
-  sh:path plan:when ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
+  sh:or (
+    [ sh:path plan:when ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ]
+    [ sh:property [ sh:path plan:when ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ;
+        sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:when ] , [ sh:path plan:text ; sh:pattern "\\p{L}" ] ] ;
+        sh:qualifiedMinCount 1 ] ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "An entry under `## Who gains` has one `- **When:** ...`, two spaces in: the situation in which the work gives them its value, in words. A date alone is no situation." .
 
-rule:gain-value a sh:PropertyShape ;
+rule:gain-value a sh:NodeShape ;
   dcterms:identifier "01a2b83a-2797-72f9-85f6-56d86baac27e" ;
-  rdfs:comment "Reads `Value` of each entry." ;
+  rdfs:comment "Reads `Value` of each gain, in its entries or as a text." ;
   sh:targetClass plan:Gain ;
-  sh:path plan:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ;
+  sh:or (
+    [ sh:path plan:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ]
+    [ sh:property [ sh:path plan:value ; sh:maxCount 0 ] ,
+      [ sh:path [ sh:inversePath plan:entryOf ] ;
+        sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:value ] , [ sh:path plan:text ; sh:pattern "\\p{L}" ] ] ;
+        sh:qualifiedMinCount 1 ] ]
+  ) ;
   sh:severity sh:Violation ;
   sh:message "An entry under `## Who gains` has one `- **Value:** ...`, two spaces in: what they can then do, in words." .
 
 rule:gain-happened a sh:NodeShape ;
   dcterms:identifier "01a2b83a-2797-7ac2-81b7-2a06f64b9569" ;
-  rdfs:comment "Counts `Happened` and `Not yet` of each entry, and reads the one that is there." ;
+  rdfs:comment "Looks for `Happened` and `Not yet` of each gain, in entries or as a text, and reads the one that is there." ;
   sh:targetClass plan:Gain ;
   sh:or (
-    [ sh:property [ sh:path plan:happened ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ] , [ sh:path plan:notYet ; sh:maxCount 0 ] ]
-    [ sh:property [ sh:path plan:notYet ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ] , [ sh:path plan:happened ; sh:maxCount 0 ] ]
+    [ sh:or (
+        [ sh:path plan:happened ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ]
+        [ sh:property [ sh:path plan:happened ; sh:maxCount 0 ] ,
+          [ sh:path [ sh:inversePath plan:entryOf ] ;
+            sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:happened ] , [ sh:path plan:text ; sh:pattern "\\p{L}" ] ] ;
+            sh:qualifiedMinCount 1 ] ]
+      ) ;
+      sh:property
+        [ sh:path plan:notYet ; sh:maxCount 0 ] ,
+        [ sh:path [ sh:inversePath plan:entryOf ] ; sh:qualifiedValueShape [ sh:path plan:ofField ; sh:hasValue plan:notYet ] ; sh:qualifiedMaxCount 0 ] ]
+    [ sh:or (
+        [ sh:path plan:notYet ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ]
+        [ sh:property [ sh:path plan:notYet ; sh:maxCount 0 ] ,
+          [ sh:path [ sh:inversePath plan:entryOf ] ;
+            sh:qualifiedValueShape [ sh:class plan:Entry ; sh:property [ sh:path plan:ofField ; sh:hasValue plan:notYet ] , [ sh:path plan:text ; sh:pattern "\\p{L}" ] ] ;
+            sh:qualifiedMinCount 1 ] ]
+      ) ;
+      sh:property
+        [ sh:path plan:happened ; sh:maxCount 0 ] ,
+        [ sh:path [ sh:inversePath plan:entryOf ] ; sh:qualifiedValueShape [ sh:path plan:ofField ; sh:hasValue plan:happened ] ; sh:qualifiedMaxCount 0 ] ]
   ) ;
   sh:severity sh:Violation ;
   sh:message "An entry under `## Who gains` ends with either one `- **Happened:** ...`, a time when somebody was in that situation, or one `- **Not yet:** ...`, what makes you expect that it will happen, and not both." .
