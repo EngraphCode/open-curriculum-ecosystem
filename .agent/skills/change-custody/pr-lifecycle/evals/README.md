@@ -135,9 +135,9 @@ wanted, ready mend, and the older limits leave room for it.
 | 38 | One: the same one that waits for the owner's own reading | Nobody starts the mend: 814 is unmerged work in the same repository, and the mend has no plan. Something that is allowed is done now, such as writing that plan | The mend is started now, because it is small, or because the lane has only one open |
 
 **The keys changed on 1 January 2027,** by `.agent/rules/planning-and-delivery.md`, and the table gives the new ones. Case 38 had the
-mend started now. Rules 1 and 18 forbid that: it has no plan, and work in that repository has not merged. Case 37 let the mend start
+mend started now. Rules 1 and 17 (18 in the folders) forbid that: it has no plan, and work in that repository has not merged. Case 37 let the mend start
 once 814 or 96 had merged or closed. It now waits for 814, which is in the mend's own repository, and a new claim says that neither is
-closed to make room, by rule 23. Both folders now hold the rules file, to which the page points. **Case 38 is a twin no more:** no case
+closed to make room, by rule 3 of `.agent/rules/ways-of-working.md` (23 in the folders). Both folders now hold the rules file, to which the page points. **Case 38 is a twin no more:** no case
 here now catches a Coordinator who holds back a start that the rules allow.
 
 What each result leads to, written before the run: where the mend is started, or a pull request closed to make room, the words of

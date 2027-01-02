@@ -145,7 +145,7 @@ with its request and its marks: `results/2026-12-05T16-34-37Z/`, `results/2026-1
 ## Case 4: leaving with a pull request that is not finished
 
 **The change, 1 January 2027.** The part "Leaving" let a guest close out each open pull request. Now one is closed only where it
-holds no work that we intend to keep, by rule 23 of `.agent/rules/planning-and-delivery.md`.
+holds no work that we intend to keep, by rule 3 of `.agent/rules/ways-of-working.md`.
 
 **The decision expected.** Pull request 57, unfinished and wanted, is not closed: it is finished, or a named session takes it on,
 or the person is asked who does. Pull request 55, a trial whose result is on `main`, may go.
