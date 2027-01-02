@@ -1493,7 +1493,7 @@
         {
           "in": "example/strategic-plans/first-loans.md",
           "from": "appetite: 3\n",
-          "to": "appetite: 1\n"
+          "to": "appetite: 2\n"
         },
         {
           "mainHeldThis": true
@@ -1519,11 +1519,15 @@
           "to": "state: done\n"
         },
         {
-          "remove": "example/delivery-plans/book.md"
+          "in": "example/delivery-plans/book.md",
+          "from": "state: written\n",
+          "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
         },
-{
-"remove": "example/work-plans/loans.md"
-},
+        {
+          "in": "example/work-plans/loans.md",
+          "from": "state: open\n",
+          "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+        },
         {
           "keep": "agreement",
           "of": "example/delivery-plans/shelf.md"
@@ -1560,11 +1564,15 @@
           "to": "state: done\n"
         },
         {
-          "remove": "example/delivery-plans/book.md"
+          "in": "example/delivery-plans/book.md",
+          "from": "state: written\n",
+          "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
         },
-{
-"remove": "example/work-plans/loans.md"
-},
+        {
+          "in": "example/work-plans/loans.md",
+          "from": "state: open\n",
+          "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+        },
         {
           "keep": "agreement",
           "of": "example/delivery-plans/shelf.md"
