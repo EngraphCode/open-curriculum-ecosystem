@@ -429,7 +429,8 @@ cannot be forgotten. Three rules hold the plans to it:
   further down, an empty line stands before it, or another form that is refused. A quotation is one statement where each of its lines has
   as many marks as the first, so `> Somebody said:\n> > no` is refused too.
   What the last line of `plan:layoutBefore` holds is read with the text, and an entry that starts in the middle of a line is read with the marks that opened that line: after the `#` marks of a heading the text has one line, after a `>`
-  each further line has its mark, and after the mark of an item no line opens another with a number. An indent of four spaces there makes code, but not where the line only runs on,
+  each further line has its mark, and after the mark of an item no line opens another with a number,
+  unless it is set in as far as the words of the item. An indent of four spaces there makes code, but not where the line only runs on,
   nor below an item of a list, where code stands four spaces further in than the words of the item.
   A quotation that opens on the line is read anew, and so is an item: five spaces after its mark make code.
   What stands between two entries is in the `plan:layoutBefore` of the second, so a `plan:layoutAfter` above another entry is refused, and so is a text that ends in a line break.
