@@ -29,11 +29,8 @@ rule:waits-for-dropped a plan:Rule ;
 
 rule:starts-too-early a plan:Rule ;
   dcterms:identifier "01a2b379-5d9d-75cd-8ae7-affb63778c1c" ;
-  rdfs:comment "Finds each plan that has started or that is done, but for a job that is opened again and so is still to be carried out, and reads the states of what must end before it." ;
-  plan:meansState plan:reopened ;
+  rdfs:comment "Finds each plan that has started or that is done, and reads the states of what must end before it. A job that is opened again counts as started." ;
   sh:severity sh:Violation .
-[] a owl:Axiom ; owl:annotatedSource rule:starts-too-early ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:reopened ;
-  plan:meansStateBecause "A job that is `reopened` is to be carried out again, and has not begun again." .
 
 rule:conflicting-both-live a plan:Rule ;
   dcterms:identifier "01a2b379-5d9d-7f81-8a5b-858a29e2b02b" ;
