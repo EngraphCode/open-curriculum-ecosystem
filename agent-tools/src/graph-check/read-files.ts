@@ -4,7 +4,8 @@
  * The facts are general, and say nothing of what the files are about:
  *
  * - `<file> own:path "the/path.ttl"`: each file.
- * - `<file> own:notRead true`: each file that could not be read. What that means for a rule, the rule says.
+ * - `<file> own:notRead true`: each file that could not be read. What that means for a rule, the rule says. At the
+ *   commit to compare with, it is said only of a file that has no older version that can be read, as far as is known.
  * - `<file> own:holds <thing>`: each thing that the file says something of. It is said of the file and not of
  *   the thing, so that a closed shape meets no property that it does not know.
  *
@@ -69,8 +70,8 @@ export async function readFiles(
   });
 }
 
-/** Say which files could not be read. */
-export const unreadOf = (files: readonly ReadFile[], where = ''): readonly Finding[] =>
+/** Say which files of today could not be read. */
+export const unreadOf = (files: readonly ReadFile[]): readonly Finding[] =>
   files.flatMap(({ path, notRead: why }) =>
     why === undefined
       ? []
@@ -80,7 +81,7 @@ export const unreadOf = (files: readonly ReadFile[], where = ''): readonly Findi
             severity: 'error',
             subject: path,
             files: [path],
-            message: `${where}This file could not be read, so no rule was run over what it says: ${why}`,
+            message: `This file could not be read, so no rule was run over what it says: ${why}`,
           },
         ],
   );

@@ -2,7 +2,8 @@
  * Finds the files of a repository that some globs name, as they are now and as they were at a commit.
  *
  * Both are found by the same globs, each from the root of the repository, among the files that git knows or could
- * take. So a file that git ignores is not found. A name that begins with a dot is found like any other.
+ * take. So a file that git ignores is not found. A name that begins with a dot is found like any other. It also gives
+ * the older versions of one path, for a file that cannot be read at the commit.
  *
  * @packageDocumentation
  */
@@ -12,7 +13,14 @@ import { posix } from 'node:path';
 import { err, map, ok, type Result } from '@oaknational/result';
 
 import { resolveRefToCommitSha, type GitRunner } from '../coordination/git.js';
-import { OWN_RULES, type Finding, type RefusedFile, type TextFile } from './types.js';
+import { olderVersions } from './older-versions.js';
+import {
+  OWN_RULES,
+  type Finding,
+  type OlderVersion,
+  type RefusedFile,
+  type TextFile,
+} from './types.js';
 
 /** A file, or a link to one or to a folder. */
 interface Listed {
@@ -43,6 +51,8 @@ export interface Search {
 export interface Found {
   readonly files: readonly (TextFile | RefusedFile)[];
   readonly before: readonly (TextFile | RefusedFile)[];
+  /** The versions of a path, from the one at the commit to the first, newest first. git is asked as they are taken. */
+  readonly olderOf: (path: string) => Iterable<OlderVersion>;
   /** Every file and every link of the checkout, whatever the globs are. */
   readonly there: readonly string[];
   /** The same at the commit. */
@@ -96,12 +106,32 @@ const filesIn = (printed: string): readonly Listed[] =>
       isLink: line.startsWith('120'),
     }));
 
+/** Read what stood at a path at a commit. `undefined` where neither a file nor a link did. */
+function readAt(
+  { top, runGit }: Search,
+  commit: string,
+  path: string,
+): Result<TextFile | RefusedFile | undefined, Error> {
+  const listed = map(runGit(['ls-tree', '-z', '--full-tree', commit, '--', path], top), filesIn);
+  if (!listed.ok) {
+    return listed;
+  }
+  const [file] = listed.value;
+  if (file === undefined) {
+    return ok(undefined);
+  }
+  return file.isLink
+    ? ok({ path, refused: IS_LINK })
+    : map(runGit(['show', `${commit}:${path}`], top), (text) => ({ path, text }));
+}
+
 /** Read what the globs find at the commit. What has not changed since is as it is now, and git is not asked for it. */
 function findThen(
-  { top, against, runGit }: Search,
+  search: Search,
   isWanted: (path: string) => boolean,
   now: Found['files'],
-): Result<Pick<Found, 'before' | 'thereBefore' | 'commit'>, Error> {
+): Result<Pick<Found, 'before' | 'olderOf' | 'thereBefore' | 'commit'>, Error> {
+  const { top, against, runGit } = search;
   const commit = resolveRefToCommitSha({ ref: against, cwd: top, runGit });
   if (!commit.ok) {
     return commit;
@@ -131,6 +161,10 @@ function findThen(
       .map(({ path, isLink }) =>
         isLink ? { path, refused: IS_LINK } : (same.get(path) ?? readThen(path)),
       ),
+    olderOf: olderVersions(commit.value, {
+      ask: (args) => runGit(args, top),
+      readAt: (older, path) => readAt(search, older, path),
+    }),
     thereBefore: listed.value.map(({ path }) => path),
   });
 }

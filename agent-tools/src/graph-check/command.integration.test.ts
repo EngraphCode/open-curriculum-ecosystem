@@ -44,16 +44,61 @@ interface Repository {
   readonly shut?: readonly string[];
   /** Files that are links at the commit. */
   readonly linked?: readonly string[];
+  /** What a file held at older commits than the one to compare with, newest first. `undefined`: it was not there. */
+  readonly older?: Readonly<Record<string, readonly (string | undefined)[]>>;
+  /** Whether the clone lacks a part of the history. */
+  readonly isShallow?: boolean;
   /** More files of the ontology, and links in its folder. */
   readonly ontology?: Texts;
   readonly ontologyLinks?: readonly string[];
 }
 
+/** What git says of a path at a commit where a file stands, or a link. */
+const standsAt = (commit: string, name: string, mode = '100644'): [string, string] => [
+  `ls-tree -z --full-tree ${commit} -- ${name}`,
+  `${mode} blob 0\t${name}\0`,
+];
+
+/** What git says of the older versions of a file, each of a commit that is named by a digit. */
+function historyOf(name: string, older: readonly (string | undefined)[]): [string, string][] {
+  const versions = older.map((text, index) => ({ text, commit: String(index + 1).repeat(40) }));
+  return [
+    [
+      `log --first-parent --format=%H ${COMMIT} -- ${name}`,
+      [COMMIT, ...versions.map(({ commit }) => commit), ''].join('\n'),
+    ],
+    ...versions.flatMap(({ text, commit }): [string, string][] =>
+      text === undefined
+        ? [[`ls-tree -z --full-tree ${commit} -- ${name}`, '']]
+        : [standsAt(commit, name), [`show ${commit}:${name}`, text]],
+    ),
+  ];
+}
+
 const listOf = (names: readonly string[]): string => names.map((name) => `${name}\0`).join('');
 
+/** What git says of the history of every file of the commit. */
+function historiesOf({
+  now,
+  then = now,
+  linked = [],
+  older = {},
+  isShallow = false,
+}: Repository): readonly [string, string][] {
+  return [
+    ...Object.entries(then).flatMap(([name, text]): [string, string][] => [
+      standsAt(COMMIT, name),
+      [`show ${COMMIT}:${name}`, text],
+    ]),
+    ...linked.map((name) => standsAt(COMMIT, name, '120000')),
+    ...[...Object.keys(then), ...linked].flatMap((name) => historyOf(name, older[name] ?? [])),
+    ['rev-parse --is-shallow-repository', `${String(isShallow)}\n`],
+  ];
+}
+
 /** Run the command in a repository, over every Turtle file of its shelves. */
-function run(
-  {
+function run(repository: Repository, argv = ['--ontology', '/rules', 'shelf/**/*.ttl']) {
+  const {
     now,
     then = now,
     gone = [],
@@ -61,9 +106,7 @@ function run(
     linked = [],
     ontology = ONTOLOGY,
     ontologyLinks = [],
-  }: Repository,
-  argv: readonly string[] = ['--ontology', '/rules', 'shelf/**/*.ttl'],
-) {
+  } = repository;
   const changed = Object.keys(then).filter((name) => now[name] !== then[name]);
   const answers = new Map([
     ['rev-parse --show-toplevel', '/repo\n'],
@@ -81,7 +124,7 @@ function run(
       ]),
     ],
     [`diff --name-only --no-renames -z ${COMMIT}`, listOf(changed)],
-    ...changed.map((name): [string, string] => [`show ${COMMIT}:${name}`, then[name] ?? '']),
+    ...historiesOf(repository),
   ]);
   const runGit: GitRunner = (args) => {
     const answer = answers.get(args.join(' '));
@@ -137,9 +180,9 @@ it('prints each error of each file, on a line of its own, and ends with 1', asyn
     exitCode: 1,
     output: [
       expect.stringContaining('error: shelf/broken.ttl: '),
-      expect.stringContaining('At the commit'),
+      expect.stringMatching(/^warning: shelf\/broken\.ttl: .*At the commit/u),
       'error: shelf/untitled.ttl: https://example.org/books-rules#has-title: https://example.org/books#untitled > title: A book has a title.',
-      '2 files of today, 2 files at the commit aaaaaaaaa, 2 rules run: 3 errors, 0 warnings.',
+      '2 files of today, 2 files at the commit aaaaaaaaa, 2 rules run: 2 errors, 1 warning.',
     ],
   });
 });
@@ -208,10 +251,65 @@ it('names each file that the disk refuses, and each link, and checks the others'
   const { output } = await run({ now, shut: ['shelf/shut.ttl'], linked: ['shelf/link.ttl'] });
   expect(output).toStrictEqual([
     expect.stringMatching(/^error: shelf\/shut\.ttl: .*it is shut\./u),
-    expect.stringMatching(/^error: shelf\/link\.ttl: .*At the commit.*it is a link/u),
+    expect.stringMatching(/^warning: shelf\/link\.ttl: .*At the commit.*it is a link/u),
     expect.stringContaining('#has-title'),
-    '2 files of today, 2 files at the commit aaaaaaaaa, 2 rules run: 3 errors, 0 warnings.',
+    '2 files of today, 2 files at the commit aaaaaaaaa, 2 rules run: 2 errors, 1 warning.',
   ]);
+});
+
+describe('where a file cannot be read at the commit', () => {
+  const name = 'shelf/emma.ttl';
+  const then = { [name]: 'no Turtle' };
+  const PERSUASION = `${PREFIXES}b:persuasion a b:Book ; b:title "Persuasion" .`;
+
+  it('lets a branch mend it, with one warning that names the older commit', async () => {
+    const older = { [name]: ['no Turtle either', undefined, EMMA, UNTITLED] };
+    expect(await run({ now: { [name]: EMMA }, then, older })).toStrictEqual({
+      exitCode: 0,
+      output: [
+        expect.stringMatching(/^warning: shelf\/emma\.ttl: .*#file-not-read: .*333333333\b/u),
+        '1 file of today, 1 file at the commit aaaaaaaaa, 2 rules run: 0 errors, 1 warning.',
+      ],
+      errors: [],
+    });
+  });
+
+  it('refuses a branch that loses what its last good version held', async () => {
+    const older = { [name]: [PERSUASION] };
+    expect(await run({ now: { [name]: EMMA }, then, older })).toMatchObject({
+      exitCode: 1,
+      output: [
+        expect.stringMatching(/^warning: .*111111111\b/u),
+        expect.stringMatching(/^error: shelf\/emma\.ttl: .*#lost: .*persuasion: It is lost\./u),
+        '1 file of today, 1 file at the commit aaaaaaaaa, 2 rules run: 1 error, 1 warning.',
+      ],
+    });
+  });
+
+  it('compares a link by the file that stood there before it', async () => {
+    const { output } = await run({
+      now: { [name]: EMMA },
+      then: {},
+      linked: [name],
+      older: { [name]: [PERSUASION] },
+    });
+    expect(output).toMatchObject([
+      expect.stringMatching(/^warning: .*111111111\b.*it is a link/u),
+      expect.stringContaining('persuasion: It is lost.'),
+      expect.anything(),
+    ]);
+  });
+
+  it('asks for the whole history, where the clone does not have it and no version there can be read', async () => {
+    const now = { [name]: EMMA };
+    expect(await run({ now, then, isShallow: true })).toMatchObject({
+      exitCode: 1,
+      output: [expect.stringMatching(/^error: .*git fetch --unshallow/u), expect.anything()],
+    });
+    expect(await run({ now, then, isShallow: true, older: { [name]: [EMMA] } })).toMatchObject({
+      exitCode: 0,
+    });
+  });
 });
 
 it('says that nothing was compared, where the ontology declares no graph for it', async () => {

@@ -18,6 +18,7 @@ import {
 import { map, ok, type Result } from '@oaknational/result';
 
 import { placeFinder } from './places.js';
+import { readBefore } from './read-before.js';
 import { addressOfFile, factsOf, inGraph, readFiles, thereOf, unreadOf } from './read-files.js';
 import { notRun, readOntology, valuesAt, type Ontology } from './read-ontology.js';
 import type { ReadFile } from './read-turtle.js';
@@ -99,8 +100,11 @@ function ontologyOf(files: readonly TextFile[]): Promise<Result<Ontology, Ontolo
 /**
  * Check files against every rule of an ontology, and give every finding of every file.
  *
- * A file that cannot be read, now or at the commit to compare with, and a rule that cannot be run, are errors too,
- * and the rest is checked. This gives an error itself only where the ontology cannot be used at all.
+ * A file that cannot be read today, and a rule that cannot be run, are errors too, and the rest is checked. One that
+ * cannot be read at the commit to compare with is compared by its newest older version that can. That is a warning,
+ * and an error only where it is not known whether there is such a version.
+ *
+ * This gives an error itself only where the ontology cannot be used at all.
  */
 export async function checkFiles(input: CheckInput): Promise<Result<Checked, OntologyError>> {
   const read = await ontologyOf(input.ontology);
@@ -110,10 +114,12 @@ export async function checkFiles(input: CheckInput): Promise<Result<Checked, Ont
   const ontology = read.value;
   const compares = ontology.before !== undefined;
   const today = await readFiles(input.files);
-  const then = compares ? await readFiles(input.before) : [];
+  const then = compares
+    ? await readBefore(input.before, input.olderOf)
+    : { files: [], findings: [] };
   const now = await graphOf(today, ontology, input.there);
   const before = compares
-    ? await graphOf(then, ontology, input.thereBefore)
+    ? await graphOf(then.files, ontology, input.thereBefore)
     : { found: [], failed: [] };
   const data = [
     ...quadsOf(ontology.terms),
@@ -122,11 +128,11 @@ export async function checkFiles(input: CheckInput): Promise<Result<Checked, Ont
     ...(ontology.before === undefined ? [] : inGraph(before.found, ontology.before)),
   ];
   const ran = await runRules(data, ontology, valuesAt(input.now));
-  const placeOf = placeFinder([today, then, ontology.terms]);
+  const placeOf = placeFinder([today, then.files, ontology.terms]);
   return ok({
     findings: [
       ...unreadOf(today),
-      ...unreadOf(then, 'At the commit to compare with. '),
+      ...then.findings,
       ...ontology.notRun,
       ...notDerived(now, 'the files of today'),
       ...notDerived(before, 'the files at the commit to compare with'),

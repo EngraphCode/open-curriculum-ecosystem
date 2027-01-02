@@ -17,6 +17,12 @@ export interface RefusedFile {
   readonly refused: string;
 }
 
+/**
+ * One step back through the versions of a file: a version and its commit, or why it is not known what an older one held.
+ */
+export type OlderVersion =
+  { readonly commit: string; readonly file: TextFile | RefusedFile } | { readonly unknown: string };
+
 /** The files to check, the ontology that holds every rule, and what the rules may compare with. */
 export interface CheckInput {
   /** Each path is from the folder of the ontology. */
@@ -25,6 +31,12 @@ export interface CheckInput {
   readonly files: readonly (TextFile | RefusedFile)[];
   /** What the same globs find at the commit to compare with. */
   readonly before: readonly (TextFile | RefusedFile)[];
+  /**
+   * The versions of a path, from the one at the commit to compare with to the first that there was, newest first. It is
+   * asked only of a file that cannot be read there, and for no more versions than it takes to find one that can. Left
+   * out, it is not known what such a file held, which is an error.
+   */
+  readonly olderOf?: (path: string) => Iterable<OlderVersion>;
   /**
    * Every file of the checkout, a link among them, by its path from the root. The folders are worked out from these.
    * The rules are told of them only where the ontology asks. Left out, a rule that asks finds none of them there.

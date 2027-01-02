@@ -7,7 +7,7 @@ import { unwrapOrThrow } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { checkFiles } from './check-files.js';
-import { OWN, OWN_RULES, type CheckInput, type TextFile } from './types.js';
+import { OWN, OWN_RULES, type CheckInput, type OlderVersion, type TextFile } from './types.js';
 
 const BOOKS = 'https://example.org/books#';
 const RULES = 'https://example.org/books-rules#';
@@ -69,6 +69,12 @@ async function findingsOf(
   });
   return unwrapOrThrow(checked).findings;
 }
+
+/** A version of a file, at a commit whose id is one letter again and again. */
+const at = (letter: string, file: CheckInput['before'][number]): OlderVersion => ({
+  commit: letter.repeat(40),
+  file,
+});
 
 /** Any message that holds a text. */
 const saying = (text: string): unknown => expect.stringContaining(text);
@@ -403,6 +409,92 @@ describe('what cannot be read or run', () => {
       { rule: OWN_RULES.ruleNotRun, subject: 'shapes' },
       { rule: `${RULES}is-book` },
     ]);
+  });
+});
+
+describe('a file that cannot be read at the commit to compare with', () => {
+  const path = 'shelf/broken.ttl';
+  const broken: TextFile = { path, text: 'b:emma b:title' };
+  const unreadable = [
+    at('a', broken),
+    at('b', { path, refused: 'it is a link.' }),
+    at('c', { ...AS_TERM, path }),
+  ];
+  const older = at('d', turtle(path, 'b:persuasion a b:Book .'));
+  const oldest = at('e', turtle(path, 'b:sanditon a b:Book .'));
+  const UNREAD_THEN = rule('unread-then', 'GRAPH b:asItWas { ?subject own:notRead true }');
+  const ASKS_WHERE = rule(
+    'lost',
+    'GRAPH b:asItWas { ?subject a b:Book . ?file own:holds ?subject ; own:path ?path } FILTER NOT EXISTS { ?subject a b:Book }',
+  );
+
+  /** What is found where the branch has mended the file, and its versions before are these. */
+  const mended = (versions: Iterable<OlderVersion>, files: CheckInput['files'] = [GOOD]) =>
+    findingsOf(files, [ASKS_WHERE, UNREAD_THEN], { before: [broken], olderOf: () => versions });
+
+  it('is compared by its newest version that can be read, and a warning says which', async () => {
+    expect(await mended([...unreadable, older, oldest])).toMatchObject([
+      {
+        rule: OWN_RULES.fileNotRead,
+        severity: 'warning',
+        subject: path,
+        files: [path],
+        message: saying('ddddddddd'),
+      },
+      { rule: `${RULES}lost`, subject: `${BOOKS}persuasion`, files: [path] },
+    ]);
+  });
+
+  it('is compared by an older version that can be read, also where a newer one could not be had', async () => {
+    const found = await mended([{ unknown: 'git is shut.' }, older]);
+    expect(found).toMatchObject([
+      { severity: 'warning', message: saying('ddddddddd') },
+      { rule: `${RULES}lost` },
+    ]);
+  });
+
+  it('held nothing that could be lost, where no version could ever be read, and a rule can ask for it', async () => {
+    expect(await mended(unreadable)).toMatchObject([
+      { rule: OWN_RULES.fileNotRead, severity: 'warning', message: saying('nothing') },
+      { rule: `${RULES}unread-then`, files: [path] },
+    ]);
+  });
+
+  it('is an error that says why, where it is not known whether an older version could be read', async () => {
+    expect(await mended([...unreadable, { unknown: 'git is shut.' }])).toMatchObject([
+      { rule: OWN_RULES.fileNotRead, severity: 'error', message: saying('git is shut.') },
+      { rule: `${RULES}unread-then`, files: [path] },
+    ]);
+  });
+
+  it('is an error today all the same, where it cannot be read today either', async () => {
+    expect(await mended([...unreadable, older], [broken])).toMatchObject([
+      { rule: OWN_RULES.fileNotRead, severity: 'error', files: [path] },
+      { rule: OWN_RULES.fileNotRead, severity: 'warning', files: [path] },
+      { rule: `${RULES}lost` },
+    ]);
+  });
+
+  it('is looked for in its own versions alone, and no further back than the first that can be read', async () => {
+    const asked: string[] = [];
+    function* versions(of: string): Generator<OlderVersion> {
+      for (const version of [...unreadable, older, oldest]) {
+        asked.push(`${of} ${'commit' in version ? version.commit.slice(0, 1) : '?'}`);
+        yield version;
+      }
+    }
+    await findingsOf([GOOD], [], { before: [GOOD, broken], olderOf: versions });
+    expect(asked).toStrictEqual(['a', 'b', 'c', 'd'].map((commit) => `${path} ${commit}`));
+  });
+
+  it('is the only kind whose versions are asked for', async () => {
+    const asked: string[] = [];
+    const olderOf = (of: string): readonly OlderVersion[] => {
+      asked.push(of);
+      return [older];
+    };
+    await findingsOf([broken], [LOST], { before: [GOOD, NO_TITLE], olderOf });
+    expect(asked).toStrictEqual([]);
   });
 });
 

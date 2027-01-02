@@ -13,6 +13,7 @@ import type { GitRunner } from '../coordination/git.js';
 import type { CommandRun } from '../core/terminal-output.js';
 import { checkFiles } from './check-files.js';
 import { findFiles, readOntologyFolder, type Disk, type Found } from './find-files.js';
+import { shortId } from './read-before.js';
 import { lastWord } from './read-turtle.js';
 import type { Checked, Finding } from './types.js';
 
@@ -27,6 +28,10 @@ that begin with a dot too. A file that git ignores is not found, even by its own
 
 A rule can ask whether a path is there in the checkout, now or at the commit. For that the terms of the ontology
 declare <https://example.org/oce/graph-check#fileThere>, for files and links, or the same with \`folderThere\`.
+
+A file that cannot be read today is an error. One that cannot be read at the commit is compared by its newest version
+before it that can, and a warning names the commit of that one. So a branch can mend it, and not lose what it held. It is
+an error only where the history that git has does not show whether there is one: then fetch the whole history.
 
 The last line says how many files there were, now and at the commit, and how many rules ran.
 Ends with 0 where no error is found, 1 with any error, and 2 where nothing could be checked.`;
@@ -90,7 +95,7 @@ const counted = (count: number, what: string): string =>
 
 /** Say what was checked, so that nobody takes an empty comparison for a clean one. */
 function amountOf({ files, before, commit }: Found, { rulesRun, compares }: Checked): string {
-  const at = `at the commit ${commit.slice(0, 9)}`;
+  const at = `at the commit ${shortId(commit)}`;
   return [
     `${counted(files.length, 'file')} of today`,
     compares
@@ -135,11 +140,12 @@ export async function runGraphCheck(input: CommandInput): Promise<CommandRun> {
   if (!found.ok) {
     return couldNotRun(`git gave no answer: ${found.error.message}`);
   }
-  const { files, before, there, thereBefore } = found.value;
+  const { files, before, olderOf, there, thereBefore } = found.value;
   const checked = await checkFiles({
     ontology: ontology.value,
     files,
     before,
+    olderOf,
     there,
     thereBefore,
     now,
