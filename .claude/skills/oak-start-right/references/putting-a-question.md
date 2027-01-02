@@ -13,14 +13,7 @@ choice to the human engineer. Lines 1 to 18 of the main page hold here too, and 
 - **Put it through the [decision lenses](../../../../.agent/skills/cognition/reason/references/decision-lenses.md) first,** with at least the
   skills `metacognition` and `reason` in use. Send only what the lenses leave open, or what is theirs by its kind.
 - **Strike each option that you would refuse.** If none is left, go on analysing. If every one rests
-  on something forbidden, change the work, or ask as the next bullet says.
-- **Where a condition of theirs holds the work up, ask them to lift it for a time.** The owner, 2 January 2027: "I can do
-  anything, so if ignoring requirements for five minutes gets rid of an impossible blocker, or shortens the work from
-  hours to minutes, you can ask me to do that."
-  - Ask as soon as you see it, and before they go for the night. The card names the one condition, the one act it is lifted
-    for, what that saves, what can go wrong meanwhile, and when the lift ends: an event, and a time in case it never comes.
-  - Until they say yes, the condition holds. A lift changes when a requirement is met, and never whether it is (our
-    reading). When it has ended, tell them.
+  on something forbidden, change the work: do not ask leave to break the rule.
 - **Do not ask on a premise that you know is unchecked.** To say that the check is pending does not
   mend it.
 - **If it can be put only in the words of our own process** (rounds, tallies, settings), it is about
