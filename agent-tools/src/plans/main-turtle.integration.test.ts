@@ -235,6 +235,7 @@ describe('a plan in Turtle on main', () => {
       `@prefix p: <${PLAN}> . a b`,
     ],
     ['holds no plan', `${TIERS}/plan.ttl`, `<${PLAN_BASE}a> <${PLAN}title> "A" .`],
+    ['is no Turtle and names no plan, outside the folder of plans', 'docs/plan.ttl', 'a b'],
     [
       'has a field of a plan and no level',
       'docs/plan.ttl',
@@ -336,11 +337,15 @@ describe('a plan in Turtle on main', () => {
     expect(output.join('\n')).not.toContain('it was agreed, and is gone');
   });
 
-  it('is passed over unparsed outside the folder of plans, where it does not name the ontology', async () => {
-    const other = { 'docs/a.ttl': 'a b' };
-    const { exitCode, errors } = await run({ ...planAt('ttl'), ...other }, planAt('ttl'));
+  it('is missed where it lay outside the folder of plans, with prefixes relative to a base address', async () => {
+    const shorter = inForm
+      .ttl()
+      .replace(`<${PLAN_BASE}>`, '<planning/>')
+      .replace(`<${PLAN}>`, '<planning#>');
+    const onMain = { 'docs/a.ttl': `@base <https://example.org/oce/> .${shorter}` };
+    const { output } = await run(onMain, {});
 
-    expect({ exitCode, errors }).toStrictEqual({ exitCode: 0, errors: [] });
+    expect(output.join('\n')).toContain('agreed-plan-gone: it was agreed, and is gone');
   });
 
   it('is not read where it speaks of no plan, outside the folder of plans', async () => {

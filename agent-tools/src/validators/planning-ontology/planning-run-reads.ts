@@ -51,8 +51,11 @@ const LAUNCH_FILES = ['agent-tools/package.json', 'tsconfig.json', 'tsconfig.bas
  */
 const NOT_FOLLOWED: ReadonlySet<string> = new Set([
   '@oaknational/graph-core/data-factory',
+  // This and the next of JSON-LD are given the text. They refuse each other document that it names, on the disk too.
+  '@oaknational/graph-core/jsonld',
   '@oaknational/graph-core/term',
   '@oaknational/graph-ingest/front-matter',
+  '@oaknational/graph-ingest/jsonld-compatible',
   '@oaknational/graph-ingest/turtle',
   '@oaknational/graph-validate',
   '@oaknational/result',
