@@ -431,3 +431,22 @@ describe('the command', () => {
     expect(errors.join('\n')).toContain(said);
   });
 });
+
+describe('a set with a file that cannot be read whole', () => {
+  it('is run with what can be read of it, and holds what the rule finds and is not certain', async () => {
+    const untitled = query(
+      '?subject a plan:WorkPlan . FILTER NOT EXISTS { ?subject plan:title ?title }',
+    );
+    const misspelt = {
+      changes: [change('title: Write the terms', 'titel: Write the terms')],
+      also: [`unknown-key at ${WORK}`],
+      notCertain: [`tried at ${WORK}`],
+    };
+
+    expect(await run(untitled, [NO_TITLE], { twins: [misspelt] })).toStrictEqual({
+      exitCode: 0,
+      output: [expect.stringMatching(/^parts: OK /u), NOT_TAKEN],
+      errors: [],
+    });
+  });
+});

@@ -568,7 +568,43 @@
         },
 {"at": ["example/initiatives/more.md"], "changes": [{"do": "a second initiative"}, {"do": "the ladder serves the second initiative"}, {"mainHeldThis": true}, {"remove": "example/strategic-plans/yard.md"}, {"remove": "example/delivery-plans/ladder.md"}, {"remove": "example/work-plans/rail.md"}, {"do": "the second initiative is met"}], "also": ["plan-left-main at in no plan (https://example.org/oce/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a)", "plan-left-main at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)", "plan-left-main at in no plan (https://example.org/oce/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)", "agreement-replaced at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)"], "says": {"example/initiatives/more.md": "This plan ends as `met`, and no strategic plan that serves it is `done`, so nothing shows what brought that about. If the work is still to be done, leave the `state` as it was until a strategic plan under it is `done`. If it will not be done, make this plan `retired`, with the reason. If a strategic plan that was `done` has been taken out, put its file back."}}
       ],
-      "twins": [[{"mainHeldThis": true}, {"in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"}, {"in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": "state: done\n"}, {"keep": "agreement", "of": "example/delivery-plans/shelf.md"}], {"changes": [{"mainHeldThis": true}, {"do": "all the work under the first loans is done"}, {"in": "example/strategic-plans/first-loans.md", "from": "state: active\n", "to": "state: done\n"}, {"keep": "agreement", "of": "example/delivery-plans/shelf.md"}, {"keep": "agreement", "of": "example/strategic-plans/first-loans.md"}], "also": ["plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)", "plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000005b)"]}, {"changes": [{"do": "a second initiative"}, {"do": "the ladder serves the second initiative"}, {"mainHeldThis": true}, {"do": "the second initiative is met"}], "also": ["ended-with-unmet at example/strategic-plans/yard.md"]}, [{"do": "no job of the shelf is done"}, {"mainHeldThis": true}, {"in": "example/work-plans/label.md", "from": "state: open\n", "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {label-n}\n    criterion: {label-c}\n"}, {"in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"}, {"in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {shelf-n}\n    criterion: {shelf-c}\n"}, {"in": "example/delivery-plans/shelf.md", "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n", "to": "  - id: {new3}\n    at: 2026-02-07T09:00:00Z\n"}, {"agree": "example/delivery-plans/shelf.md"}]]
+      "twins": [[{"mainHeldThis": true}, {"in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"}, {"in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": "state: done\n"}, {"keep": "agreement", "of": "example/delivery-plans/shelf.md"}], {"changes": [{"mainHeldThis": true}, {"do": "all the work under the first loans is done"}, {"in": "example/strategic-plans/first-loans.md", "from": "state: active\n", "to": "state: done\n"}, {"keep": "agreement", "of": "example/delivery-plans/shelf.md"}, {"keep": "agreement", "of": "example/strategic-plans/first-loans.md"}], "also": ["plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)", "plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000005b)"]}, {"changes": [{"do": "a second initiative"}, {"do": "the ladder serves the second initiative"}, {"mainHeldThis": true}, {"do": "the second initiative is met"}], "also": ["ended-with-unmet at example/strategic-plans/yard.md"]}, [{"do": "no job of the shelf is done"}, {"mainHeldThis": true}, {"in": "example/work-plans/label.md", "from": "state: open\n", "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {label-n}\n    criterion: {label-c}\n"}, {"in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"}, {"in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {shelf-n}\n    criterion: {shelf-c}\n"}, {"in": "example/delivery-plans/shelf.md", "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n", "to": "  - id: {new3}\n    at: 2026-02-07T09:00:00Z\n"}, {"agree": "example/delivery-plans/shelf.md"}],
+{
+  "changes": [
+    {
+      "do": "a second initiative"
+    },
+    {
+      "do": "the ladder serves the second initiative"
+    },
+    {
+      "mainHeldThis": true
+    },
+    {
+      "do": "the second initiative is met"
+    },
+    {
+      "in": "example/strategic-plans/yard.md",
+      "from": "serves:\n  - id: 01a2b0f0-7317-7a25-8a6d-b45678d16034\n    plan: b000000a-0000-7000-8000-000000000004\n",
+      "to": "type: StrategicPlan\n"
+    }
+  ],
+  "also": [
+    "bad-front-matter at example/strategic-plans/yard.md"
+  ],
+  "notCertain": [
+    "advances-parent at example/delivery-plans/ladder.md",
+    "delivery-plan-serves at example/delivery-plans/ladder.md",
+    "enters-with-nothing at example/initiatives/more.md",
+    "not-agreed at example/delivery-plans/ladder.md",
+    "path-to-vision at example/delivery-plans/ladder.md",
+    "path-to-vision at example/work-plans/rail.md",
+    "prose-not-in-entries at example/delivery-plans/ladder.md",
+    "prose-not-in-entries at example/work-plans/rail.md",
+    "relationship-range at example/delivery-plans/ladder.md"
+  ]
+}
+]
     },
     {
       "rule": "stopped-names-unmet",
@@ -955,8 +991,59 @@
           {
             "agree": "example/strategic-plans/first-loans.md"
           }
-        ]
-      ]
+        ],
+{
+  "changes": [
+    {
+      "mainHeldThis": true
+    },
+    {
+      "do": "all the work under the first loans is done"
+    },
+    {
+      "in": "example/strategic-plans/first-loans.md",
+      "from": "state: active\n",
+      "to": "state: done\n"
+    },
+    {
+      "keep": "agreement",
+      "of": "example/delivery-plans/shelf.md"
+    },
+    {
+      "keep": "agreement",
+      "of": "example/strategic-plans/first-loans.md"
+    },
+    {
+      "in": "example/delivery-plans/shelf.md",
+      "from": "serves:\n  - id: {shelf-serves}\n    plan: {strat}\nadvances:\n  - id: {shelf-advances}\n    criterion: {strat-c}\n  - id: {shelf-advances-2}\n    criterion: {strat-c2}\n",
+      "to": "type: DeliveryPlan\n"
+    }
+  ],
+  "also": [
+    "bad-front-matter at example/delivery-plans/shelf.md",
+    "plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)",
+    "plan-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000005b)"
+  ],
+  "notCertain": [
+    "ended-with-unmet at example/strategic-plans/first-loans.md",
+    "enters-with-nothing at example/strategic-plans/first-loans.md",
+    "path-to-vision at example/job-cards/which-names.md",
+    "path-to-vision at example/work-plans/label.md",
+    "path-to-vision at example/work-plans/list.md",
+    "path-to-vision at example/work-plans/sign.md",
+    "prose-not-in-entries at example/job-cards/which-names.md",
+    "prose-not-in-entries at example/work-plans/label.md",
+    "prose-not-in-entries at example/work-plans/list.md",
+    "prose-not-in-entries at example/work-plans/sign.md",
+    "relationship-range at example/work-plans/label.md",
+    "relationship-range at example/work-plans/list.md",
+    "relationship-range at example/work-plans/sign.md",
+    "work-plan-serves at example/work-plans/label.md",
+    "work-plan-serves at example/work-plans/list.md",
+    "work-plan-serves at example/work-plans/sign.md"
+  ]
+}
+]
     }
   ]
 }

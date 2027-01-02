@@ -28,11 +28,13 @@ rule:goal-signed-ahead a plan:Rule ;
   sh:severity sh:Violation .
 
 rule:goal-set-replaces-earlier a plan:Rule ;
+  plan:judgesOver plan:everyPlan ;
   dcterms:identifier "01a2c6f9-2fc2-7f91-85b1-2db6aefa3e9e" ;
   rdfs:comment "Compares the set that this one replaces with the sets that are there, and the times at which the human engineer signed the two." ;
   sh:severity sh:Violation .
 
 rule:goal-sets-in-force a plan:Rule ;
+  plan:judgesOver plan:everyPlan ;
   dcterms:identifier "01a2c6f9-2fc3-7d90-8e8f-077e01d20323" ;
   rdfs:comment "Counts the sets that the human engineer signed, that no later set replaces and that are not accepted as complete. There is one at most." ;
   sh:severity sh:Violation .
