@@ -133,16 +133,18 @@ WHERE {
         BIND(CONCAT(REPLACE(REPLACE(STR(COALESCE(?layoutOver, "")), "^.*[\\r\\n]", "", "s"), "[^>]", ""), STR(?textOver)) AS ?quotedOver)
         FILTER(STRLEN(REPLACE(REPLACE(STR(?marksHere), "^.*[\\r\\n]", "", "s"), "[^>]", "")) > STRLEN(REPLACE(REPLACE(?quotedOver, "^\\s*(([ \\t]*>)*).*$", "$1", "s"), "[ \\t]", "")))
       })), false,
-      # The last item above it that no heading and no paragraph at the edge has ended.
+      # An item above it that still goes on: no item, heading or paragraph between the two is set in less than its words.
       NOT EXISTS {
         ?subject plan:entryOf ?holder ; plan:ofField ?field ; plan:place ?place ; plan:layoutBefore ?indent .
         ?item plan:entryOf ?holder ; plan:ofField ?field ; plan:place ?itemPlace ; plan:layoutBefore ?itemLayout .
         FILTER(?itemPlace < ?place && REGEX(STR(?itemLayout), "(^|\\n)[ \\t>]*([-*+•◦▪‣]|[0-9]{1,9}[.)])[ \\t]+(\\[[ xX]\\][ \\t]*|[>#][>#\\t ]*)?$"))
         FILTER NOT EXISTS {
           ?between plan:entryOf ?holder ; plan:ofField ?field ; plan:place ?placeBetween ; plan:layoutBefore ?layoutBetween .
-          FILTER(?itemPlace < ?placeBetween && ?placeBetween < ?place && REGEX(STR(?layoutBetween), "(^|\\n)[ \\t>]*([-*+•◦▪‣]|[0-9]{1,9}[.)])[ \\t]+(\\[[ xX]\\][ \\t]*|[>#][>#\\t ]*)?$|\\n(( ?>)+ ?)? ?#+[ \\t]*$|\\n[^\\n]*\\n(( ?>)+ ?)? ?$"))
+          FILTER(?itemPlace < ?placeBetween && ?placeBetween < ?place && REGEX(STR(?layoutBetween), "(^|\\n)[ \\t>]*([-*+•◦▪‣]|[0-9]{1,9}[.)])[ \\t]+(\\[[ xX]\\][ \\t]*|[>#][>#\\t ]*)?$|\\n[ \\t>]*#+[ \\t]*$|\\n[^\\n]*\\n[ \\t>]*$")
+            && STRLEN(REPLACE(REPLACE(REPLACE(STR(?layoutBetween), "^.*\\n", "", "s"), CONCAT("^([ \\t]*>[ \\t]?){0,", STR(?itemMarks), "}([ \\t]*).*$"), "$2"), "\\t", "    ")) < STRLEN(?itemOpens))
         }
         BIND(REPLACE(REPLACE(REPLACE(STR(?itemLayout), "^.*\\n", "", "s"), "^([ \\t]*>)+[ \\t]?", ""), "(\\[[ xX]\\][ \\t]*|[>#][>#\\t ]*)$", "") AS ?itemOpens)
+        BIND(STRLEN(REPLACE(REPLACE(REPLACE(STR(?itemLayout), "^.*\\n", "", "s"), "^(([ \\t]*>)*).*$", "$1"), "[^>]", "")) AS ?itemMarks)
         BIND(REPLACE(REPLACE(REPLACE(STR(?indent), "^.*\\n", "", "s"), "^([ \\t]*>)+[ \\t]?", ""), " {0,3}\\t", "    ") AS ?indentPlain)
         FILTER(STRLEN(?indentPlain) < STRLEN(?itemOpens) + 4)
       }
