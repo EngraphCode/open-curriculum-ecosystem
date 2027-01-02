@@ -474,17 +474,21 @@ describe('a new plan from the template of its level', () => {
       expect.stringMatching(/^- `p:serves`, with `p:toPlan`: .*strategic plan/u),
       expect.stringMatching(/^- `p:advances`, with `p:toCriterion`: .*strategic plan/u),
       expect.stringMatching(
-        /^- `p:comesAfter`, with `p:toPlan`: .*first work plan.*--new work-plan/u,
+        /^- `p:comesAfter`, with `p:toPlan`: in the checkpoint `p:afterFirstWorkPlan`, .*first work plan.*--new work-plan/u,
       ),
-      expect.stringMatching(/^- `p:carries`, with `p:toPlan`: .*first work plan.*--new work-plan/u),
+      expect.stringMatching(
+        /^- `p:carries`, with `p:toPlan`: in the pull request, .*first work plan.*--new work-plan/u,
+      ),
     ]);
     expect(output.join('\n')).not.toContain('`p:place`');
+    expect(output.join('\n')).not.toContain('p:hasAgreement');
   });
 
-  it('names the repository of a vision, and no plan above', async () => {
+  it('names the repository of a vision, its agreement, and no plan above', async () => {
     const print = (await start('vision')).output.join('\n');
 
     expect(print).toMatch(/- `p:visionOf`: .*repository.*`pnpm agent-tools:plans --ids 1`/u);
+    expect(print).toMatch(/human engineer's own answer.*\n- `p:hasAgreement`$/mu);
     expect(print).toMatch(/No plan above is missing/u);
     expect(print).not.toContain('p:toPlan');
   });

@@ -43,8 +43,8 @@ const linkWords = ({ above }: Level): ReadonlyMap<string, string> =>
       'p:visionOf',
       'the repository that this is the vision of, by a new id, which `pnpm agent-tools:plans --ids 1` prints',
     ],
-    ['p:comesAfter', FIRST_WORK_PLAN],
-    ['p:carries', FIRST_WORK_PLAN],
+    ['p:comesAfter', `in the checkpoint \`p:afterFirstWorkPlan\`, ${FIRST_WORK_PLAN}`],
+    ['p:carries', `in the pull request, ${FIRST_WORK_PLAN}`],
   ]);
 
 /** The line of each empty text, and for an entry the field that it is in and the kind that it keeps. */
@@ -93,6 +93,10 @@ export function printMissing(
     ['Paths to put in, where the plan has them', takenAs('path').map(nameOf)],
     ['Numbers to put in', takenAs('number').map(nameOf)],
     ['Kinds kept from the template, to confirm or to change', keptKinds(lines)],
+    [
+      "Missing, and only the human engineer's own answer puts it in",
+      takenAs('agreement').map(nameOf),
+    ],
   ];
   const next = ['- `pnpm agent-tools:plans --stamp`', '- `pnpm agent-tools:plans`'];
   return [

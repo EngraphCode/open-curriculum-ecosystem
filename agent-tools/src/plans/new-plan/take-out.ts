@@ -6,9 +6,9 @@
 
 import { thingsIn, type Block, type Statement } from '../reference/turtle-blocks.js';
 
-/** Something that was taken out, and that the author has to put in. */
+/** Something that was taken out, and that the author has to put in. An agreement only the human engineer gives. */
 export interface TakenOut {
-  readonly kind: 'link' | 'path' | 'number';
+  readonly kind: 'link' | 'path' | 'number' | 'agreement';
   /** Its term, such as `p:toPlan`. */
   readonly term: string;
   /** The term by which the plan leads to what held it. Nothing where the plan itself did. */
@@ -82,7 +82,7 @@ function linkedWithin(statement: Statement, defined: ReadonlySet<string>): reado
 
 /**
  * Take out each block that says nothing but its place and has no entry, and every link to it, until none is left.
- * A stage and its pull request stay, since the author puts the link to a work plan back into them.
+ * A stage and its pull request stay, since the author puts the link to a work plan back into the pull request.
  */
 function settled(blocks: readonly Block[], plan: string): readonly Block[] {
   const defined = subjectsOf(blocks);
@@ -144,5 +144,9 @@ export function takeOut(blocks: readonly Block[], plan: string): Left {
   const bare = kept.map((block) =>
     without(block, (statement) => ['path', 'number'].includes(kindOf(statement) ?? '')),
   );
-  return { blocks: settled(bare, plan), taken };
+  const agreements = blocks
+    .flatMap(({ statements }) => statements)
+    .filter(({ predicate }) => WITH_ALL_UNDER_THEM.has(predicate))
+    .map(({ predicate }): TakenOut => ({ kind: 'agreement', term: predicate }));
+  return { blocks: settled(bare, plan), taken: [...taken, ...agreements] };
 }
