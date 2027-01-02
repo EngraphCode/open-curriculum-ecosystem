@@ -16,8 +16,8 @@ the Practice's own.
 [`planning-and-delivery.md`](../../../.agent/rules/planning-and-delivery.md), ask for more than this decision did. No
 work starts, upkeep included, before its plans are decision complete at every level and they have agreed to the
 strategic plan. Only active harm overrides this, and a critical security risk counts as active harm: it is ended first,
-and whatever is left is planned. Points 1 and 2 say what holds now. The check does not hold it yet: it
-still passes work under an agreed delivery plan alone, and some upkeep with no agreement, so a pass is no leave to start.
+and whatever is left is planned. Points 1 and 2 say what holds now. The check holds upkeep to it as it
+holds all other work. It still passes work under an agreed delivery plan alone, so a pass is no leave to start.
 What is said above and below of small upkeep that goes ahead unasked is how it was decided in December 2026.
 
 ## Context
@@ -35,11 +35,9 @@ beside them in `queries/rules/`. What they decide, but that points 1 and 2 follo
 
 1. **Work needs an agreement to the strategic plan above it.** One agreement carries the work below it. An agreement
    to the vision, to an initiative or to a delivery plan alone starts no work.
-2. **Some upkeep of a thing in use needs none of its own,** once its strategic plan is agreed: what is left of the
-   answer to a critical advisory once the exposure is removed, whatever its size, and a bug fix or maintenance that is
-   one work plan or one job card by itself. The plans command lists such upkeep.
-   Upkeep of a criterion rests on the agreement to the strategic plan that holds it. Upkeep that is one work plan by
-   itself may have an agreement of its own too. A job card can hold none.
+2. **Upkeep is asked as all other work is.** Whatever its kind and its size, it stands under a strategic plan, and
+   rests on the agreement to that: a bug fix, maintenance, and what is left of the answer to a critical advisory once
+   the exposure is removed. A work plan and a job card hold no agreement.
 3. **The agreement is a time and a mark.** The mark is worked out from what the plan states, not from how its file
    is typed. It covers everything but the `state`, the `requests` and the `paused`. For a delivery plan agreed as
    an outline, it leaves out two fields more, which point 5 names.
@@ -61,9 +59,10 @@ beside them in `queries/rules/`. What they decide, but that points 1 and 2 follo
 - **An agreed initiative as enough.** A strategic plan is a bet on how to bring a change about. To agree that the
   change is wanted is not to agree to the bet, and an agent could read "ready" on work that nobody had agreed.
 - **An agreement for all upkeep.** Small repairs then waited for a person while something was broken. The price of
-  the choice is that new work may pass as upkeep. The list is there so that the Coordinator and the reviewer look.
+  the choice was that new work might pass as upkeep, so the check listed what went ahead. No upkeep does now, by point 2, and
+  the list is gone.
 - **The kind of work as the plan gives it now.** A job of a plan that nobody agreed to could be renamed a bug fix,
-  and started. So the check also asks what `main` has the work as.
+  and started. So the check also asked what `main` had the work as, until point 2 asked all upkeep for an agreement.
 - **No question about finished work.** Work could then be done with no agreement, and pass once it had ended.
 - **A mark of the file.** Each change of layout would end an agreement, though the plan said the same.
 - **A mark of the words without their fields.** A sentence could then move from what ends the work to what

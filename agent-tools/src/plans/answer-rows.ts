@@ -56,18 +56,6 @@ export interface UnwrittenProof {
   readonly criterion: string;
 }
 
-/** Upkeep that goes ahead or has ended with no agreement of its own. */
-export interface WithoutAgreement {
-  readonly plan: PlanName;
-  /** The word for the kind of the work, such as `bug fix`. */
-  readonly kind: string;
-  readonly state: string;
-  /** The thing in use that it restores, or the strategic plan that holds the criterion. */
-  readonly thing: PlanName;
-  /** Whether it goes ahead under the agreement to that strategic plan. */
-  readonly isCovered: boolean;
-}
-
 /** A request of a register, as far as it is counted. */
 export interface RequestRow {
   readonly repository: string;
@@ -180,26 +168,6 @@ export function readUnwrittenProof(
   return kind === undefined || criterion === undefined
     ? badRow('unwritten-proofs.rq', 'no ?kind or no ?criterion')
     : ok({ plan: plan.value, kind, criterion });
-}
-
-export function readWithoutAgreement(
-  row: Row,
-  origins: Origins,
-): Result<WithoutAgreement, AnswerError> {
-  const plan = readName(row, origins, 'without-an-agreement.rq');
-  const thing = readName(row, origins, 'without-an-agreement.rq', ['thing', 'thingTitle']);
-  const kind = textOf(row, 'kind');
-  const state = textOf(row, 'state');
-  const covered = textOf(row, 'covered');
-  if (!plan.ok) {
-    return plan;
-  }
-  if (!thing.ok) {
-    return thing;
-  }
-  return kind === undefined || state === undefined || covered === undefined
-    ? badRow('without-an-agreement.rq', 'no ?kind, no ?state or no ?covered')
-    : ok({ plan: plan.value, kind, state, thing: thing.value, isCovered: covered === 'true' });
 }
 
 export function readRequest(row: Row): Result<RequestRow, AnswerError> {

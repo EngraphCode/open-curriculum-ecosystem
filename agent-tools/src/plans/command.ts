@@ -101,7 +101,6 @@ async function answerLines(
     lists.get('notAdvanced') ?? [],
     printed.yielded,
     printed.unwrittenProofs,
-    printed.withoutAgreement,
     ...(options.withMap ? [printed.map] : []),
   ];
   return ok(apart(sections));
@@ -123,12 +122,10 @@ async function linesUnderErrors(
   const { answers, lists } = known.value;
   const printed = printUnderErrors(answers, options.registers.leftOut);
   const own = [lists.get('requestList') ?? [], lists.get('notAdvanced') ?? []];
-  return ok(
-    apart([printed.requests, printed.requestsNotLookedUp, ...own, printed.withoutAgreement]),
-  );
+  return ok(apart([printed.requests, printed.requestsNotLookedUp, ...own]));
 }
 
-/** What stands under the errors. With no graph nothing is known, and with an error the requests, the goals that no delivery plan advances yet, and the upkeep with no agreement of its own. */
+/** What stands under the errors. With no graph nothing is known, and with an error the requests, and the goals that no delivery plan advances yet. */
 async function linesUnder(
   graph: PlanningGraph | undefined,
   isRight: boolean,

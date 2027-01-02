@@ -26,7 +26,7 @@
   # p:visionOf (`repository`): The repository that the vision is for: the one that holds its file. Its id is made for it here, and is looked up nowhere: `pnpm agent-tools:plans --ids 1` prints one.
   # A vision has exactly one `repository`, with its `id`.
   p:visionOf :01a2b1d5-c527-7a6a-8317-d23f128b2f33 ;
-  # p:hasAgreement (`agreed`): The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself. Until they have agreed, leave the field out.
+  # p:hasAgreement (`agreed`): The human engineer's agreement to this plan: when it was given, and to which text. No work starts before they have agreed to its delivery plan or to its strategic plan, upkeep too. Until they have agreed, leave the field out.
   # A vision stands only by the word of the human engineer. Give the time at which they agreed to it, once, in `agreed`. Until they have agreed, leave `agreed` out, put the page to them, and keep it off the main branch: this error stands until then.
   p:hasAgreement :01a2b1d5-c527-7892-8606-95315d9dc9f8 ;
   # p:whoGains (`Who gains`): Who gains from this very piece of work, and what they can then do. Users include the people and the agents who work here.

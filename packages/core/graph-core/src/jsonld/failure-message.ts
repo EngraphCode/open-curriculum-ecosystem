@@ -3,6 +3,7 @@ interface JsonLdErrorDetails {
   readonly cause?: unknown;
   readonly code?: unknown;
   readonly context?: unknown;
+  readonly event?: unknown;
 }
 
 /**
@@ -13,6 +14,7 @@ interface JsonLdErrorDetails {
  * loader's reason in `details.cause`. A failure inside a scoped context loses
  * the cause as well, and only `details.context` holds that context: its
  * address is given, and no other part of it, since the rest is the document's.
+ * What safe mode refused is named in `details.event`, whose message is given.
  */
 export function jsonLdFailureMessage(error: unknown): string {
   if (!(error instanceof Error)) {
@@ -21,12 +23,20 @@ export function jsonLdFailureMessage(error: unknown): string {
   if (!('details' in error) || typeof error.details !== 'object' || error.details === null) {
     return error.message;
   }
-  const reason = causeOf(error.details) ?? scopedContextAddressOf(error.details);
+  const reason =
+    causeOf(error.details) ?? eventOf(error.details) ?? scopedContextAddressOf(error.details);
   return reason === undefined ? error.message : `${error.message} ${reason}`;
 }
 
 function causeOf(details: JsonLdErrorDetails): string | undefined {
   return details.cause instanceof Error ? `Cause: ${details.cause.message}` : undefined;
+}
+
+function eventOf({ event }: JsonLdErrorDetails): string | undefined {
+  if (typeof event !== 'object' || event === null || !('message' in event)) {
+    return undefined;
+  }
+  return typeof event.message === 'string' ? event.message : undefined;
 }
 
 function scopedContextAddressOf(details: JsonLdErrorDetails): string | undefined {

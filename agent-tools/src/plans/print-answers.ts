@@ -9,12 +9,11 @@ import type {
   LivePlan,
   RequestRow,
   UnwrittenProof,
-  WithoutAgreement,
   YieldedPlan,
 } from './answer-rows.js';
 import type { Answers, AnswersUnderErrors, Blocked, MapNode, NobodyActing } from './answers.js';
 import { inOrder } from './in-order.js';
-import { headOf, lineOf, LIST_UNDER_ERRORS, notReadLines, planText } from './plan-line.js';
+import { headOf, lineOf, notReadLines, planText } from './plan-line.js';
 import { onOneLine, section } from './print.js';
 
 const REASON_WORDS = {
@@ -50,12 +49,6 @@ const yieldedLine = ({ plan }: YieldedPlan): string => lineOf(plan, YIELDED_WORD
 
 const unwrittenLine = ({ plan, kind, criterion }: UnwrittenProof): string =>
   lineOf(plan, `the \`${kind}\` of "${criterion}" names no file in \`runs\` yet`);
-
-const withoutAgreementLine = ({ plan, kind, state, thing, isCovered }: WithoutAgreement): string =>
-  lineOf(
-    plan,
-    `${kind}, ${state}. It restores ${planText(thing)}${isCovered ? ', under the agreement to that' : ''}`,
-  );
 
 /** A number of things, with the verb that it takes. */
 const some = (count: number, one: string, more: string): string =>
@@ -99,31 +92,16 @@ function requestsSection(
 
 const NOT_LOOKED_UP = 'Requests that could not be looked up, since no register was read';
 
-/** What is known of the requests. */
-type RequestAnswers = Omit<AnswersUnderErrors, 'withoutAgreement'>;
-
-/** The sections on the requests, each empty where there is nothing to say. */
-const printRequests = (
-  { requests, requestsNotLookedUp: unknown }: RequestAnswers,
+/** The sections that stand under errors too: those on the requests, each empty where there is nothing to say. */
+export const printUnderErrors = (
+  { requests, requestsNotLookedUp: unknown }: AnswersUnderErrors,
   leftOut: readonly string[],
-): Record<keyof RequestAnswers, readonly string[]> => ({
+): Record<keyof AnswersUnderErrors, readonly string[]> => ({
   requests: requestsSection(requests, leftOut),
   requestsNotLookedUp:
     unknown.length === 0
       ? []
       : section(NOT_LOOKED_UP, unknown.map(({ plan, id }) => lineOf(plan, id)).toSorted(inOrder)),
-});
-
-const withoutAgreementSection = (upkeep: readonly WithoutAgreement[]): readonly string[] =>
-  section('Goes ahead without an agreement of its own', upkeep.map(withoutAgreementLine));
-
-/** The sections that stand under errors. */
-export const printUnderErrors = (
-  { withoutAgreement, ...requests }: AnswersUnderErrors,
-  leftOut: readonly string[],
-): Record<keyof AnswersUnderErrors, readonly string[]> => ({
-  ...printRequests(requests, leftOut),
-  withoutAgreement: [...withoutAgreementSection(withoutAgreement), LIST_UNDER_ERRORS],
 });
 
 /** A plan and all that stands under it, two spaces to a level. */
@@ -143,8 +121,6 @@ export interface AnswerSections {
   readonly nobodyActing: readonly string[];
   readonly yielded: readonly string[];
   readonly unwrittenProofs: readonly string[];
-  /** What the Coordinator and the reviewer look at, since no program can tell a repair from new work. */
-  readonly withoutAgreement: readonly string[];
   readonly map: readonly string[];
 }
 
@@ -162,11 +138,10 @@ export function printAnswers(answers: Answers, leftOut: readonly string[]): Answ
     nobodyActing,
     yielded,
     unwrittenProofs,
-    withoutAgreement,
     map,
   } = answers;
   return {
-    ...printRequests({ requests, requestsNotLookedUp }, leftOut),
+    ...printUnderErrors({ requests, requestsNotLookedUp }, leftOut),
     inProgress: section('In progress', inProgress.map(progressLine).toSorted(inOrder)),
     blocked: section(
       'Waits for another, or conflicts with it',
@@ -182,7 +157,6 @@ export function printAnswers(answers: Answers, leftOut: readonly string[]): Answ
       'Proofs that nobody writes yet',
       unwrittenProofs.map(unwrittenLine).toSorted(inOrder),
     ),
-    withoutAgreement: withoutAgreementSection(withoutAgreement),
     map: section(
       'What serves what',
       map.flatMap((node) => nodeLines(node, '')),

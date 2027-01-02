@@ -34,19 +34,19 @@ which refuses nothing: an appetite used up, an initiative that has ended, and on
 the third time, also while that repair is in hand; what is in progress;
 which work plans wait for another or conflict with it, and with which; what is stated with nobody
 acting on it; which goals of a strategic plan no
-delivery plan advances yet; which proofs nobody writes yet, since they name no
-file; and the upkeep that goes ahead, or has
-ended, without an agreement of its own, with what it restores: small bug fixes, answers to critical
-advisories, small maintenance, also where it was stopped, and maintenance of a criterion, with
-whether the agreement to the strategic plan above covers it. That list and the one of the goals are
-printed under errors too.
+delivery plan advances yet; and which proofs nobody writes yet, since they name no
+file. The list of the goals is printed under errors too.
 A root is a folder of plans. A plan is a file in it, at any depth, whose name ends in .ttl,
-since a plan is Turtle. A README.md with words about the plans is passed over, and so is a .DS_Store. Any
-other file in a root is refused, and so is a plan in Markdown, wherever it lies. A Turtle file
-elsewhere in the same checkout is a plan too where its type is a level of plan. Markdown is taken for a
-plan where it says at its head that it is one, or has there what only a plan has. A symbolic link that could lead to a plan is refused.
-Old plans in Markdown under records/non-compliant-plans/ are passed over, and the print says how many
-they are. A plan in Turtle there is refused, as anywhere outside the folder of plans.
+since a plan is Turtle. A .DS_Store is passed over. Any other file in a root is refused, a README.md
+and a repositories.json too, and so is a plan in Markdown, wherever it lies. A Turtle file
+elsewhere in the same checkout is a plan too where its type is a level of plan, however it writes its
+addresses. Markdown is taken for a plan where it says at its head that it is one, or has there what only
+a plan has. The same data in another form (.nt, .nq, .trig, .n3, .jsonld, .rdf or .owl) is refused where
+it holds a plan. So is each file of these, and each of Turtle, that cannot be read, since nobody can tell
+whether it holds one. No program here reads .rdf and .owl. Outside the folder of plans a file with any
+other ending is not looked into. A symbolic link that could lead to a plan is refused.
+Every page of Markdown under records/non-compliant-plans/, where old plans stand, is passed over, and the
+print says how many there are. A plan in Turtle there is refused, as anywhere outside the folder of plans.
 Each repository says in .agent/plans/repositories.json which repositories its plans are read with.
 It cannot name a folder that is not read. It may also name the register
 of the requests that plans answer. The print then says how many of the open ones no plan that was

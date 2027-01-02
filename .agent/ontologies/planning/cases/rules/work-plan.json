@@ -4,9 +4,7 @@
       "rule": "work-plan-state",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -16,9 +14,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -28,9 +24,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -38,9 +32,7 @@
               "to": "state: paused\n"
             }
           ],
-          "also": [
-            "relationship-range at example/work-plans/list.md"
-          ]
+          "also": ["relationship-range at example/work-plans/list.md"]
         }
       ],
       "twins": [
@@ -57,9 +49,7 @@
       "rule": "work-plan-agreed",
       "refused": [
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -79,7 +69,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: {new9}\n  - id: {new1}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: {new9}\n  - id: {new1}\n    at: 2026-01-08T09:00:00Z\n    version: new\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
             }
           ]
         }
@@ -104,7 +104,7 @@
           {
             "in": "example/work-plans/alone.md",
             "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+            "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    thing: {thing}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
           }
         ]
       ]
@@ -113,9 +113,7 @@
       "rule": "work-plan-kind",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -139,9 +137,7 @@
       "rule": "work-plan-parent",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -152,13 +148,12 @@
           "also": [
             "path-to-vision at example/work-plans/list.md",
             "path-to-vision at example/job-cards/which-names.md",
-            "pull-request-carries-own at example/delivery-plans/shelf.md"
+            "pull-request-carries-own at example/delivery-plans/shelf.md",
+            "not-agreed at example/work-plans/list.md"
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -166,14 +161,10 @@
               "to": "serves:\n  - id: {list-serves}\n    plan: {shelf}\nrestores:\n  - id: {new1}\n    criterion: {yard-c}\n"
             }
           ],
-          "also": [
-            "ended-with-unmet at example/strategic-plans/yard.md"
-          ]
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -183,7 +174,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: new work\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+              "to": "kind: new work\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -196,20 +187,94 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "at": ["example/work-plans/alone.md"],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            }
+          ],
           "also": [
+            "path-to-vision at example/work-plans/alone.md",
+            "not-agreed at example/work-plans/alone.md"
+          ]
+        },
+        {
+          "at": ["example/work-plans/alone.md"],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}\n",
+              "to": "kind: bug fix\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
+            }
+          ],
+          "also": [
+            "path-to-vision at example/work-plans/alone.md",
+            "not-agreed at example/work-plans/alone.md",
             "ended-with-unmet at example/strategic-plans/yard.md"
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
-              "in": "example/work-plans/list.md",
-              "from": "title: List the tools\n",
-              "to": "title: List the tools\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}\n",
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\n"
             }
+          ],
+          "also": [
+            "path-to-vision at example/work-plans/alone.md",
+            "not-agreed at example/work-plans/alone.md"
           ]
         }
       ],
@@ -224,7 +289,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -237,9 +302,7 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": [
-            "ended-with-unmet at example/strategic-plans/yard.md"
-          ]
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
           "changes": [
@@ -251,7 +314,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -264,9 +327,7 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": [
-            "ended-with-unmet at example/strategic-plans/yard.md"
-          ]
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         }
       ]
     },
@@ -274,9 +335,7 @@
       "rule": "work-plan-serves",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -284,14 +343,10 @@
               "to": "    plan: {strat}\n"
             }
           ],
-          "also": [
-            "pull-request-carries-own at example/delivery-plans/shelf.md"
-          ]
+          "also": ["pull-request-carries-own at example/delivery-plans/shelf.md"]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -315,9 +370,7 @@
       "rule": "work-plan-restores",
       "refused": [
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -327,7 +380,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {init-c}"
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {init-c}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -339,15 +392,10 @@
               "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
-          ],
-          "also": [
-            "not-agreed at example/work-plans/alone.md"
           ]
         },
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -357,7 +405,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\n  - id: {new1}\n    thing: {thing}"
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\n  - id: {new1}\n    thing: {thing}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -370,9 +418,7 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": [
-            "ended-with-unmet at example/strategic-plans/yard.md"
-          ]
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         }
       ],
       "twins": [
@@ -386,7 +432,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -399,9 +445,7 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": [
-            "ended-with-unmet at example/strategic-plans/yard.md"
-          ]
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         [
           {
@@ -412,7 +456,7 @@
           {
             "in": "example/work-plans/alone.md",
             "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+            "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    thing: {thing}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
           },
           {
             "in": "example/work-plans/alone.md",
@@ -434,7 +478,7 @@
           {
             "in": "example/work-plans/alone.md",
             "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+            "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    thing: {thing}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
           },
           {
             "in": "example/work-plans/alone.md",
@@ -453,9 +497,7 @@
       "rule": "work-plan-advisory",
       "refused": [
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -465,7 +507,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -479,18 +531,32 @@
             }
           ],
           "also": [
-            "ended-with-unmet at example/strategic-plans/yard.md"
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
               "from": "title: List the tools\n",
               "to": "title: List the tools\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/loans.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\n"
             }
           ]
         }
@@ -506,7 +572,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -520,18 +596,29 @@
             }
           ],
           "also": [
-            "ended-with-unmet at example/strategic-plans/yard.md"
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
           ]
-        }
+        },
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "kind: new work\n",
+            "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+          },
+          {
+            "in": "example/work-plans/loans.md",
+            "from": "kind: new work\n",
+            "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+          }
+        ]
       ]
     },
     {
       "rule": "work-plan-criteria",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -555,9 +642,7 @@
       "rule": "work-plan-estimate-minutes",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -567,9 +652,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -599,7 +682,19 @@
     {
       "rule": "work-plan-estimate-size",
       "refused": [
-        {"changes": [{"in": "example/work-plans/list.md", "from": "estimate_minutes: 8\n", "to": "estimate_minutes: 11\n"}], "asksAt": ["example/work-plans/list.md"], "says": {"example/work-plans/list.md": "The `estimate_minutes` is over its limit, which is 10. Below 20, the plan is not refused. From 20, it is refused. Whoever goes past the limit stops the work on it and steps back first, by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: does the job hold more than one concept, and is anything in it still undecided? Say in the pull request what came of it."}}
+        {
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "estimate_minutes: 8\n",
+              "to": "estimate_minutes: 11\n"
+            }
+          ],
+          "asksAt": ["example/work-plans/list.md"],
+          "says": {
+            "example/work-plans/list.md": "The `estimate_minutes` is over its limit, which is 10. Below 20, the plan is not refused. From 20, it is refused. Whoever goes past the limit stops the work on it and steps back first, by `references/when-a-plan-meets-a-limit.md` of the skill `plan`: does the job hold more than one concept, and is anything in it still undecided? Say in the pull request what came of it."
+          }
+        }
       ],
       "twins": [
         [
@@ -615,9 +710,7 @@
       "rule": "work-plan-under-twenty",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -625,14 +718,10 @@
               "to": "estimate_minutes: 20\n"
             }
           ],
-          "alsoAsks": [
-            "work-plan-estimate-size at example/work-plans/list.md"
-          ]
+          "alsoAsks": ["work-plan-estimate-size at example/work-plans/list.md"]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -640,9 +729,7 @@
               "to": "estimate_minutes: 45\n"
             }
           ],
-          "alsoAsks": [
-            "work-plan-estimate-size at example/work-plans/list.md"
-          ]
+          "alsoAsks": ["work-plan-estimate-size at example/work-plans/list.md"]
         }
       ],
       "twins": [
@@ -654,9 +741,7 @@
               "to": "estimate_minutes: 19\n"
             }
           ],
-          "alsoAsks": [
-            "work-plan-estimate-size at example/work-plans/list.md"
-          ]
+          "alsoAsks": ["work-plan-estimate-size at example/work-plans/list.md"]
         },
         {
           "changes": [
@@ -666,9 +751,7 @@
               "to": "estimate_minutes: 11\n"
             }
           ],
-          "alsoAsks": [
-            "work-plan-estimate-size at example/work-plans/list.md"
-          ]
+          "alsoAsks": ["work-plan-estimate-size at example/work-plans/list.md"]
         }
       ]
     },
@@ -676,9 +759,7 @@
       "rule": "work-plan-writes",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -686,9 +767,7 @@
               "to": ""
             }
           ],
-          "also": [
-            "update-after-within at example/work-plans/list.md"
-          ],
+          "also": ["update-after-within at example/work-plans/list.md"],
           "says": {
             "example/work-plans/list.md": "A work plan names in `writes` each file or folder that the work changes, as the repository, `/` and the path from there. Work that changes no other file, such as a call or a visit, writes down what was done: name the file that it is written in."
           }
@@ -715,9 +794,7 @@
       "rule": "work-plan-waits-for",
       "refused": [
         {
-          "at": [
-            "example/work-plans/sign.md"
-          ],
+          "at": ["example/work-plans/sign.md"],
           "changes": [
             {
               "in": "example/work-plans/sign.md",
@@ -741,9 +818,7 @@
       "rule": "work-plan-shares-interface-with",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -767,9 +842,7 @@
       "rule": "work-plan-conflicts-with",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -793,9 +866,7 @@
       "rule": "work-plan-section-job",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -805,9 +876,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -817,9 +886,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -829,9 +896,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -841,9 +906,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -853,9 +916,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -865,9 +926,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -877,9 +936,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -889,9 +946,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -915,9 +970,7 @@
       "rule": "work-plan-section-who-gains",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -927,9 +980,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -939,9 +990,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -951,9 +1000,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -963,9 +1010,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "ontology": "planning.ttl",
@@ -999,9 +1044,7 @@
       "rule": "work-plan-find-first",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1025,9 +1068,7 @@
       "rule": "work-plan-update-after",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1037,9 +1078,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1054,9 +1093,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -1066,7 +1103,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1084,14 +1121,10 @@
               "to": ""
             }
           ],
-          "also": [
-            "ended-with-unmet at example/strategic-plans/yard.md"
-          ]
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
         {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
+          "at": ["example/work-plans/alone.md"],
           "changes": [
             {
               "copy": "example/work-plans/list.md",
@@ -1101,7 +1134,17 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1118,7 +1161,8 @@
               "from": "update_after:\n  - id: b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md\n",
               "to": ""
             }
-          ]
+          ],
+          "also": ["midpoint-placed at example/delivery-plans/book.md"]
         }
       ],
       "twins": [
@@ -1132,7 +1176,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1145,9 +1189,7 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": [
-            "ended-with-unmet at example/strategic-plans/yard.md"
-          ]
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         }
       ]
     },
@@ -1155,9 +1197,7 @@
       "rule": "work-plan-no-other",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1167,9 +1207,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1179,9 +1217,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -1191,9 +1227,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",

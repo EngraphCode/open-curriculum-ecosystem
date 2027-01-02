@@ -10,7 +10,7 @@ import { err, ok, type Result } from '@oaknational/result';
 import type { TextFile, WithEntries } from './file-system.js';
 import { isMarkdown } from './find-plans.js';
 import type { PlanWords } from './plan-words.js';
-import { isTurtle, pageFromTurtle, speaksOfPlans } from './turtle-page.js';
+import { isTurtle, pageFromTurtle } from './turtle-page.js';
 
 /** A file of main as a page, with what the file says beside that. */
 type PageThen = TextFile & Required<WithEntries>;
@@ -30,10 +30,6 @@ function pageThen(
   if (!isTurtle(file.path)) {
     return ok({ ...file, setAside: [], gains: [] });
   }
-  // Another ontology on main, with a fault in it or none, is no matter of the plans.
-  if (!isInFolder && !speaksOfPlans(file.text)) {
-    return ok(undefined);
-  }
   const page = pageFromTurtle(file, terms, file.path);
   if (!page.ok) {
     return err(page.error.message);
@@ -50,8 +46,8 @@ interface PagesThen {
 }
 
 /**
- * Give each file as its page, by its path. Every file of Turtle that speaks of a plan and
- * cannot be read as one is named, since its agreement would be gone with it.
+ * Give each file as its page, by its path. Every file of Turtle that cannot be read is named, since
+ * the agreement of a plan in it would be gone with it.
  */
 export function pagesThen(
   held: ReadonlyMap<string, string>,

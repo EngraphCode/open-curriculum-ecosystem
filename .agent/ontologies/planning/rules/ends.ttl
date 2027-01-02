@@ -12,11 +12,13 @@ rule:accepted-stays a plan:Rule ;
   sh:severity sh:Violation .
 
 rule:ended-with-unmet a plan:Rule ;
+  plan:judgesOver plan:everyPlan ;
   dcterms:identifier "01a2b401-b44f-7c20-8d66-051dd8e87343" ;
   rdfs:comment "Looks, for each strategic plan that ends with what it promised, for a delivery plan that serves it, advances each of its criteria and has ended so too." ;
   sh:severity sh:Violation .
 
 rule:enters-with-nothing a plan:Rule ;
+  plan:judgesOver plan:everyPlan ;
   dcterms:identifier "01a2b139-29cd-74d8-b49f-f54e5c2414a0" ;
   rdfs:comment "Looks, for each initiative, strategic plan and delivery plan that ends with what it promised, for a plan that serves it and has ended so too. One that stands on the main branch alone, and no longer here, does not count." ;
   sh:severity sh:Violation .

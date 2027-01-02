@@ -10,8 +10,7 @@ import { ok, type Result } from '@oaknational/result';
 
 import { withSlashes } from '../core/path-separators.js';
 import { entriesIn, type FolderEntry, type PlanFileSystem, type ReadError } from './file-system.js';
-import { isMarkdown } from './find-plans.js';
-import { isTurtle } from './turtle-page.js';
+import { mayBePlan } from './find-plans.js';
 import { asUnread, type Unread } from './unread.js';
 
 /** What a folder holds, or nothing where it is none, or is gone. One that cannot be read is an error, since a link could be in it. */
@@ -32,7 +31,7 @@ async function faultOfLink(
   if (!behind.ok) {
     return behind.error;
   }
-  return isMarkdown(link) || isTurtle(link) || behind.value !== undefined
+  return mayBePlan(link) || behind.value !== undefined
     ? {
         name: 'link',
         message: `${withSlashes(link)} is a symbolic link, and none is followed, so a plan behind it would not be seen. Put the file or the folder itself there, or take the link out.`,

@@ -33,20 +33,16 @@ rule:delivery-plan-agreed a sh:PropertyShape ;
 
 rule:delivery-plan-parent a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa58-74a0-b3b9-04188dda36a6" ;
-  rdfs:comment "Compares the kind of the work with whether the plan serves or restores." ;
+  rdfs:comment "Looks whether the plan serves, whatever the kind of its work, and compares that kind with whether the plan restores." ;
   sh:targetClass plan:DeliveryPlan ;
-  sh:or (
-    [ sh:property
-      [ sh:path plan:serves ; sh:minCount 1 ] ,
-      [ sh:path plan:restores ; sh:maxCount 0 ] ,
-      [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:newWork plan:maintenance ) ] ]
-    [ sh:property
-      [ sh:path plan:serves ; sh:maxCount 0 ] ,
-      [ sh:path plan:restores ; sh:minCount 1 ] ,
-      [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory plan:bugFix plan:maintenance ) ] ]
-  ) ;
+  sh:node [
+    sh:property [ sh:path plan:serves ; sh:minCount 1 ] ;
+    sh:or (
+      [ sh:property [ sh:path plan:restores ; sh:maxCount 0 ] , [ sh:path plan:workKind ; sh:in ( plan:newWork plan:maintenance ) ] ]
+      [ sh:property [ sh:path plan:restores ; sh:minCount 1 ] , [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory plan:bugFix plan:maintenance ) ] ]
+    ) ] ;
   sh:severity sh:Violation ;
-  sh:message "A delivery plan has either `serves`, for new work or maintenance, or `restores`, for a critical advisory, a bug fix or maintenance, and not both." .
+  sh:message "Every delivery plan has `serves`, with the strategic plan that it stands under, whatever its `kind`: a critical advisory, a bug fix and maintenance too. A critical advisory and a bug fix have `restores` beside it, and maintenance may have it, never in its place. New work has no `restores`. Where no strategic plan can hold the work, ask the human engineer where it belongs." .
 
 rule:delivery-plan-serves a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa58-79f9-a910-d5c8b37cd7c2" ;
@@ -74,28 +70,20 @@ rule:delivery-plan-advisory a sh:NodeShape ;
   sh:targetClass plan:DeliveryPlan ;
   sh:or (
     [ sh:property
-      [ sh:path plan:restores ; sh:minCount 1 ] ,
-      [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory ) ] ,
+      [ sh:path plan:workKind ; sh:hasValue plan:criticalAdvisory ] ,
       [ sh:path plan:advisory ; sh:minCount 1 ; sh:maxCount 1 ] ]
-    [ sh:not [ sh:property [ sh:path plan:restores ; sh:minCount 1 ] , [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory ) ] ] ; sh:property [ sh:path plan:advisory ; sh:maxCount 0 ] ]
+    [ sh:not [ sh:path plan:workKind ; sh:hasValue plan:criticalAdvisory ] ; sh:property [ sh:path plan:advisory ; sh:maxCount 0 ] ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "A plan with `restores` and `kind: critical advisory` has exactly one `advisory`, and any other plan has none." .
+  sh:message "A delivery plan with `kind: critical advisory` has exactly one `advisory`, and any other has none." .
 
 rule:delivery-plan-advances a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa58-78e5-bf5b-c7738419090f" ;
-  rdfs:comment "Compares whether the plan serves with the number of criteria that the plan advances." ;
+  rdfs:comment "Counts the criteria that the plan advances, whatever the kind of its work." ;
   sh:targetClass plan:DeliveryPlan ;
-  sh:or (
-    [ sh:property
-      [ sh:path plan:serves ; sh:minCount 1 ] ,
-      [ sh:path plan:advances ; sh:minCount 1 ] ]
-    [ sh:property
-      [ sh:path plan:serves ; sh:maxCount 0 ] ,
-      [ sh:path plan:advances ; sh:maxCount 0 ] ]
-  ) ;
+  sh:node [ sh:property [ sh:path plan:advances ; sh:minCount 1 ] ] ;
   sh:severity sh:Violation ;
-  sh:message "A delivery plan with `serves` names in `advances` at least one criterion of its strategic plan, maintenance too, and one with `restores` has no `advances`." .
+  sh:message "Every delivery plan names in `advances` at least one criterion of its strategic plan, whatever its `kind`: a critical advisory, a bug fix and maintenance too." .
 
 rule:delivery-plan-criteria a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa59-75da-a176-e83efdb8efae" ;
