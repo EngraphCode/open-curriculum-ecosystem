@@ -37,8 +37,14 @@ WHERE {
       SELECT ?thing (COUNT(DISTINCT ?repair) AS ?count) (COUNT(DISTINCT ?made) AS ?done)
       WHERE {
         VALUES ?now { plan:open plan:reopened plan:live plan:yielded plan:done }
-        ?repair plan:restores/(plan:toThing|plan:toCriterion) ?thing ;
-          plan:workKind ?kind ;
+        ?holding plan:restores/(plan:toThing|plan:toCriterion) ?thing .
+        # A job card has no kind and no state: its work plan has them, and is the one repair.
+        OPTIONAL {
+          ?holding a plan:JobCard ;
+            plan:serves/plan:toPlan ?above .
+        }
+        BIND(COALESCE(?above, ?holding) AS ?repair)
+        ?repair plan:workKind ?kind ;
           plan:state ?now .
         FILTER(?kind != plan:maintenance)
         OPTIONAL {

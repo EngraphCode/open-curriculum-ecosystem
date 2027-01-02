@@ -37,7 +37,7 @@
       {
         "in": "example/work-plans/alone.md",
         "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-        "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+        "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
       },
       {
         "in": "example/work-plans/alone.md",
@@ -53,7 +53,12 @@
     "a line of the guide is put back by one job card": [
       {
         "write": "example/job-cards/ladder-line.md",
-        "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
+        "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nserves:\n  - id: d0000009-0000-7000-8000-0000000000e1\n    plan: {list}\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
+      },
+      {
+        "in": "example/work-plans/list.md",
+        "from": "kind: new work\n",
+        "to": "kind: maintenance\n"
       }
     ],
     "the strategic plan of the ladder is taken out with its work": [
@@ -168,9 +173,9 @@
           "at": [
             "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010)",
             "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000018)",
-"in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025)",
-"in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028)",
-"in no plan (https://example.org/oce/planning/{id of example/job-cards/which-names.md})"
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025)",
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028)",
+            "in no plan (https://example.org/oce/planning/{id of example/job-cards/which-names.md})"
           ],
           "changes": [
             {
@@ -200,8 +205,10 @@
               "remove": "example/work-plans/rail.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md",
-"enters-with-nothing at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "enters-with-nothing at example/strategic-plans/yard.md"
+          ]
         },
         {
           "at": [
@@ -251,8 +258,8 @@
             },
             {
               "in": "example/job-cards/ladder-line.md",
-              "from": "state: open\n",
-              "to": "state: done\n"
+              "from": "serves:\n",
+              "to": "state: done\nserves:\n"
             },
             {
               "mainHeldThis": true
@@ -275,7 +282,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}"
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    thing: {thing}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -313,7 +320,7 @@
           ],
           "also": [
             "agreement-replaced at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)",
-"enters-with-nothing at example/initiatives/more.md"
+            "enters-with-nothing at example/initiatives/more.md"
           ],
           "changes": [
             {
@@ -387,15 +394,160 @@
             }
           ]
         },
-{"at": ["in no plan (https://example.org/oce/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a)", "in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)", "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)", "in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000004)"], "changes": [{"do": "a second initiative"}, {"do": "the ladder serves the second initiative"}, {"do": "the second initiative is met"}, {"mainHeldThis": true}, {"remove": "example/strategic-plans/yard.md"}, {"remove": "example/delivery-plans/ladder.md"}, {"remove": "example/work-plans/rail.md"}, {"remove": "example/initiatives/more.md"}], "also": ["agreement-replaced at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)", "agreement-replaced at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000004)"]},
-{"at": ["in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000025)"], "changes": [{"do": "a finished work plan repairs a thing in use"}, {"mainHeldThis": true}, {"remove": "example/work-plans/alone.md"}, {"remove": "example/opening-hours.md"}]},
-{"at": ["in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000025)"], "changes": [{"do": "the ladder is repaired by a work plan"}, {"mainHeldThis": true}, {"remove": "example/work-plans/alone.md"}], "also": ["ended-with-unmet at example/strategic-plans/yard.md"], "says": {"in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000025)": "The main branch has the plan \"Mend the list\" in example/work-plans/alone.ttl, and here it is gone. Put the file back. If it was moved, it keeps its `id`, and lies in a folder that is read. No plan leaves the main branch, whatever its state. If it is not wanted, make it `stopped`, or `retired` for an initiative, with the reason."}},
-{"at": ["in no plan (https://example.org/oce/planning/1a2b0000-0000-7000-8e75-57d5902945db)"], "changes": [{"do": "a line of the guide is put back by one job card"}, {"mainHeldThis": true}, {"remove": "example/job-cards/ladder-line.md"}], "also": ["ended-with-unmet at example/strategic-plans/yard.md"], "says": {"in no plan (https://example.org/oce/planning/1a2b0000-0000-7000-8e75-57d5902945db)": "The main branch has the plan \"Put back the line on the ladder\" in example/job-cards/ladder-line.ttl, and here it is gone. Put the file back. If it was moved, it keeps its `id`, and lies in a folder that is read. It cannot leave, and it cannot be stopped yet."}},
-{"at": ["in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)", "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000005b)"], "changes": [{"mainHeldThis": true}, {"remove": "example/delivery-plans/book.md"}, {"remove": "example/work-plans/loans.md"}]},
-{"at": ["in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010)", "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000018)", "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025)", "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028)", "in no plan (https://example.org/oce/planning/{id of example/job-cards/which-names.md})"], "changes": [{"do": "the shelf has no agreement of its own"}, {"in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": ""}, {"mainHeldThis": true}, {"do": "the shelf is taken out with its work"}]},
-{"at": ["in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010)", "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000018)", "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025)", "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028)", "in no plan (https://example.org/oce/planning/{id of example/job-cards/which-names.md})"], "changes": [{"do": "the shelf has no agreement of its own"}, {"in": "example/delivery-plans/shelf.md", "from": "title: The shelf and its list\n", "to": ""}, {"mainHeldThis": true}, {"do": "the shelf is taken out with its work"}]}
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a)",
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)",
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)",
+            "in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000004)"
+          ],
+          "changes": [
+            { "do": "a second initiative" },
+            { "do": "the ladder serves the second initiative" },
+            { "do": "the second initiative is met" },
+            { "mainHeldThis": true },
+            { "remove": "example/strategic-plans/yard.md" },
+            { "remove": "example/delivery-plans/ladder.md" },
+            { "remove": "example/work-plans/rail.md" },
+            { "remove": "example/initiatives/more.md" }
+          ],
+          "also": [
+            "agreement-replaced at in no plan (https://example.org/oce/planning/01a2b0f0-7317-77f4-8bd9-28e205c89660)",
+            "agreement-replaced at in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000004)"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000025)"
+          ],
+          "changes": [
+            { "do": "a finished work plan repairs a thing in use" },
+            { "mainHeldThis": true },
+            { "remove": "example/work-plans/alone.md" },
+            { "remove": "example/opening-hours.md" }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000025)"
+          ],
+          "changes": [
+            { "do": "the ladder is repaired by a work plan" },
+            { "mainHeldThis": true },
+            { "remove": "example/work-plans/alone.md" }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
+          "says": {
+            "in no plan (https://example.org/oce/planning/b000000a-0000-7000-8000-000000000025)": "The main branch has the plan \"Mend the list\" in example/work-plans/alone.ttl, and here it is gone. Put the file back. If it was moved, it keeps its `id`, and lies in a folder that is read. No plan leaves the main branch, whatever its state. If it is not wanted, make it `stopped`, or `retired` for an initiative, with the reason."
+          }
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/1a2b0000-0000-7000-8813-43a17163fbe3)"
+          ],
+          "changes": [
+            { "do": "a line of the guide is put back by one job card" },
+            { "mainHeldThis": true },
+            { "remove": "example/job-cards/ladder-line.md" }
+          ],
+          "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
+          "says": {
+            "in no plan (https://example.org/oce/planning/1a2b0000-0000-7000-8813-43a17163fbe3)": "The main branch has the plan \"Put back the line on the ladder\" in example/job-cards/ladder-line.ttl, and here it is gone. Put the file back. If it was moved, it keeps its `id`, and lies in a folder that is read. It cannot leave, and it cannot be stopped yet."
+          }
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)",
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000005b)"
+          ],
+          "changes": [
+            { "mainHeldThis": true },
+            { "remove": "example/delivery-plans/book.md" },
+            { "remove": "example/work-plans/loans.md" }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010)",
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000018)",
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025)",
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028)",
+            "in no plan (https://example.org/oce/planning/{id of example/job-cards/which-names.md})"
+          ],
+          "changes": [
+            { "do": "the shelf has no agreement of its own" },
+            { "in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": "" },
+            { "mainHeldThis": true },
+            { "do": "the shelf is taken out with its work" }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010)",
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000018)",
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025)",
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028)",
+            "in no plan (https://example.org/oce/planning/{id of example/job-cards/which-names.md})"
+          ],
+          "changes": [
+            { "do": "the shelf has no agreement of its own" },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "title: The shelf and its list\n",
+              "to": ""
+            },
+            { "mainHeldThis": true },
+            { "do": "the shelf is taken out with its work" }
+          ]
+        }
       ],
-      "twins": [[{"do": "the shelf has no agreement of its own"}, {"copy": "example/strategic-plans/first-loans.md", "to": "example/strategic-plans/more.md", "title": "More loans"}, {"agree": "example/strategic-plans/more.md"}, {"mainHeldThis": true}, {"in": "example/delivery-plans/book.md", "from": "    plan: {strat}\n", "to": "    plan: b000000a-0000-7000-8000-000000000009\n"}, {"in": "example/delivery-plans/book.md", "from": "    criterion: {strat-c2}\n", "to": "    criterion: b000000a-0000-7000-8000-00000000000d\n"}], [{"copy": "example/strategic-plans/first-loans.md", "to": "example/strategic-plans/more.md", "title": "More loans"}, {"in": "example/strategic-plans/more.md", "from": "state: active", "to": "state: sketch"}, {"agree": "example/strategic-plans/more.md"}, {"mainHeldThis": true}, {"in": "example/strategic-plans/more.md", "from": "  - id: b000000a-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n", "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"}, {"in": "example/strategic-plans/more.md", "from": "state: sketch\n", "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {strat-n}\n    criterion: b000000a-0000-7000-8000-00000000000b\n"}, {"agree": "example/strategic-plans/more.md"}]]
+      "twins": [
+        [
+          { "do": "the shelf has no agreement of its own" },
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more.md",
+            "title": "More loans"
+          },
+          { "agree": "example/strategic-plans/more.md" },
+          { "mainHeldThis": true },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "    plan: {strat}\n",
+            "to": "    plan: b000000a-0000-7000-8000-000000000009\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "    criterion: {strat-c2}\n",
+            "to": "    criterion: b000000a-0000-7000-8000-00000000000d\n"
+          }
+        ],
+        [
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more.md",
+            "title": "More loans"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: active",
+            "to": "state: sketch"
+          },
+          { "agree": "example/strategic-plans/more.md" },
+          { "mainHeldThis": true },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "  - id: b000000a-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: sketch\n",
+            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {strat-n}\n    criterion: b000000a-0000-7000-8000-00000000000b\n"
+          },
+          { "agree": "example/strategic-plans/more.md" }
+        ]
+      ]
     },
     {
       "rule": "stays-as-main-has-it",
@@ -483,7 +635,16 @@
               "to": "restores:\n  - id: {shelf-serves}\n    thing: {thing}\n"
             }
           ],
-          "also": ["not-agreed at example/delivery-plans/shelf.md"]
+          "also": [
+            "not-agreed at example/delivery-plans/shelf.md",
+            "delivery-plan-advances at example/delivery-plans/shelf.md",
+            "delivery-plan-parent at example/delivery-plans/shelf.md",
+            "path-to-vision at example/delivery-plans/shelf.md",
+            "path-to-vision at example/job-cards/which-names.md",
+            "path-to-vision at example/work-plans/label.md",
+            "path-to-vision at example/work-plans/list.md",
+            "path-to-vision at example/work-plans/sign.md"
+          ]
         },
         {
           "at": ["example/delivery-plans/shelf.md"],
@@ -575,7 +736,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -947,7 +1108,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {strat-c2}"
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {strat-c2}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1204,8 +1365,41 @@
             }
           ]
         },
-{"at": ["example/work-plans/sign.md"], "changes": [{"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"}, {"mainHeldThis": true}, {"in": "example/work-plans/sign.md", "from": "text: The page holds every tool.", "to": "text: The page holds each tool."}]},
-{"at": ["example/work-plans/label.md"], "changes": [{"place": "example/tests/loans.test.ts"}, {"in": "example/work-plans/label.md", "from": "        runs: example/tests/page.test.ts\n", "to": "        runs: example/tests/loans.test.ts\n"}, {"mainHeldThis": true}, {"noPlace": "example/tests/loans.test.ts"}, {"place": "example/tests/lending.test.ts"}, {"in": "example/work-plans/label.md", "from": "        runs: example/tests/loans.test.ts\n", "to": "        runs: example/tests/lending.test.ts\n"}]}
+        {
+          "at": ["example/work-plans/sign.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            },
+            { "mainHeldThis": true },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "text: The page holds every tool.",
+              "to": "text: The page holds each tool."
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/label.md"],
+          "changes": [
+            { "place": "example/tests/loans.test.ts" },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": "        runs: example/tests/loans.test.ts\n"
+            },
+            { "mainHeldThis": true },
+            { "noPlace": "example/tests/loans.test.ts" },
+            { "place": "example/tests/lending.test.ts" },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "        runs: example/tests/loans.test.ts\n",
+              "to": "        runs: example/tests/lending.test.ts\n"
+            }
+          ]
+        }
       ],
       "twins": [
         [
@@ -1235,7 +1429,7 @@
           {
             "in": "example/delivery-plans/book.md",
             "from": "serves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-            "to": "restores:\n  - id: {book-serves}\n    thing: {thing}\n"
+            "to": "restores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n"
           }
         ],
         [
@@ -1271,7 +1465,7 @@
         [
           {
             "write": "example/work-plans/hours.md",
-            "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+            "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: maintenance\nserves:\n  - id: d0000009-0000-7000-8000-0000000000e2\n    plan: {shelf}\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: d0000009-0000-7000-8000-0000000000e3\n    plan: {label}\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
           },
           {
             "in": "example/work-plans/hours.md",
@@ -1476,15 +1670,56 @@
             "from": "state: done\n",
             "to": "state: reopened\n"
           },
-          {"in": "example/work-plans/label.md", "from": "criteria:\n", "to": "criteria:\n{{a second criterion}}"},
-          {"mainHeldThis": true},
-{"in": "example/work-plans/label.md", "from": "state: reopened\n", "to": "state: done\n"}
+          {
+            "in": "example/work-plans/label.md",
+            "from": "criteria:\n",
+            "to": "criteria:\n{{a second criterion}}"
+          },
+          { "mainHeldThis": true },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "state: reopened\n",
+            "to": "state: done\n"
+          }
         ],
-        [{"in": "example/work-plans/sign.md", "from": "criteria:\n", "to": "criteria:\n{{a second criterion}}"}, {"in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"}, {"mainHeldThis": true}, {"in": "example/work-plans/sign.md", "from": "    criterion: {sign-c}\n", "to": "    criterion: {sign-c}\n  - id: {new7}\n    criterion: {new5}\n"}],
-        [{"place": "example/tests/loans.test.ts"}, {"in": "example/work-plans/label.md", "from": "        runs: example/tests/page.test.ts\n", "to": "        runs: example/tests/loans.test.ts\n"}, {"mainHeldThis": true}, {"noPlace": "example/tests/loans.test.ts"},
-{"place": "example/tests/lending.test.ts"},
-{"place": "example/tests/loans.test.ts", "atCommit": "9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0"},
-{"in": "example/work-plans/label.md", "from": "        runs: example/tests/loans.test.ts\n", "to": "        runs: example/tests/loans.test.ts\n        at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\"\n"}]
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "criteria:\n",
+            "to": "criteria:\n{{a second criterion}}"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+          },
+          { "mainHeldThis": true },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "    criterion: {sign-c}\n",
+            "to": "    criterion: {sign-c}\n  - id: {new7}\n    criterion: {new5}\n"
+          }
+        ],
+        [
+          { "place": "example/tests/loans.test.ts" },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "        runs: example/tests/page.test.ts\n",
+            "to": "        runs: example/tests/loans.test.ts\n"
+          },
+          { "mainHeldThis": true },
+          { "noPlace": "example/tests/loans.test.ts" },
+          { "place": "example/tests/lending.test.ts" },
+          {
+            "place": "example/tests/loans.test.ts",
+            "atCommit": "9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0"
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "        runs: example/tests/loans.test.ts\n",
+            "to": "        runs: example/tests/loans.test.ts\n        at_commit: \"9ae1c4cf6a0b3d5e7f8091a2b3c4d5e6f7a8b9c0\"\n"
+          }
+        ]
       ]
     }
   ]

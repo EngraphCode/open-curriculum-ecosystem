@@ -34,12 +34,8 @@ which refuses nothing: an appetite used up, an initiative that has ended, and on
 the third time, also while that repair is in hand; what is in progress;
 which work plans wait for another or conflict with it, and with which; what is stated with nobody
 acting on it; which goals of a strategic plan no
-delivery plan advances yet; which proofs nobody writes yet, since they name no
-file; and the upkeep that goes ahead, or has
-ended, without an agreement of its own, with what it restores: small bug fixes, answers to critical
-advisories, small maintenance, also where it was stopped, and maintenance of a criterion, with
-whether the agreement to the strategic plan above covers it. That list and the one of the goals are
-printed under errors too.
+delivery plan advances yet; and which proofs nobody writes yet, since they name no
+file. The list of the goals is printed under errors too.
 A root is a folder of plans. A plan is a file in it, at any depth, whose name ends in .ttl,
 since a plan is Turtle. A README.md with words about the plans is passed over, and so is a .DS_Store. Any
 other file in a root is refused, and so is a plan in Markdown, wherever it lies. A Turtle file

@@ -59,7 +59,7 @@ Before the first plan of a new repository can be checked, that repository needs 
     p:ofField p:happened .
   ```
 
-- **Upkeep needs no bet of its own.** It still starts only under an agreed strategic plan; with none, ask the owner. A repair points to what it `p:restores`, a criterion of a strategic plan or a thing in use, in place of a parent that it would only pretend to serve. A thing in use belongs to a repository, and leads to its vision.
+- **Upkeep needs no bet of its own, and stands under one as all other work does.** It starts only under an agreed strategic plan; with none, ask the owner. Beside the plan that it serves, a repair may name what it `p:restores`: a criterion of a strategic plan, or a thing in use. That is no parent, and no way up to the vision.
 - **The review rounds of a pull request** are PDR-132's, and bind when the plan is written. Its size is cut then too: [small by design](special-cases.md#small-by-design).
 - **A theme is no tier.** It is a label for finding plans, and nothing serves it.
 - **What is no prose has a size limit of its own,** beside the lines and characters of the prose in the skill's table. The command says when it is passed.
@@ -76,7 +76,7 @@ These bind whoever runs the work, and not whoever writes a plan: the Coordinator
 - **Ten minutes for a work plan** are those of its one Implementer, from its start until its own proofs pass. In the estimate, a tested module copied with its tests is sized in minutes, and not as fresh code. A run that passes ten finishes what is in hand. Then comes a **step back**: its Coordinator asks whether it still serves its purpose, and decides: go on, reshape or stop.
 - **The checks of a work plan come first.** Every `test`, `lint` and `tool` among its proofs is in place, in the file that it names in `p:runs`, before the rest of the work starts, so that each criterion can be measured from then on. Every other plan names the file of such a proof in `p:runs` from the start too. The plan has no list of them: the `p:proofKind` of each proof says it. An `observation` has nothing to put in place. The command refuses such a proof with no file, and a file that is not there and that neither this plan nor one before it writes. That they were made first, no program sees.
 - **A step back after every work plan,** beside those that the delivery plan lists in `p:hasCheckpoint`. With one stage, whoever adds a work plan chooses the `midpoint` again, near the middle.
-- **At most two fixes and reruns together** in each work plan and in each job card that is upkeep by itself, and at most two in the whole delivery plan. Where a third would happen at either level, take a step back and assess the goal. A mend that ends harm to people never waits for the count. This covers that mend and nothing after it: as soon as the harm has ended, the fixes are counted, and where that was a third, the step back comes before any other fix.
+- **At most two fixes and reruns together** in each work plan, and at most two in the whole delivery plan. Where a third would happen at either level, take a step back and assess the goal. A mend that ends harm to people never waits for the count. This covers that mend and nothing after it: as soon as the harm has ended, the fixes are counted, and where that was a third, the step back comes before any other fix.
 
 ## A strategic plan and its limits
 

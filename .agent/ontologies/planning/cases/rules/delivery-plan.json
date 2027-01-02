@@ -113,8 +113,7 @@
               "from": "kind: new work\n",
               "to": ""
             }
-          ],
-          "also": ["delivery-plan-parent at example/delivery-plans/book.md"]
+          ]
         }
       ],
       "twins": [
@@ -124,11 +123,11 @@
             "from": "kind: new work\n",
             "to": "kind: maintenance\n"
           },
-{
-"in": "example/work-plans/loans.md",
-"from": "kind: new work\n",
-"to": "kind: maintenance\n"
-}
+          {
+            "in": "example/work-plans/loans.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          }
         ]
       ]
     },
@@ -146,7 +145,8 @@
           ],
           "also": [
             "path-to-vision at example/delivery-plans/book.md",
-            "path-to-vision at example/work-plans/loans.md"
+            "path-to-vision at example/work-plans/loans.md",
+            "delivery-plan-advances at example/delivery-plans/book.md"
           ]
         },
         {
@@ -166,7 +166,7 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: new work\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
+              "to": "kind: new work\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n"
             }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
@@ -176,14 +176,60 @@
           "changes": [
             {
               "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            }
+          ],
+          "also": [
+            "delivery-plan-advances at example/delivery-plans/book.md",
+            "path-to-vision at example/delivery-plans/book.md",
+            "path-to-vision at example/work-plans/loans.md"
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": "kind: bug fix\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
               "from": "kind: new work\n",
               "to": "kind: bug fix\n"
+            }
+          ],
+          "also": [
+            "delivery-plan-advances at example/delivery-plans/book.md",
+            "path-to-vision at example/delivery-plans/book.md",
+            "path-to-vision at example/work-plans/loans.md",
+            "ended-with-unmet at example/strategic-plans/yard.md"
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\n"
             },
-{
-"in": "example/work-plans/loans.md",
-"from": "kind: new work\n",
-"to": "kind: bug fix\n"
-}
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            }
+          ],
+          "also": [
+            "delivery-plan-advances at example/delivery-plans/book.md",
+            "path-to-vision at example/delivery-plans/book.md",
+            "path-to-vision at example/work-plans/loans.md"
           ]
         }
       ],
@@ -193,13 +239,13 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
+              "to": "kind: bug fix\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n"
             },
-{
-"in": "example/work-plans/loans.md",
-"from": "kind: new work\n",
-"to": "kind: bug fix\n"
-}
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: bug fix\n"
+            }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
@@ -208,13 +254,13 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n"
             },
-{
-"in": "example/work-plans/loans.md",
-"from": "kind: new work\n",
-"to": "kind: maintenance\n"
-}
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
@@ -223,6 +269,54 @@
             "in": "example/delivery-plans/book.md",
             "from": "kind: new work",
             "to": "kind: maintenance"
+          },
+          {
+            "in": "example/work-plans/loans.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "kind: new work\n",
+            "to": "kind: bug fix\n"
+          },
+          {
+            "in": "example/work-plans/loans.md",
+            "from": "kind: new work\n",
+            "to": "kind: bug fix\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+            "to": "kind: critical advisory\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+          },
+          {
+            "in": "example/work-plans/loans.md",
+            "from": "kind: new work\n",
+            "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+            "to": "kind: bug fix\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\n"
+          },
+          {
+            "in": "example/work-plans/loans.md",
+            "from": "kind: new work\n",
+            "to": "kind: bug fix\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+            "to": "kind: maintenance\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\n"
           },
           {
             "in": "example/work-plans/loans.md",
@@ -276,13 +370,13 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {init-c}\n"
+              "to": "kind: bug fix\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    criterion: {init-c}\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n"
             },
-{
-"in": "example/work-plans/loans.md",
-"from": "kind: new work\n",
-"to": "kind: bug fix\n"
-}
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: bug fix\n"
+            }
           ]
         },
         {
@@ -291,13 +385,13 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n  - id: {new1}\n    thing: {thing}\n"
+              "to": "kind: bug fix\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n  - id: {new1}\n    thing: {thing}\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n"
             },
-{
-"in": "example/work-plans/loans.md",
-"from": "kind: new work\n",
-"to": "kind: bug fix\n"
-}
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: bug fix\n"
+            }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         }
@@ -308,13 +402,13 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
+              "to": "kind: bug fix\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n"
             },
-{
-"in": "example/work-plans/loans.md",
-"from": "kind: new work\n",
-"to": "kind: bug fix\n"
-}
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: bug fix\n"
+            }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
@@ -322,13 +416,13 @@
           {
             "in": "example/delivery-plans/book.md",
             "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-            "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n"
+            "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n"
           },
-{
-"in": "example/work-plans/loans.md",
-"from": "kind: new work\n",
-"to": "kind: maintenance\n"
-}
+          {
+            "in": "example/work-plans/loans.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          }
         ]
       ]
     },
@@ -341,13 +435,13 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n"
             },
-{
-"in": "example/work-plans/loans.md",
-"from": "kind: new work\n",
-"to": "kind: critical advisory\n"
-}
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
         },
@@ -357,15 +451,30 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+              "to": "kind: bug fix\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n"
             },
-{
-"in": "example/work-plans/loans.md",
-"from": "kind: new work\n",
-"to": "kind: bug fix\n"
-}
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: bug fix\n"
+            }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -374,16 +483,28 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+              "to": "kind: critical advisory\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n"
             },
-{
-"in": "example/work-plans/loans.md",
-"from": "kind: new work\n",
-"to": "kind: critical advisory\n"
-}
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            }
           ],
           "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-        }
+        },
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "kind: new work\n",
+            "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+          },
+          {
+            "in": "example/work-plans/loans.md",
+            "from": "kind: new work\n",
+            "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+          }
+        ]
       ]
     },
     {
@@ -397,25 +518,6 @@
               "from": "advances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
               "to": ""
             }
-          ]
-        },
-        {
-          "at": ["example/delivery-plans/book.md"],
-          "changes": [
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n"
-            },
-{
-"in": "example/work-plans/loans.md",
-"from": "kind: new work\n",
-"to": "kind: bug fix\n"
-}
-          ],
-          "also": [
-            "advances-parent at example/delivery-plans/book.md",
-            "ended-with-unmet at example/strategic-plans/yard.md"
           ]
         },
         {
@@ -437,6 +539,51 @@
               "to": "kind: maintenance\n"
             }
           ]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": "kind: critical advisory\nserves:\n  - id: {book-serves}\n    plan: {strat}\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": "kind: bug fix\nserves:\n  - id: {book-serves}\n    plan: {strat}\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: bug fix\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": "kind: maintenance\nserves:\n  - id: {book-serves}\n    plan: {strat}\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\n"
+            },
+            {
+              "in": "example/work-plans/loans.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -450,6 +597,18 @@
             "in": "example/work-plans/loans.md",
             "from": "kind: new work\n",
             "to": "kind: maintenance\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+            "to": "kind: bug fix\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\nrestores:\n  - id: d0000009-0000-7000-8000-00000000002b\n    thing: {thing}\n"
+          },
+          {
+            "in": "example/work-plans/loans.md",
+            "from": "kind: new work\n",
+            "to": "kind: bug fix\n"
           }
         ]
       ]

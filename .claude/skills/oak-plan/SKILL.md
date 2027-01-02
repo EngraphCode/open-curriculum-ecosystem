@@ -11,7 +11,7 @@ description: "Write or run a plan: vision, initiative, strategic, delivery or wo
 
 - **Use when**: work, a repair included, needs a plan first; or a plan is run, changed, made live or ended, or meets a limit.
 - **Not for**: what a thing is good for (`user-value`); what it must do or promise (`specification`); tickets (`ticket-management`).
-- **Right looks like**: a new file that truly serves its parent or restores something, and from which a stranger to it can start; a changed plan that nowhere says the old thing; an ended plan that says how; or no file, and the reason told.
+- **Right looks like**: a new file that truly serves its parent, and from which a stranger to it can start; a changed plan that nowhere says the old thing; an ended plan that says how; or no file, and the reason told.
 - **Wrong looks like**: an initiative invented so that a job can have a file.
 
 ## Goal
@@ -54,9 +54,9 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 
 ### 2. Find where the work belongs
 
-Where a plan needs a parent, none exists that it can truly serve, and it restores nothing, **write no plan file, name no false parent, and ask the owner where it belongs.** Ask only that; say what you looked at and where it might fit. **No work goes ahead without a plan.** Only a vision and a standing runbook need no parent. **A new vision or initiative is written only at the owner's word.**
+Where a plan needs a parent, a repair too, and none exists that it can truly serve, **write no plan file, name no false parent, and ask the owner where it belongs.** Ask only that; say what you looked at and where it might fit. **No work goes ahead without a plan.** Only a vision and a standing runbook need no parent. **A new vision or initiative is written only at the owner's word.**
 
-**While `tiers/planning-vision.ttl` is missing, only a vision goes there:** any other waits for it, and a repair goes by the page on upkeep. With a vision there, a plan goes where the plan it serves is. An initiative, and a plan that `p:restores` something, go under `tiers/`. A work plan serves only a delivery plan under `tiers/`.
+**While `tiers/planning-vision.ttl` is missing, only a vision goes there:** any other waits for it, and a repair goes by the page on upkeep. With a vision there, a plan goes where the plan it serves is. An initiative goes under `tiers/`. A work plan serves only a delivery plan under `tiers/`.
 
 **For an older node, [its own page](../../../.agent/skills/planning/plan/references/older-plans.md) takes the place of steps 3, 6 and 7, and says how it ends.** For every other plan, the tier gives the folder under `tiers/`:
 
@@ -71,7 +71,7 @@ Where a plan needs a parent, none exists that it can truly serve, and it restore
 
 A **bet** is an outcome pursued because it is expected to serve the initiative. Its `p:appetite` is how many delivery plans it may start, and only the owner raises it.
 
-A delivery plan takes its strategic plan's name, with the next number that none has had. A work plan takes its delivery plan's, with the next number unused there, in two digits. Any other plan, and one that `p:restores`, is named by a few words. None is named `README.md`. A file's name never changes. "Most" is lines and characters of prose.
+A delivery plan takes its strategic plan's name, with the next number that none has had. A work plan takes its delivery plan's, with the next number unused there, in two digits. Any other plan is named by a few words. None is named `README.md`. A file's name never changes. "Most" is lines and characters of prose.
 
 A job card asks for one thing to be recognised, never for a choice, and [is replaced, not edited](../../../.agent/skills/planning/plan/references/special-cases.md#the-commands-and-the-files-of-a-job-card).
 

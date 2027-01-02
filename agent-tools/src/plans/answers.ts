@@ -19,7 +19,6 @@ import {
   readRows,
   readUnknownRequest,
   readUnwrittenProof,
-  readWithoutAgreement,
   readYielded,
   type AnswerError,
   type BlockedRow,
@@ -30,7 +29,6 @@ import {
   type RequestRow,
   type UnknownRequest,
   type UnwrittenProof,
-  type WithoutAgreement,
   type YieldedPlan,
 } from './answer-rows.js';
 
@@ -43,7 +41,6 @@ export interface AnswerRows {
   readonly idle: readonly Row[];
   readonly yielded: readonly Row[];
   readonly unwrittenProofs: readonly Row[];
-  readonly withoutAgreement: readonly Row[];
   readonly map: readonly Row[];
 }
 
@@ -70,8 +67,6 @@ export interface MapNode {
 export interface AnswersUnderErrors {
   readonly requests: readonly RequestRow[];
   readonly requestsNotLookedUp: readonly UnknownRequest[];
-  /** Those of one thing stand together. */
-  readonly withoutAgreement: readonly WithoutAgreement[];
 }
 
 export interface Answers extends AnswersUnderErrors {
@@ -104,17 +99,9 @@ export function readUnderErrors(
     return requests;
   }
   const unknown = readRows(rows.requestsNotLookedUp, origins, readUnknownRequest);
-  if (!unknown.ok) {
-    return unknown;
-  }
-  const upkeep = readRows(rows.withoutAgreement, origins, readWithoutAgreement);
-  return upkeep.ok
-    ? ok({
-        requests: requests.value,
-        requestsNotLookedUp: unknown.value,
-        withoutAgreement: upkeep.value,
-      })
-    : upkeep;
+  return unknown.ok
+    ? ok({ requests: requests.value, requestsNotLookedUp: unknown.value })
+    : unknown;
 }
 
 /** Read the rows on what waits for somebody: nobody acting, a place that was yielded, a proof that nobody writes. */
@@ -207,7 +194,6 @@ export function answersOf(rows: AnswerRows, origins: Origins): Result<Answers, A
     nobodyActing: nobodyActing(read.value),
     yielded: read.value.yielded,
     unwrittenProofs: read.value.unwrittenProofs,
-    withoutAgreement: read.value.withoutAgreement,
     map: mapOf(read.value.map),
   });
 }

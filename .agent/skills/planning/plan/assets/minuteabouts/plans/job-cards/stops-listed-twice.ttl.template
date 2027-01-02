@@ -264,15 +264,12 @@
 
 # What this example has no use for:
 # p:state: What is now intended of the plan.
-# Only a card that `restores` something has a `state`, which is one of: `open`, `done`. A card that `serves` a work plan has none: take the field out. A card that the main branch has cannot leave, and it cannot be stopped yet.
+# A job card has no `state`: the work plan that it serves has it. Take the field out. A card that the main branch has cannot leave, and it cannot be stopped yet.
 # `p:open`: To be carried out.
 # `p:done`: Ended with every criterion met.
 # p:workKind (`kind`): Whether the work is new or is upkeep.
-# Only a card that `restores` something has a `kind`, which is one of: `critical advisory`, `bug fix`, `maintenance`. A card that `serves` a work plan has none: take the field out. New work is a work plan that `serves` a delivery plan.
-# `p:criticalAdvisory`: Upkeep that answers a published advisory, rated critical, by the smallest change that removes the exposure.
-# `p:bugFix`: Upkeep that restores behaviour that worked before. Putting right the plan's own work is no bug fix.
-# `p:maintenance`: Upkeep that keeps a thing in use working while nothing is broken, such as following a change outside, other than a critical advisory, or removing what nothing uses. It changes nothing about what the thing is for or what its users can do: work that does is new work.
-# p:restores: What upkeep puts right or keeps, in place of `serves`: a criterion of a strategic plan, or a thing in use.
+# A job card has no `kind`: the work plan that it serves has it. Take the field out.
+# p:restores: What upkeep puts right or keeps, beside `serves` and never in its place: a criterion of a strategic plan, or a thing in use.
 # `restores` has one entry at most: the `criterion` of a strategic plan, or a `thing` in use, by its `id`.
 # p:restores p:toCriterion (`criterion`): The `id` of the criterion that the link leads to.
 # An entry of `restores` has either one `criterion` or one `thing`, by its `id`.

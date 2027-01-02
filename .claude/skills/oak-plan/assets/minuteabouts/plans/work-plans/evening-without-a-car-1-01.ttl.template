@@ -255,14 +255,14 @@
 # p:leavesUnmet (`unmet`): Each criterion of this plan that is not met, in a plan that is stopped or an initiative that is retired. Any other plan has none.
 # p:leavesUnmet p:toCriterion (`criterion`): The `id` of the criterion that the link leads to.
 # A link has one `criterion`: the `id` of the criterion that it leads to.
-# p:restores: What upkeep puts right or keeps, in place of `serves`: a criterion of a strategic plan, or a thing in use.
+# p:restores: What upkeep puts right or keeps, beside `serves` and never in its place: a criterion of a strategic plan, or a thing in use.
 # `restores` has one entry at most: the `criterion` of a strategic plan, or a `thing` in use, by its `id`.
 # p:restores p:toCriterion (`criterion`): The `id` of the criterion that the link leads to.
 # An entry of `restores` has either one `criterion` or one `thing`, by its `id`.
 # p:restores p:toThing (`thing`): The `id` of the thing in use that the link leads to.
 # An entry of `restores` has either one `criterion` or one `thing`, by its `id`.
 # p:advisory: The critical advisory, by its number or its address on a public list of advisories.
-# A plan with `restores` and `kind: critical advisory` has exactly one `advisory`, and any other plan has none.
+# A work plan with `kind: critical advisory` has exactly one `advisory`, and any other has none.
 # Such as `https://github.com/advisories/GHSA-c2qf-rxjj-qqgw`.
 # p:hasDecision p:measuredBy (`measured_by`): The work plan whose measurement settles the decision, where one does. This work plan waits for it, with no `waits_for` written.
 # A decision has one `measured_by` at most: the work plan whose measurement settles it.
@@ -289,8 +289,8 @@
 # The `plan` of each entry of `conflicts_with` is the `id` of another work plan.
 # p:conflictsWith p:toPlan (`plan`): The `id` of the plan that the link leads to.
 # A link has one `plan`: the `id` of the plan that it leads to.
-# p:hasAgreement (`agreed`): The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself. Until they have agreed, leave the field out.
-# A work plan has one `agreed` at most, and only where it is upkeep that stands alone, with `restores`. One that serves a delivery plan goes on under the agreement to that. A bug fix or maintenance of a thing in use needs none.
+# p:hasAgreement (`agreed`): The human engineer's agreement to this plan: when it was given, and to which text. No work starts before they have agreed to its delivery plan or to its strategic plan, upkeep too. Until they have agreed, leave the field out.
+# A work plan has no `agreed`. It goes ahead under the agreement to its delivery plan, or to the strategic plan above that, whatever its `kind`. Take the field out.
 # p:hasAgreement p:agreedAt (`at`): The time of the agreement, read from the record of the human engineer's words.
 # `agreed` has one `at`, a time with its zone, such as 2001-02-03T04:05:06Z.
 # p:hasAgreement p:agreesTo (`version`): The version of what was agreed to: the plan as it stood, without its `state`, its `requests` and, where it is paused, its `paused`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.

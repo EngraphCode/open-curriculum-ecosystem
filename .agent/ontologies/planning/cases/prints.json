@@ -30,8 +30,7 @@
           "        - List the tools (example/work-plans/list.md): open",
           "          - Find which tools have two names (example/job-cards/which-names.md)",
           "        - Put up the sign (example/work-plans/sign.md): open"
-        ],
-        "withoutAgreement": ["Goes ahead without an agreement of its own (0)", "none"]
+        ]
       }
     },
     {
@@ -52,9 +51,7 @@
           "from": "    when: midpoint\n",
           "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {list}\n"
         },
-        {
-          "agree": "example/delivery-plans/shelf.md"
-        }
+        { "agree": "example/delivery-plans/shelf.md" }
       ],
       "sections": {
         "blocked": [
@@ -67,17 +64,12 @@
       }
     },
     {
-      "says": "what restores a thing in use stands under the vision",
+      "says": "what restores a thing in use stands under the plan that it serves, and nowhere else",
       "changes": [
         {
           "copy": "example/work-plans/list.md",
           "to": "example/work-plans/alone.md",
           "title": "Mend the list"
-        },
-        {
-          "in": "example/work-plans/alone.md",
-          "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-          "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
         },
         {
           "in": "example/work-plans/alone.md",
@@ -88,13 +80,17 @@
           "in": "example/work-plans/alone.md",
           "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
           "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}\n",
+          "to": "kind: maintenance\nserves:\n  - id: {new2}\n    plan: {shelf}\nrestores:\n  - id: {new1}\n    thing: {thing}\n"
         }
       ],
       "sections": {
         "map": [
           "What serves what (11)",
           "- The vision of the tool library (example/planning-vision.md)",
-          "  - Mend the list (example/work-plans/alone.md): open",
           "  - Neighbours borrow before they buy (example/initiatives/borrowing.md): active",
           "    - The first loans (example/strategic-plans/first-loans.md): active",
           "      - The loans book (example/delivery-plans/book.md): written",
@@ -103,6 +99,7 @@
           "        - Label the shelf (example/work-plans/label.md): done",
           "        - List the tools (example/work-plans/list.md): open",
           "          - Find which tools have two names (example/job-cards/which-names.md)",
+          "        - Mend the list (example/work-plans/alone.md): open",
           "        - Put up the sign (example/work-plans/sign.md): open"
         ]
       }
@@ -110,16 +107,8 @@
     {
       "says": "every work plan of a live delivery plan has ended",
       "changes": [
-        {
-          "in": "example/work-plans/list.md",
-          "from": "state: open\n",
-          "to": "state: done\n"
-        },
-        {
-          "in": "example/work-plans/sign.md",
-          "from": "state: open\n",
-          "to": "state: done\n"
-        }
+        { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" },
+        { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n" }
       ],
       "sections": {
         "inProgress": [
@@ -135,28 +124,11 @@
     {
       "says": "an active strategic plan has no live delivery plan",
       "changes": [
-        {
-          "mainHeldThis": true
-        },
-        {
-          "in": "example/delivery-plans/shelf.md",
-          "from": "state: live\n",
-          "to": "state: done\n"
-        },
-        {
-          "in": "example/work-plans/list.md",
-          "from": "state: open\n",
-          "to": "state: done\n"
-        },
-        {
-          "in": "example/work-plans/sign.md",
-          "from": "state: open\n",
-          "to": "state: done\n"
-        },
-        {
-          "keep": "agreement",
-          "of": "example/delivery-plans/shelf.md"
-        }
+        { "mainHeldThis": true },
+        { "in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": "state: done\n" },
+        { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" },
+        { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n" },
+        { "keep": "agreement", "of": "example/delivery-plans/shelf.md" }
       ],
       "sections": {
         "inProgress": ["In progress (0)", "none"],
@@ -191,11 +163,7 @@
           "from": "state: live\n",
           "to": "state: written\n"
         },
-        {
-          "in": "example/work-plans/label.md",
-          "from": "state: done\n",
-          "to": "state: open\n"
-        }
+        { "in": "example/work-plans/label.md", "from": "state: done\n", "to": "state: open\n" }
       ],
       "sections": {
         "inProgress": ["In progress (0)", "none"],
@@ -230,18 +198,18 @@
         {
           "in": "example/delivery-plans/more-1.md",
           "from": "kind: bug fix\nserves:\n  - id: b000000a-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b000000a-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
-          "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
+          "to": "kind: bug fix\nrestores:\n  - id: d0000009-0000-7000-8000-00000000012b\n    criterion: {yard-c}\nserves:\n  - id: b000000a-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b000000a-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n"
         },
         {
           "in": "example/delivery-plans/more-1.md",
           "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
           "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
         },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
-},
+        {
+          "in": "example/delivery-plans/more-1.md",
+          "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+          "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+        },
         {
           "in": "example/work-plans/more-1.md",
           "from": "plan: {shelf}",
@@ -252,24 +220,14 @@
           "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
           "to": "  - example/shelf/more-1.md\n  - example/docs/guide.md"
         },
-        {
-          "in": "example/work-plans/more-1.md",
-          "from": "state: done",
-          "to": "state: open"
-        },
-        {
-          "in": "example/work-plans/more-1.md",
-          "from": "kind: new work",
-          "to": "kind: bug fix"
-        },
+        { "in": "example/work-plans/more-1.md", "from": "state: done", "to": "state: open" },
+        { "in": "example/work-plans/more-1.md", "from": "kind: new work", "to": "kind: bug fix" },
         {
           "in": "example/delivery-plans/more-1.md",
           "from": "title: More of it 1\n",
           "to": "title: More of it 1\nwaits_for:\n  - id: {new1}\n    plan: {shelf}\n"
         },
-        {
-          "mainHeldThis": true
-        }
+        { "mainHeldThis": true }
       ],
       "sections": {
         "blocked": [
@@ -283,7 +241,8 @@
       "also": [
         "ended-with-unmet at example/strategic-plans/yard.md",
         "starts-too-early at example/delivery-plans/more-1.md"
-      ]
+      ],
+      "alsoAsks": ["cap-live-in-strategic-plan at example/strategic-plans/first-loans.md"]
     },
     {
       "says": "an agreed plan has a proof that nobody writes yet",
@@ -293,13 +252,9 @@
           "from": "        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n",
           "to": "        kind: test\n        shows: A loan is written down.\n        runs: example/tests/loans.test.ts\n"
         },
-        {
-          "agree": "example/strategic-plans/first-loans.md"
-        }
+        { "agree": "example/strategic-plans/first-loans.md" }
       ],
-      "sections": {
-        "unwrittenProofs": ["Proofs that nobody writes yet (0)", "none"]
-      },
+      "sections": { "unwrittenProofs": ["Proofs that nobody writes yet (0)", "none"] },
       "also": ["place-not-found at example/strategic-plans/first-loans.md"]
     },
     {
@@ -310,18 +265,14 @@
           "from": "        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n",
           "to": "        kind: test\n        shows: A loan is written down.\n        runs: example/tests/loans.test.ts\n"
         },
-        {
-          "agree": "example/strategic-plans/first-loans.md"
-        },
+        { "agree": "example/strategic-plans/first-loans.md" },
         {
           "in": "example/work-plans/list.md",
           "from": "  - example/shelf/list.md\n",
           "to": "  - example/shelf/list.md\n  - example/tests/loans.test.ts\n"
         }
       ],
-      "sections": {
-        "unwrittenProofs": ["Proofs that nobody writes yet (0)", "none"]
-      }
+      "sections": { "unwrittenProofs": ["Proofs that nobody writes yet (0)", "none"] }
     },
     {
       "says": "the job that was to write the proof of an agreed plan has ended without it, and its card with it",
@@ -331,9 +282,7 @@
           "from": "        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n",
           "to": "        kind: test\n        shows: A loan is written down.\n        runs: example/tests/loans.test.ts\n"
         },
-        {
-          "agree": "example/strategic-plans/first-loans.md"
-        },
+        { "agree": "example/strategic-plans/first-loans.md" },
         {
           "in": "example/work-plans/label.md",
           "from": "writes:\n",
@@ -355,9 +304,7 @@
           "to": "        command: node scripts/pairs.ts --count tests\n"
         }
       ],
-      "sections": {
-        "unwrittenProofs": ["Proofs that nobody writes yet (0)", "none"]
-      },
+      "sections": { "unwrittenProofs": ["Proofs that nobody writes yet (0)", "none"] },
       "also": ["place-not-found at example/strategic-plans/first-loans.md"]
     },
     {
@@ -368,18 +315,14 @@
           "from": "        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n",
           "to": "        kind: test\n        shows: A loan is written down.\n        runs: example/tests/loans.test.ts\n"
         },
-        {
-          "agree": "example/strategic-plans/first-loans.md"
-        },
+        { "agree": "example/strategic-plans/first-loans.md" },
         {
           "in": "example/work-plans/list.md",
           "from": "  - example/shelf/list.md\n",
           "to": "  - example/shelf/list.md\n  - example/test\n"
         }
       ],
-      "sections": {
-        "unwrittenProofs": ["Proofs that nobody writes yet (0)", "none"]
-      },
+      "sections": { "unwrittenProofs": ["Proofs that nobody writes yet (0)", "none"] },
       "also": ["place-not-found at example/strategic-plans/first-loans.md"]
     },
     {
@@ -396,9 +339,7 @@
           "to": "  - example/shelf/list.md\n  - example/tests/\n"
         }
       ],
-      "sections": {
-        "unwrittenProofs": ["Proofs that nobody writes yet (0)", "none"]
-      }
+      "sections": { "unwrittenProofs": ["Proofs that nobody writes yet (0)", "none"] }
     },
     {
       "says": "two plans have ended without the file of a proof: one names a file that is not there, and one names none",
@@ -418,18 +359,14 @@
           "from": "state: written\n",
           "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
         },
-{
-"in": "example/work-plans/loans.md",
-"from": "state: open\n",
-"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
-},
         {
-          "mainHeldThis": true
-        }
+          "in": "example/work-plans/loans.md",
+          "from": "state: open\n",
+          "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+        },
+        { "mainHeldThis": true }
       ],
-      "sections": {
-        "unwrittenProofs": ["Proofs that nobody writes yet (0)", "none"]
-      },
+      "sections": { "unwrittenProofs": ["Proofs that nobody writes yet (0)", "none"] },
       "also": [
         "place-not-found at example/work-plans/label.md",
         "proof-names-run at example/delivery-plans/book.md"
@@ -443,17 +380,13 @@
           "from": "        kind: human judgement\n",
           "to": "        kind: test\n"
         },
-        {
-          "agree": "example/strategic-plans/first-loans.md"
-        },
+        { "agree": "example/strategic-plans/first-loans.md" },
         {
           "in": "example/initiatives/borrowing.md",
           "from": "        kind: observation\n",
           "to": "        kind: tool\n"
         },
-        {
-          "agree": "example/initiatives/borrowing.md"
-        }
+        { "agree": "example/initiatives/borrowing.md" }
       ],
       "sections": {
         "unwrittenProofs": [
@@ -475,9 +408,7 @@
           "from": "        kind: observation\n        shows: A household uses it.\n",
           "to": "        kind: lint\n        shows: A household uses it.\n        command: node scripts/in-use.ts\n"
         },
-        {
-          "agree": "example/delivery-plans/shelf.md"
-        }
+        { "agree": "example/delivery-plans/shelf.md" }
       ],
       "sections": {
         "unwrittenProofs": [
@@ -533,11 +464,11 @@
           "from": "state: written\n",
           "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
         },
-{
-"in": "example/work-plans/loans.md",
-"from": "state: open\n",
-"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
-}
+        {
+          "in": "example/work-plans/loans.md",
+          "from": "state: open\n",
+          "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+        }
       ],
       "sections": {
         "requests": [
@@ -569,9 +500,7 @@
           "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
           "to": "  - id: {new2}\n    at: 2026-01-09T09:00:00Z\n"
         },
-        {
-          "agree": "example/initiatives/more.md"
-        }
+        { "agree": "example/initiatives/more.md" }
       ],
       "sections": {
         "requests": [
@@ -668,12 +597,8 @@
     {
       "says": "a plan names a request, and no register was read",
       "changes": [
-        {
-          "remove": "example/find-by-name.md"
-        },
-        {
-          "remove": "example/find-by-number.md"
-        },
+        { "remove": "example/find-by-name.md" },
+        { "remove": "example/find-by-number.md" },
         {
           "in": "example/work-plans/list.md",
           "from": "title: List the tools\n",
@@ -698,9 +623,7 @@
           "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
         }
       ],
-      "sections": {
-        "requestsNotLookedUp": []
-      }
+      "sections": { "requestsNotLookedUp": [] }
     },
     {
       "says": "each request stands once, in its own words: open, named by a plan, named by a stopped plan alone, settled, and one for all work",
@@ -737,11 +660,11 @@
           "from": "state: written\n",
           "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
         },
-{
-"in": "example/work-plans/loans.md",
-"from": "state: open\n",
-"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
-}
+        {
+          "in": "example/work-plans/loans.md",
+          "from": "state: open\n",
+          "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+        }
       ],
       "sections": {
         "requestList": [
@@ -821,11 +744,16 @@
       }
     },
     {
-      "says": "an open repair of an accepted criterion, in no delivery plan, stands under the strategic plan that has the criterion",
+      "says": "an open repair of an accepted criterion stands under the plan that it serves, and not under the strategic plan that has the criterion",
       "changes": [
         {
           "write": "example/job-cards/ladder-line.md",
-          "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
+          "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nserves:\n  - id: d0000009-0000-7000-8000-0000000000e1\n    plan: {list}\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
+        },
+        {
+          "in": "example/work-plans/list.md",
+          "from": "kind: new work\n",
+          "to": "kind: maintenance\n"
         }
       ],
       "sections": {
@@ -840,9 +768,9 @@
           "        - Label the shelf (example/work-plans/label.md): done",
           "        - List the tools (example/work-plans/list.md): open",
           "          - Find which tools have two names (example/job-cards/which-names.md)",
+          "          - Put back the line on the ladder (example/job-cards/ladder-line.md)",
           "        - Put up the sign (example/work-plans/sign.md): open",
           "    - The ladder for everybody (example/strategic-plans/yard.md): done",
-          "      - Put back the line on the ladder (example/job-cards/ladder-line.md): open",
           "      - The ladder on its rail (example/delivery-plans/ladder.md): done",
           "        - Write how to take the ladder (example/work-plans/rail.md): done"
         ]
@@ -852,18 +780,13 @@
     {
       "says": "a plan has yielded, and this repository is read alone",
       "changes": [
-        {
-          "mainHeldThis": true
-        },
+        { "mainHeldThis": true },
         {
           "in": "example/delivery-plans/shelf.md",
           "from": "state: live\n",
           "to": "state: yielded\n"
         },
-        {
-          "keep": "agreement",
-          "of": "example/delivery-plans/shelf.md"
-        }
+        { "keep": "agreement", "of": "example/delivery-plans/shelf.md" }
       ],
       "sections": {
         "inProgress": ["In progress (0)", "none"],
@@ -880,21 +803,13 @@
     {
       "says": "a plan has yielded, and every repository that its own is read with was read",
       "changes": [
-        {
-          "repository": "another"
-        },
+        { "repository": "another" },
         {
           "write": "another/planning-vision.md",
           "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n\n## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n"
         },
-        {
-          "listOf": "example",
-          "readWith": ["example", "another"]
-        },
-        {
-          "listOf": "another",
-          "readWith": ["another", "example"]
-        },
+        { "listOf": "example", "readWith": ["example", "another"] },
+        { "listOf": "another", "readWith": ["another", "example"] },
         {
           "write": "example/delivery-plans/upkeep.md",
           "text": "---\nid: d0000007-0000-7000-8000-000000000010\nversion: new\ntype: DeliveryPlan\ntitle: Sharpen the tools\nstate: live\nkind: maintenance\nserves:\n  - id: d0000007-0000-7000-8000-000000000011\n    plan: {strat}\nadvances:\n  - id: d0000007-0000-7000-8000-000000000012\n    criterion: {strat-c}\ncriteria:\n  - id: d0000007-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000007-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000007-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000007-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000007-0000-7000-8000-000000000017\n      plan: d0000007-0000-7000-8000-000000000018\n  - id: d0000007-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000007-0000-7000-8000-00000000001a\n      stopping_criterion: d0000007-0000-7000-8000-000000000015\n  - id: d0000007-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000007-0000-7000-8000-00000000001d\n      pull_request: d0000007-0000-7000-8000-00000000001e\nstages:\n  - id: d0000007-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000007-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000007-0000-7000-8000-000000000023\n            plan: d0000007-0000-7000-8000-000000000018\n---\n\n# Sharpen the tools\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
@@ -903,273 +818,19 @@
           "write": "example/work-plans/upkeep.md",
           "text": "---\nid: d0000007-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Sharpen the tools, the job\nstate: open\nkind: maintenance\nserves:\n  - id: d0000007-0000-7000-8000-000000000030\n    plan: d0000007-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/upkeep.md\ndecisions:\n  - id: d0000007-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000007-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000007-0000-7000-8000-000000000035\n    path: example/shelf/upkeep.md\ncriteria:\n  - id: d0000007-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000007-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Sharpen the tools, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
         },
-        {
-          "mainHeldThis": true
-        },
+        { "mainHeldThis": true },
         {
           "in": "example/delivery-plans/shelf.md",
           "from": "state: live\n",
           "to": "state: yielded\n"
         },
-        {
-          "keep": "agreement",
-          "of": "example/delivery-plans/shelf.md"
-        }
+        { "keep": "agreement", "of": "example/delivery-plans/shelf.md" }
       ],
       "sections": {
         "yielded": [
           "Yielded (1)",
           "- The shelf and its list (example/delivery-plans/shelf.md): has yielded its live place to upkeep, and takes it back when that has ended. No program judges whether it was the lowest in the order of those that were live"
         ]
-      }
-    },
-    {
-      "says": "a bug fix, the answer to an advisory and a job card go ahead without an agreement",
-      "changes": [
-        {
-          "copy": "example/work-plans/list.md",
-          "to": "example/work-plans/alone.md",
-          "title": "Mend the list"
-        },
-        {
-          "in": "example/work-plans/alone.md",
-          "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-          "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
-        },
-        {
-          "in": "example/work-plans/alone.md",
-          "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-          "to": "  - example/shelf/alone.md"
-        },
-        {
-          "in": "example/work-plans/alone.md",
-          "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-          "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-        },
-        {
-          "write": "example/work-plans/hours.md",
-          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
-        },
-        {
-          "in": "example/work-plans/hours.md",
-          "from": "state: open\n",
-          "to": "state: done\n"
-        },
-        {
-          "write": "example/job-cards/ladder-line.md",
-          "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    thing: {thing}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
-        }
-      ],
-      "sections": {
-        "withoutAgreement": [
-          "Goes ahead without an agreement of its own (3)",
-          "- Mend the list (example/work-plans/alone.md): critical advisory, open. It restores The notice of opening hours (example/opening-hours.md)",
-          "- Put back the hours of Saturday (example/work-plans/hours.md): bug fix, done. It restores The notice of opening hours (example/opening-hours.md)",
-          "- Put back the line on the ladder (example/job-cards/ladder-line.md): bug fix, open. It restores The notice of opening hours (example/opening-hours.md)"
-        ]
-      }
-    },
-    {
-      "says": "a bug fix was agreed to, one is of an accepted criterion, and a delivery plan of maintenance is only named",
-      "changes": [
-        {
-          "write": "example/work-plans/hours.md",
-          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
-        },
-        {
-          "in": "example/work-plans/hours.md",
-          "from": "    thing: {thing}\n",
-          "to": "    thing: {thing}\nagreed:\n  - id: {hours-agreed}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
-        },
-        {
-          "write": "example/job-cards/ladder-line.md",
-          "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
-        },
-        {
-          "in": "example/delivery-plans/book.md",
-          "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-          "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n"
-        },
-{
-"in": "example/work-plans/loans.md",
-"from": "kind: new work\n",
-"to": "kind: maintenance\n"
-}
-      ],
-      "sections": {
-        "withoutAgreement": ["Goes ahead without an agreement of its own (0)", "none"]
-      },
-      "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-    },
-    {
-      "says": "a bug fix that nobody agreed to was stopped",
-      "changes": [
-        {
-          "write": "example/work-plans/hours.md",
-          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
-        },
-        {
-          "in": "example/work-plans/hours.md",
-          "from": "state: open\n",
-          "to": "state: stopped\nwhy_dropped: The library is closed on a Saturday now.\nreconsider_when: It opens on a Saturday again.\nunmet:\n  - id: {hours-n}\n    criterion: {hours-c}\n"
-        }
-      ],
-      "sections": {
-        "withoutAgreement": ["Goes ahead without an agreement of its own (0)", "none"]
-      }
-    },
-    {
-      "says": "maintenance of a thing in use goes ahead as one work plan and as one job card",
-      "changes": [
-        {
-          "copy": "example/work-plans/list.md",
-          "to": "example/work-plans/alone.md",
-          "title": "Mend the list"
-        },
-        {
-          "in": "example/work-plans/alone.md",
-          "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-          "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}"
-        },
-        {
-          "in": "example/work-plans/alone.md",
-          "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-          "to": "  - example/shelf/alone.md"
-        },
-        {
-          "in": "example/work-plans/alone.md",
-          "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-          "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-        },
-        {
-          "write": "example/job-cards/ladder-line.md",
-          "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: maintenance\nrestores:\n  - id: {mend-r}\n    thing: {thing}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
-        },
-        {
-          "in": "example/job-cards/ladder-line.md",
-          "from": "state: open\n",
-          "to": "state: done\n"
-        }
-      ],
-      "sections": {
-        "withoutAgreement": [
-          "Goes ahead without an agreement of its own (2)",
-          "- Mend the list (example/work-plans/alone.md): maintenance, open. It restores The notice of opening hours (example/opening-hours.md)",
-          "- Put back the line on the ladder (example/job-cards/ladder-line.md): maintenance, done. It restores The notice of opening hours (example/opening-hours.md)"
-        ]
-      }
-    },
-    {
-      "says": "maintenance of an accepted criterion is named with the plan whose agreement covers it",
-      "changes": [
-        {
-          "copy": "example/work-plans/list.md",
-          "to": "example/work-plans/alone.md",
-          "title": "Mend the list"
-        },
-        {
-          "in": "example/work-plans/alone.md",
-          "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-          "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
-        },
-        {
-          "in": "example/work-plans/alone.md",
-          "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-          "to": "  - example/shelf/alone.md"
-        },
-        {
-          "in": "example/work-plans/alone.md",
-          "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-          "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-        },
-        {
-          "write": "example/job-cards/ladder-line.md",
-          "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: maintenance\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
-        }
-      ],
-      "sections": {
-        "withoutAgreement": [
-          "Goes ahead without an agreement of its own (2)",
-          "- Mend the list (example/work-plans/alone.md): maintenance, open. It restores The ladder for everybody (example/strategic-plans/yard.md), under the agreement to that",
-          "- Put back the line on the ladder (example/job-cards/ladder-line.md): maintenance, open. It restores The ladder for everybody (example/strategic-plans/yard.md), under the agreement to that"
-        ]
-      },
-      "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
-    },
-    {
-      "says": "maintenance that is one work plan was stopped, and a delivery plan of maintenance was dropped before it started",
-      "changes": [
-        {
-          "copy": "example/work-plans/list.md",
-          "to": "example/work-plans/alone.md",
-          "title": "Mend the list"
-        },
-        {
-          "in": "example/work-plans/alone.md",
-          "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-          "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}"
-        },
-        {
-          "in": "example/work-plans/alone.md",
-          "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-          "to": "  - example/shelf/alone.md"
-        },
-        {
-          "in": "example/work-plans/alone.md",
-          "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-          "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-        },
-        {
-          "in": "example/work-plans/alone.md",
-          "from": "state: open\n",
-          "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Somebody asks.\nunmet:\n  - id: {new1}\n    criterion: b000000a-0000-7000-8000-00000000003e\n"
-        },
-        {
-          "in": "example/delivery-plans/book.md",
-          "from": "kind: new work\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-          "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n"
-        },
-{
-"in": "example/work-plans/loans.md",
-"from": "kind: new work\n",
-"to": "kind: maintenance\n"
-},
-        {
-          "mainHeldThis": true
-        },
-        {
-          "in": "example/delivery-plans/book.md",
-          "from": "state: written\n",
-          "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Somebody asks.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
-        },
-{
-"in": "example/work-plans/loans.md",
-"from": "state: open\n",
-"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
-}
-      ],
-      "sections": {
-        "withoutAgreement": [
-          "Goes ahead without an agreement of its own (1)",
-          "- Mend the list (example/work-plans/alone.md): maintenance, stopped. It restores The notice of opening hours (example/opening-hours.md)"
-        ]
-      },
-      "also": [
-        "place-not-found at example/work-plans/alone.md",
-        "not-agreed at example/delivery-plans/book.md"
-      ]
-    },
-    {
-      "says": "maintenance inside a live delivery plan is the work of that plan",
-      "changes": [
-        {
-          "in": "example/work-plans/list.md",
-          "from": "kind: new work\n",
-          "to": "kind: maintenance\n"
-        }
-      ],
-      "sections": {
-        "withoutAgreement": ["Goes ahead without an agreement of its own (0)", "none"]
       }
     },
     {
@@ -1181,28 +842,45 @@
           "to": "appetite: 1\n"
         },
         {
-          "write": "example/work-plans/hours.md",
-          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+          "write": "example/strategic-plans/repairs-3.md",
+          "text": "---\nid: d00000f3-0000-7000-8000-000000000009\nversion: new\ntype: StrategicPlan\ntitle: The tools stay in repair, part 3\nstate: active\nappetite: 3\nserves:\n  - id: d00000f3-0000-7000-8000-00000000000a\n    plan: 01a2b000-0000-7000-8000-000000000004\ncriteria:\n  - id: d00000f3-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d00000f3-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d00000f3-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d00000f3-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d00000f3-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: new\n---\n\n# The tools stay in repair, part 3\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n"
         },
         {
-          "in": "example/work-plans/hours.md",
-          "from": "state: open\n",
-          "to": "state: done\n"
+          "write": "example/delivery-plans/mend-3.md",
+          "text": "---\nid: d0000003-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the third tool\nstate: live\nkind: bug fix\nserves:\n  - id: d0000009-0000-7000-8000-000000000e13\n    plan: d00000f3-0000-7000-8000-000000000009\nadvances:\n  - id: d0000009-0000-7000-8000-000000000e23\n    criterion: d00000f3-0000-7000-8000-00000000000d\ncriteria:\n  - id: d0000003-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000003-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000003-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000003-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000003-0000-7000-8000-000000000017\n      plan: d0000003-0000-7000-8000-000000000018\n  - id: d0000003-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000003-0000-7000-8000-00000000001a\n      stopping_criterion: d0000003-0000-7000-8000-000000000015\n  - id: d0000009-0000-7000-8000-000000000e43\n    when: midpoint\n    after:\n      id: d0000009-0000-7000-8000-000000000e53\n      plan: d0000003-0000-7000-8000-000000000018\n  - id: d0000003-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000003-0000-7000-8000-00000000001d\n      pull_request: d0000003-0000-7000-8000-00000000001e\nstages:\n  - id: d0000003-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000003-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000003-0000-7000-8000-000000000023\n            plan: d0000003-0000-7000-8000-000000000018\n---\n\n# Mend the third tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
         },
         {
-          "copy": "example/work-plans/hours.md",
-          "to": "example/work-plans/hours-2.md",
-          "title": "Put back the hours, time 2"
+          "write": "example/work-plans/mend-3.md",
+          "text": "---\nid: d0000003-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the third tool, the job\nstate: done\nkind: bug fix\nserves:\n  - id: d0000003-0000-7000-8000-000000000030\n    plan: d0000003-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-3.md\ndecisions:\n  - id: d0000003-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000003-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000003-0000-7000-8000-000000000035\n    path: example/shelf/mend-3.md\ncriteria:\n  - id: d0000003-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000003-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the third tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
+        },
+        { "place": "example/shelf/mend-3.md" },
+        { "place": "example/docs/hours-1.md" },
+        {
+          "write": "example/work-plans/hours-1.md",
+          "text": "---\nid: d00000a1-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 1\nstate: done\nkind: bug fix\nserves:\n  - id: d00000a1-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a1-0000-7000-8000-00000000000b\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-1.md\ndecisions:\n  - id: d00000a1-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a1-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a1-0000-7000-8000-000000000022\n    path: example/docs/hours-1.md\ncriteria:\n  - id: d00000a1-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a1-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 1\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+        },
+        { "place": "example/docs/hours-2.md" },
+        {
+          "write": "example/work-plans/hours-2.md",
+          "text": "---\nid: d00000a2-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 2\nstate: done\nkind: bug fix\nserves:\n  - id: d00000a2-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a2-0000-7000-8000-00000000000b\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-2.md\ndecisions:\n  - id: d00000a2-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a2-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a2-0000-7000-8000-000000000022\n    path: example/docs/hours-2.md\ncriteria:\n  - id: d00000a2-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a2-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 2\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
         },
         {
-          "copy": "example/work-plans/hours.md",
-          "to": "example/work-plans/hours-3.md",
-          "title": "Put back the hours, time 3"
+          "write": "example/strategic-plans/repairs-4.md",
+          "text": "---\nid: d00000f4-0000-7000-8000-000000000009\nversion: new\ntype: StrategicPlan\ntitle: The tools stay in repair, part 4\nstate: active\nappetite: 3\nserves:\n  - id: d00000f4-0000-7000-8000-00000000000a\n    plan: 01a2b000-0000-7000-8000-000000000004\ncriteria:\n  - id: d00000f4-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d00000f4-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d00000f4-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d00000f4-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d00000f4-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: new\n---\n\n# The tools stay in repair, part 4\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n"
         },
         {
-          "in": "example/work-plans/hours-3.md",
-          "from": "kind: bug fix\n",
-          "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+          "write": "example/delivery-plans/mend-4.md",
+          "text": "---\nid: d0000004-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the fourth tool\nstate: live\nkind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\nserves:\n  - id: d0000009-0000-7000-8000-000000000e14\n    plan: d00000f4-0000-7000-8000-000000000009\nadvances:\n  - id: d0000009-0000-7000-8000-000000000e24\n    criterion: d00000f4-0000-7000-8000-00000000000d\ncriteria:\n  - id: d0000004-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000004-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000004-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000004-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000004-0000-7000-8000-000000000017\n      plan: d0000004-0000-7000-8000-000000000018\n  - id: d0000004-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000004-0000-7000-8000-00000000001a\n      stopping_criterion: d0000004-0000-7000-8000-000000000015\n  - id: d0000009-0000-7000-8000-000000000e44\n    when: midpoint\n    after:\n      id: d0000009-0000-7000-8000-000000000e54\n      plan: d0000004-0000-7000-8000-000000000018\n  - id: d0000004-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000004-0000-7000-8000-00000000001d\n      pull_request: d0000004-0000-7000-8000-00000000001e\nstages:\n  - id: d0000004-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000004-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000004-0000-7000-8000-000000000023\n            plan: d0000004-0000-7000-8000-000000000018\n---\n\n# Mend the fourth tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+        },
+        {
+          "write": "example/work-plans/mend-4.md",
+          "text": "---\nid: d0000004-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the fourth tool, the job\nstate: done\nkind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\nserves:\n  - id: d0000004-0000-7000-8000-000000000030\n    plan: d0000004-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-4.md\ndecisions:\n  - id: d0000004-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000004-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000004-0000-7000-8000-000000000035\n    path: example/shelf/mend-4.md\ncriteria:\n  - id: d0000004-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000004-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the fourth tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
+        },
+        { "place": "example/shelf/mend-4.md" },
+        { "place": "example/docs/hours-3.md" },
+        {
+          "write": "example/work-plans/hours-3.md",
+          "text": "---\nid: d00000a3-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 3\nstate: done\nkind: critical advisory\nserves:\n  - id: d00000a3-0000-7000-8000-00000000000e\n    plan: d0000004-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a3-0000-7000-8000-00000000000b\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-3.md\ndecisions:\n  - id: d00000a3-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a3-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a3-0000-7000-8000-000000000022\n    path: example/docs/hours-3.md\ncriteria:\n  - id: d00000a3-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a3-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 3\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
         }
       ],
       "sections": {
@@ -1226,11 +904,11 @@
           "from": "state: written\n",
           "to": "state: stopped\nwhy_dropped: The shelf is enough.\nreconsider_when: A tool is lost.\nunmet:\n  - id: {new1}\n    criterion: {book-c}\n"
         },
-{
-"in": "example/work-plans/loans.md",
-"from": "state: open\n",
-"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
-}
+        {
+          "in": "example/work-plans/loans.md",
+          "from": "state: open\n",
+          "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+        }
       ],
       "sections": {
         "events": [
@@ -1243,43 +921,37 @@
       "says": "an accepted criterion was repaired three times, and the thing in use only once",
       "changes": [
         {
-          "write": "example/work-plans/hours.md",
-          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+          "write": "example/strategic-plans/repairs-3.md",
+          "text": "---\nid: d00000f3-0000-7000-8000-000000000009\nversion: new\ntype: StrategicPlan\ntitle: The tools stay in repair, part 3\nstate: active\nappetite: 3\nserves:\n  - id: d00000f3-0000-7000-8000-00000000000a\n    plan: 01a2b000-0000-7000-8000-000000000004\ncriteria:\n  - id: d00000f3-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d00000f3-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d00000f3-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d00000f3-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d00000f3-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: new\n---\n\n# The tools stay in repair, part 3\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n"
         },
         {
-          "in": "example/work-plans/hours.md",
-          "from": "state: open\n",
-          "to": "state: done\n"
+          "write": "example/delivery-plans/mend-3.md",
+          "text": "---\nid: d0000003-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the third tool\nstate: live\nkind: bug fix\nserves:\n  - id: d0000009-0000-7000-8000-000000000e13\n    plan: d00000f3-0000-7000-8000-000000000009\nadvances:\n  - id: d0000009-0000-7000-8000-000000000e23\n    criterion: d00000f3-0000-7000-8000-00000000000d\ncriteria:\n  - id: d0000003-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000003-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000003-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000003-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000003-0000-7000-8000-000000000017\n      plan: d0000003-0000-7000-8000-000000000018\n  - id: d0000003-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000003-0000-7000-8000-00000000001a\n      stopping_criterion: d0000003-0000-7000-8000-000000000015\n  - id: d0000009-0000-7000-8000-000000000e43\n    when: midpoint\n    after:\n      id: d0000009-0000-7000-8000-000000000e53\n      plan: d0000003-0000-7000-8000-000000000018\n  - id: d0000003-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000003-0000-7000-8000-00000000001d\n      pull_request: d0000003-0000-7000-8000-00000000001e\nstages:\n  - id: d0000003-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000003-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000003-0000-7000-8000-000000000023\n            plan: d0000003-0000-7000-8000-000000000018\n---\n\n# Mend the third tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
         },
         {
-          "copy": "example/work-plans/hours.md",
-          "to": "example/work-plans/hours-2.md",
-          "title": "Put back the hours, time 2"
+          "write": "example/work-plans/mend-3.md",
+          "text": "---\nid: d0000003-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the third tool, the job\nstate: done\nkind: bug fix\nserves:\n  - id: d0000003-0000-7000-8000-000000000030\n    plan: d0000003-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-3.md\ndecisions:\n  - id: d0000003-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000003-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000003-0000-7000-8000-000000000035\n    path: example/shelf/mend-3.md\ncriteria:\n  - id: d0000003-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000003-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the third tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
         },
+        { "place": "example/shelf/mend-3.md" },
+        { "place": "example/docs/hours-1.md" },
         {
-          "copy": "example/work-plans/hours.md",
-          "to": "example/work-plans/hours-3.md",
-          "title": "Put back the hours, time 3"
+          "write": "example/work-plans/hours-1.md",
+          "text": "---\nid: d00000a1-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 1\nstate: done\nkind: bug fix\nserves:\n  - id: d00000a1-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a1-0000-7000-8000-00000000000b\n    criterion: {yard-c}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-1.md\ndecisions:\n  - id: d00000a1-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a1-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a1-0000-7000-8000-000000000022\n    path: example/docs/hours-1.md\ncriteria:\n  - id: d00000a1-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a1-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 1\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
         },
+        { "place": "example/docs/hours-2.md" },
         {
-          "copy": "example/work-plans/hours.md",
-          "to": "example/work-plans/hours-4.md",
-          "title": "Put back the hours, time 4"
+          "write": "example/work-plans/hours-2.md",
+          "text": "---\nid: d00000a2-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 2\nstate: done\nkind: bug fix\nserves:\n  - id: d00000a2-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a2-0000-7000-8000-00000000000b\n    criterion: {yard-c}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-2.md\ndecisions:\n  - id: d00000a2-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a2-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a2-0000-7000-8000-000000000022\n    path: example/docs/hours-2.md\ncriteria:\n  - id: d00000a2-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a2-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 2\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
         },
+        { "place": "example/docs/hours-3.md" },
         {
-          "in": "example/work-plans/hours.md",
-          "from": "    thing: {thing}\n",
-          "to": "    criterion: {yard-c}\n"
+          "write": "example/work-plans/hours-3.md",
+          "text": "---\nid: d00000a3-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 3\nstate: done\nkind: bug fix\nserves:\n  - id: d00000a3-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a3-0000-7000-8000-00000000000b\n    criterion: {yard-c}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-3.md\ndecisions:\n  - id: d00000a3-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a3-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a3-0000-7000-8000-000000000022\n    path: example/docs/hours-3.md\ncriteria:\n  - id: d00000a3-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a3-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 3\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
         },
+        { "place": "example/docs/hours-4.md" },
         {
-          "in": "example/work-plans/hours-2.md",
-          "from": "    thing: {thing}\n",
-          "to": "    criterion: {yard-c}\n"
-        },
-        {
-          "in": "example/work-plans/hours-3.md",
-          "from": "    thing: {thing}\n",
-          "to": "    criterion: {yard-c}\n"
+          "write": "example/work-plans/hours-4.md",
+          "text": "---\nid: d00000a4-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 4\nstate: done\nkind: bug fix\nserves:\n  - id: d00000a4-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a4-0000-7000-8000-00000000000b\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-4.md\ndecisions:\n  - id: d00000a4-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a4-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a4-0000-7000-8000-000000000022\n    path: example/docs/hours-4.md\ncriteria:\n  - id: d00000a4-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a4-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 4\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
         }
       ],
       "sections": {
@@ -1299,38 +971,80 @@
           "to": "appetite: 2\n"
         },
         {
-          "write": "example/work-plans/hours.md",
-          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+          "write": "example/strategic-plans/repairs-3.md",
+          "text": "---\nid: d00000f3-0000-7000-8000-000000000009\nversion: new\ntype: StrategicPlan\ntitle: The tools stay in repair, part 3\nstate: active\nappetite: 3\nserves:\n  - id: d00000f3-0000-7000-8000-00000000000a\n    plan: 01a2b000-0000-7000-8000-000000000004\ncriteria:\n  - id: d00000f3-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d00000f3-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d00000f3-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d00000f3-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d00000f3-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: new\n---\n\n# The tools stay in repair, part 3\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n"
         },
         {
-          "in": "example/work-plans/hours.md",
-          "from": "state: open\n",
-          "to": "state: done\n"
+          "write": "example/delivery-plans/mend-3.md",
+          "text": "---\nid: d0000003-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the third tool\nstate: live\nkind: bug fix\nserves:\n  - id: d0000009-0000-7000-8000-000000000e13\n    plan: d00000f3-0000-7000-8000-000000000009\nadvances:\n  - id: d0000009-0000-7000-8000-000000000e23\n    criterion: d00000f3-0000-7000-8000-00000000000d\ncriteria:\n  - id: d0000003-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000003-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000003-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000003-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000003-0000-7000-8000-000000000017\n      plan: d0000003-0000-7000-8000-000000000018\n  - id: d0000003-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000003-0000-7000-8000-00000000001a\n      stopping_criterion: d0000003-0000-7000-8000-000000000015\n  - id: d0000009-0000-7000-8000-000000000e43\n    when: midpoint\n    after:\n      id: d0000009-0000-7000-8000-000000000e53\n      plan: d0000003-0000-7000-8000-000000000018\n  - id: d0000003-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000003-0000-7000-8000-00000000001d\n      pull_request: d0000003-0000-7000-8000-00000000001e\nstages:\n  - id: d0000003-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000003-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000003-0000-7000-8000-000000000023\n            plan: d0000003-0000-7000-8000-000000000018\n---\n\n# Mend the third tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
         },
         {
-          "copy": "example/work-plans/hours.md",
-          "to": "example/work-plans/hours-2.md",
-          "title": "Put back the hours, time 2"
+          "write": "example/work-plans/mend-3.md",
+          "text": "---\nid: d0000003-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the third tool, the job\nstate: done\nkind: bug fix\nserves:\n  - id: d0000003-0000-7000-8000-000000000030\n    plan: d0000003-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-3.md\ndecisions:\n  - id: d0000003-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000003-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000003-0000-7000-8000-000000000035\n    path: example/shelf/mend-3.md\ncriteria:\n  - id: d0000003-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000003-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the third tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
+        },
+        { "place": "example/shelf/mend-3.md" },
+        { "place": "example/docs/hours-1.md" },
+        {
+          "write": "example/work-plans/hours-1.md",
+          "text": "---\nid: d00000a1-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 1\nstate: done\nkind: bug fix\nserves:\n  - id: d00000a1-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a1-0000-7000-8000-00000000000b\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-1.md\ndecisions:\n  - id: d00000a1-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a1-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a1-0000-7000-8000-000000000022\n    path: example/docs/hours-1.md\ncriteria:\n  - id: d00000a1-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a1-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 1\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+        },
+        { "place": "example/docs/hours-2.md" },
+        {
+          "write": "example/work-plans/hours-2.md",
+          "text": "---\nid: d00000a2-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 2\nstate: done\nkind: bug fix\nserves:\n  - id: d00000a2-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a2-0000-7000-8000-00000000000b\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-2.md\ndecisions:\n  - id: d00000a2-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a2-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a2-0000-7000-8000-000000000022\n    path: example/docs/hours-2.md\ncriteria:\n  - id: d00000a2-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a2-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 2\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+        },
+        { "place": "example/docs/hours-3.md" },
+        {
+          "write": "example/work-plans/hours-3.md",
+          "text": "---\nid: d00000a3-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 3\nstate: open\nkind: bug fix\nserves:\n  - id: d00000a3-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a3-0000-7000-8000-00000000000b\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-3.md\ndecisions:\n  - id: d00000a3-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a3-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a3-0000-7000-8000-000000000022\n    path: example/docs/hours-3.md\ncriteria:\n  - id: d00000a3-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a3-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 3\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+        },
+        { "place": "example/docs/hours-4.md" },
+        {
+          "write": "example/work-plans/hours-4.md",
+          "text": "---\nid: d00000a4-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 4\nstate: done\nkind: maintenance\nserves:\n  - id: d00000a4-0000-7000-8000-00000000000e\n    plan: {shelf}\nrestores:\n  - id: d00000a4-0000-7000-8000-00000000000b\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-4.md\ndecisions:\n  - id: d00000a4-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a4-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a4-0000-7000-8000-000000000022\n    path: example/docs/hours-4.md\ncriteria:\n  - id: d00000a4-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a4-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 4\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+        }
+      ],
+      "sections": {
+        "events": [
+          "What has happened (1)",
+          "- The notice of opening hours (example/opening-hours.md): it has 2 repairs done and 1 in hand. What is in hand goes on. Whoever runs it steps back now, and looks for the cause"
+        ]
+      }
+    },
+    {
+      "says": "what a job card restores is counted once, as a repair by its work plan",
+      "changes": [
+        {
+          "write": "example/strategic-plans/repairs-3.md",
+          "text": "---\nid: d00000f3-0000-7000-8000-000000000009\nversion: new\ntype: StrategicPlan\ntitle: The tools stay in repair, part 3\nstate: active\nappetite: 3\nserves:\n  - id: d00000f3-0000-7000-8000-00000000000a\n    plan: 01a2b000-0000-7000-8000-000000000004\ncriteria:\n  - id: d00000f3-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d00000f3-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d00000f3-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d00000f3-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d00000f3-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: new\n---\n\n# The tools stay in repair, part 3\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n"
         },
         {
-          "copy": "example/work-plans/hours.md",
-          "to": "example/work-plans/hours-3.md",
-          "title": "Put back the hours, time 3"
+          "write": "example/delivery-plans/mend-3.md",
+          "text": "---\nid: d0000003-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the third tool\nstate: live\nkind: bug fix\nserves:\n  - id: d0000009-0000-7000-8000-000000000e13\n    plan: d00000f3-0000-7000-8000-000000000009\nadvances:\n  - id: d0000009-0000-7000-8000-000000000e23\n    criterion: d00000f3-0000-7000-8000-00000000000d\ncriteria:\n  - id: d0000003-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000003-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000003-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000003-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000003-0000-7000-8000-000000000017\n      plan: d0000003-0000-7000-8000-000000000018\n  - id: d0000003-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000003-0000-7000-8000-00000000001a\n      stopping_criterion: d0000003-0000-7000-8000-000000000015\n  - id: d0000009-0000-7000-8000-000000000e43\n    when: midpoint\n    after:\n      id: d0000009-0000-7000-8000-000000000e53\n      plan: d0000003-0000-7000-8000-000000000018\n  - id: d0000003-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000003-0000-7000-8000-00000000001d\n      pull_request: d0000003-0000-7000-8000-00000000001e\nstages:\n  - id: d0000003-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000003-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000003-0000-7000-8000-000000000023\n            plan: d0000003-0000-7000-8000-000000000018\n---\n\n# Mend the third tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
         },
         {
-          "in": "example/work-plans/hours-3.md",
-          "from": "state: done\n",
-          "to": "state: open\n"
+          "write": "example/work-plans/mend-3.md",
+          "text": "---\nid: d0000003-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the third tool, the job\nstate: done\nkind: bug fix\nserves:\n  - id: d0000003-0000-7000-8000-000000000030\n    plan: d0000003-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-3.md\ndecisions:\n  - id: d0000003-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000003-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000003-0000-7000-8000-000000000035\n    path: example/shelf/mend-3.md\ncriteria:\n  - id: d0000003-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000003-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the third tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
+        },
+        { "place": "example/shelf/mend-3.md" },
+        { "place": "example/docs/hours-1.md" },
+        {
+          "write": "example/work-plans/hours-1.md",
+          "text": "---\nid: d00000a1-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 1\nstate: done\nkind: bug fix\nserves:\n  - id: d00000a1-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a1-0000-7000-8000-00000000000b\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-1.md\ndecisions:\n  - id: d00000a1-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a1-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a1-0000-7000-8000-000000000022\n    path: example/docs/hours-1.md\ncriteria:\n  - id: d00000a1-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a1-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 1\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+        },
+        { "place": "example/docs/hours-2.md" },
+        {
+          "write": "example/work-plans/hours-2.md",
+          "text": "---\nid: d00000a2-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 2\nstate: done\nkind: bug fix\nserves:\n  - id: d00000a2-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a2-0000-7000-8000-00000000000b\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-2.md\ndecisions:\n  - id: d00000a2-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a2-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a2-0000-7000-8000-000000000022\n    path: example/docs/hours-2.md\ncriteria:\n  - id: d00000a2-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a2-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 2\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+        },
+        { "place": "example/docs/hours-3.md" },
+        {
+          "write": "example/work-plans/hours-3.md",
+          "text": "---\nid: d00000a3-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 3\nstate: open\nkind: bug fix\nserves:\n  - id: d00000a3-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a3-0000-7000-8000-00000000000b\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-3.md\ndecisions:\n  - id: d00000a3-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a3-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a3-0000-7000-8000-000000000022\n    path: example/docs/hours-3.md\ncriteria:\n  - id: d00000a3-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a3-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 3\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
         },
         {
-          "copy": "example/work-plans/hours.md",
-          "to": "example/work-plans/hours-4.md",
-          "title": "Put back the hours, time 4"
-        },
-        {
-          "in": "example/work-plans/hours-4.md",
-          "from": "kind: bug fix\n",
-          "to": "kind: maintenance\n"
+          "write": "example/job-cards/ladder-line.md",
+          "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nserves:\n  - id: d0000009-0000-7000-8000-0000000000e1\n    plan: d00000a3-0000-7000-8000-000000000001\nrestores:\n  - id: {mend-r}\n    thing: {thing}\nestimate_minutes: 2\nwrites:\n  - example/docs/hours-3.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/hours-3.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
         }
       ],
       "sections": {
@@ -1344,69 +1058,74 @@
       "says": "one thing was repaired twice, a third repair was stopped, and maintenance is done",
       "changes": [
         {
-          "write": "example/work-plans/hours.md",
-          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+          "write": "example/strategic-plans/repairs-3.md",
+          "text": "---\nid: d00000f3-0000-7000-8000-000000000009\nversion: new\ntype: StrategicPlan\ntitle: The tools stay in repair, part 3\nstate: active\nappetite: 3\nserves:\n  - id: d00000f3-0000-7000-8000-00000000000a\n    plan: 01a2b000-0000-7000-8000-000000000004\ncriteria:\n  - id: d00000f3-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d00000f3-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d00000f3-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d00000f3-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d00000f3-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: new\n---\n\n# The tools stay in repair, part 3\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n"
         },
         {
-          "in": "example/work-plans/hours.md",
-          "from": "state: open\n",
-          "to": "state: done\n"
+          "write": "example/delivery-plans/mend-3.md",
+          "text": "---\nid: d0000003-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the third tool\nstate: live\nkind: bug fix\nserves:\n  - id: d0000009-0000-7000-8000-000000000e13\n    plan: d00000f3-0000-7000-8000-000000000009\nadvances:\n  - id: d0000009-0000-7000-8000-000000000e23\n    criterion: d00000f3-0000-7000-8000-00000000000d\ncriteria:\n  - id: d0000003-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000003-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000003-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000003-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000003-0000-7000-8000-000000000017\n      plan: d0000003-0000-7000-8000-000000000018\n  - id: d0000003-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000003-0000-7000-8000-00000000001a\n      stopping_criterion: d0000003-0000-7000-8000-000000000015\n  - id: d0000009-0000-7000-8000-000000000e43\n    when: midpoint\n    after:\n      id: d0000009-0000-7000-8000-000000000e53\n      plan: d0000003-0000-7000-8000-000000000018\n  - id: d0000003-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000003-0000-7000-8000-00000000001d\n      pull_request: d0000003-0000-7000-8000-00000000001e\nstages:\n  - id: d0000003-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000003-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000003-0000-7000-8000-000000000023\n            plan: d0000003-0000-7000-8000-000000000018\n---\n\n# Mend the third tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
         },
         {
-          "copy": "example/work-plans/hours.md",
-          "to": "example/work-plans/hours-2.md",
-          "title": "Put back the hours, time 2"
+          "write": "example/work-plans/mend-3.md",
+          "text": "---\nid: d0000003-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the third tool, the job\nstate: done\nkind: bug fix\nserves:\n  - id: d0000003-0000-7000-8000-000000000030\n    plan: d0000003-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-3.md\ndecisions:\n  - id: d0000003-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000003-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000003-0000-7000-8000-000000000035\n    path: example/shelf/mend-3.md\ncriteria:\n  - id: d0000003-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000003-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the third tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
         },
+        { "place": "example/shelf/mend-3.md" },
+        { "place": "example/docs/hours-1.md" },
         {
-          "copy": "example/work-plans/hours.md",
-          "to": "example/work-plans/hours-3.md",
-          "title": "Put back the hours, time 3"
+          "write": "example/work-plans/hours-1.md",
+          "text": "---\nid: d00000a1-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 1\nstate: done\nkind: bug fix\nserves:\n  - id: d00000a1-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a1-0000-7000-8000-00000000000b\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-1.md\ndecisions:\n  - id: d00000a1-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a1-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a1-0000-7000-8000-000000000022\n    path: example/docs/hours-1.md\ncriteria:\n  - id: d00000a1-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a1-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 1\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
         },
+        { "place": "example/docs/hours-2.md" },
         {
-          "in": "example/work-plans/hours-3.md",
-          "from": "state: done\n",
-          "to": "state: stopped\nwhy_dropped: The hours came back by themselves.\nreconsider_when: The line is lost again.\nunmet:\n  - id: {new1}\n    criterion: b000000c-00d7-7ee9-8381-d64480934012\n"
+          "write": "example/work-plans/hours-2.md",
+          "text": "---\nid: d00000a2-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 2\nstate: done\nkind: bug fix\nserves:\n  - id: d00000a2-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a2-0000-7000-8000-00000000000b\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-2.md\ndecisions:\n  - id: d00000a2-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a2-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a2-0000-7000-8000-000000000022\n    path: example/docs/hours-2.md\ncriteria:\n  - id: d00000a2-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a2-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 2\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
         },
+        { "place": "example/docs/hours-3.md" },
         {
-          "copy": "example/work-plans/hours.md",
-          "to": "example/work-plans/hours-4.md",
-          "title": "Put back the hours, time 4"
+          "write": "example/work-plans/hours-3.md",
+          "text": "---\nid: d00000a3-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 3\nstate: stopped\nwhy_dropped: The hours came back by themselves.\nreconsider_when: The line is lost again.\nunmet:\n  - id: d00000a3-0000-7000-8000-000000000030\n    criterion: d00000a3-0000-7000-8000-000000000023\nkind: bug fix\nserves:\n  - id: d00000a3-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a3-0000-7000-8000-00000000000b\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-3.md\ndecisions:\n  - id: d00000a3-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a3-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a3-0000-7000-8000-000000000022\n    path: example/docs/hours-3.md\ncriteria:\n  - id: d00000a3-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a3-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 3\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
         },
+        { "place": "example/docs/hours-4.md" },
         {
-          "in": "example/work-plans/hours-4.md",
-          "from": "kind: bug fix\n",
-          "to": "kind: maintenance\n"
+          "write": "example/work-plans/hours-4.md",
+          "text": "---\nid: d00000a4-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 4\nstate: done\nkind: maintenance\nserves:\n  - id: d00000a4-0000-7000-8000-00000000000e\n    plan: {shelf}\nrestores:\n  - id: d00000a4-0000-7000-8000-00000000000b\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-4.md\ndecisions:\n  - id: d00000a4-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a4-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a4-0000-7000-8000-000000000022\n    path: example/docs/hours-4.md\ncriteria:\n  - id: d00000a4-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a4-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 4\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
         }
       ],
-      "sections": {
-        "events": []
-      }
+      "sections": { "events": [] }
     },
     {
       "says": "of four repairs of one criterion one is done, one is opened again, one is live and one has yielded",
       "changes": [
         {
-          "write": "example/work-plans/hours.md",
-          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+          "write": "example/strategic-plans/repairs-3.md",
+          "text": "---\nid: d00000f3-0000-7000-8000-000000000009\nversion: new\ntype: StrategicPlan\ntitle: The tools stay in repair, part 3\nstate: active\nappetite: 3\nserves:\n  - id: d00000f3-0000-7000-8000-00000000000a\n    plan: 01a2b000-0000-7000-8000-000000000004\ncriteria:\n  - id: d00000f3-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d00000f3-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d00000f3-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d00000f3-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d00000f3-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: new\n---\n\n# The tools stay in repair, part 3\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n"
         },
         {
-          "in": "example/work-plans/hours.md",
-          "from": "state: open\n",
-          "to": "state: done\n"
+          "write": "example/delivery-plans/mend-3.md",
+          "text": "---\nid: d0000003-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the third tool\nstate: live\nkind: bug fix\nserves:\n  - id: d0000009-0000-7000-8000-000000000e13\n    plan: d00000f3-0000-7000-8000-000000000009\nadvances:\n  - id: d0000009-0000-7000-8000-000000000e23\n    criterion: d00000f3-0000-7000-8000-00000000000d\ncriteria:\n  - id: d0000003-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000003-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000003-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000003-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000003-0000-7000-8000-000000000017\n      plan: d0000003-0000-7000-8000-000000000018\n  - id: d0000003-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000003-0000-7000-8000-00000000001a\n      stopping_criterion: d0000003-0000-7000-8000-000000000015\n  - id: d0000009-0000-7000-8000-000000000e43\n    when: midpoint\n    after:\n      id: d0000009-0000-7000-8000-000000000e53\n      plan: d0000003-0000-7000-8000-000000000018\n  - id: d0000003-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000003-0000-7000-8000-00000000001d\n      pull_request: d0000003-0000-7000-8000-00000000001e\nstages:\n  - id: d0000003-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000003-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000003-0000-7000-8000-000000000023\n            plan: d0000003-0000-7000-8000-000000000018\n---\n\n# Mend the third tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
         },
         {
-          "in": "example/work-plans/hours.md",
-          "from": "    thing: {thing}\n",
-          "to": "    criterion: {yard-c}\n"
+          "write": "example/work-plans/mend-3.md",
+          "text": "---\nid: d0000003-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the third tool, the job\nstate: done\nkind: bug fix\nserves:\n  - id: d0000003-0000-7000-8000-000000000030\n    plan: d0000003-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-3.md\ndecisions:\n  - id: d0000003-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000003-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000003-0000-7000-8000-000000000035\n    path: example/shelf/mend-3.md\ncriteria:\n  - id: d0000003-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000003-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the third tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
         },
+        { "place": "example/shelf/mend-3.md" },
+        { "place": "example/docs/hours-1.md" },
         {
-          "copy": "example/work-plans/hours.md",
-          "to": "example/work-plans/hours-2.md",
-          "title": "Put back the hours, time 2"
+          "write": "example/work-plans/hours-1.md",
+          "text": "---\nid: d00000a1-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 1\nstate: done\nkind: bug fix\nserves:\n  - id: d00000a1-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a1-0000-7000-8000-00000000000b\n    criterion: {yard-c}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-1.md\ndecisions:\n  - id: d00000a1-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a1-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a1-0000-7000-8000-000000000022\n    path: example/docs/hours-1.md\ncriteria:\n  - id: d00000a1-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a1-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 1\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+        },
+        { "place": "example/docs/hours-2.md" },
+        {
+          "write": "example/work-plans/hours-2.md",
+          "text": "---\nid: d00000a2-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 2\nstate: done\nkind: bug fix\nserves:\n  - id: d00000a2-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a2-0000-7000-8000-00000000000b\n    criterion: {yard-c}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-2.md\ndecisions:\n  - id: d00000a2-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a2-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a2-0000-7000-8000-000000000022\n    path: example/docs/hours-2.md\ncriteria:\n  - id: d00000a2-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a2-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 2\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
         },
         {
           "write": "example/delivery-plans/mend-1.md",
-          "text": "---\nid: d0000001-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the first tool\nstate: live\nkind: bug fix\nrestores:\n  - id: d0000001-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000001-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000001-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000001-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000001-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000001-0000-7000-8000-000000000017\n      plan: d0000001-0000-7000-8000-000000000018\n  - id: d0000001-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000001-0000-7000-8000-00000000001a\n      stopping_criterion: d0000001-0000-7000-8000-000000000015\n  - id: d0000001-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000001-0000-7000-8000-00000000001d\n      pull_request: d0000001-0000-7000-8000-00000000001e\nstages:\n  - id: d0000001-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000001-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000001-0000-7000-8000-000000000023\n            plan: d0000001-0000-7000-8000-000000000018\n---\n\n# Mend the first tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+          "text": "---\nid: d0000001-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the first tool\nstate: live\nkind: bug fix\nserves:\n  - id: d0000009-0000-7000-8000-000000000e11\n    plan: d00000f1-0000-7000-8000-000000000009\nadvances:\n  - id: d0000009-0000-7000-8000-000000000e21\n    criterion: d00000f1-0000-7000-8000-00000000000d\nrestores:\n  - id: d0000001-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000001-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000001-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000001-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000001-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000001-0000-7000-8000-000000000017\n      plan: d0000001-0000-7000-8000-000000000018\n  - id: d0000001-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000001-0000-7000-8000-00000000001a\n      stopping_criterion: d0000001-0000-7000-8000-000000000015\n  - id: d0000001-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000001-0000-7000-8000-00000000001d\n      pull_request: d0000001-0000-7000-8000-00000000001e\nstages:\n  - id: d0000001-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000001-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000001-0000-7000-8000-000000000023\n            plan: d0000001-0000-7000-8000-000000000018\n---\n\n# Mend the first tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+        },
+        {
+          "write": "example/strategic-plans/repairs-1.md",
+          "text": "---\nid: d00000f1-0000-7000-8000-000000000009\nversion: new\ntype: StrategicPlan\ntitle: The tools stay in repair, part 1\nstate: active\nappetite: 3\nserves:\n  - id: d00000f1-0000-7000-8000-00000000000a\n    plan: 01a2b000-0000-7000-8000-000000000004\ncriteria:\n  - id: d00000f1-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d00000f1-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d00000f1-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d00000f1-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d00000f1-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: new\n---\n\n# The tools stay in repair, part 1\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n"
         },
         {
           "write": "example/work-plans/mend-1.md",
@@ -1414,24 +1133,26 @@
         },
         {
           "write": "example/delivery-plans/mend-2.md",
-          "text": "---\nid: d0000002-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the second tool\nstate: live\nkind: bug fix\nrestores:\n  - id: d0000002-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000002-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000002-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000002-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000002-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000002-0000-7000-8000-000000000017\n      plan: d0000002-0000-7000-8000-000000000018\n  - id: d0000002-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000002-0000-7000-8000-00000000001a\n      stopping_criterion: d0000002-0000-7000-8000-000000000015\n  - id: d0000002-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000002-0000-7000-8000-00000000001d\n      pull_request: d0000002-0000-7000-8000-00000000001e\nstages:\n  - id: d0000002-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000002-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000002-0000-7000-8000-000000000023\n            plan: d0000002-0000-7000-8000-000000000018\n---\n\n# Mend the second tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+          "text": "---\nid: d0000002-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the second tool\nstate: live\nkind: bug fix\nserves:\n  - id: d0000009-0000-7000-8000-000000000e12\n    plan: d00000f2-0000-7000-8000-000000000009\nadvances:\n  - id: d0000009-0000-7000-8000-000000000e22\n    criterion: d00000f2-0000-7000-8000-00000000000d\nrestores:\n  - id: d0000002-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000002-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000002-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000002-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000002-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000002-0000-7000-8000-000000000017\n      plan: d0000002-0000-7000-8000-000000000018\n  - id: d0000002-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000002-0000-7000-8000-00000000001a\n      stopping_criterion: d0000002-0000-7000-8000-000000000015\n  - id: d0000002-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000002-0000-7000-8000-00000000001d\n      pull_request: d0000002-0000-7000-8000-00000000001e\nstages:\n  - id: d0000002-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000002-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000002-0000-7000-8000-000000000023\n            plan: d0000002-0000-7000-8000-000000000018\n---\n\n# Mend the second tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+        },
+        {
+          "write": "example/strategic-plans/repairs-2.md",
+          "text": "---\nid: d00000f2-0000-7000-8000-000000000009\nversion: new\ntype: StrategicPlan\ntitle: The tools stay in repair, part 2\nstate: active\nappetite: 3\nserves:\n  - id: d00000f2-0000-7000-8000-00000000000a\n    plan: 01a2b000-0000-7000-8000-000000000004\ncriteria:\n  - id: d00000f2-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d00000f2-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d00000f2-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d00000f2-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d00000f2-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: new\n---\n\n# The tools stay in repair, part 2\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n"
         },
         {
           "write": "example/work-plans/mend-2.md",
           "text": "---\nid: d0000002-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the second tool, the job\nstate: open\nkind: bug fix\nserves:\n  - id: d0000002-0000-7000-8000-000000000030\n    plan: d0000002-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-2.md\ndecisions:\n  - id: d0000002-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000002-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000002-0000-7000-8000-000000000035\n    path: example/shelf/mend-2.md\ncriteria:\n  - id: d0000002-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000002-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the second tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
         },
+        { "mainHeldThis": true },
         {
-          "mainHeldThis": true
+          "in": "example/delivery-plans/mend-2.md",
+          "from": "state: live\n",
+          "to": "state: yielded\n"
         },
         {
           "in": "example/work-plans/hours-2.md",
           "from": "state: done\n",
           "to": "state: reopened\n"
-        },
-        {
-          "in": "example/delivery-plans/mend-2.md",
-          "from": "state: live\n",
-          "to": "state: yielded\n"
         }
       ],
       "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
@@ -1447,27 +1168,35 @@
       "says": "of four repairs of one criterion two are done, one is only written and one is only named",
       "changes": [
         {
-          "write": "example/work-plans/hours.md",
-          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+          "write": "example/strategic-plans/repairs-3.md",
+          "text": "---\nid: d00000f3-0000-7000-8000-000000000009\nversion: new\ntype: StrategicPlan\ntitle: The tools stay in repair, part 3\nstate: active\nappetite: 3\nserves:\n  - id: d00000f3-0000-7000-8000-00000000000a\n    plan: 01a2b000-0000-7000-8000-000000000004\ncriteria:\n  - id: d00000f3-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d00000f3-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d00000f3-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d00000f3-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d00000f3-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: new\n---\n\n# The tools stay in repair, part 3\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n"
         },
         {
-          "in": "example/work-plans/hours.md",
-          "from": "state: open\n",
-          "to": "state: done\n"
+          "write": "example/delivery-plans/mend-3.md",
+          "text": "---\nid: d0000003-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the third tool\nstate: live\nkind: bug fix\nserves:\n  - id: d0000009-0000-7000-8000-000000000e13\n    plan: d00000f3-0000-7000-8000-000000000009\nadvances:\n  - id: d0000009-0000-7000-8000-000000000e23\n    criterion: d00000f3-0000-7000-8000-00000000000d\ncriteria:\n  - id: d0000003-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000003-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000003-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000003-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000003-0000-7000-8000-000000000017\n      plan: d0000003-0000-7000-8000-000000000018\n  - id: d0000003-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000003-0000-7000-8000-00000000001a\n      stopping_criterion: d0000003-0000-7000-8000-000000000015\n  - id: d0000009-0000-7000-8000-000000000e43\n    when: midpoint\n    after:\n      id: d0000009-0000-7000-8000-000000000e53\n      plan: d0000003-0000-7000-8000-000000000018\n  - id: d0000003-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000003-0000-7000-8000-00000000001d\n      pull_request: d0000003-0000-7000-8000-00000000001e\nstages:\n  - id: d0000003-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000003-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000003-0000-7000-8000-000000000023\n            plan: d0000003-0000-7000-8000-000000000018\n---\n\n# Mend the third tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
         },
         {
-          "in": "example/work-plans/hours.md",
-          "from": "    thing: {thing}\n",
-          "to": "    criterion: {yard-c}\n"
+          "write": "example/work-plans/mend-3.md",
+          "text": "---\nid: d0000003-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the third tool, the job\nstate: done\nkind: bug fix\nserves:\n  - id: d0000003-0000-7000-8000-000000000030\n    plan: d0000003-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-3.md\ndecisions:\n  - id: d0000003-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000003-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000003-0000-7000-8000-000000000035\n    path: example/shelf/mend-3.md\ncriteria:\n  - id: d0000003-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000003-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the third tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
         },
+        { "place": "example/shelf/mend-3.md" },
+        { "place": "example/docs/hours-1.md" },
         {
-          "copy": "example/work-plans/hours.md",
-          "to": "example/work-plans/hours-2.md",
-          "title": "Put back the hours, time 2"
+          "write": "example/work-plans/hours-1.md",
+          "text": "---\nid: d00000a1-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 1\nstate: done\nkind: bug fix\nserves:\n  - id: d00000a1-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a1-0000-7000-8000-00000000000b\n    criterion: {yard-c}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-1.md\ndecisions:\n  - id: d00000a1-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a1-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a1-0000-7000-8000-000000000022\n    path: example/docs/hours-1.md\ncriteria:\n  - id: d00000a1-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a1-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 1\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+        },
+        { "place": "example/docs/hours-2.md" },
+        {
+          "write": "example/work-plans/hours-2.md",
+          "text": "---\nid: d00000a2-0000-7000-8000-000000000001\nversion: new\ntype: WorkPlan\ntitle: Put back the hours, time 2\nstate: done\nkind: bug fix\nserves:\n  - id: d00000a2-0000-7000-8000-00000000000e\n    plan: d0000003-0000-7000-8000-000000000010\nrestores:\n  - id: d00000a2-0000-7000-8000-00000000000b\n    criterion: {yard-c}\nestimate_minutes: 6\nwrites:\n  - example/docs/hours-2.md\ndecisions:\n  - id: d00000a2-0000-7000-8000-000000000020\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: d00000a2-0000-7000-8000-000000000021\n    path: example/docs/guide.md\nupdate_after:\n  - id: d00000a2-0000-7000-8000-000000000022\n    path: example/docs/hours-2.md\ncriteria:\n  - id: d00000a2-0000-7000-8000-000000000023\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: d00000a2-0000-7000-8000-000000000024\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours, time 2\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
         },
         {
           "write": "example/delivery-plans/mend-1.md",
-          "text": "---\nid: d0000001-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the first tool\nstate: written\nkind: bug fix\nrestores:\n  - id: d0000001-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000001-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000001-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000001-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000001-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000001-0000-7000-8000-000000000017\n      plan: d0000001-0000-7000-8000-000000000018\n  - id: d0000001-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000001-0000-7000-8000-00000000001a\n      stopping_criterion: d0000001-0000-7000-8000-000000000015\n  - id: d0000001-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000001-0000-7000-8000-00000000001d\n      pull_request: d0000001-0000-7000-8000-00000000001e\nstages:\n  - id: d0000001-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000001-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000001-0000-7000-8000-000000000023\n            plan: d0000001-0000-7000-8000-000000000018\n---\n\n# Mend the first tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+          "text": "---\nid: d0000001-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the first tool\nstate: written\nkind: bug fix\nserves:\n  - id: d0000009-0000-7000-8000-000000000e11\n    plan: d00000f1-0000-7000-8000-000000000009\nadvances:\n  - id: d0000009-0000-7000-8000-000000000e21\n    criterion: d00000f1-0000-7000-8000-00000000000d\nrestores:\n  - id: d0000001-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000001-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000001-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000001-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000001-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000001-0000-7000-8000-000000000017\n      plan: d0000001-0000-7000-8000-000000000018\n  - id: d0000001-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000001-0000-7000-8000-00000000001a\n      stopping_criterion: d0000001-0000-7000-8000-000000000015\n  - id: d0000001-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000001-0000-7000-8000-00000000001d\n      pull_request: d0000001-0000-7000-8000-00000000001e\nstages:\n  - id: d0000001-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000001-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000001-0000-7000-8000-000000000023\n            plan: d0000001-0000-7000-8000-000000000018\n---\n\n# Mend the first tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+        },
+        {
+          "write": "example/strategic-plans/repairs-1.md",
+          "text": "---\nid: d00000f1-0000-7000-8000-000000000009\nversion: new\ntype: StrategicPlan\ntitle: The tools stay in repair, part 1\nstate: active\nappetite: 3\nserves:\n  - id: d00000f1-0000-7000-8000-00000000000a\n    plan: 01a2b000-0000-7000-8000-000000000004\ncriteria:\n  - id: d00000f1-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d00000f1-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d00000f1-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d00000f1-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d00000f1-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: new\n---\n\n# The tools stay in repair, part 1\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n"
         },
         {
           "write": "example/work-plans/mend-1.md",
@@ -1475,17 +1204,19 @@
         },
         {
           "write": "example/delivery-plans/mend-2.md",
-          "text": "---\nid: d0000002-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the second tool\nstate: written\nkind: bug fix\nrestores:\n  - id: d0000002-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000002-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000002-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000002-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000002-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000002-0000-7000-8000-000000000017\n      plan: d0000002-0000-7000-8000-000000000018\n  - id: d0000002-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000002-0000-7000-8000-00000000001a\n      stopping_criterion: d0000002-0000-7000-8000-000000000015\n  - id: d0000002-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000002-0000-7000-8000-00000000001d\n      pull_request: d0000002-0000-7000-8000-00000000001e\nstages:\n  - id: d0000002-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000002-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000002-0000-7000-8000-000000000023\n            plan: d0000002-0000-7000-8000-000000000018\n---\n\n# Mend the second tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+          "text": "---\nid: d0000002-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the second tool\nstate: written\nkind: bug fix\nserves:\n  - id: d0000009-0000-7000-8000-000000000e12\n    plan: d00000f2-0000-7000-8000-000000000009\nadvances:\n  - id: d0000009-0000-7000-8000-000000000e22\n    criterion: d00000f2-0000-7000-8000-00000000000d\nrestores:\n  - id: d0000002-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000002-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000002-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000002-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000002-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000002-0000-7000-8000-000000000017\n      plan: d0000002-0000-7000-8000-000000000018\n  - id: d0000002-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000002-0000-7000-8000-00000000001a\n      stopping_criterion: d0000002-0000-7000-8000-000000000015\n  - id: d0000002-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000002-0000-7000-8000-00000000001d\n      pull_request: d0000002-0000-7000-8000-00000000001e\nstages:\n  - id: d0000002-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000002-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000002-0000-7000-8000-000000000023\n            plan: d0000002-0000-7000-8000-000000000018\n---\n\n# Mend the second tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
         },
-{
-"write": "example/work-plans/mend-2.md",
-"text": "---\nid: d0000002-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the second tool, the job\nstate: open\nkind: bug fix\nserves:\n  - id: d0000002-0000-7000-8000-000000000030\n    plan: d0000002-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-2.md\ndecisions:\n  - id: d0000002-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000002-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000002-0000-7000-8000-000000000035\n    path: example/shelf/mend-2.md\ncriteria:\n  - id: d0000002-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000002-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the second tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
-}
+        {
+          "write": "example/strategic-plans/repairs-2.md",
+          "text": "---\nid: d00000f2-0000-7000-8000-000000000009\nversion: new\ntype: StrategicPlan\ntitle: The tools stay in repair, part 2\nstate: active\nappetite: 3\nserves:\n  - id: d00000f2-0000-7000-8000-00000000000a\n    plan: 01a2b000-0000-7000-8000-000000000004\ncriteria:\n  - id: d00000f2-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: d00000f2-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: d00000f2-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: d00000f2-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\nagreed:\n  - id: d00000f2-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: new\n---\n\n# The tools stay in repair, part 2\n\nNothing can be borrowed yet. Trust grows from loans that come back. A few tools are lent first, and the rest follow.\n\n## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n## Outcome\n\nA household borrows a tool and brings it back.\n\n## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n"
+        },
+        {
+          "write": "example/work-plans/mend-2.md",
+          "text": "---\nid: d0000002-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the second tool, the job\nstate: open\nkind: bug fix\nserves:\n  - id: d0000002-0000-7000-8000-000000000030\n    plan: d0000002-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-2.md\ndecisions:\n  - id: d0000002-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000002-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000002-0000-7000-8000-000000000035\n    path: example/shelf/mend-2.md\ncriteria:\n  - id: d0000002-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000002-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the second tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
+        }
       ],
       "also": ["ended-with-unmet at example/strategic-plans/yard.md"],
-      "sections": {
-        "events": []
-      }
+      "sections": { "events": [] }
     },
     {
       "says": "a strategic plan has ended with its appetite used up",
@@ -1495,24 +1226,10 @@
           "from": "appetite: 3\n",
           "to": "appetite: 2\n"
         },
-        {
-          "mainHeldThis": true
-        },
-        {
-          "in": "example/work-plans/list.md",
-          "from": "state: open\n",
-          "to": "state: done\n"
-        },
-        {
-          "in": "example/work-plans/sign.md",
-          "from": "state: open\n",
-          "to": "state: done\n"
-        },
-        {
-          "in": "example/delivery-plans/shelf.md",
-          "from": "state: live\n",
-          "to": "state: done\n"
-        },
+        { "mainHeldThis": true },
+        { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" },
+        { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n" },
+        { "in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": "state: done\n" },
         {
           "in": "example/strategic-plans/first-loans.md",
           "from": "state: active\n",
@@ -1528,36 +1245,17 @@
           "from": "state: open\n",
           "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
         },
-        {
-          "keep": "agreement",
-          "of": "example/delivery-plans/shelf.md"
-        }
+        { "keep": "agreement", "of": "example/delivery-plans/shelf.md" }
       ],
-      "sections": {
-        "events": []
-      }
+      "sections": { "events": [] }
     },
     {
       "says": "an initiative has ended with its impact come about",
       "changes": [
-        {
-          "mainHeldThis": true
-        },
-        {
-          "in": "example/work-plans/list.md",
-          "from": "state: open\n",
-          "to": "state: done\n"
-        },
-        {
-          "in": "example/work-plans/sign.md",
-          "from": "state: open\n",
-          "to": "state: done\n"
-        },
-        {
-          "in": "example/delivery-plans/shelf.md",
-          "from": "state: live\n",
-          "to": "state: done\n"
-        },
+        { "mainHeldThis": true },
+        { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" },
+        { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n" },
+        { "in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": "state: done\n" },
         {
           "in": "example/strategic-plans/first-loans.md",
           "from": "state: active\n",
@@ -1573,10 +1271,7 @@
           "from": "state: open\n",
           "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
         },
-        {
-          "keep": "agreement",
-          "of": "example/delivery-plans/shelf.md"
-        },
+        { "keep": "agreement", "of": "example/delivery-plans/shelf.md" },
         {
           "in": "example/initiatives/borrowing.md",
           "from": "state: active\n",
@@ -1587,13 +1282,8 @@
           "from": "  - id: 01a2b000-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
           "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
         },
-        {
-          "agree": "example/initiatives/borrowing.md"
-        },
-        {
-          "keep": "agreement",
-          "of": "example/strategic-plans/first-loans.md"
-        }
+        { "agree": "example/initiatives/borrowing.md" },
+        { "keep": "agreement", "of": "example/strategic-plans/first-loans.md" }
       ],
       "sections": {
         "events": [
@@ -1641,12 +1331,8 @@
           "from": "  - id: {shelf-advances-2}\n    criterion: {strat-c2}\n",
           "to": ""
         },
-        {
-          "remove": "example/delivery-plans/book.md"
-        },
-{
-"remove": "example/work-plans/loans.md"
-}
+        { "remove": "example/delivery-plans/book.md" },
+        { "remove": "example/work-plans/loans.md" }
       ],
       "sections": {
         "notAdvanced": [
@@ -1668,11 +1354,11 @@
           "from": "state: written\n",
           "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
         },
-{
-"in": "example/work-plans/loans.md",
-"from": "state: open\n",
-"to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
-}
+        {
+          "in": "example/work-plans/loans.md",
+          "from": "state: open\n",
+          "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {loans-n}\n    criterion: {loans-c}\n"
+        }
       ],
       "sections": {
         "notAdvanced": [
@@ -1690,9 +1376,7 @@
           "to": ""
         }
       ],
-      "sections": {
-        "notAdvanced": []
-      }
+      "sections": { "notAdvanced": [] }
     },
     {
       "says": "a set of goals is in force, which replaced another, and one of its goals is complete",

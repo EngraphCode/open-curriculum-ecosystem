@@ -13,7 +13,7 @@ Part of [the `plan` skill](../SKILL.md). Read this when you hold a delivery plan
 ## The owner's own words
 
 - **A signed list of objectives.** Each new delivery plan has a short list of objectives in a file of its own. The plan points to it in `p:hasDocument`, and does not retell it. No work under the plan starts before the owner has signed the list: the pull request that adds the list quotes that yes, with its time. Once written, it changes only with the owner's consent.
-- **Held against the owner's words.** Before work under a delivery plan starts, and again before any plan is called finished, somebody who did not make it holds it against what the owner said, in the owner's own words, and not against anybody's retelling of them. At the end they hold the result against those words too. The owner is told what is missing, and what has become thinner. A work plan or a job card that is upkeep by itself has no list, and waits for no such reading of the plan; its brief is still checked.
+- **Held against the owner's words.** Before work under a delivery plan starts, and again before any plan is called finished, somebody who did not make it holds it against what the owner said, in the owner's own words, and not against anybody's retelling of them. At the end they hold the result against those words too. The owner is told what is missing, and what has become thinner. A work plan or a job card has no list of its own, upkeep too: that of its delivery plan covers it. Its brief is still checked.
 
 ## Take each job
 

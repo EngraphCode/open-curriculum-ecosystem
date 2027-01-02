@@ -22,7 +22,7 @@
       {
         "in": "example/work-plans/alone.md",
         "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-        "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+        "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}"
       },
       {
         "in": "example/work-plans/alone.md",
@@ -187,7 +187,35 @@
               "place": "another/docs/guide.md"
             }
           ],
-          "also": ["one-vision at all plans"]
+          "also": [
+            "one-vision at all plans",
+            "work-plan-parent at example/work-plans/alone.md",
+            "not-agreed at example/work-plans/alone.md"
+          ]
+        },
+        {
+          "at": ["example/work-plans/alone.md"],
+          "changes": [{ "do": "a repair by itself of the notice of opening hours" }],
+          "also": [
+            "work-plan-parent at example/work-plans/alone.md",
+            "not-agreed at example/work-plans/alone.md"
+          ]
+        },
+        {
+          "at": ["example/work-plans/alone.md"],
+          "changes": [
+            { "do": "a repair by itself of the notice of opening hours" },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "    thing: {thing}",
+              "to": "    criterion: {yard-c}"
+            }
+          ],
+          "also": [
+            "work-plan-parent at example/work-plans/alone.md",
+            "not-agreed at example/work-plans/alone.md",
+            "ended-with-unmet at example/strategic-plans/yard.md"
+          ]
         }
       ],
       "twins": [
@@ -200,7 +228,24 @@
         ],
         [
           {
-            "do": "a repair by itself of the notice of opening hours"
+            "copy": "example/work-plans/list.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}\n",
+            "to": "kind: maintenance\nserves:\n  - id: {new2}\n    plan: {shelf}\nrestores:\n  - id: {new1}\n    thing: {thing}\n"
           }
         ]
       ]

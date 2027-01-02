@@ -184,8 +184,8 @@ adds one decides. A line that is not for every class that has the property names
 rule for one property that stays: change its line.
 
 Three things are no matter of one property and one moment, and have a rule of their own. `accepted-stays` holds a plan, in
-the change that ends it, to the criteria that the main branch has. `not-agreed` asks for an agreement to new work, in
-whatever state it is, stopped too, and not to upkeep. Work that the main branch has as new work does not become upkeep by another `plan:workKind`.
+the change that ends it, to the criteria that the main branch has. `not-agreed` asks for an agreement to all work, in
+whatever state it is, stopped too, and to upkeep as to new work.
 `plan-left-main` keeps the plan itself, of every level and in every state: what is not wanted any more is `stopped`, or `retired` for
 an initiative. A job card has no such state yet, so one that the main branch has stays.
 

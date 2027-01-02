@@ -164,10 +164,6 @@ describe('the register of requests', () => {
       'Goals that no delivery plan advances yet (0)',
       'none',
       'A goal may be on this list, or missing from it, because of a plan with an error.',
-      '',
-      'Goes ahead without an agreement of its own (0)',
-      'none',
-      'A plan with an error may be missing from this list, or be on it although it is refused.',
     ]);
   });
 

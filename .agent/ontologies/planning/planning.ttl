@@ -300,7 +300,7 @@ plan:WorkPlanState a owl:Class ;
 plan:JobCardState a owl:Class ;
   dcterms:identifier "01a2b0fd-b000-71dd-8c47-def745b03902" ;
   rdfs:label "State of a job card"@en ;
-  skos:definition "A state that a job card can have. Only a card that is upkeep by itself has one."@en ;
+  skos:definition "A state that the main branch can have of a job card. A card has none of its own: its work plan has it."@en ;
   rdfs:subClassOf plan:State .
 
 # The states of each level.
@@ -561,7 +561,7 @@ plan:hasWording a owl:ObjectProperty ;
 plan:hasAgreement a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b97-7da2-ace1-f8e4cb98adb2" ;
   rdfs:label "agreed"@en ;
-  skos:definition "The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself. Until they have agreed, leave the field out."@en ;
+  skos:definition "The human engineer's agreement to this plan: when it was given, and to which text. No work starts before they have agreed to its delivery plan or to its strategic plan, upkeep too. Until they have agreed, leave the field out."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:Agreement ;
   rdfs:subPropertyOf plan:holds .
@@ -696,7 +696,7 @@ plan:serves a owl:ObjectProperty ;
 plan:restores a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b98-7beb-afef-bf4fd0283022" ;
   rdfs:label "restores"@en ;
-  skos:definition "What upkeep puts right or keeps, in place of `serves`: a criterion of a strategic plan, or a thing in use."@en ;
+  skos:definition "What upkeep puts right or keeps, beside `serves` and never in its place: a criterion of a strategic plan, or a thing in use."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range plan:RestoredLink ;
   rdfs:subPropertyOf plan:holds .
@@ -2147,7 +2147,7 @@ plan:workPlanReopenedToStopped a plan:AllowedStep ; dcterms:identifier "01a2b179
 plan:workPlanOpenToStopped plan:asksFor plan:renewedAgreement .
 plan:workPlanReopenedToStopped plan:asksFor plan:renewedAgreement .
 
-# The steps of a job card that is upkeep by itself. One that was done and fell short is not opened again: another card takes its place.
+# The steps of a job card that the main branch has with a `state`. One that was done and fell short is not opened again: another card takes its place.
 
 plan:jobCardNewToOpen a plan:AllowedStep ; dcterms:identifier "01a2b0fd-b000-7cd1-895b-617697dbe237" ; plan:ofLevel plan:JobCard ; plan:fromState plan:new ; plan:toState plan:open .
 plan:jobCardNewToDone a plan:AllowedStep ; dcterms:identifier "01a2b0fd-b000-7a4c-8e40-f84a61e07204" ; plan:ofLevel plan:JobCard ; plan:fromState plan:new ; plan:toState plan:done .

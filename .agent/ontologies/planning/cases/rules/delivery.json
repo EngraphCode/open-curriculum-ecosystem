@@ -98,7 +98,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {book}"
             },
             {
               "in": "example/delivery-plans/shelf.md",
@@ -116,7 +116,10 @@
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "midpoint-placed at example/delivery-plans/book.md"
+          ]
         }
       ],
       "twins": [
