@@ -45,6 +45,7 @@
     "agent-tools:branch-touched-files": "pnpm -C agent-tools run branch-touched-files",
     "agent-tools:codex-exec": "pnpm -C agent-tools run codex-exec",
     "agent-tools:concept-extraction": "pnpm -C agent-tools run concept-extraction",
+    "agent-tools:graph-check": "pnpm -C agent-tools run graph-check",
     "agent-tools:plans": "pnpm -C agent-tools run plans",
     "agent-tools:plans:parts": "pnpm -C agent-tools run plans:parts",
     "agent-tools:session-cost": "pnpm -C agent-tools run session-cost",
