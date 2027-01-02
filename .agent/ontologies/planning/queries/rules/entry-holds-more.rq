@@ -1,10 +1,13 @@
 # Looks in the text of each entry, and in each name of a plan, for what shows by its form alone that it holds more than one statement: a paragraph break, a heading, a quotation beside a text, a block of code, a list, a line that is a rule, or more of a table than one row.
 # The layout between two entries stands in `plan:layoutBefore` and `plan:layoutAfter`, so the text of an entry has none of it. A line that merely runs on is let pass.
+# The last line of `plan:layoutBefore` opens the line on which the text begins, so its marks are read with the text. A heading has one line, each line of a quotation has its mark, and a later line that opens with a number and is set in less than the words of its item is the next item.
 # A number opens a list on the first line, and on a later one only where it is 1, as on a page: "in\n2026. Nobody" is one paragraph.
 # One row of a table is one statement, the head row too, since a cell alone says nothing. The line breaks beside a row and the line of dashes are layout.
 # A line that opens with a bar is a row. Of lines that do not, two that follow each other and have a bar each are taken for rows. A bar in code or after a backslash is not counted there.
 # The marks of a quotation are taken off each line first, so that what stands inside one is read as it is outside.
 # A block of code is no statement, so its fence is refused wherever it stands, also in a quotation. Three backticks with the closing ones on the same line are code in a sentence. Code that is only indented is refused where it opens the text: further down, only an empty line or another form that is refused can stand before it.
+# An indent in `plan:layoutBefore` makes code at the start of a field, below a heading, and where a line of the layout is between it and the last words. Anywhere else the line runs on. Below an item of a list only four spaces more than the words of the item make code.
+# A tag of HTML sets the same forms, and is refused. Where a text only names one, it stands in a code span or after a backslash, and both are taken out before the look.
 # The `#` marks of a heading are layout, so its words alone are an entry, with the marks in `plan:layoutBefore`. A line under the words with nothing but `-` or `=` in it makes them a heading too, also where it is one or two signs.
 # A heading or a fence is refused however far in it stands, since in a list below a list it stands deep.
 # A quotation is one statement where each of its lines has as many marks as the first. Otherwise there are two: "Nobody said:\n> no", and inside a quotation "> Somebody said:\n> > no".
@@ -42,26 +45,64 @@ WHERE {
   }
   BIND(REPLACE(STR(?text), "\\r\\n?", "\n") AS ?lines)
   BIND(REPLACE(?lines, "(^|\\n)([ \\t]*>)+[ \\t]?", "$1") AS ?plain)
+  BIND(REPLACE(?plain, "\\\\[^\\n]|```([^`]|`{1,2}[^`])*```|``([^`]|`[^`])*``|`[^`]*`", " ") AS ?noCode)
+  # A name has no layout.
+  OPTIONAL { ?subject plan:layoutBefore ?layout }
+  BIND(REPLACE(STR(COALESCE(?layout, "")), "\\r\\n?", "\n") AS ?before)
+  BIND(REPLACE(?before, "^.*\\n", "", "s") AS ?opens)
+  BIND(REPLACE(?opens, "^([ \\t]*>)+[ \\t]?", "") AS ?opensPlain)
+  BIND(CONCAT("\\n {0,", STR(STRLEN(REPLACE(?opensPlain, "([ \\t]|[ \\t]\\[[ xX]\\][ \\t]*)$", ""))), "}[0-9]{1,9}[.)][ \\t]+[^ \\t]") AS ?nextNumber)
+  BIND(CONCAT(REPLACE(?opens, "[^>]", ""), ?lines) AS ?quoted)
   # The marks of the first line that is not empty, and then lines with just as many, or with nothing in them.
-  BIND(STRLEN(REPLACE(REPLACE(?lines, "^\\s*(([ \\t]*>)*).*$", "$1", "s"), "[ \\t]", "")) AS ?marks)
+  BIND(STRLEN(REPLACE(REPLACE(?quoted, "^\\s*(([ \\t]*>)*).*$", "$1", "s"), "[ \\t]", "")) AS ?marks)
   BIND(CONCAT("^((([ \\t]*>){", STR(?marks), "}[ \\t]*([^> \\t\\n][^\\n]*)?|[ \\t]*)(\\n|$))*$") AS ?oneQuotation)
-  VALUES (?form ?pattern) {
-    ("a paragraph break" "\\n\\s*\\n")
-    ("a heading" "(^|\\n)[ \\t]*#{1,6}[ \\t]")
-    ("a heading" "\\n[ \\t]*(--?|==?)[ \\t]*(\\n|$)")
-    ("a quotation beside a text" "")
-    ("a block of code" "(^|\\n)[ \\t]*(`{3,}[^`\\n]*(\\n|$)|~~~)")
-    ("a block of code" "^([ \\t]*\\n)?( {4}| {0,3}\\t)")
-    ("a list" "^[ \\t]*([-*+•◦▪‣]|[0-9]{1,9}[.)])[ \\t]+[^ \\t]|\\n[ \\t]*([-*+•◦▪‣]|0*1[.)])[ \\t]+[^ \\t]")
-    ("a line that is a rule" "(^|\\n)[ \\t]*([-*_=][ \\t]*){3,}(\\n|$)")
-    ("more of a table than one row" "(^|\\n)[ \\t]*[|][^\\n]*\\n|\\n[ \\t]*[|]")
-    ("more of a table than one row" "(^|\\n)([^|`\\\\\\n]|\\\\[^\\n]|`[^`\\n]*`)*[|][^\\n]*\\n([^|`\\\\\\n]|\\\\[^\\n]|`[^`\\n]*`)*[|]")
-    ("the line of dashes of a table" "(^|\\n)[ \\t:|-]*(-[ \\t:]*[|]|[|][ \\t:]*-)[ \\t:|-]*(\\n|$)")
+  VALUES (?form ?look ?pattern) {
+    ("a paragraph break" "text" "\\n\\s*\\n")
+    ("a heading" "text" "(^|\\n)[ \\t]*#{1,6}[ \\t]")
+    ("a heading" "text" "\\n[ \\t]*(--?|==?)[ \\t]*(\\n|$)")
+    ("a heading" "layout" "^[^\\n]*#[ \\t]*\\n[^\\n]*\\n[^\\n]*[^\\s]")
+    ("a quotation beside a text" "marks" "")
+    ("a block of code" "text" "(^|\\n)[ \\t]*(`{3,}[^`\\n]*(\\n|$)|~~~)")
+    ("a block of code" "text" "^([ \\t]*\\n)?( {4}| {0,3}\\t)")
+    ("a block of code" "indent" "^( {4}| {0,3}\\t)")
+    ("a list" "text" "^[ \\t]*([-*+•◦▪‣]|[0-9]{1,9}[.)])[ \\t]+[^ \\t]|\\n[ \\t]*([-*+•◦▪‣]|0*1[.)])[ \\t]+[^ \\t]")
+    ("a list" "number" "[0-9][.)]([ \\t]+\\[[ xX]\\])?[ \\t]*$")
+    ("a line that is a rule" "text" "(^|\\n)[ \\t]*([-*_=][ \\t]*){3,}(\\n|$)")
+    ("more of a table than one row" "text" "(^|\\n)[ \\t]*[|][^\\n]*\\n|\\n[ \\t]*[|]")
+    ("more of a table than one row" "text" "(^|\\n)([^|`\\\\\\n]|\\\\[^\\n]|`[^`\\n]*`)*[|][^\\n]*\\n([^|`\\\\\\n]|\\\\[^\\n]|`[^`\\n]*`)*[|]")
+    ("the line of dashes of a table" "text" "(^|\\n)[ \\t:|-]*(-[ \\t:]*[|]|[|][ \\t:]*-)[ \\t:|-]*(\\n|$)")
+    ("a tag of HTML that sets a heading, a paragraph, a quotation, code, a list, a table or a rule" "tag" "</?(h[1-6]|p|div|blockquote|pre|[uod]l|li|d[td]|table|t[rhd]|hr)([\\s/>]|$)")
   }
   # The marks of a quotation are off in `?plain`, so a quotation is looked for in the lines as they stand.
-  FILTER(IF(?form = "a quotation beside a text", !REGEX(?lines, ?oneQuotation), REGEX(?plain, ?pattern)))
+  FILTER(
+    IF(?look = "text", REGEX(?plain, ?pattern),
+    IF(?look = "marks", !REGEX(?quoted, ?oneQuotation),
+    IF(?look = "layout", REGEX(CONCAT(?opens, "\n", ?plain), ?pattern),
+    IF(?look = "number", REGEX(?opensPlain, ?pattern) && REGEX(?plain, ?nextNumber),
+    IF(?look = "tag", REGEX(?noCode, ?pattern, "i"),
+    # Each step is asked only where the one before it holds, since these look at the other entries of the field.
+    IF(!REGEX(?opensPlain, "^[ \\t]+$") || !REGEX(CONCAT(?opensPlain, ?plain), ?pattern), false,
+    IF(!(REGEX(?before, "\\n[^\\n]*\\n") || EXISTS { ?subject plan:place 1 } || EXISTS {
+        ?subject plan:entryOf ?holder ; plan:ofField ?field ; plan:place ?place .
+        ?last plan:entryOf ?holder ; plan:ofField ?field ; plan:place ?placeBefore ; plan:layoutBefore ?lastLayout .
+        FILTER(?placeBefore = ?place - 1 && REGEX(STR(?lastLayout), "#[ \\t]*$"))
+      }), false,
+      # The last item above it that no heading and no paragraph at the edge has ended.
+      NOT EXISTS {
+        ?subject plan:entryOf ?holder ; plan:ofField ?field ; plan:place ?place ; plan:layoutBefore ?indent .
+        ?item plan:entryOf ?holder ; plan:ofField ?field ; plan:place ?itemPlace ; plan:layoutBefore ?itemLayout .
+        FILTER(?itemPlace < ?place && REGEX(STR(?itemLayout), "(^|\\n)[ \\t>]*([-*+•◦▪‣]|[0-9]{1,9}[.)])[ \\t]+(\\[[ xX]\\][ \\t]*)?$"))
+        FILTER NOT EXISTS {
+          ?between plan:entryOf ?holder ; plan:ofField ?field ; plan:place ?placeBetween ; plan:layoutBefore ?layoutBetween .
+          FILTER(?itemPlace < ?placeBetween && ?placeBetween < ?place && REGEX(STR(?layoutBetween), "(^|\\n)[ \\t>]*([-*+•◦▪‣]|[0-9]{1,9}[.)])[ \\t]+(\\[[ xX]\\][ \\t]*)?$|\\n(([ \\t]*>)+ ?)? ?#+[ \\t]*$|\\n[^\\n]*\\n(([ \\t]*>)+ ?)? ?$"))
+        }
+        BIND(REPLACE(REPLACE(REPLACE(STR(?itemLayout), "^.*\\n", "", "s"), "^([ \\t]*>)+[ \\t]?", ""), "\\[[ xX]\\][ \\t]*$", "") AS ?itemOpens)
+        BIND(REPLACE(REPLACE(REPLACE(STR(?indent), "^.*\\n", "", "s"), "^([ \\t]*>)+[ \\t]?", ""), " {0,3}\\t", "    ") AS ?indentPlain)
+        FILTER(STRLEN(?indentPlain) < STRLEN(?itemOpens) + 4)
+      }
+    ))))))))
   BIND(sh:Violation AS ?severity)
   BIND(IF(BOUND(?name),
-    CONCAT("`plan:", REPLACE(STR(?name), "^.*#", ""), "` is a name or one sentence, and has ", ?form, ". Say it in one line, and put what else it says into a field of prose, where each statement is an entry."),
-    CONCAT("This entry is not the words of one statement alone, since its `plan:text` has ", ?form, ". Give each heading, each paragraph, each quotation, each item of a list and each row of a table an entry of its own, the head row too, and put the line breaks, the marks of a heading, a quotation and a list, a rule and the line of dashes of a table into `plan:layoutBefore`, or after the last entry of the field into `plan:layoutAfter`. A quotation of more than one line keeps its mark on each. Put a block of code into a file and name that file, or say one short command in a sentence, between single backticks.")) AS ?message)
+    CONCAT("`plan:", REPLACE(STR(?name), "^.*#", ""), "` is a name or one sentence, and has ", ?form, ". Say it in one line, and put what else it says into a field of prose, where each statement is an entry.", IF(?look = "tag", " Put a tag that it only names between single backticks.", "")),
+    CONCAT("This entry is not the words of one statement alone, since its `plan:text`", IF(?look IN ("layout", "indent", "number") || (?look = "marks" && CONTAINS(?opens, ">")), ", read with the marks or the indent in its `plan:layoutBefore`,", ""), " has ", ?form, ". ", IF(?look = "tag", "Write it with the marks of Markdown. Put a tag that the text only names between single backticks. ", ""), "Give each heading, each paragraph, each quotation, each item of a list and each row of a table an entry of its own, the head row too, and put the line breaks, the marks of a heading, a quotation and a list, a rule and the line of dashes of a table into `plan:layoutBefore`, or after the last entry of the field into `plan:layoutAfter`. A quotation of more than one line keeps its mark on each. Put a block of code into a file and name that file, or say one short command in a sentence, between single backticks.")) AS ?message)
 }

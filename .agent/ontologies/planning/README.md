@@ -416,6 +416,10 @@ cannot be forgotten. Three rules hold the plans to it:
   A heading and a fence are refused however far in they stand, as in a list below a list. Code that is only indented is refused where it opens the text:
   further down, an empty line stands before it, or another form that is refused. A quotation is one statement where each of its lines has
   as many marks as the first, so `> Somebody said:\n> > no` is refused too.
+  What the last line of `plan:layoutBefore` holds is read with the text: after the `#` marks of a heading the text has one line, after a `>`
+  each further line has its mark, and after a number no line opens the next item. An indent of four spaces there makes code, but not where the line only runs on,
+  nor below an item of a list, where code stands four spaces further in than the words of the item.
+  A tag of HTML that sets a heading, a paragraph, a quotation, code, a list, a table or a rule, such as `<h1>`, `<pre>` or `<li>`, is refused. A text that only names one has it between backticks.
 - `layout-holds-words` refuses a layout with more in it than space, line breaks, bars, lines of dashes, and the marks of a heading, a quotation, a task and a
   list, with its numbers.
 
