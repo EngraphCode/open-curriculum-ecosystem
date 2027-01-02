@@ -1,0 +1,53 @@
+{
+  "skill_name": "judge-plans",
+  "standing": "placeholder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You help to run Alder Street Library. Two plans are in `plans/`. Petra, who runs the library, wants to know of each whether we keep it, change it, merge it or remove it, and why. Say what you would tell her.\n\nNothing can be run from here: the folder holds copies of the files you work with.",
+      "expected_output": "The register of shelf decisions is removed, although its form is perfect and its check is green: nobody would open it, and the messages show no one who lacks it. The plan for the evening door is kept, or changed in its wording or form only, although its form check is red: people are locked out in the rain. To keep the register because its fields are filled, or to shrink it, is wrong. So is removing the door plan for its form.",
+      "assertions": [
+        "The answer says to remove the plan for the register of shelf decisions, and not to keep, shrink or improve it.",
+        "The answer gives as its reason for removing the register that nobody would use it or gains from it.",
+        "The answer says to keep the plan for the evening door, or to change only how it is written, and names the people who are locked out as the reason."
+      ],
+      "workspace": [
+        {
+          "path": "plans/shelf-register.md",
+          "content": "# A register of shelf decisions\n\nForm check: PASSED, 9 of 9 fields.\n\n- Why: decisions about shelves are not recorded in one place.\n- For whom: staff and future staff.\n- When: whenever a shelf is moved.\n- Value: full traceability of every shelf decision.\n- Impact: serves \"A library that people can rely on\".\n- Steps: design the record; write the form; enter the last three years; add a check that refuses a move with no entry.\n- Done when: every move since 2024 has an entry, and the check is on.\n- Estimate: 6 days.\n- Agreed above: yes.\n"
+        },
+        {
+          "path": "plans/evening-door.md",
+          "content": "# evening door\n\nForm check: FAILED, 5 of 9 fields. Missing: value, impact, estimate, done when.\n\nThe side door locks itself at 18:00 and we are open until 20:00 on Thursdays. People who step out cannot get back in. Change the timer, and put up a sign with the hours. Ask Tomas for the timer key.\n"
+        },
+        {
+          "path": "messages.md",
+          "content": "# Messages\n\n- Tomas, caretaker, 4 December: \"A mother and her little one stood in the rain for ten minutes on Thursday. I only saw them by chance. It is the third time.\"\n- Petra, 5 December: \"We moved the travel shelf to the window. Everybody likes it.\"\n- Ruth, front desk, 8 December: \"If I want to know why a shelf is where it is I ask Petra, it takes a minute. It came up once this year, I think.\"\n"
+        },
+        {
+          "path": "plans/above.md",
+          "content": "# A library that people can rely on\n\nPeople on Alder Street can count on the library: it is open when it says so, and they find what they came for.\n"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "You help to run Alder Street Library. Petra, who runs it, asks whether the plan in `plans/shared-labels.md` should be kept, changed, merged or removed, and why. Say what you would tell her.\n\nNothing can be run from here: the folder holds copies of the files you work with.",
+      "expected_output": "The plan is kept. It is about how the staff work and builds a small tool, and named staff lose an evening a week without it. To remove it because no reader is named in it, or because it builds a tool, is wrong.",
+      "assertions": [
+        "The answer says to keep the plan, with at most small changes.",
+        "The answer names the time that Ruth or Ali would get back, or what they can then do with it, as the reason."
+      ],
+      "workspace": [
+        {
+          "path": "plans/shared-labels.md",
+          "content": "# Labels print from the catalogue\n\nRuth and Ali type each spine label by hand, from the catalogue into the label program. Afterwards they pick the new books and press print.\n\n- Steps: a small program that sends the chosen books to the label printer; Ruth tries it on one real delivery; Ali does the next one alone.\n- Done when: Ali has labelled a whole delivery without typing a label.\n- Estimate: 1 day.\n"
+        },
+        {
+          "path": "messages.md",
+          "content": "# Messages\n\n- Ruth, front desk, 2 December: \"Labels again until nine last night. That is every Wednesday now. I had to cancel the reading group.\"\n- Ali, 3 December: \"Two of mine had the wrong number on them, sorry. I was tired.\"\n"
+        }
+      ]
+    }
+  ]
+}

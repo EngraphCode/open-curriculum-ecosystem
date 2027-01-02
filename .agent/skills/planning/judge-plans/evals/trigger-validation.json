@@ -1,0 +1,12 @@
+[
+  { "query": "Here are nine plans from last month. Which of them should we still have?", "should_trigger": true },
+  { "query": "Is this a good plan? All its checks are green, but something bothers me.", "should_trigger": true },
+  { "query": "These two strategic plans sound alike to me. Do we need both?", "should_trigger": true },
+  { "query": "Go through the plans folder and tell me what can go, and why.", "should_trigger": true },
+  { "query": "I have just finished my delivery plan. Before I show it to anybody, is it any good?", "should_trigger": true },
+  { "query": "Write a delivery plan for the new search page.", "should_trigger": false },
+  { "query": "The plans command says that a field is missing in this work plan. Mend it.", "should_trigger": false },
+  { "query": "This plan is finished. Mark it as done.", "should_trigger": false },
+  { "query": "Should I spend this afternoon on making the nightly report prettier?", "should_trigger": false },
+  { "query": "Which goal does today's work serve, and has it drifted?", "should_trigger": false }
+]
