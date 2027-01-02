@@ -128,7 +128,7 @@ const check = (folder: string): SpawnSyncReturns<string> =>
 
 /** Check a folder in which a plan is a link: it is an error beside that of a plan elsewhere in the checkout. */
 function checkWithLink(): readonly string[] {
-  put('with-link/README.md', 'Words.');
+  mkdirSync(join(root, 'with-link'));
   symlinkSync(join(root, 'plans', 'work-plan.ttl'), join(root, 'with-link', 'work-plan.ttl'));
   const ran = check('with-link');
   return [

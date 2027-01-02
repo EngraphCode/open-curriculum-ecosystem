@@ -20,11 +20,11 @@ A **round** is a commit that somebody reviewed. It settles when every review of 
    | OWED, WAITING-REVIEW-REQUESTED, WAITING-REVIEW-RUN-LIVE | Wait for that review |
    | QUOTA-SKIPPED, SETTLED-NO-REVIEW | The review never came. Watching may stop, merging may not: ask for a fresh round |
    | SILENT-WAIT-NO-REVIEWER | Nobody reviewed the head. Post a local review of it, ask for a review where the risk calls for one, or give your reason for none |
-   | CHANGES-REQUESTED | It holds until its author withdraws it: a person by approving, a local reviewer by a new review of the head. Never dismiss it for them; this holds for a maintainer's account too, though agents may write through it |
+   | CHANGES-REQUESTED | From a person, or a reviewer on GitHub that we do not run: it holds until they withdraw it, a person by approving. Never dismiss it for them; this holds for a maintainer's account too, though agents may write through it. From the review that you posted yourself: once each finding has its outcome, post a new one of the head |
    | UNCLASSIFIED-EVIDENCE | It could not read something, or refuses a reviewer's comment, and says which. Mend what it could not read, and read again. For a refused comment: wait where that reviewer's run is still going, else ask them for a fresh round. Never edit the comment |
 
-   - A push that changes content unbinds a local review: the new head needs a new one, by the same reviewer if they asked for changes. A pure sync does not.
-   - Where the merge command does not hold a sub-agent's review to the head (somebody on GitHub has reviewed too, or the merge goes another way), write on the pull request which commit it read and what was pushed since. Anything but mends of its findings, a pure sync or the cure of a red check needs a new review.
+   - A push that changes content unbinds a local review: whoever is responsible for the work posts a new one of the new head ([how](asking-for-a-review.md)). A pure sync does not.
+   - Say in it which commit each agent reviewer read, and what was pushed since. Anything but mends of its findings, a pure sync or the cure of a red check needs a new reading.
    - **An agent never approves, asks for changes, dismisses a review or resolves a person's thread under a credential it shares with a person.** Sign every reply: an unsigned one reads as the owner's.
 
 4. **Settled.** SETTLE-READY means that checks, threads and reviewers are done. It does not say that the findings in review bodies have their answers, or that the removed lines were read. Those two are yours.

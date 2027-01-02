@@ -8,12 +8,11 @@
 import { idsStandingIn, type PlanOrigin } from '@oaknational/graph-ingest/front-matter';
 
 import type { PlanningGraph, RunSet } from './build-graph.js';
-import { idsGivenIn, idsOfFile, isRecordText } from './find-plans.js';
+import { idsGivenIn, idsOfFile, isMarkdown, isRecordText } from './find-plans.js';
 import { isGoalFile } from './goals/goal-files.js';
 import { inOrder } from './in-order.js';
 import { linksUpward } from './links-upward.js';
 import { fileOf, placeInFile, type Place } from './places.js';
-import { isTurtle } from './turtle-page.js';
 import type { UnreadIn } from './unread.js';
 import { PLAN_BASE } from './vocabulary.js';
 import { addressesOf, withoutFiles } from './without-files.js';
@@ -44,7 +43,7 @@ function idsIn(file: LeftOut, main: RunSet['main']): readonly string[] {
   return [...standing, ...before, ...held.map((address) => address.slice(PLAN_BASE.length))];
 }
 
-/** A file that is known from the start not to be a plan, as a page. Turtle of which no page was made has no text of one. */
+/** A file that is known from the start not to be a plan, as a page. Only Markdown has the text of one. */
 const asPage = ({
   repository,
   path,
@@ -56,7 +55,7 @@ const asPage = ({
   path,
   ...(pathInGraph !== undefined && { pathInGraph }),
   ...(idBefore !== undefined && { idBefore }),
-  text: isTurtle(path) ? '' : text,
+  text: isMarkdown(path) ? text : '',
   isRecord: isRecordText(text),
 });
 

@@ -396,9 +396,9 @@ graph LR
   layers are complementary. Hard quality gates are always blocking. See
   `.agent/directives/principles.md` for the full taxonomy.
 - **Specialist review** — preferred review evidence for non-trivial changes.
-  Reviewer findings require explicit disposition. Findings classified as
-  blocking, or findings that surface hard gate / rule failures, block closure;
-  non-blocking findings do not automatically block completion.
+  Reviewer findings require explicit disposition by whoever is responsible for
+  the work: a reviewer informs, and has no authority to block. A finding that
+  shows a hard gate or rule failure blocks closure, because that failure does.
 
 ## Artefact Map
 

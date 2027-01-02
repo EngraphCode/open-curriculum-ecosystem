@@ -12,7 +12,7 @@ import { PASSED_OVER, type PlanLists } from './plan-lists.js';
 export interface ReadLists {
   readonly repository: string;
   readonly lists: PlanLists;
-  /** How many plans lie in the folder that is passed over. */
+  /** How many pages of Markdown lie in the folder that is passed over, whatever they say. */
   readonly passedOver: number;
 }
 
@@ -21,7 +21,9 @@ function linesOf({ repository, lists, passedOver }: ReadLists): readonly string[
     `${repository}: read with ${lists.read_with.toSorted(inOrder).join(', ')}`,
     ...(passedOver === 0
       ? []
-      : [`${repository}: passed over, ${String(passedOver)} in ${PASSED_OVER}`]),
+      : [
+          `${repository}: passed over, ${String(passedOver)} ${passedOver === 1 ? 'page' : 'pages'} in ${PASSED_OVER}`,
+        ]),
     ...(lists.register_of_requests === undefined
       ? []
       : [onOneLine(`${repository}: the requests are read from ${lists.register_of_requests}`)]),

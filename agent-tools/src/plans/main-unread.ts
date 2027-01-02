@@ -1,6 +1,7 @@
 /**
- * What is told of a file of main that cannot be read: where that file is gone here, what to do, and else
- * that nobody can compare it. It is an error while the commit of main that is compared has it so.
+ * What is told of a file of main that cannot be read: that nobody can compare it, or that it is gone here, and what
+ * to do about each page of Markdown, and about Turtle that is gone. It is an error while the commit of main that is
+ * compared has it so.
  *
  * @packageDocumentation
  */
@@ -42,20 +43,27 @@ interface Here {
 }
 
 /**
- * What to do about a file that is gone. A page that git says was moved to the folder of old ones is read no more, and
- * git tells one that was moved as gone until its new place is staged. Turtle stays an error wherever it goes.
+ * What to do about such a file. A page of Markdown is told where to go whatever became of it here, since it is read no
+ * more once git says that it was moved to the folder of old ones. Git says so where the page has nearly the text that
+ * main has, its new place is staged, and no other new file has that text. Turtle stays an error wherever it goes, so
+ * only what to do about one that is gone is told.
  */
-const howToMend = (path: string): string =>
-  isMarkdown(path)
-    ? `Move it, unchanged, to \`${PASSED_OVER}\`. A move counts once its new place is staged with \`git add\`.`
-    : 'Put it back. It stays an error, also once it is mended here.';
+function howToMend(path: string, isGone: boolean): readonly string[] {
+  if (isMarkdown(path)) {
+    return [
+      `Move it, with the text that main has, to \`${PASSED_OVER}\`, leave no other new copy of it, and stage it.`,
+    ];
+  }
+  return isGone ? ['Put it back. It stays an error, also once it is mended here.'] : [];
+}
 
 /** What is said of a file that main has so that it cannot be read: whatever stands in it here, or where it is gone. */
 export function sayUnread(path: string, stood: Stood, isGone: boolean): string {
   const { main, ends } = COMPARED[stood];
-  return isGone
-    ? `${main} the file "${path}" so that it cannot be read, and here it is gone. ${howToMend(path)} ${ends}`
-    : `${main} this file so that it cannot be read, so nobody can compare it with what it was. ${ends}`;
+  const said = isGone
+    ? `${main} the file "${path}" so that it cannot be read, and here it is gone.`
+    : `${main} this file so that it cannot be read, so nobody can compare it with what it was.`;
+  return [said, ...howToMend(path, isGone), ends].join(' ');
 }
 
 /** Say that a file of main cannot be read, with where it is here and what is wrong with it there. */

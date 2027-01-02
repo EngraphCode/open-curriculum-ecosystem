@@ -5,8 +5,6 @@
  * @packageDocumentation
  */
 
-import path from 'node:path';
-
 import { idsStandingIn, lateFrontMatters, splitFile } from '@oaknational/graph-ingest/front-matter';
 import { mapErr, ok, type Result } from '@oaknational/result';
 import { isAlias, isMap, isScalar, isSeq, parseAllDocuments } from 'yaml';
@@ -14,12 +12,12 @@ import { isAlias, isMap, isScalar, isSeq, parseAllDocuments } from 'yaml';
 import type { GitRunner } from '../coordination/git.js';
 import { withSlashes } from '../core/path-separators.js';
 import type { CouldNotRunError } from './command-result.js';
-import { readOne, type PlanFile, type PlanFileSystem, type TextFile } from './file-system.js';
-import type { PageTerms } from './page-terms.js';
+import type { TextFile } from './file-system.js';
+import { isOtherForm, refuseOtherForm } from './other-forms.js';
 import type { PlanWords } from './plan-words.js';
 import { idsInTurtle } from './turtle-id.js';
-import { isTurtle, pageAsRead, speaksOfPlans, typesFromTurtle } from './turtle-page.js';
-import { asUnread, type ReadFiles, type Unread } from './unread.js';
+import { isTurtle, typesFromTurtle } from './turtle-page.js';
+import type { Unread } from './unread.js';
 
 /** The types of what a plan links to by its id, and that is no plan. */
 const RECORDS: ReadonlySet<string> = new Set(['DecisionRecord', 'ThingInUse']);
@@ -134,39 +132,46 @@ export function tellPlan(
     : { field, types: typesIn(fields) };
 }
 
-/**
- * Whether a page of Markdown in the folder of plans is more than words about them: it gives a `type`,
- * whichever that is, or holds what only a plan has.
- */
-export const isMoreThanWords = (text: string, words: PlanWords): boolean =>
-  typesIn(readTop(text)).length > 0 || tellPlan(text, words) !== undefined;
-
 /** The words of the `type` of each front matter that something stands before. */
 const lateTypesIn = (text: string): readonly string[] =>
   lateFrontMatters(laidBare(text)).flatMap(({ typed }) => typesIn(readYaml(typed)));
 
-/** Whether a text has such a front matter that gives a level of plan or, where any type is refused, a type. */
-export const hasLatePlan = (text: string, { levels }: PlanWords, isAnyRefused: boolean): boolean =>
-  lateTypesIn(text).some((type) => isAnyRefused || levels.has(type));
+/** Whether a text has such a front matter that gives a level of plan. */
+const hasLatePlan = (text: string, { levels }: PlanWords): boolean =>
+  lateTypesIn(text).some((type) => levels.has(type));
+
+/** Whether a page of Markdown says that it is a plan, or has what only a plan has, at its head or further down. */
+export const isPlanPage = (text: string, words: PlanWords): boolean =>
+  tellPlan(text, words) !== undefined || hasLatePlan(text, words);
 
 /** Whether a text has such a front matter that gives the type of a record. */
 export const hasLateRecord = (text: string): boolean =>
   lateTypesIn(text).some((type) => RECORDS.has(type));
 
 /** Whether a file holds a plan, in whatever form and with whatever fault, by what is in it. */
-export function holdsPlan({ path: file, text }: TextFile, words: PlanWords): boolean {
+export async function holdsPlan(
+  { path: file, text }: TextFile,
+  words: PlanWords,
+): Promise<boolean> {
   if (isMarkdown(file)) {
-    return tellPlan(text, words) !== undefined || hasLatePlan(text, words, false);
+    return isPlanPage(text, words);
   }
-  if (!isTurtle(file) || !speaksOfPlans(text)) {
+  // One that cannot be read is taken for a plan, so that it is not passed over in silence.
+  if (isOtherForm(file)) {
+    return !(await refuseOtherForm({ path: file, text }, words.page)).ok;
+  }
+  if (!isTurtle(file)) {
     return false;
   }
   const types = typesFromTurtle({ path: file, text }, words.page, file);
-  // One that speaks of plans and cannot be read is taken for a plan, so that it is not passed over in silence.
   return !types.ok || types.value !== undefined;
 }
 
 export const isMarkdown = (file: string): boolean => MARKDOWN.test(file);
+
+/** Whether a file is one that may hold a plan, by its name. Any other is not looked into. */
+export const mayBePlan = (file: string): boolean =>
+  isMarkdown(file) || isTurtle(file) || isOtherForm(file);
 
 /** The path of every file of a checkout, from its top: those that git has, and new ones that it does not ignore. */
 export function filesOf(
@@ -198,52 +203,4 @@ export function asGitSpells<T extends Pick<TextFile, 'path'>>(
       ? file
       : { ...file, path: spelled.get(file.path.normalize('NFC')) ?? file.path },
   );
-}
-
-/** The text that is judged of a file: that of the page, where it is Turtle. Nothing where that holds no plan. */
-async function asPage(
-  checkout: string,
-  file: TextFile,
-  terms: PageTerms,
-): Promise<Result<PlanFile | undefined, CouldNotRunError>> {
-  if (!isTurtle(file.path)) {
-    return ok(file);
-  }
-  // Another ontology in the checkout, with a fault in it or none, is no matter of the plans.
-  if (!speaksOfPlans(file.text)) {
-    return ok(undefined);
-  }
-  return pageAsRead(file, terms, withSlashes(path.join(checkout, file.path)));
-}
-
-/**
- * Read each Markdown file of these as it stands, and each file of Turtle that holds a plan as the page
- * of the plan. One that git lists and that is gone is taken out by this change. Each that the disk does not
- * give, that is no UTF-8 or no good Turtle, or that is no plan as it stands, is given with why.
- */
-export async function readTexts(
-  checkout: string,
-  files: readonly string[],
-  fileSystem: PlanFileSystem,
-  terms: PageTerms,
-): Promise<ReadFiles> {
-  const texts: PlanFile[] = [];
-  const unread: Unread[] = [];
-  for (const file of files.filter((one) => isMarkdown(one) || isTurtle(one))) {
-    const read = await readOne(fileSystem, checkout, file);
-    if (!read.ok && read.error.name === 'missing-file') {
-      continue;
-    }
-    if (!read.ok) {
-      unread.push(asUnread(file, read.error));
-      continue;
-    }
-    const page = await asPage(checkout, read.value, terms);
-    if (!page.ok) {
-      unread.push({ ...read.value, error: page.error });
-    } else if (page.value !== undefined) {
-      texts.push(page.value);
-    }
-  }
-  return { files: texts, unread };
 }
