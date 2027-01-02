@@ -1310,6 +1310,9 @@
         },
         {
           "at": ["example/work-plans/sign.md"],
+          "says": {
+            "example/work-plans/sign.md": "This plan has ended, so nothing of it is still to be written, and it names `example/tests/loans.test.ts`, which is not there. Put the file there, or mend its path, the capital letters too. If the file has moved or gone since, leave the path and add `at_commit` beside it, with the whole id of a commit at which git holds the file. If the file was never made, give this proof the `kind` `observation`, with no `runs` and no `command`."
+          },
           "changes": [
             {
               "in": "example/work-plans/sign.md",

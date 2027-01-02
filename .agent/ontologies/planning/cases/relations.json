@@ -48,7 +48,7 @@
             {
               "in": "example/work-plans/list.md",
               "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
-              "to": ""
+              "to": "conflicts_with:\n  - id: {list-w}\n    plan: {label}\n"
             }
           ],
           "makes": ["{label} mustEndBefore {sign}"],
