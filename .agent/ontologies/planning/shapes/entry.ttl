@@ -98,7 +98,7 @@ rule:list-order-whole a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties ( rdf:type plan:orderIn plan:orderOf plan:orderMeans plan:inOrder ) ;
   sh:node [ sh:property
-    [ sh:path plan:orderIn ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+    [ sh:path plan:orderIn ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
     [ sh:path plan:orderOf ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:or ( [ sh:in ( plan:hasGain ) ] [ sh:property [ sh:path rdfs:subPropertyOf ; sh:hasValue plan:holds ] ] ) ] ,
     [ sh:path plan:orderMeans ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:OrderMeaning ] ,
     [ sh:path plan:inOrder ; sh:maxCount 1 ] ] ,
@@ -107,4 +107,4 @@ rule:list-order-whole a sh:NodeShape ;
       [ sh:not [ sh:path plan:orderMeans ; sh:hasValue plan:ranked ] , [ sh:path plan:orderMeans ; sh:hasValue plan:doneInTurn ] ; sh:property [ sh:path plan:inOrder ; sh:maxCount 0 ] ]
     ) ] ;
   sh:severity sh:Violation ;
-  sh:message "What is said of the order of a list has one `plan:orderMeans`, a `plan:OrderMeaning`. Where that is `plan:ranked` or `plan:doneInTurn`, it has one `plan:inOrder` too: `true` where the items stand in that order, and `false` where they do not. Where it is `plan:noMeaning`, take `plan:inOrder` out. It may have one `plan:orderIn` at most, the address of the plan, and one `plan:orderOf`, the property that holds the parts, such as `plan:hasCriterion`. It has no other field. Where nobody can say what the order means, put the list in an order that says something, or write `plan:noMeaning` where the items could stand in any order." .
+  sh:message "What is said of the order of a list has one `plan:orderMeans`, a `plan:OrderMeaning`. Where that is `plan:ranked` or `plan:doneInTurn`, it has one `plan:inOrder` too: `true` where the items stand in that order, and `false` where they do not. Where it is `plan:noMeaning`, take `plan:inOrder` out. It has one `plan:orderIn`, the address of the plan, or of the part of it, that holds the list. It may have one `plan:orderOf` at most, the property that holds the parts, such as `plan:hasCriterion`. It has no other field. Where nobody can say what the order means, put the list in an order that says something, or write `plan:noMeaning` where the items could stand in any order." .

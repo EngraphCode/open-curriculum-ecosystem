@@ -1594,7 +1594,8 @@
               "stampOntology": true
             }
           ]
-        }
+        },
+{"at": ["in no plan (https://example.org/oce/planning#anOrder)"], "changes": [{"ontology": "planning.ttl", "from": "plan:ListOrder a owl:Class ;", "to": "plan:anOrder a plan:ListOrder ; plan:orderOf plan:hasCriterion ; plan:orderMeans plan:noMeaning .\n\nplan:ListOrder a owl:Class ;"}, {"stampOntology": true}], "says": {"in no plan (https://example.org/oce/planning#anOrder)": "What is said of the order of a list has one `plan:orderMeans`, a `plan:OrderMeaning`. Where that is `plan:ranked` or `plan:doneInTurn`, it has one `plan:inOrder` too: `true` where the items stand in that order, and `false` where they do not. Where it is `plan:noMeaning`, take `plan:inOrder` out. It has one `plan:orderIn`, the address of the plan, or of the part of it, that holds the list. It may have one `plan:orderOf` at most, the property that holds the parts, such as `plan:hasCriterion`. It has no other field. Where nobody can say what the order means, put the list in an order that says something, or write `plan:noMeaning` where the items could stand in any order."}}
       ],
       "twins": [
         [

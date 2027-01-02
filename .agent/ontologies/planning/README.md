@@ -422,7 +422,8 @@ is refused as `bad-plan`, and its `plan:orderOf` is a property that holds parts.
 
 `shapes/entry.ttl` asks of an entry its text, its field, whose field it is and its place, of a wait its two things and
 what it holds back, and of a `plan:ToldNoWait` its two things. Where a thing of either is `plan:withinPlan`, it asks for
-the id of that plan or job card. Of a `plan:ListOrder` it asks what the order means. Of that and of an entry it asks for
+the id of that plan or job card. Of a `plan:ListOrder` it asks which plan or part
+holds the list, and what the order means. Of that and of an entry it asks for
 `plan:inOrder` where the order is ranked or done in turn, and nowhere else. Of all four classes it asks that their values are of the right kind.
 Whatever else is missing is let pass. One passing case reads an entry as all 19 kinds, each a `plan:EntryKind`, so it fails if one of them
 is no longer declared. And 19 cases each show that one kind is refused where the meaning of an order belongs.
