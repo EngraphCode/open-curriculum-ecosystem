@@ -112,7 +112,8 @@ its own fields before what follows from its links. So mend the first fault first
 for another or conflict with one, and with which;
 what is stated with nobody acting on it; and which proofs nobody writes yet, since they
 name no file, or one that is not there and that no plan writes. `--map` adds what serves
-what. By itself it reads this repository's own plans. For another repository's,
+what. With an error it prints only the requests, the goals that no delivery plan advances yet, and the upkeep that goes
+ahead without an agreement of its own. By itself it reads this repository's own plans. For another repository's,
 give `--root <repository>=<whole path>`, with the folder that holds them.
 `--files` gives the checkout of a repository whose files the plans name. A folder that a plan names is searched to its
 bottom, among the files that git lists, and may hold no plan that was not read.

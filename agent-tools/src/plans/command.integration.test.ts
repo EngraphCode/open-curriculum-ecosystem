@@ -102,6 +102,32 @@ WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
     ]);
   });
 
+  it('names under an error each goal that no delivery plan advances yet, and says what may be missing', async () => {
+    const { exitCode, output } = await runPlans(
+      {
+        ...ontologyTree,
+        ...plans,
+        '/plans/work-plan.ttl': workPlanTurtle({ proofKind: 'reading' }),
+        [`${IN}/queries/answers/not-advanced.rq`]: `PREFIX plan: <https://example.org/oce/planning#>
+SELECT ?plan ?title ("It is lent." AS ?text) WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
+      },
+      '--root',
+      'alpha=/plans',
+    );
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain(
+      [
+        '',
+        'Goals that no delivery plan advances yet (1)',
+        '- The terms (alpha/plans/delivery-plan.ttl): "It is lent."',
+        'A goal may be on this list only because the plan that advances it has an error, and the goals of a plan with an error may be missing.',
+        '',
+        'Goes ahead without an agreement of its own (0)',
+      ].join('\n'),
+    );
+  });
+
   it('does not name among them a plan that has a fault and was read in part, and names it as such', async () => {
     const { output } = await runPlans(
       {
