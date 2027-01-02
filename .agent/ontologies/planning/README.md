@@ -100,6 +100,12 @@ is refused, so a plan cannot be hidden there by its name. A case names a page wi
 **A plan that is a Markdown page is refused,** wherever it lies, by the one error `plan-not-turtle`, before any rule is run. The
 cases are still pages, and the rules are told the path of a case's page with the ending `.ttl`.
 
+**So is a plan in another form of the same data,** which is a file whose name ends in `.nt`, `.nq`, `.trig`, `.n3`, `.jsonld`, `.rdf`
+or `.owl`. Each file of Turtle and of these, wherever it lies, is parsed and judged by what it says, however it writes its
+addresses. One that cannot be read is refused, since nobody can tell whether it holds a plan: as `bad-turtle` where it is Turtle,
+and else as `form-not-read`. No program here reads `.rdf` and `.owl`. Outside the folder of plans a file with any other ending is
+not looked into.
+
 The families of the rules that are queries:
 
 | Family         | What its rules speak of                                              |

@@ -406,10 +406,8 @@ describe('a plan in Turtle', () => {
 });
 
 describe('Turtle that holds no plan', () => {
-  it.each([
-    ['', `<${PLAN_BASE}a> <${PLAN}title> "A" .`],
-    [', broken, with no term of the plans', '<https://example.org/a> a'],
-  ])('is passed over outside the folder of plans%s', async (_, text) => {
+  it('is passed over outside the folder of plans', async () => {
+    const text = `<${PLAN_BASE}a> <${PLAN}title> "A" .`;
     const { exitCode } = await run({ '/alpha/docs/a.ttl': text });
 
     expect(exitCode).toBe(0);
