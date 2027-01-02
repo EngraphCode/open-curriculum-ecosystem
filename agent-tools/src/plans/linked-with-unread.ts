@@ -63,15 +63,18 @@ const asPage = ({
 /**
  * A run without the files that are known from the start not to be read, with the ids that stand in them, and
  * with each of them apart, for what can be read of it. A plan that the loader will refuse, since its text gives no id,
- * is known by the one that main has for it, so that no link to it is called broken.
+ * is known by the one that main has for it, so that no link to it is called broken. What else main held in a file
+ * counts only where no text of it can be had: a part that is gone from a text that is there is gone.
  */
 export function withoutUnread(run: RunSet): RunSet {
   const { unread = [], plans, main } = run;
   const withNone = plans.filter(({ text }) => idsGivenIn(text).length === 0);
+  const idsOf = (file: LeftOut): readonly string[] =>
+    file.text === undefined ? idsIn(file, main) : [...idsStandingIn(file.text), ...idsOfFile(file)];
   return {
     ...withoutFiles(run, unread),
     withFault: unread.map(asPage),
-    idsElsewhere: new Set([...unread, ...withNone].flatMap((file) => idsIn(file, main))),
+    idsElsewhere: new Set([...unread, ...withNone].flatMap(idsOf)),
   };
 }
 

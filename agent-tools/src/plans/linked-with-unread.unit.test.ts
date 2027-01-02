@@ -1,10 +1,10 @@
-/** Proves which files are named as linked with one that is left out, at any depth below it, and which are not. */
+/** Proves which files are named as linked with one that is left out, at any depth below it, and which are not, and which links to what stood in one are not called broken. */
 
 import { namedNode, quad } from '@oaknational/graph-core/data-factory';
 import { describe, expect, it } from 'vitest';
 
 import type { PlanningGraph, RunSet } from './build-graph.js';
-import { linkedWithLeftOut } from './linked-with-unread.js';
+import { linkedWithLeftOut, withoutUnread } from './linked-with-unread.js';
 import { NO_LISTS } from './list-facts.js';
 import { PLAN, PLAN_BASE } from './vocabulary.js';
 
@@ -152,5 +152,35 @@ describe('the files that are linked with one that is left out', () => {
         says(STRATEGIC, 'serves', DELIVERY),
       ]),
     ).toStrictEqual(['alpha/delivery.ttl', 'alpha/strategic.ttl', 'alpha/vision.ttl']);
+  });
+});
+
+/** The ids to which a link may lead in a run without the initiative, which had a criterion on main, where this text of its file can be had. */
+function idsWhere(text?: string): RunSet['idsElsewhere'] {
+  const before = { repository: 'alpha', path: 'initiative.ttl' };
+  const unread = {
+    ...before,
+    error: { name: 'bad-turtle', message: 'It is not Turtle.' },
+    ...(text !== undefined && { text }),
+    idBefore: INITIATIVE,
+  };
+  const onMain = {
+    quads: [],
+    origins: new Map([INITIATIVE, CRITERION].map((id) => [`${PLAN_BASE}${id}`, before] as const)),
+    pages: new Map(),
+    typed: [],
+    leftOut: [],
+  };
+  const run = { repositories: ['alpha'], plans: [], records: [], lists: NO_LISTS };
+  return withoutUnread({ ...run, main: [onMain], unread: [unread] }).idsElsewhere;
+}
+
+describe('the ids to which a link may lead although no plan that is read gives them', () => {
+  it('are all that main held in a file, where no text of it can be had', () => {
+    expect(idsWhere()).toStrictEqual(new Set([INITIATIVE, CRITERION]));
+  });
+
+  it('are those of its text and its own, where the text has lost that one, and not a part that is gone from it', () => {
+    expect(idsWhere(`p:serves :${VISION} . a b`)).toStrictEqual(new Set([VISION, INITIATIVE]));
   });
 });
