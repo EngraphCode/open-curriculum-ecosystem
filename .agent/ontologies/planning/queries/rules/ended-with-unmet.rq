@@ -9,7 +9,6 @@ WHERE {
   ?subject a plan:StrategicPlan ;
     plan:hasCriterion ?criterion ;
     plan:state ?now .
-  ?criterion plan:text ?text .
   ?now rdf:type/rdfs:subClassOf* plan:EndedState .
   FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:DroppedState }
   FILTER NOT EXISTS {
@@ -17,6 +16,10 @@ WHERE {
     ?then rdf:type/rdfs:subClassOf* plan:EndedState .
     FILTER NOT EXISTS { ?then rdf:type/rdfs:subClassOf* plan:DroppedState }
   }
+  # The words of the criterion are asked for to name it alone, so a criterion without any is judged too. Where its text stands in entries, the first names it. One text is there for the pages of the cases, and goes with them.
+  OPTIONAL { ?criterion plan:text ?text }
+  OPTIONAL { ?entry a plan:Entry ; plan:entryOf ?criterion ; plan:ofField plan:text ; plan:place 1 ; plan:text ?opening }
+  BIND(COALESCE(CONCAT("its criterion \"", COALESCE(?text, ?opening), "\""), "one of its criteria, which has no text") AS ?named)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("This strategic plan ends as `done`, and no delivery plan that is `done` advances its criterion \"", ?text, "\". If it is still to be met, leave this plan `active` until a delivery plan that names it in `advances` is `done`. If other work has met it already, write a delivery plan that names it in `advances`, with one work plan that runs the criterion's proof. Where the `appetite` is used up, ask the human engineer. If it will not be met, make this plan `stopped`, and name it in `unmet`. If it was found not to be right, have it taken out first, as the page on ending a plan says, in a change that is merged before this one.") AS ?message)
+  BIND(CONCAT("This strategic plan ends as `done`, and no delivery plan that is `done` advances ", ?named, ". If it is still to be met, leave this plan `active` until a delivery plan that names it in `advances` is `done`. If other work has met it already, write a delivery plan that names it in `advances`, with one work plan that runs the criterion's proof. Where the `appetite` is used up, ask the human engineer. If it will not be met, make this plan `stopped`, and name it in `unmet`. If it was found not to be right, have it taken out first, as the page on ending a plan says, in a change that is merged before this one.") AS ?message)
 }

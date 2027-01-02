@@ -4,6 +4,8 @@
 # A text is refused when each of its words is on the list, so signs beside them change nothing. One other word lets it pass, and a number is one: "14 pending → 0 pending" is an answer.
 # Only a `Why` and an `Impact` may be the writer's own reading, so the message tells the writer of those two alone how to mark one.
 # It is a comparison of whole texts. A short answer passes, and whether an answer is a good one is for a person to judge.
+# An entry is one whole statement, so each entry of a field is judged by itself: one that answers nothing is refused, also where another beside it is an answer. Only an entry that says "Our own reading." and no more passes where another comes after it in its field, since it opens what follows.
+# A field as one text is asked for too, and where it is there it decides alone. It is there for the pages of the cases, and goes with them.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
@@ -18,10 +20,14 @@ WHERE {
   UNION { ?subject plan:hasGain ?gain . ?gain ?part ?text . ?part rdfs:domain plan:Gain }
   UNION { ?subject plan:hasCriterion/plan:text ?text . BIND(plan:text AS ?part) }
   UNION { ?subject plan:hasCriterion/plan:hasProof/plan:shows ?text . BIND(plan:shows AS ?part) }
+  UNION { ?entry a plan:Entry ; plan:entryOf ?subject ; plan:ofField ?part ; plan:text ?text . FILTER(?part IN (plan:why, plan:impact)) FILTER NOT EXISTS { ?subject ?part ?whole } }
+  UNION { ?subject plan:hasGain ?gain . ?entry a plan:Entry ; plan:entryOf ?gain ; plan:ofField ?part ; plan:text ?text . ?part rdfs:domain plan:Gain . FILTER NOT EXISTS { ?gain ?part ?whole } }
+  UNION { ?subject plan:hasCriterion ?criterion . ?entry a plan:Entry ; plan:entryOf ?criterion ; plan:ofField plan:text ; plan:text ?text . FILTER NOT EXISTS { ?criterion plan:text ?whole } BIND(plan:text AS ?part) }
+  UNION { ?subject plan:hasCriterion/plan:hasProof ?proof . ?entry a plan:Entry ; plan:entryOf ?proof ; plan:ofField plan:shows ; plan:text ?text . FILTER NOT EXISTS { ?proof plan:shows ?whole } BIND(plan:shows AS ?part) }
   ?part rdfs:label ?name .
   BIND(REPLACE(STR(?text), "^[^\\p{L}\\p{N}]*our own reading[^\\p{L}\\p{N}]*", "", "i") AS ?said)
-  # A field of the front matter is as it was typed, where the program gives a text of the page that shows nothing as empty.
-  BIND(IF(?part IN (plan:text, plan:shows), REPLACE(?said, "&#?\\w+;", " "), ?said) AS ?answer)
+  # An entry and a field of the front matter are as they were typed, where the program gives a text of the page that shows nothing as empty.
+  BIND(IF(BOUND(?entry) || ?part IN (plan:text, plan:shows), REPLACE(?said, "&#?\\w+;", " "), ?said) AS ?answer)
   BIND(REGEX(STR(?text), "\\p{L}") && !REGEX(?answer, "\\p{L}") AS ?isEmpty)
   BIND(LCASE(REPLACE(?answer, "[^\\p{L}\\p{N}]+", "")) AS ?plain)
   {
@@ -95,6 +101,11 @@ WHERE {
     || BOUND(?isMessageWords)
     || BOUND(?isDefinition)
   )
+  FILTER(!(BOUND(?entry) && ?said = "" && EXISTS {
+    ?entry plan:entryOf ?holder ; plan:place ?at .
+    ?after a plan:Entry ; plan:entryOf ?holder ; plan:ofField ?part ; plan:place ?later .
+    FILTER(?later > ?at)
+  }))
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("`", ?name, "` says \"", ?text, "\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first, and invent nothing.", IF(?part IN (plan:why, plan:impact), " Where nobody wrote it down, work it out from the plan and, where it has them, its commits, and begin with `Our own reading:`.", IF(?part = plan:notYet, " Say what makes you expect that it will happen.", ""))) AS ?message)
 }

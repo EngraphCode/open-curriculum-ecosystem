@@ -116,7 +116,7 @@
             }
           ],
           "says": {
-            "example/work-plans/sign.md": "This plan ends here, and it ends with the criteria and the proofs that the main branch has for it. But the main branch has this, and here it is gone or changed: the criterion \"Each tool has a label.\", with the proof \"Somebody reads the labels.\". Put the criterion and its proofs back, word for word. If one of them has to change, merge that first, with the plan as it was, and end the plan in a later change."
+            "example/work-plans/sign.md": "This plan ends here, and it ends with the criteria and the proofs that the main branch has for it. But the main branch has \"Each tool has a label.\" as a criterion, and here that is gone. Put the criterion and its proofs back, word for word. If one of them has to change, merge that first, with the plan as it was, and end the plan in a later change."
           }
         },
         {

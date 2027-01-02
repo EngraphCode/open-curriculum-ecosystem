@@ -1,6 +1,8 @@
 # Compares what a plan says beside the five with its why, its impact, and each part of an entry under `## Who gains`: the title, the paragraph under it, the text and the proofs of each criterion, and the text under `## The vision`, `## Outcome`, `## Intent` or `## Job`.
 # Only letters and digits count, and a capital is the same as a small letter. It is a comparison of whole texts, so two that share a fact pass.
 # The words "Our own reading:" that open a text are left out.
+# It asks whether one field stands in for another, so each is compared whole: the entries of a field are joined in the order of their places. A copy is found however it is cut into entries, and two fields that share one statement pass.
+# A field as one text is asked for too, and where it is there it decides alone. It is there for the pages of the cases, and goes with them. The title and the who are one text everywhere.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
@@ -24,9 +26,21 @@ WHERE {
         (plan:text "the `text` of a criterion" "what is true once the plan is complete")
         (plan:shows "the `shows` of a proof" "what will be seen if the criterion is met")
       }
-      { ?subject ?beside ?other }
-      UNION { ?subject plan:hasCriterion ?criterion . ?criterion ?beside ?other }
-      UNION { ?subject plan:hasCriterion/plan:hasProof ?proof . ?proof ?beside ?other }
+      # The plan itself, each of its criteria and each proof of these.
+      ?subject (plan:hasCriterion/plan:hasProof?)? ?holder .
+      { ?holder ?beside ?other }
+      UNION {
+        SELECT ?holder ?beside (GROUP_CONCAT(?piece) AS ?other)
+        WHERE {
+          SELECT ?holder ?beside ?piece
+          WHERE {
+            ?entry a plan:Entry ; plan:entryOf ?holder ; plan:ofField ?beside ; plan:place ?at ; plan:text ?piece .
+            FILTER NOT EXISTS { ?holder ?beside ?whole }
+          }
+          ORDER BY ?at
+        }
+        GROUP BY ?holder ?beside
+      }
       BIND(LCASE(REPLACE(STR(?other), "[^\\p{L}\\p{N}]+", "")) AS ?plain)
       FILTER(BOUND(?plain))
     }
@@ -34,9 +48,22 @@ WHERE {
   {
     SELECT ?subject ?name ?plain
     WHERE {
-      { ?subject plan:why ?text . BIND(plan:why AS ?part) }
-      UNION { ?subject plan:impact ?text . BIND(plan:impact AS ?part) }
-      UNION { ?subject plan:hasGain ?gain . ?gain ?part ?text . ?part rdfs:domain plan:Gain }
+      # The plan itself, and each entry of its gains.
+      ?subject a/rdfs:subClassOf plan:Plan ; plan:hasGain? ?holder .
+      { VALUES ?part { plan:why plan:impact } } UNION { ?part rdfs:domain plan:Gain }
+      { ?holder ?part ?text }
+      UNION {
+        SELECT ?holder ?part (GROUP_CONCAT(?piece) AS ?text)
+        WHERE {
+          SELECT ?holder ?part ?piece
+          WHERE {
+            ?entry a plan:Entry ; plan:entryOf ?holder ; plan:ofField ?part ; plan:place ?at ; plan:text ?piece .
+            FILTER NOT EXISTS { ?holder ?part ?whole }
+          }
+          ORDER BY ?at
+        }
+        GROUP BY ?holder ?part
+      }
       ?part rdfs:label ?name .
       BIND(LCASE(REPLACE(REPLACE(STR(?text), "^[^\\p{L}\\p{N}]*our own reading[^\\p{L}\\p{N}]*", "", "i"), "[^\\p{L}\\p{N}]+", "")) AS ?plain)
       FILTER(BOUND(?plain))
