@@ -3023,6 +3023,101 @@
           }
         ]
       ]
+    },
+    {
+      "rule": "one-plan-in-each-file",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/graph-check/file/example/work-plans/list.ttl)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "<https://example.org/oce/graph-check/file/example/work-plans/list.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/list.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000038> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000003e> .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/graph-check/file/example/work-plans/list.ttl)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "<https://example.org/oce/graph-check/file/example/work-plans/list.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/list.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000038> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000040> .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/graph-check/file/example/work-plans/list.ttl)": "This file holds 2 plans. Each file holds one, with its level: `a plan:WorkPlan`, or another of the six. Where it holds none, give the plan its `a` and its level back, since without it no rule of a level is asked. Where it holds more, give each plan a file of its own."
+          }
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/graph-check/file/example/work-plans/list.ttl)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "<https://example.org/oce/graph-check/file/example/work-plans/list.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/list.ttl\" .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "<https://example.org/oce/graph-check/file/example/work-plans/list.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/list.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000038> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000003e> .\n<https://example.org/oce/graph-check/file/example/work-plans/sign.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/sign.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000040> .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "<https://example.org/oce/graph-check/file/example/work-plans/list.ttl> <https://example.org/oce/graph-check#path> \"example/work-plans/list.ttl\" ; <https://example.org/oce/graph-check#notRead> true .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01> a plan:Goal ; plan:goalPlace 1 ; plan:hasGoalStatement <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f02> ; plan:metWhen <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f03> .\n<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f02> a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"The shed has a list.\" .\n<https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f03> a plan:GoalStatement ; plan:goalPlace 1 ; plan:goalText \"The list hangs in the shed.\" .\n<https://example.org/oce/graph-check/file/example/goals.ttl> <https://example.org/oce/graph-check#path> \"example/goals.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f01> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f02> , <https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000f03> .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "<https://example.org/oce/graph-check/file/example/0001-by-name.ttl> <https://example.org/oce/graph-check#path> \"example/0001-by-name.ttl\" ; <https://example.org/oce/graph-check#holds> <https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000004d> .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
     }
   ]
 }

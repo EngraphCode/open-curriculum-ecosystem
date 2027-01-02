@@ -1,0 +1,30 @@
+# Counts the plans, the records, the things in use and the requests in each file, also in one that says nothing at all. A file of goals holds none, and is passed over, and so is a file that could not be read, which the check itself refuses.
+PREFIX own: <https://example.org/oce/graph-check#>
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    SELECT ?subject (COUNT(DISTINCT ?plan) AS ?plans)
+    WHERE {
+      ?subject own:path ?path .
+      OPTIONAL {
+        ?subject own:holds ?plan .
+        ?plan a ?level .
+        FILTER(?level IN (plan:DecisionRecord, plan:ThingInUse, plan:Request) || EXISTS { ?level rdfs:subClassOf plan:Plan })
+      }
+    }
+    GROUP BY ?subject
+  }
+  FILTER(?plans != 1)
+  FILTER NOT EXISTS { ?subject own:notRead true }
+  FILTER NOT EXISTS {
+    ?subject own:holds ?goal .
+    ?goal a ?ofGoals .
+    FILTER(?ofGoals IN (plan:GoalSet, plan:Goal, plan:GoalStatement, plan:GoalSignature, plan:GoalAcceptance))
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("This file holds ", STR(?plans), " plans. Each file holds one, with its level: `a plan:WorkPlan`, or another of the six. Where it holds none, give the plan its `a` and its level back, since without it no rule of a level is asked. Where it holds more, give each plan a file of its own.") AS ?message)
+}
