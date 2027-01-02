@@ -228,7 +228,10 @@
               "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {strat-c}"
             }
           ],
-          "also": ["place-not-found at example/work-plans/alone.md"]
+          "also": [
+            "enters-without-yes at example/strategic-plans/first-loans.md",
+            "place-not-found at example/work-plans/alone.md"
+          ]
         },
         {
           "at": ["example/delivery-plans/shelf.md"],
@@ -261,7 +264,8 @@
               "from": "state: open\n",
               "to": "state: done\n"
             }
-          ]
+          ],
+          "also": ["enters-without-yes at example/strategic-plans/first-loans.md"]
         },
         {
           "at": ["example/delivery-plans/shelf.md"],
@@ -512,7 +516,10 @@
               "to": "criterion: {strat-c}"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "enters-without-yes at example/strategic-plans/first-loans.md",
+            "ended-with-unmet at example/strategic-plans/yard.md"
+          ]
         },
         {
           "at": ["example/delivery-plans/book.md"],
@@ -2787,6 +2794,114 @@
               "to": ""
             }
           ]
+        },
+        {
+          "at": ["example/initiatives/borrowing.md"],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "{{the initiative agreed}}",
+              "to": ""
+            },
+            {
+              "mainHeldThis": true
+            }
+          ],
+          "says": {
+            "example/initiatives/borrowing.md": "This plan is now `active`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. Write their agreement in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`."
+          }
+        },
+        {
+          "at": ["example/strategic-plans/first-loans.md"],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "{{strategic plan agreed}}",
+              "to": ""
+            },
+            {
+              "mainHeldThis": true
+            }
+          ],
+          "says": {
+            "example/strategic-plans/first-loans.md": "This plan is now `active`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. Write their agreement in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`."
+          }
+        },
+        {
+          "at": ["example/strategic-plans/first-loans.md"],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "{{strategic plan agreed}}",
+              "to": ""
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "all the work under the first loans is done"
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": "state: done\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ],
+          "says": {
+            "example/strategic-plans/first-loans.md": "This plan is now `done`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. Write their agreement in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`."
+          }
+        },
+        {
+          "at": ["example/initiatives/more.md"],
+          "changes": [
+            {
+              "do": "a second initiative, with nothing under it"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "{{another initiative agreed}}",
+              "to": ""
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: active\n",
+              "to": "state: retired\n{{why it was dropped}}"
+            },
+            {
+              "mainHeldThis": true
+            }
+          ],
+          "says": {
+            "example/initiatives/more.md": "This plan is now `retired`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. Write their agreement in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`."
+          }
+        },
+        {
+          "at": ["example/strategic-plans/first-loans.md"],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "{{strategic plan agreed}}",
+              "to": ""
+            },
+            {
+              "do": "all the work under the first loans is done"
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            }
+          ],
+          "says": {
+            "example/strategic-plans/first-loans.md": "This plan is now `done`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. Write their agreement in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`."
+          }
         }
       ],
       "twins": [
@@ -3269,6 +3384,29 @@
           },
           {
             "agree": "example/strategic-plans/more.md"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          }
+        ],
+        [
+          {
+            "do": "a second initiative, with nothing under it"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "{{another initiative agreed}}",
+            "to": ""
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: active\n",
+            "to": "state: inactive\n"
+          },
+          {
+            "mainHeldThis": true
           }
         ]
       ]
