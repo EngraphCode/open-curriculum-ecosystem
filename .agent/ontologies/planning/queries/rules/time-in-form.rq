@@ -1,0 +1,17 @@
+# Reads each value whose property has a time as its range: a day that is in the calendar, a time of that day, and the zone.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?field a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+  ?subject ?field ?value .
+  BIND(STR(?value) AS ?time)
+  BIND(REGEX(?time, "^[0-9]{4}-((0[13578]|1[02])-(0[1-9]|[12][0-9]|3[01])|(0[469]|11)-(0[1-9]|[12][0-9]|30)|02-(0[1-9]|1[0-9]|2[0-8]))T") AS ?isDay)
+  BIND(REGEX(?time, "^([0-9]{2}(0[48]|[2468][048]|[13579][26])|([02468][048]|[13579][26])00)-02-29T") AS ?isLeapDay)
+  FILTER(!(?isDay || ?isLeapDay) || !REGEX(?time, "T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]([.][0-9]+)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$"))
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("`", ?time, "`, the value of `plan:", REPLACE(STR(?field), "^.*#", ""), "`, is no time. Write a day that is in the calendar, the time, and the zone, as in `\"2026-01-06T09:00:00Z\"^^xsd:dateTime`. Take it from a clock, and from nowhere else.") AS ?message)
+}

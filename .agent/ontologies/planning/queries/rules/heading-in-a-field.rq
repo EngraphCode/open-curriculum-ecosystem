@@ -1,0 +1,12 @@
+# Looks in the layout of each entry for a heading of the first or the second level: one or two `#` that open the line of its text, or a line of `=` or `-` right below the text before it.
+# A section of a plan is a property of its own. A line of dashes below an empty line is a rule, and one with bars belongs to a table.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:Entry ; plan:layoutBefore ?layout .
+  FILTER(REGEX(STR(?layout), "(^|[\\r\\n]) {0,3}#{1,2}[ \\t]+$|^\\r?\\n {0,3}(=+|-+)[ \\t]*[\\r\\n]"))
+  BIND(sh:Violation AS ?severity)
+  BIND("The `plan:layoutBefore` of this entry makes a heading of the first or the second level, of the words of this entry or of those before it. What stands below it is a section, and no section stands inside a field. Say it by the property that it belongs to, such as `plan:impact`. Where no property of the level fits, this plan does not hold it: take it out, or put it in the plan that it belongs to." AS ?message)
+}

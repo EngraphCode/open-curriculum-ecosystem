@@ -3023,6 +3023,130 @@
           }
         ]
       ]
+    },
+    {
+      "rule": "time-in-form",
+      "refused": [
+        {
+          "at": ["in no plan (https://example.org/oce/planning#aTime)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:aTime plan:agreedAt \"2026-02-30T09:00:00Z\"^^xsd:dateTime .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/planning#aTime)": "`2026-02-30T09:00:00Z`, the value of `plan:agreedAt`, is no time. Write a day that is in the calendar, the time, and the zone, as in `\"2026-01-06T09:00:00Z\"^^xsd:dateTime`. Take it from a clock, and from nowhere else."
+          }
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#aTime)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:aTime plan:agreedAt \"2026-01-06T09:00:00\"^^xsd:dateTime .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/planning#aTime)": "`2026-01-06T09:00:00`, the value of `plan:agreedAt`, is no time. Write a day that is in the calendar, the time, and the zone, as in `\"2026-01-06T09:00:00Z\"^^xsd:dateTime`. Take it from a clock, and from nowhere else."
+          }
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#aTime)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:aTime plan:signedAt \"2026-02-29T09:00:00Z\"^^xsd:dateTime .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/planning#aTime)": "`2026-02-29T09:00:00Z`, the value of `plan:signedAt`, is no time. Write a day that is in the calendar, the time, and the zone, as in `\"2026-01-06T09:00:00Z\"^^xsd:dateTime`. Take it from a clock, and from nowhere else."
+          }
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#aTime)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:aTime plan:agreedAt \"2100-02-29T09:00:00Z\"^^xsd:dateTime .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#aTime)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:aTime plan:saidAt \"2026-04-31T09:00:00Z\"^^xsd:dateTime .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": ["in no plan (https://example.org/oce/planning#aTime)"],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Entry a owl:Class ;",
+              "to": "plan:aTime plan:agreedAt \"2026-01-06T24:30:00Z\"^^xsd:dateTime .\n\nplan:Entry a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "plan:aTime plan:agreedAt \"2028-02-29T09:00:00.5+01:00\"^^xsd:dateTime .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "plan:aTime plan:agreedAt \"2000-02-29T23:59:59Z\"^^xsd:dateTime .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Entry a owl:Class ;",
+            "to": "plan:aTime plan:saidAt \"2026-12-31T09:00:00-05:30\"^^xsd:dateTime .\n\nplan:Entry a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
     }
   ]
 }

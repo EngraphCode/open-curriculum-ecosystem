@@ -236,6 +236,7 @@ goals are not compared, and that is for a reviewer to see.
 **Each part has one place.** `goal-part-held-once` refuses a goal, a statement, a carrier, a signature or an acceptance that
 two things hold, so one acceptance ends one goal or one set. `goal-accepted-after-signed` refuses an acceptance that is
 dated before the human engineer signed the set, so a set with an acceptance is not signed again. Each time gives its zone.
+`time-in-form` refuses a time with no zone, or of a day that is not in the calendar, here and in an agreement.
 
 ## Comparing two texts of a plan
 
@@ -451,7 +452,7 @@ is no longer declared. And 19 cases each show that one kind is refused where the
 
 **No field of a plan in Turtle holds a block of prose.** `plan:isProse` says in `planning.ttl` of each field whose value is a
 text whether it is prose. `ontology-prose` refuses a field of a plan, a part or a gain that does not say it, so a new one
-cannot be forgotten. Three rules hold the plans to it:
+cannot be forgotten. Six rules hold the plans to it:
 
 - `prose-not-in-entries` refuses a text in a field of prose with no entry beside it, also a text of one sentence. The
   text of `plan:whoGains` becomes gains, whose `plan:when`, `plan:value`, `plan:happened` and `plan:notYet` are prose, and whose `plan:who` is a name.
@@ -474,8 +475,13 @@ cannot be forgotten. Three rules hold the plans to it:
   A quotation that opens on the line is read anew, and so is an item: five spaces after its mark make code.
   What stands between two entries is in the `plan:layoutBefore` of the second, so a `plan:layoutAfter` above another entry is refused, and so is a text that ends in a line break.
   A tag of HTML that sets a heading, a paragraph, a quotation, code, a list, a table or a rule, such as `<h1>`, `<pre>`, `<code>` or `<li>`, is refused. A text that only names one has it between backticks.
+- `tag-of-html` refuses every tag of HTML in the text of an entry, those too, a comment with no end, and an instruction to a program.
+  What stands between backticks or after a backslash passes, and so do an address between angle brackets and a comment that is closed. A name is not looked at.
 - `layout-holds-words` refuses a layout with more in it than space, line breaks, bars, lines of dashes, and the marks of a heading, a quotation, a task and a
   list, with its numbers.
+- `heading-in-a-field` refuses a `plan:layoutBefore` that makes a heading of the first or the second level, by its `#` marks or by a line under the words before it.
+  A section of a plan is a property of its own, so none stands inside a field. A heading of the third level or below passes.
+- `row-past-the-head` refuses a row of a table with more cells than its head, since a page does not show those past it. A row with fewer passes.
 
 Two things pass, and only a reader can see them: two statements in one paragraph or one sentence, and a form that is set in another way than those named here, since the rule looks for patterns and does not read Markdown as a page does.
 Every plan of a repository is Turtle, and these rules look at it. The plans of the cases are pages, and a page has no word for an entry,

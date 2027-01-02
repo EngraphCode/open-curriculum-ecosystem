@@ -1,0 +1,23 @@
+# Counts the cells of each row of a table, and compares them with those of its head, which stands in the entry just before the line of dashes.
+# Bars in code and after a backslash are no bars of the table. An empty line ends a table.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?next a plan:Entry ; plan:layoutBefore ?dashes ; plan:entryOf ?holder ; plan:ofField ?field ; plan:place ?from .
+  FILTER(REGEX(STR(?dashes), "^\\r?\\n[ \\t]*[|]?[ \\t]*:?-+:?[ \\t]*([|][ \\t]*:?-+:?[ \\t]*)*[|]?[ \\t]*\\r?\\n[ \\t]*$") && CONTAINS(STR(?dashes), "|"))
+  ?head plan:entryOf ?holder ; plan:ofField ?field ; plan:place ?above ; plan:text ?headText .
+  FILTER(?above = ?from - 1)
+  ?subject plan:entryOf ?holder ; plan:ofField ?field ; plan:place ?here ; plan:text ?row .
+  FILTER(?here >= ?from)
+  FILTER NOT EXISTS {
+    ?between plan:entryOf ?holder ; plan:ofField ?field ; plan:place ?at ; plan:layoutBefore ?break .
+    FILTER(?at > ?from && ?at <= ?here && REGEX(STR(?break), "\\n[ \\t]*\\r?\\n"))
+  }
+  BIND(REPLACE(REPLACE(STR(?headText), "\\\\[^\\n]|`[^`]*`", "x"), "^\\s*[|]|[|]\\s*$|[^|]", "") AS ?barsOfHead)
+  BIND(REPLACE(REPLACE(STR(?row), "\\\\[^\\n]|`[^`]*`", "x"), "^\\s*[|]|[|]\\s*$|[^|]", "") AS ?barsOfRow)
+  FILTER(STRLEN(?barsOfRow) > STRLEN(?barsOfHead))
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("This row has ", STR(STRLEN(?barsOfRow) + 1), " cells, and the head of its table has ", STR(STRLEN(?barsOfHead) + 1), ". Where the table is shown, the cells past the head are left out, so a person does not see them. Give the head a cell for each, or take them out of the row. Put a backslash before a bar that is part of the words.") AS ?message)
+}
