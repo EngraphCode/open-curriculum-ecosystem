@@ -38,7 +38,10 @@ function waitsFor(relation: NamedRelation, { address, maker }: Feed<NamedRelatio
   return `${relation.name} asks for ${address}, which ${who}`;
 }
 
-/** Name each relation of a ring, where each of these waits for another of them or for itself. */
+/**
+ * Name each relation of a ring, where each of these waits for another of them or for itself. The error
+ * is about a single one where that asks for what it makes itself.
+ */
 function ringAmong(waiting: readonly NamedRelation[]): GraphError {
   const met = new Map<NamedRelation, string>();
   let [at] = waiting;
@@ -49,10 +52,13 @@ function ringAmong(waiting: readonly NamedRelation[]): GraphError {
     at = feed?.maker;
   }
   const start = [...met.keys()].findIndex((relation) => relation === at);
-  const ring = [...met.values()].slice(start).join('; ');
+  const ring = [...met].slice(start);
+  const waits = ring.map(([, wait]) => wait).join('; ');
+  const [only, ...others] = ring.map(([{ name }]) => name);
   return {
+    ...(others.length === 0 && only !== undefined && { relation: only }),
     name: 'relation-feeds-relation',
-    message: `The relation ${ring}. So there is none that could run first. Ask for what one of these is made from, in its place.`,
+    message: `The relation ${waits}. So there is none that could run first. Ask for what one of these is made from, in its place.`,
   };
 }
 

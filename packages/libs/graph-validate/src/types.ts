@@ -70,6 +70,7 @@ export interface Finding {
  * - `term-not-declared`: a relation names an address that the vocabulary does not have.
  * - `relation-feeds-relation`: relations ask for what each other make, in a ring, or one for what it
  *   makes itself; or one is to run, and another that makes what it asks for did not run before it.
+ * - `relation-held-twice`: two relations have one name.
  * - `engine-failed`: an engine threw, for a query that it cannot read as for any
  *   other reason; `cause` holds what it threw.
  */
@@ -93,6 +94,7 @@ export type GraphErrorName =
   | 'bad-relation'
   | 'term-not-declared'
   | 'relation-feeds-relation'
+  | 'relation-held-twice'
   | 'engine-failed';
 
 /**

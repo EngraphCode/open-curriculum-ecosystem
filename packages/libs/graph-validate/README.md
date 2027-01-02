@@ -35,8 +35,10 @@ reads no file and prints nothing.
   - A ring, in which relations ask for what each other make, is refused, and so is one that asks for
     what it makes itself. So one that makes `rdf:type` may not ask for it, by `a` either, nor for what
     is made from it.
+  - Two with one name are refused, since one that asks for what both make could run without one of them.
   - Under a variable in the place of a property, a relation finds what was handed over and what was
-    made by those that it waits for, and nothing else that is derived.
+    made by those that it waits for, and nothing else that is derived. So it is with a negated path, such
+    as `!ex:near`, which does not count as asking for the other properties that it finds.
   - `derive` refuses a relation without those that it waits for. The error of one that fails has its
     name in `relation`, and each ready relation has in `after` the names of those that it waits for. So
     a caller can leave out the one that failed, and all that wait for it, and run the others.

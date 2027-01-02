@@ -102,19 +102,36 @@ function readyOne(
   return ok({ ...relation.value, name, texts });
 }
 
+/** Refuse a name that stands twice: what waits for both would be content with one of them. */
+function refuseSameName(queries: readonly RelationQuery[]): GraphError | undefined {
+  const names = queries.map(({ name }) => name);
+  const twice = names.find((name, at) => names.indexOf(name) !== at);
+  return twice === undefined
+    ? undefined
+    : ofRelation(twice, {
+        name: 'relation-held-twice',
+        message:
+          'Another relation has this name too, so one that asks for what both make could run without one of them. Give each a name of its own.',
+      });
+}
+
 /**
  * Read every relation, before any of them runs, and give them in the order to run them in: each after
  * all that make what it asks for. The order that they come in changes nothing of what they make.
  *
  * One is refused when it names an address that the vocabulary does not have, when it asks a graph with
  * a name, or when it is no `CONSTRUCT` of statements between two variables. So are some that ask for what each
- * other make, in a ring, and one that asks for what it makes itself. What `select` refuses in a query is
- * refused here too, and a value such as the time is not to be had.
+ * other make, in a ring, one that asks for what it makes itself, and two with one name. What `select`
+ * refuses in a query is refused here too, and a value such as the time is not to be had.
  */
 export function readyRelations(
   queries: readonly RelationQuery[],
   vocabulary: Vocabulary,
 ): Result<readonly ReadyRelation[], GraphError> {
+  const sameName = refuseSameName(queries);
+  if (sameName !== undefined) {
+    return err(sameName);
+  }
   const ready: OneRelation[] = [];
   for (const query of queries) {
     const relation = readyOne(query, vocabulary);

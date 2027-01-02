@@ -140,6 +140,14 @@ describe('a relation that asks for what another makes', () => {
     );
   });
 
+  it('finds by a negated path all but that property that the graph held, and nothing that the others make', () => {
+    const not = 'CONSTRUCT { ?a ex:in ?b } { ?a !ex:at ?b FILTER(isIRI(?b)) }';
+
+    expect(made({ by, large, not })).toMatchObject(
+      ok({ by: ['two by one'], not: ['cellar in one', 'cellar in two', 'one in two'] }),
+    );
+  });
+
   it('is refused by derive where that other is not handed over before it', () => {
     const relations = ready({ large, by });
     const alone = relations.ok ? relations.value.filter(({ name }) => name === 'by') : [];
@@ -179,6 +187,42 @@ describe('a relation that asks for what another makes', () => {
     expect(made(texts)).toMatchObject({
       ok: false,
       error: { name: 'relation-feeds-relation', message: saying(says) },
+    });
+  });
+
+  it('is named by the error where it asks for what it makes itself', () => {
+    const one = 'CONSTRUCT { ?a ex:by ?b } { ?a ex:near|ex:by ?b }';
+
+    expect(made({ one, large })).toMatchObject({ ok: false, error: { relation: 'one' } });
+  });
+
+  it('is named by no error of a ring of more than one, which is about them all', () => {
+    const one = 'CONSTRUCT { ?a ex:by ?b } { ?a ex:in ?b }';
+    const two = 'CONSTRUCT { ?a ex:in ?b } { ?a ex:by ?b }';
+    const relations = ready({ one, two });
+
+    expect(relations.ok ? undefined : Object.keys(relations.error)).toStrictEqual([
+      'name',
+      'message',
+    ]);
+  });
+});
+
+describe('the name of a relation', () => {
+  it('is refused where it stands twice, since what waits for both could miss one in silence', () => {
+    const twice = [large, by, large.replace('ex:Large', 'ex:Small')].map((text, at) => ({
+      name: at === 1 ? 'by' : 'same',
+      text: PREFIXES + text,
+    }));
+    const vocabulary = { ...VOCABULARY, terms: new Set([...VOCABULARY.terms, ex('Small')]) };
+
+    expect(readyRelations(twice, vocabulary)).toMatchObject({
+      ok: false,
+      error: {
+        name: 'relation-held-twice',
+        relation: 'same',
+        message: saying('The relation same: Another relation has this name too'),
+      },
     });
   });
 });
