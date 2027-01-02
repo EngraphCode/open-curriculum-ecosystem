@@ -619,6 +619,11 @@
       "twins": [
         [
           {
+            "do": "the book is only named"
+          }
+        ],
+        [
+          {
             "in": "example/delivery-plans/shelf.md",
             "from": "  - id: {st2}",
             "to": "  - id: {new1}"

@@ -2050,10 +2050,10 @@
               "do": "the book is agreed while it is only named"
             },
             {
-              "remove": "example/work-plans/loans.md"
+              "mainHeldThis": true
             },
             {
-              "mainHeldThis": true
+              "remove": "example/work-plans/loans.md"
             },
             {
               "remove": "example/delivery-plans/book.md"
@@ -2077,10 +2077,10 @@
               "agree": "example/delivery-plans/book.md"
             },
             {
-              "remove": "example/work-plans/loans.md"
+              "mainHeldThis": true
             },
             {
-              "mainHeldThis": true
+              "remove": "example/work-plans/loans.md"
             },
             {
               "remove": "example/delivery-plans/book.md"
@@ -2200,10 +2200,10 @@
               "agree": "example/delivery-plans/book.md"
             },
             {
-              "remove": "example/work-plans/loans.md"
+              "mainHeldThis": true
             },
             {
-              "mainHeldThis": true
+              "remove": "example/work-plans/loans.md"
             },
             {
               "remove": "example/strategic-plans/more.md"
