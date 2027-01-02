@@ -12,8 +12,8 @@ import { isMarkdown } from './find-plans.js';
 import type { PlanWords } from './plan-words.js';
 import { isTurtle, pageFromTurtle, speaksOfPlans } from './turtle-page.js';
 
-/** A file of main as a page, with the statements by which its plan has the gains of the file. */
-type PageThen = TextFile & Required<Pick<WithEntries, 'gains'>>;
+/** A file of main as a page, with what the file says beside that. */
+type PageThen = TextFile & Required<WithEntries>;
 
 /** Whether a file of main may hold a plan, by its name. */
 export const mayHoldPlan = (file: string): boolean => isMarkdown(file) || isTurtle(file);
@@ -28,7 +28,7 @@ function pageThen(
   { page: terms }: PlanWords,
 ): Result<PageThen | undefined, string> {
   if (!isTurtle(file.path)) {
-    return ok({ ...file, gains: [] });
+    return ok({ ...file, setAside: [], gains: [] });
   }
   // Another ontology on main, with a fault in it or none, is no matter of the plans.
   if (!isInFolder && !speaksOfPlans(file.text)) {

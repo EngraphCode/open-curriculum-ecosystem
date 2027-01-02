@@ -12,6 +12,7 @@ import { err, ok, type Result } from '@oaknational/result';
 import { isNode, type Pair } from 'yaml';
 
 import type { PlanningOntology } from './build-graph.js';
+import type { PlanWithEntries } from './entry-facts.js';
 import { formsOf } from './forms.js';
 import { loadPlans } from './load-plans.js';
 import { marksOf, type Marks } from './marks.js';
@@ -141,9 +142,9 @@ const noPlaceForVersion = ({ repository, path }: PlanText): FrontMatterError => 
   message: 'The version of the plan is no single value. Write `version: new` in its place.',
 });
 
-/** Read the page of one plan, and say what it is to be given. That of one in Turtle is judged here too. */
+/** Read the page of one plan, and say what it is to be given. That of one in Turtle is judged here too, with what its file says beside it. */
 export async function judge(
-  plan: PlanText,
+  plan: PlanWithEntries,
   ontology: PlanningOntology,
 ): Promise<Result<Judged, readonly FrontMatterError[]>> {
   const { repository, path, text } = plan;
@@ -154,7 +155,7 @@ export async function judge(
   if (!read.ok) {
     return read;
   }
-  const [marks] = marksOf(read.value, ontology.markTerms).values();
+  const [marks] = marksOf(read.value, ontology.markTerms, () => plan).values();
   const head = headForVersion(text);
   return marks === undefined || head === undefined
     ? err([noPlaceForVersion(plan)])

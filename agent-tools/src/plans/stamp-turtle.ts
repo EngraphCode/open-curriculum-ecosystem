@@ -10,6 +10,7 @@ import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { PlanningOntology } from './build-graph.js';
+import type { PlanWithEntries } from './entry-facts.js';
 import { planWordsOf } from './plan-words.js';
 import { readTurtle } from './read-turtle.js';
 import { TO_BE_GIVEN, type Fault } from './stamp-edit.js';
@@ -61,9 +62,9 @@ function faultIn(quads: readonly Quad[], plan: string): Fault | undefined {
     : undefined;
 }
 
-/** Say what a plan is due by the text of its page, or what its statements ask for that cannot be given. */
+/** Say what a plan is due by its page and by what its file says beside that, or what its statements ask for that cannot be given. */
 async function dueTo(
-  page: PlanText,
+  page: PlanWithEntries,
   quads: readonly Quad[],
   address: string,
   ontology: PlanningOntology,
@@ -103,7 +104,7 @@ async function readDue(
   if (page.value === undefined || address === undefined) {
     return ok(undefined);
   }
-  const due = await dueTo({ ...plan, text: page.value.text }, quads.value, address, ontology);
+  const due = await dueTo({ ...plan, ...page.value }, quads.value, address, ontology);
   return due.ok ? ok({ address, quads: quads.value, due: due.value }) : due;
 }
 

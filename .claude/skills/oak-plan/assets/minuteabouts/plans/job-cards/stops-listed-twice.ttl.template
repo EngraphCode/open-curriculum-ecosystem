@@ -19,7 +19,7 @@
   a p:JobCard ;
   # p:hasVersion (`version`): The version of the text of this file. `pnpm agent-tools:plans --stamp` writes it after each change.
   # A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
-  p:hasVersion v:01a2d0fd-6ba9-70a5-88b8-2b23c1b0d002 ;
+  p:hasVersion v:01a2d50a-2853-7124-895e-3fa3d4e2b365 ;
   # p:title: The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
   # A plan has exactly one `title`, in words.
   p:title "Find which stops are listed twice" ;

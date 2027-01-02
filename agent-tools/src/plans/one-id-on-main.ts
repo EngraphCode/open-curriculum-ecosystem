@@ -7,13 +7,13 @@
 
 import {
   loadFrontMatter,
-  type FrontMatterGraph,
   type FrontMatterOptions,
   type PlanText,
 } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
+import type { GraphThen } from './entry-facts.js';
 import type { OnMain } from './on-main.js';
 import { fileOf } from './places.js';
 import { onOneLine } from './print.js';
@@ -90,7 +90,7 @@ const refuse = (twice: ReadonlyMap<string, readonly Held[]>): Result<never, Coul
 export async function eachIdOnce(
   all: readonly Held[],
   forms: FrontMatterOptions,
-): Promise<Result<readonly FrontMatterGraph[], CouldNotRunError>> {
+): Promise<Result<readonly GraphThen[], CouldNotRunError>> {
   const twice = heldTwice(all);
   if (twice.size === 0) {
     return ok(all.map(({ main }) => main.graph));

@@ -18,7 +18,7 @@
   a p:WorkPlan ;
   # p:hasVersion (`version`): The version of the text of this file. `pnpm agent-tools:plans --stamp` writes it after each change.
   # A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
-  p:hasVersion v:01a2d0fd-6ba9-7537-8882-aa6a8eff352b ;
+  p:hasVersion v:01a2d50a-2853-7e7d-89f7-d59566be9a6f ;
   # p:title: The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
   # A plan has exactly one `title`, in words.
   p:title "Read the bus times" ;

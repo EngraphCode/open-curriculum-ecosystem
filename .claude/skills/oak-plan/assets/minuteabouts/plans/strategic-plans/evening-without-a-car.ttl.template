@@ -19,7 +19,7 @@
   a p:StrategicPlan ;
   # p:hasVersion (`version`): The version of the text of this file. `pnpm agent-tools:plans --stamp` writes it after each change.
   # A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
-  p:hasVersion v:01a2d504-5235-732d-8486-71a8e4c40387 ;
+  p:hasVersion v:01a2d50a-2853-73cd-82e7-281e27413d9f ;
   # p:title: The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
   # A plan has exactly one `title`, in words.
   p:title "An evening out without a car" ;

@@ -19,7 +19,7 @@
   a p:Vision ;
   # p:hasVersion (`version`): The version of the text of this file. `pnpm agent-tools:plans --stamp` writes it after each change.
   # A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
-  p:hasVersion v:01a2d504-5235-76d1-8c7f-668454f024be ;
+  p:hasVersion v:01a2d50a-2853-7b77-8f7f-4c17c83ceb0d ;
   # p:title: The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
   # A plan has exactly one `title`, in words.
   p:title "The vision of Minuteabouts" ;

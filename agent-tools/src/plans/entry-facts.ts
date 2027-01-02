@@ -33,6 +33,23 @@ export const entryOrigins = (plans: readonly PlanWithEntries[]): ReadonlyMap<str
     ),
   );
 
+/** What the plans of main say, and what the file of each says beside its page, by the address of each thing in it. */
+export interface GraphThen extends FrontMatterGraph {
+  readonly beside?: ReadonlyMap<string, WithEntries>;
+}
+
+/** What the file of each plan says beside its page, by the address of the plan. */
+export function besideIn(
+  plans: readonly PlanWithEntries[],
+  origins: ReadonlyMap<string, PlanOrigin>,
+): (address: string) => WithEntries | undefined {
+  const byFile = new Map(plans.map((plan) => [fileOf(plan), plan]));
+  return (address) => {
+    const origin = origins.get(address);
+    return origin === undefined ? undefined : byFile.get(fileOf(origin));
+  };
+}
+
 /** The file of each gain whose address the program makes, since its plan has a block and holds none as data. */
 function madeOrigins(
   plans: readonly PlanWithEntries[],

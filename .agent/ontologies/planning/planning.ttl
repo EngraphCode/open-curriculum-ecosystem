@@ -1192,14 +1192,14 @@ plan:markOf a owl:ObjectProperty ;
 plan:textMark a owl:DatatypeProperty ;
   dcterms:identifier "01a2b00e-29db-7523-8ac3-84dc857255ea" ;
   rdfs:label "text mark"@en ;
-  skos:definition "Fifteen hexadecimal digits of the SHA-256 of what is stated. For a plan its own `id` and `version` are left out, and its parts are in it, each agreement among them. For a part its own `id` is left out, and a part that it holds is there by its id alone. A term is there by the word that an author types for it and by its own name in the ontology, without the rest of its address, so a term that only moves to another address changes no mark. The sections count in no order."@en ;
+  skos:definition "Fifteen hexadecimal digits of the SHA-256 of what is stated. For a plan its own `id` and `version` are left out, and its parts are in it, each agreement among them, and so is all that a file of Turtle says and no page can: which entries a text stands in, what each is read as, which waits and orders they tell, and the id of each gain. For a part its own `id` is left out, and a part that it holds is there by its id alone. A term is there by the word that an author types for it and by its own name in the ontology, without the rest of its address, so a term that only moves to another address changes no mark. The sections count in no order."@en ;
   rdfs:domain plan:MarkOfPart ;
   rdfs:range xsd:string .
 
 plan:agreementMark a owl:DatatypeProperty ;
   dcterms:identifier "01a2b00e-29db-765d-8ce1-f0814a1eab00" ;
   rdfs:label "agreement mark"@en ;
-  skos:definition "The mark that an agreement to a plan carries: the text mark with `agreed`, `state`, `requests`, `paused` and each `at_commit` left out too, so that every other part of the plan is in it, its stages and its checkpoints among them. A part has none."@en ;
+  skos:definition "The mark that an agreement to a plan carries: the text mark with `agreed`, `state`, `requests`, `paused` and each `at_commit` left out too, and with them all that no page can say, so that every other part of the plan is in it, its stages and its checkpoints among them. A part has none."@en ;
   rdfs:domain plan:MarkOfPart ;
   rdfs:range xsd:string .
 

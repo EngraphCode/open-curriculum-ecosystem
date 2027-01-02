@@ -9,7 +9,6 @@
  * @packageDocumentation
  */
 
-import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
 import {
   markOfExactText,
@@ -17,9 +16,10 @@ import {
   type PageForms,
 } from '@oaknational/graph-ingest/front-matter';
 
+import type { WithEntries } from './file-system.js';
 import { inOrder } from './in-order.js';
 import type { MarkTerms } from './mark-terms.js';
-import { OF_THE_FILE, PLAN, PLAN_BASE, PLANNING, RDF_TYPE } from './vocabulary.js';
+import { OF_THE_FILE, PLAN } from './vocabulary.js';
 
 const ofPlan = (...names: readonly string[]): ReadonlySet<string> =>
   new Set(names.map((name) => PLAN + name));
@@ -37,7 +37,7 @@ const NOT_IN_OUTLINE = ofPlan('hasCheckpoint', 'hasStage');
 export interface Marks {
   /**
    * Of the text. That of a plan is of all but its own `id` and `version`, the text of its parts
-   * included. That of a part is of what the part itself says, but for its own `id`: a part
+   * and what its file says beside its page included, such as which entries its prose stands in. That of a part is of what the part itself says, but for its own `id`: a part
    * that it holds is named there by its id, and has a mark of its own.
    */
   readonly text: string;
@@ -84,8 +84,8 @@ class Marker {
     );
   }
 
-  /** Give the mark of what is said of an address, in the statements that are wanted. */
-  markOf(address: string, isWanted: (property: string) => boolean): string {
+  /** Give the mark of what is said of an address, in the statements that are wanted, and of what its file says beside its page. */
+  markOf(address: string, isWanted: (property: string) => boolean, beside?: WithEntries): string {
     const { above, sections } = this.#pageOf(address);
     const ofThePage = new Set([...above, ...sections].map(([property]) => property));
     const own = this.#of(address).filter(
@@ -102,7 +102,25 @@ class Marker {
       this.#said(own, address, isSaidInPart),
       shown(above),
       shown(sections).toSorted(inOrder),
+      ...this.#besideOf(address, beside),
     ]);
+  }
+
+  /**
+   * What a file says beside the page of its plan: each statement with what it is said of, in no order, and the
+   * gains in theirs, in which the page has their texts. Nothing where there is none.
+   */
+  #besideOf(root: string, { setAside = [], gains = [] }: WithEntries = {}): readonly unknown[] {
+    const nameOf = ({ termType, value }: Quad['subject'] | Quad['object']): unknown => {
+      const id = value === root ? '' : this.#terms.names.ofObject('', value);
+      return termType === 'BlankNode' ? [] : id;
+    };
+    const said = setAside.map((one) =>
+      JSON.stringify([nameOf(one.subject), this.#saidIn(one, root, () => true)]),
+    );
+    return said.length + gains.length === 0
+      ? []
+      : [said.toSorted(inOrder), gains.map(({ object }) => nameOf(object))];
   }
 
   /** What stands above the sections of the page, and the sections. */
@@ -172,10 +190,10 @@ const isSaid = (property: string): boolean =>
   !OF_THE_FILE.has(property) && !OF_THE_TEXT.has(property);
 
 /** Give the marks of one plan or record, by what is left out of each. */
-function marksOfWhole(address: string, marker: Marker): Marks {
+function marksOfWhole(address: string, marker: Marker, beside?: WithEntries): Marks {
   const isAgreed = (property: string): boolean => marker.isAgreed(property);
   return {
-    text: marker.markOf(address, isSaid),
+    text: marker.markOf(address, isSaid, beside),
     agreement: marker.markOf(address, isAgreed),
     outline: marker.markOf(
       address,
@@ -190,36 +208,22 @@ function marksOfWhole(address: string, marker: Marker): Marks {
  * It takes what the loader gives, before anything is added to it. What the program adds, such as
  * the class of a part, is no text of the plan, and would give an unchanged part another mark. The
  * plans of today and those of the main branch are both marked here, so that the marks compare.
+ *
+ * @param besideOf - what the file of a plan says beside its page, by the address of the plan. A page of Markdown has nothing beside it.
  */
 export function marksOf(
   graph: Pick<FrontMatterGraph, 'quads' | 'pages'>,
   terms: MarkTerms,
+  besideOf: (plan: string) => WithEntries | undefined = () => undefined,
 ): ReadonlyMap<string, Marks> {
   const marker = new Marker(graph, terms);
   const parts = graph.quads
     .filter((one) => marker.isHolding(one))
     .map(({ object }) => object.value);
   return new Map([
-    ...[...marker.wholes].map((address) => [address, marksOfWhole(address, marker)] as const),
+    ...[...marker.wholes].map(
+      (address) => [address, marksOfWhole(address, marker, besideOf(address))] as const,
+    ),
     ...parts.map((address) => [address, { text: marker.markOf(address, () => true) }] as const),
   ]);
-}
-
-/**
- * Say the marks, each set of them of a node beside the plan or the part, which has no field for them.
- * The node is named by the id of what it marks, so it has one name today and on main.
- */
-export function markFacts(marks: ReadonlyMap<string, Marks>): readonly Quad[] {
-  return [...marks].flatMap(([address, { text, agreement, outline }]) => {
-    const beside = namedNode(`${PLANNING}/mark/${address.slice(PLAN_BASE.length)}`);
-    const says = (property: string, mark: string): Quad =>
-      quad(beside, namedNode(PLAN + property), literal(mark));
-    return [
-      quad(beside, namedNode(RDF_TYPE), namedNode(`${PLAN}MarkOfPart`)),
-      quad(beside, namedNode(`${PLAN}markOf`), namedNode(address)),
-      says('textMark', text),
-      ...(agreement === undefined ? [] : [says('agreementMark', agreement)]),
-      ...(outline === undefined ? [] : [says('outlineMark', outline)]),
-    ];
-  });
 }

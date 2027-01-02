@@ -8,12 +8,13 @@ import type { Quad } from '@oaknational/graph-core/term';
 import type { FrontMatterGraph, PlanOrigin } from '@oaknational/graph-ingest/front-matter';
 
 import type { RunSet } from './build-graph.js';
+import type { GraphThen } from './entry-facts.js';
 import { idsGivenIn, idsOfFile } from './find-plans.js';
 import { fileOf } from './places.js';
 import { PLAN_BASE } from './vocabulary.js';
 
 /** What main held without these addresses, and without the nameless parts that only they have. A link to one of them stays. */
-export function withoutIds(graph: FrontMatterGraph, ids: ReadonlySet<string>): FrontMatterGraph {
+export function withoutIds(graph: GraphThen, ids: ReadonlySet<string>): GraphThen {
   const out = new Set(ids);
   const nameless = new Map<string, string[]>();
   for (const { subject, object } of graph.quads) {

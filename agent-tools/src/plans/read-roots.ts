@@ -6,13 +6,13 @@
 
 import path, { posix } from 'node:path';
 
-import type { FrontMatterGraph, PlanText } from '@oaknational/graph-ingest/front-matter';
+import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import { errorCodeOf } from '../core/error-code.js';
 import { withSlashes } from '../core/path-separators.js';
 import type { CouldNotRunError } from './command-result.js';
-import type { PlanWithEntries } from './entry-facts.js';
+import type { GraphThen, PlanWithEntries } from './entry-facts.js';
 import {
   LEFT_BY_MACOS,
   type PlanFile,
@@ -65,7 +65,7 @@ export interface PlanSet {
   /** The repositories whose register of requests was read. None where nothing is said of it. */
   readonly registers?: readonly string[];
   /** What the plans of main say, for each repository. */
-  readonly main: readonly FrontMatterGraph[];
+  readonly main: readonly GraphThen[];
   /** The files of today that cannot be read as a plan. None where nothing is said of them. */
   readonly unread?: readonly UnreadIn[];
   /** Those of main. Each may be a plan that can be read today. */

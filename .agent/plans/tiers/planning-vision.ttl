@@ -5,7 +5,7 @@
 
 :01a2b090-085d-7941-8eae-9e8a42755baf
   a p:Vision ;
-  p:hasVersion v:01a2d504-4e74-7506-850d-7c43e5d8a4d2 ;
+  p:hasVersion v:01a2d50a-2479-7e97-8703-189e89cd0e76 ;
   p:title "The vision of the Open Curriculum Ecosystem" ;
   p:visionOf :01a2b090-085d-7fcc-8005-8878e4ce5726 ;
   p:hasAgreement :01a2bd27-4bbe-7af7-8bf0-24c1df598727 ;

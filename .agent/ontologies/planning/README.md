@@ -229,7 +229,9 @@ stated and not from how the file is typed, in one way for today and for `plan:on
 comparing the two. The version of a plan carries its text mark, and an agreement carries a `plan:agreementMark`,
 which is of all but its `plan:hasAgreement`, `plan:state`, `plan:answersRequest` and `plan:hasPause`. The mark of a delivery plan carries a `plan:outlineMark` too, which no rule reads.
 `--stamp` writes both, that of an agreement first, since the version covers the agreement too: a plan that is agreed to
-gets another version, and the agreement stands.
+gets another version, and the agreement stands. The version also covers what a file of Turtle says and no page can: the
+entries that a text is cut into, what each is read as, the waits and the orders that they tell, and the id of each gain.
+An agreement covers the text that they make, and none of this.
 
 A term is in a mark by its two names: the short word that `context.jsonld` has for it, and its own name, which is what follows the
 last `#` or `/` of its address. The rest of the address is not. So the ontology can move to another address, whole or in part, and every agreement stands. **A

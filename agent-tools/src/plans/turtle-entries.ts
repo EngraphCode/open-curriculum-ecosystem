@@ -4,7 +4,7 @@
  * Each goal, reason, step and wait may be an entry of its own. All that reads a plan was made for one
  * text in each field, and the marks of an agreement are made from that text. So the entries are
  * joined here, to the letter, before anything else looks at the file. What only the entries say, such
- * as what one is read as, is set aside for the graph: no page has it, and no mark is made from it.
+ * as what one is read as, is set aside for the graph and for the version: no page has it, and no agreement covers it.
  *
  * @packageDocumentation
  */

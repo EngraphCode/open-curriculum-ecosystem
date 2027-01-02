@@ -10,6 +10,8 @@ import type { FrontMatterGraph, FrontMatterOptions } from '@oaknational/graph-in
 import { ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
+import type { GraphThen } from './entry-facts.js';
+import type { WithEntries } from './file-system.js';
 import type { Untold } from './find-plans.js';
 import { loadAsFar } from './load-as-far.js';
 import type { UnreadThen } from './main-unread.js';
@@ -30,8 +32,8 @@ export interface PlansThen {
   readonly texts: ReadonlyMap<string, string>;
   /** Those that have a field of a plan, and no type that is known today, in words. */
   readonly untold: ReadonlyMap<string, string>;
-  /** The statements by which the plan of each file had the gains of that file, in their order. */
-  readonly gains: ReadonlyMap<string, readonly Quad[]>;
+  /** What each file said beside its page, the statements by which its plan had its gains among it. */
+  readonly beside: ReadonlyMap<string, Required<WithEntries>>;
   /** Each file that is a plan and cannot be read as one. */
   readonly unread: readonly UnreadThen[];
 }
@@ -45,7 +47,7 @@ export function noKnownType({ field, types }: Untold): string {
 
 /** The plans of main that can be read, and the others. */
 interface LoadedThen {
-  readonly graph: FrontMatterGraph;
+  readonly graph: GraphThen;
   readonly unread: readonly UnreadThen[];
 }
 
@@ -86,9 +88,16 @@ export async function graphThen(
     ({ subject, predicate }) => predicate.value !== RDF_TYPE || !isUntold(subject),
   );
   // No page has these, so they say only which address each gain had.
-  const gains = [...then.gains].flatMap(([path, inFile]) => (out.has(path) ? [] : inFile));
+  const gains = [...then.beside].flatMap(([path, inFile]) => (out.has(path) ? [] : inFile.gains));
+  // No rule is given what else stood there, and the version of a plan covers it.
+  const beside = new Map(
+    [...origins].flatMap(([address, { path }]) => {
+      const inFile = then.beside.get(path);
+      return inFile === undefined ? [] : [[address, inFile] as const];
+    }),
+  );
   return ok({
-    graph: { ...graph, quads: [...said, ...gains], leftOut: [...leftOut, ...noType] },
+    graph: { ...graph, quads: [...said, ...gains], leftOut: [...leftOut, ...noType], beside },
     unread,
   });
 }

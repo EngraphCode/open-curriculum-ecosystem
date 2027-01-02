@@ -7,10 +7,10 @@
 
 import { posix } from 'node:path';
 
-import type { Quad } from '@oaknational/graph-core/term';
 import { err, map, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
+import type { WithEntries } from './file-system.js';
 import { tellPlan } from './find-plans.js';
 import { isGoalFile } from './goals/goal-files.js';
 import { goalsThen } from './goals/goals-on-main.js';
@@ -74,7 +74,7 @@ function plansThen(
 ): Result<PlansThen, CouldNotRunError> {
   const texts = new Map<string, string>();
   const untold = new Map<string, string>();
-  const gains = new Map<string, readonly Quad[]>();
+  const beside = new Map<string, Required<WithEntries>>();
   const files = [...past.files.keys()].filter((file) => mayHoldPlan(file) && !isOut(file));
   const held = textsThen(past, files);
   if (!held.ok) {
@@ -83,18 +83,18 @@ function plansThen(
   const isInFolder = (file: string): boolean =>
     file.startsWith(today.checkout.plansFolder) && isPlanFile(posix.basename(file));
   const { pages, faults } = pagesThen(held.value, isInFolder, words);
-  for (const [file, { text, gains: inFile }] of pages) {
+  for (const [file, { text, setAside, gains }] of pages) {
     const told = isInFolder(file) ? 'plan' : tellPlan(text, words);
     if (told !== undefined) {
       texts.set(file, text);
-      gains.set(file, inFile);
+      beside.set(file, { setAside, gains });
     }
     if (told !== undefined && told !== 'plan') {
       untold.set(file, noKnownType(told));
     }
   }
   const unread = [...faults].map(([file, why]) => ({ path: file, why }));
-  return ok({ texts, untold, gains, unread });
+  return ok({ texts, untold, beside, unread });
 }
 
 /** What one commit of main held, by the kinds of file. */
