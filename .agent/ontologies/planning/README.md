@@ -91,10 +91,11 @@ Every other rule refuses. One of them holds a size too: `work-plan-under-twenty`
 more is split. A constraint of shape is no limit, such as at least one criterion, or one `appetite` at most.
 
 **A rule that looks past the links says so,** by `plan:judgesOver plan:everyPlan` in `rules/<family>.ttl`. What any other rule finds in
-a plan is certain unless the plan itself, one that is linked with it or one above it cannot be read whole. A rule that counts
-plans, follows a chain of them, or looks for one that no link names, can be made wrong by any file. So nothing that it finds is
-certain while there is a file that cannot be read whole. Give a rule the mark where a spoilt file that is out of reach makes it
-find what is not so, and show that by a near twin with such a file. No rule finds one that lacks the mark.
+a plan is certain unless the plan itself, one that is linked with it or one above it cannot be read whole. One rule is known to
+look past them without the mark, `goal-agreement-stays`, so what it finds can be wrong then. A rule that counts plans, follows
+a chain of them, or looks for one that no link names, can be made wrong by any file. So nothing that it finds is certain while
+there is a file that cannot be read whole. Give a rule the mark where a spoilt file that is out of reach makes it find what is
+not so, and show that by a near twin with such a file. No rule finds one that lacks the mark.
 
 **One folder of old plans is passed over,** in every repository: the Markdown in `records/non-compliant-plans/`. No list can name another.
 A plan in Turtle there is read, and refused for its place. One that `main` has as Turtle and that went there is not let off.
