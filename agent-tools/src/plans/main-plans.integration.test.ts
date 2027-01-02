@@ -158,11 +158,6 @@ describe('the commit of main that plans are compared with', () => {
       'first',
     ],
     [
-      'while a merge of main waits to be committed, the main that it brings',
-      { MERGE_HEAD: ok('merged\n'), merged: ok('tip\n') },
-      'tip',
-    ],
-    [
       'on main with a change in no commit, its last commit',
       { ...ON_MAIN, ...IN_NO_COMMIT },
       'head',
@@ -318,6 +313,7 @@ describe('the commit of main that plans are compared with', () => {
     ['what was merged', { ...ON_MAIN, 'rev-list': endedWith(128) }],
     ['whether a merge waits', { MERGE_HEAD: endedWith(128) }],
     ['what is in no commit', { ...ON_MAIN, '--name-only': endedWith(128) }],
+    ['which files it was told to hide', { ...ON_MAIN, '-v': endedWith(128) }],
     ['which files main had', { 'ls-tree': endedWith(128) }],
     ['what changed since', { diff: endedWith(128) }],
   ])('is refused where git fails to say %s', async (_, says) => {

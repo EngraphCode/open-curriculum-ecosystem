@@ -124,12 +124,14 @@ as Turtle, or is refused, also a `README.md`, and a page with a second record fu
 human engineer had that one folder left out of the check; and a file that the run reads as something else, such as a plan.
 The command compares
 the plans with those of `origin/main` where the branch left it, and prints that commit. A merge that waits to be committed
-counts as made. A plan there in an older
+counts as made, of however many branches. A plan there in an older
 form is read as far as it goes, and the print names what could not be compared. One that cannot be read there is
 an error, also once it is mended here, since nobody can compare it with what it was. If main has been mended since, merge
 main into the branch. On main itself the plans are compared with those before its last merge, so there the error ends with
 the next merge after the mend. While a file that git tracks is changed there and in no commit, they are compared with those
-of its last commit. A local main that is ahead of `origin/main` is compared as a branch is, with main where it left that.
+of its last commit. A file that git was told to say nothing of (`git update-index --assume-unchanged` or
+`--skip-worktree`) counts as changed there, since git hides it if it is.
+A local main that is ahead of `origin/main` is compared as a branch is, with main where it left that.
 A commit that main has only by a branch that it merged is refused where it is checked out by its id or
 as `main`, since main never stood there. Only a page of Markdown is told no more once it is moved, unchanged, to
 `records/non-compliant-plans/`, and the move counts once its new place is staged with `git add`. `--against` is for a

@@ -21,8 +21,10 @@ import { hermeticGitEnv } from './hermetic-git-env';
  * commit is taken for main by its id, a tag or `HEAD`, and no branch that is not where origin/main is.
  * With no remote, only the branch `main` is taken. With one, nothing is until origin/main is fetched, by the
  * words of the refusal, also in a clone of another branch alone. While a merge of main waits to be committed,
- * it is the main that it brings. On main, or with a commit of it checked out by its id, a change in no commit
- * is held against that commit. A commit that main has only by a branch that it merged is refused.
+ * it is the main that it brings, also where main is the second of two branches that are merged at once, and a tag
+ * called `MERGE_HEAD` is no merge. On main, or with a commit of it checked out by its id, a change in no commit
+ * is held against that commit, also one that git was told to hide. A commit that main has only by a branch that it
+ * merged is refused.
  */
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
@@ -142,12 +144,18 @@ function onMainWithAChange(): readonly string[] {
   const held = 'retitled: on main it was Lire at work-plan.ttl';
   put(WORK_PLAN, titled('Relire'));
   const onMain = judge('a change on main in no commit', 'main', 1, held);
+  const hidden = ['assume-unchanged', 'skip-worktree'].flatMap((mark) => {
+    git('update-index', `--${mark}`, WORK_PLAN);
+    const faults = judge(`a change on main that git hides by ${mark}`, 'main', 1, held);
+    git('update-index', `--no-${mark}`, WORK_PLAN);
+    return faults;
+  });
   git('switch', '--quiet', '--detach');
   const detached = judge('a change in no commit, with no branch', 'main', 1, held);
   put(WORK_PLAN, titled('Lire'));
   const unchanged = judge('a commit of main with no branch', 'main', 1, FAULT);
   git('switch', '--quiet', 'main');
-  return [...onMain, ...detached, ...unchanged];
+  return [...onMain, ...hidden, ...detached, ...unchanged];
 }
 
 /** Say what is wrong at a commit that main has by a merged branch alone, and on a branch while it merges main. */
@@ -161,8 +169,23 @@ function besideMain(): readonly string[] {
   const brought = `compared with main as it stood at ${git('rev-parse', 'main')}`;
   const waiting = judge('a merge of main that waits', 'main', 0, brought);
   git('commit', '--quiet', '--message', 'main merged in');
+  return [...merged, ...waiting, ...mergingTwo(brought)];
+}
+
+/** Say what is wrong on a branch where a tag is called `MERGE_HEAD`, and then while it merges main as the second of two. */
+function mergingTwo(brought: string): readonly string[] {
+  git('switch', '--quiet', '--create', 'beside', 'main~1');
+  put('another page.md', 'beside\n');
+  commit('a page beside');
+  git('switch', '--quiet', '--create', 'later', 'late~1');
+  git('update-ref', 'refs/tags/MERGE_HEAD', 'refs/heads/main');
+  const left = `compared with main as it stood at ${git('rev-parse', 'main~1')}`;
+  const tagged = judge('a tag called MERGE_HEAD, and no merge', 'main', 0, left);
+  git('merge', '--quiet', '--no-commit', 'beside', 'main');
+  const second = judge('a merge of two that waits, main the second', 'main', 0, brought);
+  git('commit', '--quiet', '--message', 'two merged in');
   git('switch', '--quiet', 'main');
-  return [...merged, ...waiting];
+  return [...tagged, ...second];
 }
 
 /** Say what is wrong on a branch, before and after it changes a plan. */

@@ -10,6 +10,7 @@ import { ok, type Result } from '@oaknational/result';
 
 import type { Compared } from './ask-of-main.js';
 import type { CouldNotRunError } from './command-result.js';
+import type { PlanFileSystem } from './file-system.js';
 import { commitOfMain } from './main-commit.js';
 import { pastOf, type Past } from './main-files.js';
 import { filesThen, type Today } from './main-found.js';
@@ -21,6 +22,8 @@ import type { PlanWords } from './plan-words.js';
 
 /** What a file on main is known for a plan by, and read with. */
 export interface Reading extends Omit<Compared, 'top'> {
+  /** The disk that holds the checkout, and what git writes beside it of a merge that waits. */
+  readonly fileSystem: PlanFileSystem;
   readonly words: PlanWords;
   readonly forms: FrontMatterOptions;
 }
@@ -76,10 +79,10 @@ const nothingOnMain = (repository: string, isMainItself: boolean): OnMain => ({
 /** Read what main held of a repository, or say why it cannot be told. */
 export async function readMain(
   today: Today,
-  { against, runGit, ...reading }: Reading,
+  { against, runGit, fileSystem, ...reading }: Reading,
 ): Promise<Result<OnMain, CouldNotRunError>> {
   const compared = { top: today.checkout.top, against, runGit };
-  const found = commitOfMain(compared);
+  const found = await commitOfMain(compared, fileSystem);
   if (!found.ok) {
     return found;
   }

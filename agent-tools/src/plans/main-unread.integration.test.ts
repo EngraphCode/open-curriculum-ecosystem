@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { commitOfMain } from './main-commit.js';
 import { sayUnread } from './main-unread.js';
 import { gitOver, type GitTree } from './test-helpers/git.js';
+import { treeOf } from './test-helpers/tree.js';
 
 /** What git says where the branch main is checked out, and stands where origin/main does. */
 const ON_MAIN: NonNullable<GitTree['says']> = {
@@ -42,9 +43,10 @@ describe('a file of main that cannot be read', () => {
     ],
   ])(
     'is told on %s by the main that is compared, and by what ends the error',
-    (_, says, main, ends) => {
+    async (_, says, main, ends) => {
       const runGit = gitOver({ tops: ['/alpha/'], files: {}, says });
-      const { stood } = unwrap(commitOfMain({ top: '/alpha', against: 'origin/main', runGit }));
+      const compared = { top: '/alpha', against: 'origin/main', runGit };
+      const { stood } = unwrap(await commitOfMain(compared, treeOf({})));
 
       expect(sayUnread('docs/a.md', stood, false)).toBe(
         `${main} this file so that it cannot be read, so nobody can compare it with what it was. ${ends}`,

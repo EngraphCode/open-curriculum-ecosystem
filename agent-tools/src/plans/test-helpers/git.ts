@@ -35,8 +35,8 @@ const OF_A_BRANCH = {
   '--is-shallow-repository': ok('false\n'),
   HEAD: ok('refs/heads/work\n'),
   'HEAD^{commit}': ok('head\n'),
-  /** No merge waits to be committed. */
-  MERGE_HEAD: endedWith(1),
+  /** Where git writes which merges wait to be committed. None does while that file is not there. */
+  MERGE_HEAD: ok('/alpha/.git/MERGE_HEAD\n'),
   'merge-base': ok('base\n'),
   'rev-list': ok('head first second\n'),
   /** Where each branch stands. */
