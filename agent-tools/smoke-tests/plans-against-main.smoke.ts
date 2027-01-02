@@ -16,8 +16,8 @@ import { hermeticGitEnv } from './hermetic-git-env';
  * Main holds two plans and a page that is none, with letters that are no ASCII and a null in it. A
  * rule refuses a plan whose title is another than on main. Then: a branch with nothing changed
  * passes; one plan that is changed is refused, and the other is not, also where git has been told to
- * say nothing of the change; on main, by any name of it, the change that was merged is seen; and the
- * commit that is checked out is not taken for main by its id.
+ * say nothing of the change; on main, by any name of it, the change that was merged is seen; no
+ * commit is taken for main by its id, a tag or `HEAD`, and no branch that is not where origin/main is.
  */
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
@@ -117,13 +117,11 @@ function findFaults(): readonly string[] {
   git('update-ref', 'refs/remotes/origin/main', 'HEAD');
   const names = ['main', 'origin/main', 'refs/remotes/origin/main'];
   const merged = names.flatMap((name) => judge(`main itself, as ${name}`, name, 1, FAULT));
-  const itself = judge(
-    'the id of the commit',
-    git('rev-parse', 'HEAD'),
-    2,
-    'compared-with-itself: ',
-  );
-  return [...unchanged, ...unsaid, ...changed, ...merged, ...itself];
+  git('tag', 'v1');
+  const others = ['main~1', git('rev-parse', 'HEAD'), git('rev-parse', 'main~1'), 'v1', 'HEAD'];
+  const noBranch = others.flatMap((name) => judge(`main as ${name}`, name, 2, 'not-a-branch: '));
+  const behind = judge('a branch that is older than main', 'work', 2, 'not-at-origin-main: ');
+  return [...unchanged, ...unsaid, ...changed, ...merged, ...noBranch, ...behind];
 }
 
 try {

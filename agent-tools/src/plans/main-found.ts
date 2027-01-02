@@ -15,9 +15,8 @@ import { tellPlan } from './find-plans.js';
 import { isGoalFile } from './goals/goal-files.js';
 import { goalsThen } from './goals/goals-on-main.js';
 import type { GoalFile } from './goals/read-goals.js';
-import { ANOTHER_COMMIT } from './main-commit.js';
 import { textsThen, type Past } from './main-files.js';
-import { noKnownType, unreadable, type PlansThen } from './main-graph.js';
+import { noKnownType, type PlansThen } from './main-graph.js';
 import { mayHoldPlan, pagesThen } from './main-pages.js';
 import type { OnMain } from './on-main.js';
 import { isNotRead, LIST_PATH, readListsOnMain, type PlanLists } from './plan-lists.js';
@@ -58,7 +57,7 @@ function listsThen(past: Past, { repository, lists }: Today): Result<ListsThen, 
     ? ok({ used: then.value, lists: then.value })
     : err({
         name: 'bad-lists-on-main',
-        message: `${then.error.message}. That is how it stood on main at ${past.commit}, so it cannot be told which plans main had. ${ANOTHER_COMMIT}`,
+        message: `${then.error.message}. That is how it stood on main at ${past.commit}, so it cannot be told which plans main had.`,
       });
 }
 
@@ -94,7 +93,7 @@ function plansThen(
       untold.set(file, noKnownType(told));
     }
   }
-  const unread = [...faults].map(([file, why]) => unreadable(past, file, why));
+  const unread = [...faults].map(([file, why]) => ({ path: file, why }));
   return ok({ texts, untold, gains, unread });
 }
 

@@ -61,6 +61,9 @@ interface Setting extends Pick<GitTree, 'moved' | 'says'> {
 const mainWithout = (gone: string): Tree =>
   Object.fromEntries(Object.entries(asOnMain).filter(([file]) => file !== gone));
 
+/** The files of main, and one more. */
+const mainWith = (file: string, text: string): Tree => ({ ...asOnMain, [file]: text });
+
 /** Run over `alpha`, with these files today and those on main. */
 async function run({
   today = asOnMain,
@@ -111,7 +114,13 @@ async function comparedWith(says: Setting['says'], against?: string): Promise<re
 }
 
 const AT_MAIN = { 'merge-base': ok('head\n') };
-const ON_MAIN = { ...AT_MAIN, 'origin/main^{commit}': ok('head\n'), HEAD: ok('refs/heads/main\n') };
+const ORIGIN_AT_HEAD = { 'for-each-ref': ok('head\n') };
+const ON_MAIN = {
+  ...AT_MAIN,
+  ...ORIGIN_AT_HEAD,
+  'origin/main^{commit}': ok('head\n'),
+  HEAD: ok('refs/heads/main\n'),
+};
 const DETACHED = { ...ON_MAIN, HEAD: ok('HEAD\n') };
 
 describe('the commit of main that plans are compared with', () => {
@@ -138,12 +147,15 @@ describe('the commit of main that plans are compared with', () => {
     ['remotes/origin/main', 'refs/remotes/origin/main\n', 'first'],
     ['refs/heads/main', 'refs/heads/main\n', 'first'],
     ['main', 'refs/heads/main\n', 'first'],
-    ['HEAD', 'refs/heads/main\n', 'first'],
     ['origin/feature/main', 'refs/remotes/origin/feature/main\n', 'head'],
   ])(
     'is the one before the merge where %s names the branch that is checked out, since that branch is main itself',
     async (against, fullName, commit) => {
-      const named = { [`${against}^{commit}`]: ok('head\n'), [against]: ok(fullName) };
+      const named = {
+        ...ORIGIN_AT_HEAD,
+        [`${against}^{commit}`]: ok('head\n'),
+        [against]: ok(fullName),
+      };
 
       expect(
         await comparedWith({ ...AT_MAIN, HEAD: ok('refs/heads/main\n'), ...named }, against),
@@ -151,26 +163,44 @@ describe('the commit of main that plans are compared with', () => {
     },
   );
 
-  it.each<[string, string]>([
-    ['an id', '\n'],
-    ['a tag', 'refs/tags/v1\n'],
-  ])(
-    'is refused where %s names the commit that is checked out, since that compares it with itself',
-    async (_, fullName) => {
-      const says = {
-        ...AT_MAIN,
-        HEAD: ok('refs/heads/work\n'),
-        'abc^{commit}': ok('head\n'),
-        abc: ok(fullName),
-      };
-      const { exitCode, errors } = await run({ says, against: 'abc' });
+  it.each<[string, string, string, string]>([
+    ['the id of an older commit of main', 'abc', '\n', 'old'],
+    ['a tag on an older commit of main', 'v1', 'refs/tags/v1\n', 'old'],
+    ['a commit counted back from main', 'main~3', '\n', 'old'],
+    ['the id of the last commit of main', 'abc', '\n', 'tip'],
+    ['the id of the commit that is checked out', 'abc', '\n', 'head'],
+    ['what is checked out, whatever it is', 'HEAD', 'refs/heads/work\n', 'head'],
+    ['the branch before this one, whatever it is', '@{-1}', 'refs/heads/main\n', 'tip'],
+  ])('is refused where main is given as %s', async (_, against, fullName, commit) => {
+    const says = {
+      HEAD: ok('refs/heads/work\n'),
+      'merge-base': ok(`${commit}\n`),
+      [`${against}^{commit}`]: ok(`${commit}\n`),
+      [against]: ok(fullName),
+    };
+    const { exitCode, errors } = await run({ says, against });
 
-      expect(exitCode).toBe(2);
-      expect(errors.join('\n')).toMatch(
-        /^compared-with-itself: abc names the commit that is checked out in .*with itself.*--against.*cut from.*before the merge/u,
-      );
-    },
-  );
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toContain(`not-a-branch: \`--against\` is given "${against}", `);
+    expect(errors.join('\n')).toMatch(/Leave it out .*origin\/main.*`--against main`/u);
+  });
+
+  const LOCAL_MAIN = { 'main^{commit}': ok('old\n'), main: ok('refs/heads/main\n') };
+
+  it('is refused where a branch is given that stands at another commit than origin/main', async () => {
+    const { exitCode, errors } = await run({ says: LOCAL_MAIN, against: 'main' });
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(
+      /^not-at-origin-main: main stands at another commit than origin\/main in .*Leave `--against` out.*git fetch origin/u,
+    );
+  });
+
+  it('is found by any branch that is given where origin/main is not known', async () => {
+    const says = { ...LOCAL_MAIN, 'for-each-ref': ok('') };
+
+    expect(await comparedWith(says, 'main')).toStrictEqual(['base']);
+  });
 
   it('is none where main begins with the commit that is checked out', async () => {
     expect(await comparedWith({ ...ON_MAIN, 'rev-list': ok('head\n') })).toStrictEqual([]);
@@ -200,7 +230,7 @@ describe('the commit of main that plans are compared with', () => {
     [
       'main merged two branches at once',
       { ...ON_MAIN, 'rev-list': ok('head first second third\n') },
-      /^many-parents: .*--against/u,
+      /^many-parents: (?!.*--against).*next merge.*A branch .* is checked/u,
     ],
   ])('is refused where %s, with what to do', async (_, says, said) => {
     const { exitCode, errors } = await run({ says });
@@ -213,7 +243,9 @@ describe('the commit of main that plans are compared with', () => {
     ['whether the clone is whole', { '--is-shallow-repository': endedWith(128) }],
     ['which commit is checked out', { 'HEAD^{commit}': endedWith(128) }],
     ['where the branch left main', { 'merge-base': endedWith(128) }],
-    ['which branch is checked out', { ...AT_MAIN, '--symbolic-full-name': endedWith(128) }],
+    ['which branch is checked out', { ...AT_MAIN, HEAD: endedWith(128) }],
+    ['which branch main is', { '--symbolic-full-name': endedWith(128) }],
+    ['where origin/main stands', { 'for-each-ref': endedWith(128) }],
     ['what was merged', { ...ON_MAIN, 'rev-list': endedWith(128) }],
     ['which files main had', { 'ls-tree': endedWith(128) }],
     ['what changed since', { diff: endedWith(128) }],
@@ -363,14 +395,15 @@ describe('a plan on main', () => {
       /type/u,
     ],
     ['has the id of another', { [outside]: workPlanTurtle() }, /is taken by/u],
-  ])('is refused where it %s, also when today it is mended', async (_, more, said) => {
+  ])('is refused where it %s, also when here it is gone', async (_, more, said) => {
     const { exitCode, output } = await run({ onMain: { ...asOnMain, ...more } });
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toMatch(
-      /^- alpha\/\S+: unreadable-on-main: Main at base .*To run the change that mends it, .*--against/mu,
+      /^- alpha\/(\S+): unreadable-on-main: Main has the file "\1" so that it cannot be read, and here it is gone\. /mu,
     );
     expect(output.join('\n')).toMatch(said);
+    expect(output.join('\n')).not.toContain('--against');
   });
 
   it('hides nothing of the others where it cannot be read', async () => {
@@ -506,7 +539,78 @@ describe('a plan on main', () => {
     const { exitCode, errors } = await run({ onMain: { ...asOnMain, [LISTS]: text } });
 
     expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toMatch(/^bad-lists-on-main: .*--against/su);
+    expect(errors.join('\n')).toMatch(/^bad-lists-on-main: .*how it stood on main at base/su);
+    expect(errors.join('\n')).not.toContain('--against');
+  });
+});
+
+describe('a file of main that cannot be read', () => {
+  const BROKEN = '---\ntype: WorkPlan\n';
+  const OLD_PAGES = 'records/non-compliant-plans/';
+  const broken = `${TIERS}/old.md`;
+
+  it('is told to go to the folder of old pages where it was a bad page, and here is only taken out', async () => {
+    const { exitCode, output } = await run({ onMain: mainWith(broken, BROKEN) });
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain(
+      `and here it is gone. Move it, unchanged, to \`${OLD_PAGES}\`. `,
+    );
+  });
+
+  it('is told nowhere where it was a bad page, and git says that it was moved to the folder of old pages', async () => {
+    const now = `${OLD_PAGES}old.md`;
+    const { output } = await run({
+      today: mainWith(now, BROKEN),
+      onMain: mainWith(broken, BROKEN),
+      moved: { [broken]: now },
+    });
+
+    expect(output.join('\n')).toContain(hadId(work));
+    expect(output.join('\n')).not.toContain('unreadable-on-main');
+  });
+
+  it('is told to be put back where it was bad Turtle, and here is gone', async () => {
+    const { exitCode, output } = await run({ onMain: mainWith(`${TIERS}/old.ttl`, 'a b') });
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain(
+      'and here it is gone. Put it back. It stays an error while main has it so, also once it is mended here. ',
+    );
+  });
+
+  const MENDED = withOtherIds();
+  const NOBODY_CAN_COMPARE =
+    ': unreadable-on-main: Main has this file so that it cannot be read, so nobody can compare it with what it was. At base: ';
+
+  it.each<[string, string, string, GitTree['moved']]>([
+    ['in its place', `${TIERS}/old.ttl`, `${TIERS}/old.ttl`, {}],
+    [
+      'at another place',
+      `${TIERS}/old.ttl`,
+      `${TIERS}/new.ttl`,
+      { [`${TIERS}/old.ttl`]: `${TIERS}/new.ttl` },
+    ],
+    ['as Turtle where it was a page', broken, `${TIERS}/old.ttl`, {}],
+  ])('is still an error where it is mended here, %s', async (_, before, now, moved) => {
+    const { exitCode, output } = await run({
+      today: mainWith(now, MENDED),
+      onMain: mainWith(before, before.endsWith('.md') ? BROKEN : 'a b'),
+      moved,
+    });
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain(`- alpha/${before}${NOBODY_CAN_COMPARE}`);
+  });
+
+  it('is not said to be gone where its file is there, and holds no plan now', async () => {
+    const file = 'docs/drawn.ttl';
+    const { output } = await run({
+      today: mainWith(file, '<https://a.example/b> <https://a.example/c> "d" .'),
+      onMain: mainWith(file, `@prefix p: <${PLAN}> . a b`),
+    });
+
+    expect(output.join('\n')).toContain(`- alpha/${file}${NOBODY_CAN_COMPARE}`);
   });
 });
 

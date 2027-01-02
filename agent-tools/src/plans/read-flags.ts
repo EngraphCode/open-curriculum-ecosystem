@@ -62,8 +62,10 @@ Options (none is required):
                                    plans name are looked for. That of each root is found by itself.
   --records <repository>=<folder>  A folder that holds decision records or things in use of a
                                    repository. May be given more than once.
-  --against <commit>               Main, or a commit of it. The plans are compared with those at the
-                                   commit where the branch left it or, on main itself, at the commit
+  --against <branch>               Main, by the name of its branch: main, where the repository has no
+                                   remote. Where ${MAIN} is known, it has to be at the same commit.
+                                   The plans are compared with those at the commit where the branch
+                                   that is checked out left it or, on main itself, at the commit
                                    before the merge. Default: ${MAIN}
   --requests                       Print every request too, in the words that it was asked in: first the
                                    open ones that no plan that was read names, or only plans that were

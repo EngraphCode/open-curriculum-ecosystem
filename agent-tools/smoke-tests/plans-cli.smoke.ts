@@ -108,7 +108,7 @@ function lay(): void {
     put(file.replace(/^\/repo\//u, ''), text);
   }
   put('.agent/plans/repositories.json', JSON.stringify(LISTS));
-  git('init', '--quiet');
+  git('init', '--quiet', '--initial-branch', 'main');
   const author = ['-c', 'user.name=smoke', '-c', 'user.email=smoke@example.org'];
   git(...author, 'commit', '--quiet', '--allow-empty', '--no-gpg-sign', '--message', 'none');
 }
@@ -124,7 +124,7 @@ function layPlans(): void {
 
 /** The plans command over one root, whose plans had no ids in the one commit that there is. */
 const check = (folder: string): SpawnSyncReturns<string> =>
-  run(PLANS, '--root', `alpha=${folder}`, '--against', 'HEAD');
+  run(PLANS, '--root', `alpha=${folder}`, '--against', 'main');
 
 /** Check a folder in which a plan is a link: it is an error beside that of a plan elsewhere in the checkout. */
 function checkWithLink(): readonly string[] {

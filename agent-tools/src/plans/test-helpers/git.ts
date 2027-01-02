@@ -38,6 +38,8 @@ const OF_A_BRANCH = {
   'origin/main': ok('refs/remotes/origin/main\n'),
   'merge-base': ok('base\n'),
   'rev-list': ok('head first second\n'),
+  /** Where `origin/main` stands, or nothing where it is not known. */
+  'for-each-ref': ok('tip\n'),
 } as const;
 
 /** What git prints with a null after each entry. */
@@ -46,6 +48,14 @@ const print = (entries: readonly string[]): Result<string, Error> =>
 
 /** The name of what a file held. */
 const idOf = (file: string): string => `held-${file.replaceAll(' ', '-')}`;
+
+/** What git prints of a file of main that is another today: moved, changed in its place, or gone. */
+function changeOf(file: string, isThere: boolean, now: string | undefined): string {
+  if (now !== undefined) {
+    return `R095\0${file}\0${now}`;
+  }
+  return isThere ? `M\0${file}` : `D\0${file}`;
+}
 
 /** What git says of the files, where that is what it is asked. */
 function ofFiles(
@@ -75,10 +85,9 @@ function ofFiles(
           )
           .filter(([file, text]) => files[`${top}${file}`] !== text)
           .map(([file]) => {
-            const now = flags.some((one) => one.startsWith('--find-renames'))
-              ? moved[file]
-              : undefined;
-            return now === undefined ? `M\0${file}` : `R095\0${file}\0${now}`;
+            const findsMoves = flags.some((one) => one.startsWith('--find-renames'));
+            const isThere = files[`${top}${file}`] !== undefined;
+            return changeOf(file, isThere, findsMoves ? moved[file] : undefined);
           }),
       ),
     'cat-file': () => {

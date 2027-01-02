@@ -12,10 +12,8 @@ import { ok, type Result } from '@oaknational/result';
 import type { CouldNotRunError } from './command-result.js';
 import type { Untold } from './find-plans.js';
 import { loadAsFar } from './load-as-far.js';
-import { ANOTHER_COMMIT } from './main-commit.js';
-import type { Past } from './main-files.js';
+import type { UnreadThen } from './main-unread.js';
 import { planIn, type Checkout } from './read-roots.js';
-import type { Unread } from './unread.js';
 import { PLAN, RDF_TYPE } from './vocabulary.js';
 
 /** What there is where main has nothing. */
@@ -35,7 +33,7 @@ export interface PlansThen {
   /** The statements by which the plan of each file had the gains of that file, in their order. */
   readonly gains: ReadonlyMap<string, readonly Quad[]>;
   /** Each file that is a plan and cannot be read as one. */
-  readonly unread: readonly Unread[];
+  readonly unread: readonly UnreadThen[];
 }
 
 /** Say that a file has a field of a plan, and no type that is known. */
@@ -45,24 +43,14 @@ export function noKnownType({ field, types }: Untold): string {
   return `it has \`${field}\`, which only a plan has, and ${typed}.`;
 }
 
-/** Say that a file on main cannot be read, and what is wrong with it. */
-export const unreadable = ({ commit }: Past, path: string, why: string): Unread => ({
-  path,
-  error: {
-    name: 'unreadable-on-main',
-    message: `Main at ${commit} has it so that it cannot be read, and today's plan cannot be compared with it: ${why} ${ANOTHER_COMMIT}`,
-  },
-});
-
 /** The plans of main that can be read, and the others. */
 interface LoadedThen {
   readonly graph: FrontMatterGraph;
-  readonly unread: readonly Unread[];
+  readonly unread: readonly UnreadThen[];
 }
 
 /** Read what the plans of main say, as far as it goes, and name with the rest a type that is not known. */
 export async function graphThen(
-  past: Past,
   today: { readonly repository: string; readonly checkout: Checkout },
   then: PlansThen,
   forms: FrontMatterOptions,
@@ -76,7 +64,7 @@ export async function graphThen(
   const { graph, faults } = loaded.value;
   const notRead = faults.map(({ path, message }) => {
     const type = then.untold.get(path);
-    return unreadable(past, path, type === undefined ? message : `${type} ${message}`);
+    return { path, why: type === undefined ? message : `${type} ${message}` };
   });
   const unread = [...then.unread, ...notRead];
   const out = new Set(unread.map(({ path }) => path));

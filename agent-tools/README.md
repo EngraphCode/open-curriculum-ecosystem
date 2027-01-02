@@ -118,7 +118,9 @@ give `--root <repository>=<whole path>`, with the folder that holds them.
 `--records` a folder of decision records or things in use. The command compares
 the plans with those of `origin/main` where the branch left it, and prints that commit. A plan there in an older
 form is read as far as it goes, and the print names what could not be compared. One that cannot be read is
-an error: `--against` gives an earlier commit, to run the change that mends it. A plan of today that cannot be
+an error while main has it so, also once it is mended, since nobody can compare it with what it was. Only a page of
+Markdown is told no more once it is moved, unchanged, to `records/non-compliant-plans/`. `--against` is for a repository
+with no remote: it takes main by the name of its branch, and no older commit. A plan of today that cannot be
 read, or that is in Markdown, is an error too, which also says what is wrong with it on main. So is a file that
 the disk does not give, one that is not UTF-8, one with another ending in the folder of plans, and a symbolic link, which is
 never followed. The rules get what can be read of each such file. What they find in it is not told. Nothing else that is

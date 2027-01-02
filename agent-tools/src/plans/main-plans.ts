@@ -14,6 +14,7 @@ import { pastOf, type Past } from './main-files.js';
 import { filesThen, type Today } from './main-found.js';
 import { graphThen, idsIn, NOTHING } from './main-graph.js';
 import { nowTurtle } from './main-pages.js';
+import { unreadOnMain } from './main-unread.js';
 import type { OnMain } from './on-main.js';
 import type { PlanWords } from './plan-words.js';
 
@@ -38,7 +39,7 @@ async function readPast(
   const now = new Set([...today.texts.keys(), ...today.unread]);
   // Where git says that a file was moved, that stands.
   const moved = new Map([...nowTurtle(before, now), ...past.moved]);
-  const loaded = await graphThen(past, today, plans, forms);
+  const loaded = await graphThen(today, plans, forms);
   if (!loaded.ok) {
     return loaded;
   }
@@ -55,10 +56,7 @@ async function readPast(
     ids: new Map([...ids, ...moves]),
     graph,
     goals,
-    unread: unread.map((one) => {
-      const pathNow = moved.get(one.path);
-      return pathNow === undefined ? one : { ...one, pathNow };
-    }),
+    unread: unread.map((one) => unreadOnMain(past, one, { moved, now })),
   });
 }
 
