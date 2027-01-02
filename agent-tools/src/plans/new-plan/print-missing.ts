@@ -14,8 +14,8 @@ const FIELD = /^ {2}p:ofField (p:\S+) [;.]$/u;
 const READ_AS = /^ {2}(p:readAs p:\S+) [;.]$/u;
 const KIND = /^ {2}(p:(?:workKind|proofKind) p:\S+) [;.]$/u;
 
-const STAGES_COME =
-  'A delivery plan that is `p:named` has no checkpoints and no stages. `p:hasCheckpoint` and `p:hasStage` come, as in the template, when it is written in full.';
+const FIRST_WORK_PLAN =
+  "this plan's own first work plan, which `pnpm agent-tools:plans --new work-plan <file>` starts";
 const NO_PLAN_ABOVE = 'No plan above is missing, since a vision has none.';
 
 const OR_NOT_YET =
@@ -43,6 +43,8 @@ const linkWords = ({ above }: Level): ReadonlyMap<string, string> =>
       'p:visionOf',
       'the repository that this is the vision of, by a new id, which `pnpm agent-tools:plans --ids 1` prints',
     ],
+    ['p:comesAfter', FIRST_WORK_PLAN],
+    ['p:carries', FIRST_WORK_PLAN],
   ]);
 
 /** The line of each empty text, and for an entry the field that it is in and the kind that it keeps. */
@@ -100,7 +102,6 @@ export function printMissing(
       found.length === 0 ? [] : ['', ...section(title, found)],
     ),
     ...(level.above === undefined ? ['', NO_PLAN_ABOVE] : []),
-    ...(level.type === 'DeliveryPlan' ? ['', STAGES_COME] : []),
     '',
     'Once it is filled in, run these two, each with `--root <repository>=<folder>` for the plans of another repository:',
     ...next,

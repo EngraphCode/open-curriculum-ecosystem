@@ -1,4 +1,5 @@
 # Finds the step that each plan has made from the state that the main branch has for it, and looks for a new agreement where the step asks for one.
+# A plan that made no such step is asked too, where no way leads to its state but by a new agreement: it needs one, whatever the main branch has.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -6,41 +7,68 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  ?subject a ?level ;
-    plan:state ?now .
-  ?step plan:ofLevel ?level ;
-    plan:toState ?now ;
-    plan:asksFor ?yes .
   {
-    ?step plan:fromState ?from .
-    GRAPH plan:onMain { ?subject plan:state ?from }
-  } UNION {
-    ?step plan:fromState plan:new .
-    # Said again, since a FILTER sees only what its own branch binds.
-    ?subject a ?level .
-    FILTER NOT EXISTS { GRAPH plan:onMain { ?subject a ?any } }
-  } UNION {
-    # The main branch has the plan with a state that is none of those of its level.
-    GRAPH plan:onMain { ?subject a ?level }
-    FILTER NOT EXISTS {
-      GRAPH plan:onMain { ?subject plan:state ?known }
-      ?other plan:ofLevel ?level ;
-        plan:toState ?known .
+    ?subject a ?level ;
+      plan:state ?now .
+    ?step plan:ofLevel ?level ;
+      plan:toState ?now ;
+      plan:asksFor ?yes .
+    {
+      ?step plan:fromState ?from .
+      GRAPH plan:onMain { ?subject plan:state ?from }
+    } UNION {
+      ?step plan:fromState plan:new .
+      # Said again, since a FILTER sees only what its own branch binds.
+      ?subject a ?level .
+      FILTER NOT EXISTS { GRAPH plan:onMain { ?subject a ?any } }
+    } UNION {
+      # The main branch has the plan with a state that is none of those of its level.
+      GRAPH plan:onMain { ?subject a ?level }
+      FILTER NOT EXISTS {
+        GRAPH plan:onMain { ?subject plan:state ?known }
+        ?other plan:ofLevel ?level ;
+          plan:toState ?known .
+      }
     }
-  }
-  FILTER(?yes = plan:newAgreement || EXISTS { GRAPH plan:onMain { ?subject plan:hasAgreement ?before } })
-  FILTER NOT EXISTS {
-    ?subject plan:hasAgreement ?new .
-    FILTER NOT EXISTS { GRAPH plan:onMain { ?holder plan:hasAgreement ?new } }
+    FILTER(?yes = plan:newAgreement || EXISTS { GRAPH plan:onMain { ?subject plan:hasAgreement ?before } })
+    FILTER NOT EXISTS {
+      ?subject plan:hasAgreement ?new .
+      FILTER NOT EXISTS { GRAPH plan:onMain { ?holder plan:hasAgreement ?new } }
+    }
+    BIND(
+      IF(EXISTS { ?step plan:asksFor plan:renewedAgreement }, "A plan that they agreed to is stopped, set aside or made a sketch again only when they agree again.",
+        IF(EXISTS { ?step plan:ofLevel plan:Initiative }, IF(EXISTS { ?now rdf:type/rdfs:subClassOf* plan:StartedState },
+          "An initiative becomes active only by their word, and a yes that it had while it stood idle started nothing.",
+          "An initiative is met or retired only by their word."),
+          IF(NOT EXISTS { ?step plan:fromState/rdf:type/rdfs:subClassOf* plan:EndedState }, "A strategic plan becomes active only by their word, and a yes to it as a sketch started nothing.",
+            "A strategic plan that was `done` is opened again only by their word, since the work that they agreed to is finished.")))
+      AS ?because)
+    BIND(CONCAT("This plan is now `", REPLACE(STR(?now), "^.*#", ""), "`, and there is no new agreement of the human engineer to that. ", ?because, " An agreement that the main branch already has does not count. Ask them. Until they answer, keep the `state` that the main branch has, or keep a new plan off that branch, start no more work under the plan, and halt what should not go on. When they have agreed, write that in `agreed`, in place of any agreement that is there, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`.") AS ?message)
+  } UNION {
+    # A state of a level that only a new agreement leads to, as `active` of an initiative, or that is reached only from such a one, as `done` of a strategic plan.
+    {
+      SELECT DISTINCT ?level ?now
+      WHERE {
+        ?way plan:ofLevel ?level ; plan:toState ?now .
+        MINUS {
+          ?free plan:ofLevel ?level ; plan:toState ?now ; plan:fromState ?source .
+          FILTER NOT EXISTS { ?free plan:asksFor plan:newAgreement }
+          {
+            ?free plan:fromState plan:new .
+          } UNION {
+            ?earlier plan:ofLevel ?level ; plan:toState ?source .
+            FILTER NOT EXISTS { ?earlier plan:asksFor plan:newAgreement }
+          }
+        }
+      }
+    }
+    ?subject a ?level ; plan:state ?now .
+    # A state that is none of the level is asked above, and so is a step that asks for an agreement.
+    GRAPH plan:onMain { ?subject plan:state ?was }
+    ?known plan:ofLevel ?level ; plan:toState ?was .
+    FILTER NOT EXISTS { ?asking plan:ofLevel ?level ; plan:fromState ?was ; plan:toState ?now ; plan:asksFor ?any }
+    FILTER NOT EXISTS { ?subject plan:hasAgreement/plan:agreedAt ?when }
+    BIND(CONCAT("This plan is now `", REPLACE(STR(?now), "^.*#", ""), "`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. Write their agreement in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`.") AS ?message)
   }
   BIND(sh:Violation AS ?severity)
-  BIND(
-    IF(EXISTS { ?step plan:asksFor plan:renewedAgreement }, "A plan that they agreed to is stopped, set aside or made a sketch again only when they agree again.",
-      IF(EXISTS { ?step plan:ofLevel plan:Initiative }, IF(EXISTS { ?now rdf:type/rdfs:subClassOf* plan:StartedState },
-        "An initiative becomes active only by their word, and a yes that it had while it stood idle started nothing.",
-        "An initiative is met or retired only by their word."),
-        IF(NOT EXISTS { ?step plan:fromState/rdf:type/rdfs:subClassOf* plan:EndedState }, "A strategic plan becomes active only by their word, and a yes to it as a sketch started nothing.",
-          "A strategic plan that was `done` is opened again only by their word, since the work that they agreed to is finished.")))
-    AS ?because)
-  BIND(CONCAT("This plan is now `", REPLACE(STR(?now), "^.*#", ""), "`, and there is no new agreement of the human engineer to that. ", ?because, " An agreement that the main branch already has does not count. Ask them. Until they answer, keep the `state` that the main branch has, or keep a new plan off that branch, start no more work under the plan, and halt what should not go on. When they have agreed, write that in `agreed`, in place of any agreement that is there, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`.") AS ?message)
 }

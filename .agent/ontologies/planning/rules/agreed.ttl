@@ -29,5 +29,5 @@ rule:agreement-replaced a plan:Rule ;
 
 rule:enters-without-yes a plan:Rule ;
   dcterms:identifier "01a2b069-1256-7b4a-9d64-bd42986e5930" ;
-  rdfs:comment "Compares the state of each plan with the one that the main branch has for it, finds that step among the allowed steps of its level, and, where the step asks for the human engineer's agreement, looks for one that the main branch does not have. Where the main branch has the plan with a state that is none of those of its level, any step to the present state will do." ;
+  rdfs:comment "Compares the state of each plan with the one that the main branch has for it, finds that step among the allowed steps of its level, and, where the step asks for the human engineer's agreement, looks for one that the main branch does not have. Where the main branch has the plan with a state that is none of those of its level, any step to the present state will do. A plan that made no such step, and is in a state to which its level has no way but by a new agreement, is refused where it holds none, also where the main branch has it so." ;
   sh:severity sh:Violation .

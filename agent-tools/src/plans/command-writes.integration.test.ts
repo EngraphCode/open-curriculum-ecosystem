@@ -347,25 +347,56 @@ describe('a new plan from the template of its level', () => {
 `);
   });
 
-  it('is a delivery plan that is named, with no checkpoint and no stage', async () => {
+  it('is a delivery plan that is named, with its checkpoints, its stage and its pull request', async () => {
     expect(numbered(await textOf('delivery-plan'))).toBe(`:1
   a p:DeliveryPlan ;
   p:hasVersion v:new ;
   p:title "" ;
   p:state p:named ;
   p:workKind p:newWork ;
-  p:hasStoppingCriterion :2 .
+  p:hasStoppingCriterion :2 ;
+  p:hasCheckpoint :3,
+    :4,
+    :5 ;
+  p:hasStage :6 .
 
 :2
   p:place 1 .
 
-:3
+:7
   a p:Entry ;
   p:place 1 ;
   p:text "" ;
   p:entryOf :2 ;
   p:ofField p:text ;
   p:readAs p:asStop .
+
+:3
+  p:place 1 ;
+  p:checkpointKind p:tripwire ;
+  p:limitedBy :8 .
+
+:8
+  p:toStoppingCriterion :2 .
+
+:4
+  p:place 2 ;
+  p:checkpointKind p:afterFirstWorkPlan .
+
+:5
+  p:place 3 ;
+  p:checkpointKind p:beforePullRequest ;
+  p:comesBefore :9 .
+
+:9
+  p:toPullRequest :10 .
+
+:6
+  p:place 1 ;
+  p:hasPullRequest :10 .
+
+:10
+  p:place 1 .
 `);
   });
 
@@ -436,13 +467,18 @@ describe('a new plan from the template of its level', () => {
     ]);
   });
 
-  it('names the criterion that a delivery plan advances, and says when its stages come', async () => {
-    const print = (await start('delivery-plan')).output.join('\n');
+  it('names each link that a delivery plan lacks, those of its checkpoints and its stage too', async () => {
+    const { output } = await start('delivery-plan');
 
-    expect(print).toMatch(/- `p:serves`, with `p:toPlan`: .*strategic plan/u);
-    expect(print).toMatch(/- `p:advances`, with `p:toCriterion`: /u);
-    expect(print).toMatch(/`p:hasCheckpoint` and `p:hasStage`/u);
-    expect(print).not.toContain('`p:place`');
+    expect(output.filter((line) => /^- `p:\S+`, with /u.test(line))).toStrictEqual([
+      expect.stringMatching(/^- `p:serves`, with `p:toPlan`: .*strategic plan/u),
+      expect.stringMatching(/^- `p:advances`, with `p:toCriterion`: .*strategic plan/u),
+      expect.stringMatching(
+        /^- `p:comesAfter`, with `p:toPlan`: .*first work plan.*--new work-plan/u,
+      ),
+      expect.stringMatching(/^- `p:carries`, with `p:toPlan`: .*first work plan.*--new work-plan/u),
+    ]);
+    expect(output.join('\n')).not.toContain('`p:place`');
   });
 
   it('names the repository of a vision, and no plan above', async () => {
@@ -450,7 +486,7 @@ describe('a new plan from the template of its level', () => {
 
     expect(print).toMatch(/- `p:visionOf`: .*repository.*`pnpm agent-tools:plans --ids 1`/u);
     expect(print).toMatch(/No plan above is missing/u);
-    expect(print).not.toMatch(/p:toPlan|p:hasStage/u);
+    expect(print).not.toContain('p:toPlan');
   });
 
   it('says that a gain which has not happened yet has another term', async () => {

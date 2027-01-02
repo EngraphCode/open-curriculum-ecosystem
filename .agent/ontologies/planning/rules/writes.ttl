@@ -44,7 +44,7 @@ rule:update-after-within a plan:Rule ;
 
 rule:writes-together a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa79-753e-8da7-720d8769a179" ;
-  rdfs:comment "Compares the places that every two open work plans change, where both can run now, with the relationships that they state." ;
+  rdfs:comment "Compares the places that two work plans change with the relationships that they state: every two of one delivery plan, in every state, and any other two that are open and can both run now." ;
   plan:meansState plan:live ;
   sh:severity sh:Violation .
 [] a owl:Axiom ; owl:annotatedSource rule:writes-together ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;

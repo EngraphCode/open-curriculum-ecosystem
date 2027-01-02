@@ -521,6 +521,11 @@
               "title": "Label them again"
             },
             {
+              "in": "example/../../../docs/label.md",
+              "from": "title: Label them again\n",
+              "to": "title: Label them again\nconflicts_with:\n  - id: {new2}\n    plan: {label}\n  - id: {new3}\n    plan: {list}\n  - id: {new4}\n    plan: {sign}\n"
+            },
+            {
               "place": "example/docs/label.md"
             },
             {
@@ -2174,7 +2179,8 @@
               "from": "        command: node scripts/pairs.ts --count shelf\n",
               "to": "        command: node --test tests/page.test.ts\n"
             }
-          ]
+          ],
+          "also": ["proof-names-run at example/job-cards/which-names.md"]
         },
         {
           "at": ["example/job-cards/which-names.md"],

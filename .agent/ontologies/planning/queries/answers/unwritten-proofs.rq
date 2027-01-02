@@ -1,7 +1,5 @@
 # Each proof by a program, of a plan that has not ended, that names no file in `runs`. The rule `proof-names-run`
-# refuses such a proof wherever somebody should have named its file by now, so what is left here is the proof of a plan
-# whose jobs are not all written. A file that is named, and that is not there and nobody writes, is refused by
-# `place-not-found`.
+# refuses each of them. A file that is named, and that is not there and nobody writes, is refused by `place-not-found`.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

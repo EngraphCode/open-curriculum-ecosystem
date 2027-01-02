@@ -133,7 +133,7 @@ rule:job-card-proof-command a sh:PropertyShape ;
   sh:targetClass plan:JobCard ;
   sh:path ( plan:hasCriterion plan:hasProof ) ; sh:node [ sh:property [ sh:path plan:command ; sh:minCount 1 ] ] ;
   sh:severity sh:Violation ;
-  sh:message "Each proof of a job card has one `command`, and needs no `runs`. It is the whole line that gives the proof, as it is typed at the root of the card's own repository, with no `cd`. Each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. A file inside a folder that `documents` names counts as named. Each file in `writes`, or a folder that holds it, stands by its path in the `command` of a proof, as a word of its own and not only inside a script in quotes." .
+  sh:message "Each proof of a job card has one `command`. It is the whole line that gives the proof, as it is typed at the root of the card's own repository, with no `cd`. Each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. A file inside a folder that `documents` names counts as named. Each file in `writes`, or a folder that holds it, stands by its path in the `command` of a proof, as a word of its own and not only inside a script in quotes." .
 
 rule:job-card-section-who-gains a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa5e-75e3-be15-ad1e72f41f91" ;
