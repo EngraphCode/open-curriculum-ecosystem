@@ -58,6 +58,7 @@ rule:proof-names-run a plan:Rule ;
   sh:severity sh:Violation .
 
 rule:relationship-range a plan:Rule ;
+  plan:judgesOver plan:everyPlan ;
   dcterms:identifier "01a2ae9d-fa73-7222-b036-4a69a83419f9" ;
   rdfs:comment "Compares the class of what each relationship leads to with the range that the ontology gives it, or with each class of a range that lists some, in every part of a plan and outside the plans too, but for a theme, which theme-not-listed compares with its list, and for a request that was not read. It names the plan that the value stands in or, where none is found, the thing that has it." ;
   sh:severity sh:Violation .
