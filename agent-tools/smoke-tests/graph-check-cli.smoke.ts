@@ -4,12 +4,14 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { nodeDisk } from '../src/graph-check/disk.js';
+import { IS_LINK } from '../src/graph-check/find-files.js';
 import { hermeticGitEnv } from './hermetic-git-env.js';
 
 /**
  * CLI smoke for the built `graph-check` command, over a made-up ontology and a repository on disk: it prints what
  * breaks a rule and ends with 1, refuses a link among the files and in the ontology, and answers a wrong call with how it
- * is called.
+ * is called. The disk that it reads gives the text of a file, refuses a link and tells a missing file.
  */
 
 const COMMAND = fileURLToPath(new URL('../dist/src/bin/graph-check.js', import.meta.url));
@@ -36,6 +38,14 @@ function judge(argv: readonly string[], exitCode: number, said: string): readonl
   return ran.status === exitCode && all.includes(said)
     ? []
     : [`expected exit ${String(exitCode)} and "${said}", got ${String(ran.status)}\n${all}`];
+}
+
+/** Say what is wrong with what the disk answers for a file, or nothing. */
+async function judgeRead(name: string, expected: string): Promise<readonly string[]> {
+  const read = await nodeDisk.read(join(repository, name));
+  const failure = !read.ok && read.error !== 'missing' ? read.error.message : 'missing';
+  const answer = read.ok ? read.value : failure;
+  return answer === expected ? [] : [`expected "${expected}" of ${name}, got "${answer}"`];
 }
 
 try {
@@ -65,6 +75,9 @@ try {
       '1 rule run: 2 errors, 0 warnings.\n',
     ),
     ...judge([], 2, 'graph-check --ontology'),
+    ...(await judgeRead('shelf/untitled.ttl', `${PREFIXES}b:untitled a b:Book .`)),
+    ...(await judgeRead('shelf/link.ttl', IS_LINK)),
+    ...(await judgeRead('shelf/gone.ttl', 'missing')),
   ];
   symlinkSync('book.ttl', join(repository, 'rules/shapes/link.ttl'));
   faults.push(...judge(['--ontology', 'rules', 'shelf/*.ttl'], 2, 'shapes/link.ttl is a link'));
