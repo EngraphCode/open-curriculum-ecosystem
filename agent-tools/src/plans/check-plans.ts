@@ -20,7 +20,7 @@ import {
 import { dataOf } from './main-facts.js';
 import type { PlaceFinder } from './find-places.js';
 import { inWords } from './in-words.js';
-import { linkedWithLeftOut, withoutUnread } from './linked-with-unread.js';
+import { linkedWithLeftOut, outWhole, withoutUnread } from './linked-with-unread.js';
 import { fileOf, placeInFile, placesOf, type Place } from './places.js';
 import type { NoTermError } from './run-facts.js';
 import { faultsOfFiles, toLoaderFault, toUnreadFault, toUnreadOnMain } from './told-of-reading.js';
@@ -54,10 +54,12 @@ export interface PlanCheck extends Found {
   readonly rulesRan: boolean;
   /** Those of the errors that were found in reading the files, before any rule was run. */
   readonly ofReading?: readonly PlanFault[];
-  /** Each file that is linked with one that could not be read, so that what the rules find in it may be wrong. */
+  /** Each file that is linked with one that could not be read whole, so that what the rules find in it may be wrong. */
   readonly linkedWithUnread?: readonly Place[];
   /** Each file with a fault that was read as far as it goes. What the rules find in it is not told. */
   readonly readInPart?: readonly Place[];
+  /** Each file with a fault that the rules were given nothing of. */
+  readonly leftOutWhole?: readonly Place[];
   /** What the rules ran over. None when no rule was run. */
   readonly graph?: PlanningGraph;
 }
@@ -128,8 +130,18 @@ export const valuesOfTime = (now: string): Readonly<Record<'now' | 'newestId', L
 });
 
 /**
+ * Whether a finding is of no plan of today: of one that only main has, which is placed where a plan of today
+ * names it, or of the rule's own query. It is then true whatever more stands in the file of its place.
+ */
+function ofNoPlanOfToday({ onMain, origins }: PlanningGraph): (finding: Finding) => boolean {
+  const then = new Set(onMain.map(({ subject }) => subject.value));
+  return ({ subject, notFilled }) =>
+    notFilled === true || (then.has(subject.value) && !origins.has(subject.value));
+}
+
+/**
  * Run the rules over a graph. What they find in a file that was read in part is not told, since more may
- * stand in it.
+ * stand in it. What is of no plan of today is told wherever its place is.
  */
 export async function findFaults(
   graph: PlanningGraph,
@@ -146,11 +158,15 @@ export async function findFaults(
     return found;
   }
   const inPart = new Set((graph.inPart ?? []).map(fileOf));
+  const isToldAnywhere = ofNoPlanOfToday(graph);
   const ofKind = (kind: Finding['severity']): readonly PlanFault[] =>
     found.value
       .filter(({ severity }) => severity === kind)
-      .flatMap((finding) => toRuleFaults(finding, graph))
-      .filter(({ place }) => !inPart.has(place));
+      .flatMap((finding) =>
+        toRuleFaults(finding, graph).filter(
+          ({ place }) => !inPart.has(place) || isToldAnywhere(finding),
+        ),
+      );
   return ok({ faults: ofKind('error'), toReview: ofKind('warning') });
 }
 
@@ -196,6 +212,7 @@ export async function checkPlans(
         ofReading,
         linkedWithUnread: linkedWithLeftOut(runSet, built.value.run, graph),
         readInPart: (graph.inPart ?? []).map((file) => placeInFile(file, graph)),
+        leftOutWhole: outWhole(runSet, built.value.run, graph),
         toReview: found.value.toReview,
         graph,
       })

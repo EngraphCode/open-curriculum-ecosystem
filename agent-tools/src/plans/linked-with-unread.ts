@@ -79,6 +79,22 @@ function filesLeftOut(whole: RunSet, left: RunSet): readonly LeftOut[] {
 }
 
 /**
+ * Each file of a run that what is left of it does not have, and of which the graph has no part either, in the
+ * order of the names.
+ */
+export function outWhole(
+  whole: RunSet,
+  left: RunSet,
+  { inPart = [] }: Pick<PlanningGraph, 'inPart'>,
+): readonly Place[] {
+  const isInPart = new Set(inPart.map(fileOf));
+  return [...new Set(filesLeftOut(whole, left).map(fileOf))]
+    .filter((place) => !isInPart.has(place))
+    .toSorted(inOrder)
+    .map((place) => ({ place }));
+}
+
+/**
  * The files below what has these addresses, at any depth, by what each serves or restores. A rule that
  * follows the way up from one of them ends where the file that is left out would stand.
  */

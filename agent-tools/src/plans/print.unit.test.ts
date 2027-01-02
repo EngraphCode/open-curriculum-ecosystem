@@ -87,7 +87,7 @@ describe('printCheck', () => {
     );
   });
 
-  it('names each plan that is linked with a file that could not be read, and changes no count', () => {
+  it('names each plan that is linked with a file that could not be read whole, and changes no count', () => {
     const unread = { place: 'alpha/b.md', rule: 'plan-not-turtle', message: 'it is Markdown' };
     const linkedWithUnread = [
       { place: 'alpha/c.ttl', title: 'The\nshelf' },
@@ -100,14 +100,31 @@ describe('printCheck', () => {
       '- alpha/b.md: plan-not-turtle: it is Markdown',
       '',
       'Mend first what is told by plan-not-turtle. No rule sees what could not be read, so an error of another plan may follow from it.',
-      'Each of these is linked with a file that could not be read, so it may have errors that are not its own, and may lack some that are:',
+      'Each of these is linked with a file that could not be read whole, so it may have errors that are not its own, and may lack some that are:',
       String.raw`- The\nshelf (alpha/c.ttl)`,
       '- alpha/d.ttl',
       ...NONE_TO_REVIEW,
     ]);
   });
 
-  it('names each file that was read in part, and says that what the rules find in it is not told', () => {
+  it('names each file that was left out whole, as one that no rule has judged', () => {
+    const unread = { place: 'alpha/b.md', rule: 'plan-not-turtle', message: 'it is Markdown' };
+    const leftOutWhole = [{ place: 'alpha/d.ttl' }, { place: 'alpha/b\n.md' }];
+    const checked = { rulesRan: true, faults: [unread], ofReading: [unread], toReview: [] };
+
+    expect(printCheck({ ...checked, leftOutWhole })).toStrictEqual([
+      'Errors (1)',
+      '- alpha/b.md: plan-not-turtle: it is Markdown',
+      '',
+      'Mend first what is told by plan-not-turtle. No rule sees what could not be read, so an error of another plan may follow from it.',
+      'Each of these has a fault, and was left out whole, so no rule has judged it:',
+      String.raw`- alpha/b\n.md`,
+      '- alpha/d.ttl',
+      ...NONE_TO_REVIEW,
+    ]);
+  });
+
+  it('names each file that was read in part, and says that nothing else that is wrong in it is told', () => {
     const unread = { place: 'alpha/b.ttl', rule: 'unknown-key', message: 'it has `priority`' };
     const readInPart = [{ place: 'alpha/b.ttl', title: 'The\nshelf' }];
     const checked = { rulesRan: true, faults: [unread], ofReading: [unread], toReview: [] };
@@ -117,7 +134,7 @@ describe('printCheck', () => {
       '- alpha/b.ttl: unknown-key: it has `priority`',
       '',
       'Mend first what is told by unknown-key. No rule sees what could not be read, so an error of another plan may follow from it.',
-      'Each of these has a fault, and was read as far as it goes, so that the other plans are judged with what it says. What the rules find in the file itself is not told until it is mended:',
+      'Each of these has a fault, and was read as far as it goes, so that the other plans are judged with what it says. Nothing else that is wrong in it is told until it is mended:',
       String.raw`- The\nshelf (alpha/b.ttl)`,
       ...NONE_TO_REVIEW,
     ]);

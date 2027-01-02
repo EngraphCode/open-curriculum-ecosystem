@@ -14,6 +14,7 @@ import { formsOf } from './forms.js';
 import { readGoals, type GoalFault, type GoalFile, type GoalsRead } from './goals/read-goals.js';
 import { loadPlans } from './load-plans.js';
 import { ANOTHER_COMMIT } from './main-commit.js';
+import { fileOf } from './places.js';
 import { readInPart } from './read-in-part.js';
 import type { PlanSet } from './read-roots.js';
 
@@ -27,7 +28,7 @@ export interface GoalsOfRun {
 /** The files of a run. */
 interface FilesOfRun
   extends
-    Pick<PlanSet, 'plans' | 'records' | 'withFault' | 'isPartOfSet' | 'idsElsewhere'>,
+    Pick<PlanSet, 'plans' | 'records' | 'unread' | 'withFault' | 'isPartOfSet' | 'idsElsewhere'>,
     GoalsOfRun {}
 
 /** What of the ontology the files are read by. */
@@ -90,7 +91,8 @@ function readGoalsOf(
 
 /**
  * Load the pages and the goals of a run, or give the faults of the pages, or those of the goals. What can be read
- * of the files that were left out for a fault is loaded with the pages, and no fault of them is given again.
+ * of the files that were left out for a fault is loaded with the pages. No fault of them is given again, but an id
+ * that one of them shares with a file of these pages is a fault of both.
  */
 export async function loadRun(
   run: FilesOfRun,
@@ -104,7 +106,8 @@ export async function loadRun(
   if (!goals.ok) {
     return goals;
   }
-  const { plans, withFault = [] } = run;
-  const all = await readInPart(withFault, { plans, pages: pages.value }, formsOf(ontology));
-  return all.ok ? ok({ ...all.value, ...goals.value }) : err([all.error]);
+  const { plans, withFault = [], unread = [] } = run;
+  const whole = { plans, pages: pages.value, noPlans: new Set(unread.map(fileOf)) };
+  const all = await readInPart(withFault, whole, formsOf(ontology));
+  return all.ok ? ok({ ...all.value, ...goals.value }) : all;
 }

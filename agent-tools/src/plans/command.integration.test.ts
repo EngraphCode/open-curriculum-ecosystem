@@ -116,9 +116,7 @@ WHERE { ?plan plan:title ?title }`,
     );
 
     expect(output.filter((line) => line.startsWith('- '))).toStrictEqual([
-      expect.stringMatching(
-        /^- The terms \(alpha\/plans\/delivery-plan\.ttl\): unknown-key: |^- alpha\/plans\/delivery-plan\.ttl: unknown-key: /u,
-      ),
+      expect.stringMatching(/^- alpha\/plans\/delivery-plan\.ttl: unknown-key: /u),
       '- The terms (alpha/plans/delivery-plan.ttl)',
       '- Write the terms (alpha/plans/work-plan.ttl)',
       '- Write the terms (alpha/plans/work-plan.ttl): maintenance, open. It restores Write the terms (alpha/plans/work-plan.ttl)',

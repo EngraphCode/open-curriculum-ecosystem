@@ -121,11 +121,13 @@ form is read as far as it goes, and the print names what could not be compared. 
 an error: `--against` gives an earlier commit, to run the change that mends it. A plan of today that cannot be
 read, or that is in Markdown, is an error too, which also says what is wrong with it on main. So is a file that
 the disk does not give, one that is not UTF-8, one with another ending in the folder of plans, and a symbolic link, which is
-never followed. Each such
-file is left out, and the rules are run over all the others. One with several faults gives one error for each fault.
-A link to an id that stands in no file, those left out among them, is an error. An error of another plan may follow from a
-file that is left out, so the print says which errors to mend first, and names each plan that is linked with such a file, or
-that stands below it at any depth. A file that is left out is known by the id that its text gives its plan, and by the one that
+never followed. The rules get what can be read of it. What they find in it is not told. Nothing else that is wrong in it is
+told either until it is mended. The print names each such file, and says of which ones no rule has judged anything. Where
+two files give one id, neither is believed, and both are told, but an old page in Markdown hides nothing of the Turtle that
+has its id.
+A link to an id that stands in no file, those with such a fault among them, is an error. An error of another plan may follow
+from what could not be read, so the print says which errors to mend first, and names each plan that is linked with such a
+file, or that stands below it at any depth. A file with such a fault is known by the id that its text gives its plan, and by the one that
 its path had on main only where the text gives none: a started plan whose file holds another plan now is told as gone.
 The list of repositories and the register of requests stop the run where they cannot be read, since nobody then knows
 which plans and requests there are. `--stamp` writes into

@@ -75,7 +75,7 @@ export const printDerived = (derived: PlanningGraph['derived']): readonly string
 
 const NO_RULE_RUN = 'No rule was run, and what waits for what is not known.';
 
-/** Say under the errors which to mend first, where some are of files that could not be read. */
+/** Say under the errors which to mend first, where some are of files that could not be read whole. */
 function mendFirst(ofReading: readonly PlanFault[]): readonly string[] {
   const names = [...new Set(ofReading.map(({ rule }) => rule))].toSorted(inOrder);
   return names.length === 0
@@ -88,23 +88,32 @@ function mendFirst(ofReading: readonly PlanFault[]): readonly string[] {
       ];
 }
 
-/** Name each file that was read in part, since nothing that the rules find in it is told. */
+/** Name each file that was read in part, since nothing more that is wrong in it is told. */
 const inPartLines = (inPart: readonly Place[]): readonly string[] =>
   inPart.length === 0
     ? []
     : [
-        'Each of these has a fault, and was read as far as it goes, so that the other plans are judged with what it says. What the rules find in the file itself is not told until it is mended:',
+        'Each of these has a fault, and was read as far as it goes, so that the other plans are judged with what it says. Nothing else that is wrong in it is told until it is mended:',
         ...inPart
           .map(({ title, place }) => onOneLine(`- ${titled(title, place)}`))
           .toSorted(inOrder),
       ];
 
-/** Name what is linked with a file that could not be read, since what is found in it may follow from that. */
+/** Name each file that the rules were given nothing of, so that it is not taken for one in which they found nothing. */
+const outWholeLines = (out: readonly Place[]): readonly string[] =>
+  out.length === 0
+    ? []
+    : [
+        'Each of these has a fault, and was left out whole, so no rule has judged it:',
+        ...out.map(({ title, place }) => onOneLine(`- ${titled(title, place)}`)).toSorted(inOrder),
+      ];
+
+/** Name what is linked with a file that could not be read whole, since what is found in it may follow from that. */
 const linkedLines = (linked: readonly Place[]): readonly string[] =>
   linked.length === 0
     ? []
     : [
-        'Each of these is linked with a file that could not be read, so it may have errors that are not its own, and may lack some that are:',
+        'Each of these is linked with a file that could not be read whole, so it may have errors that are not its own, and may lack some that are:',
         ...linked.map(({ title, place }) => onOneLine(`- ${titled(title, place)}`)),
       ];
 
@@ -118,6 +127,7 @@ export function printCheck({
   faults,
   ofReading = [],
   readInPart = [],
+  leftOutWhole = [],
   linkedWithUnread = [],
   toReview,
   graph,
@@ -132,6 +142,7 @@ export function printCheck({
         ...errors,
         ...mendFirst(ofReading),
         ...inPartLines(readInPart),
+        ...outWholeLines(leftOutWhole),
         ...linkedLines(linkedWithUnread),
         '',
         ...section('To review', linesOf(toReview)),
