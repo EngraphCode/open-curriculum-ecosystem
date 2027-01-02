@@ -194,7 +194,8 @@ Every role is written with the fields below, in this order, so that roles compar
   checkpoint, handoff and session records, looks things up itself with searches and read-only
   commands (the owner, 2026-12-22), and runs the host's own merge command, where it waits for the
   checks and refuses when one fails, once for a finished pull request (the owner, 2026-12-23). It is
-  no gate: reviewers, hooks, gate runners and the marshal keep their own final authority.
+  no gate: hooks, gate runners and the marshal keep their own final authority. A reviewer has none: it
+  weighs what one finds, and decides (`.agent/rules/ways-of-working.md`).
 - **Started by**: the Lead, as a subagent, for one bounded piece of a goal, on trial with the Lead of
   2026-12-30 (the owner, that day: "Yes to trying it on the next Lead"); or the owner or its predecessor's handover (§Handoff), as a
   session; and always with the words "You are a Coordinator, you organise and delegate, you do not
@@ -308,7 +309,7 @@ Lead or, where there is none, the one Coordinator that the others have agreed on
   check; a Cricket suite, any role (§Terms, Who starts an agent).
 - **Starts**: Cricket suites and runners for job cards (§Terms, Who starts an agent).
 - **Checks**: none of its own: it is the check.
-- **Hands back**: a verdict. A ruling with reach beyond its job is shaped as the defect-class name,
+- **Hands back**: what it found, with a verdict that informs and binds nobody. A finding with reach beyond its job is shaped as the defect-class name,
   the structural cure, a worked instance and what must not be done, so that it travels without a
   carrier.
 - **Handoff**: none: an unfinished review is started again from its brief.
