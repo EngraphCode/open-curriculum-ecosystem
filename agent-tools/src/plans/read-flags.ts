@@ -86,8 +86,8 @@ Options (none is required):
   --ids <number>                   Print as many new ids, and do nothing else.
   --help                           Print this.
 
-Exit codes: 0 with no error in a plan, also with something to review, 1 with one or with a plan that was not stamped, 2 when the
-command could not do its work.
+Exit codes: 0 with no error, also with something to review, 1 with one or with a plan that was not stamped, 2 when the
+command could not do its work, or the disk refused a file to --stamp.
 
 Examples:
   pnpm agent-tools:plans --root ${OWN_ROOT.repository}=${OWN_ROOT.folder}
