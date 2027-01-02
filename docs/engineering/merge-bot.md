@@ -86,11 +86,13 @@ local reviews the bot posted among them:
   its own) are not reviews. With no review the verdict is
   `SILENT-WAIT-NO-REVIEWER` and the command refuses, unless it is given that
   reason (below).
-- **A local review is a review.** A reviewer run off GitHub (a sub-agent
-  reviewer in the seat's own session) leaves its report with
-  `merge-bot pull-request local-review` (below), which posts it as the
-  bot under a fixed head naming the reviewer and the commit the reviewer
-  read, given as `--commit`. On a pull request the bot itself opened, the bot's
+- **A local review is a review.** Agent reviewers run off GitHub (sub-agents
+  in the seat's own session) report to whoever is responsible for the work, who
+  judges each finding and posts one review in their own name, with every
+  finding that matters, who asked for changes, and what was decided and why.
+  `merge-bot pull-request local-review` (below) posts it as the bot under a
+  fixed head naming who wrote it and the commit they read, given as
+  `--commit`. On a pull request the bot itself opened, the bot's
   comment is the review. The command reads such a comment as a review leg
   by the rules that bind a completion comment, held tighter: the bot's own
   App wrote it (the author's type is `Bot` and its login the bot's slug;
@@ -122,8 +124,8 @@ local reviews the bot posted among them:
   - **After a push.** A push does not end a change request. One on an
     earlier commit, or on a commit a rewritten history dropped, refuses as
     `CHANGES-REQUESTED`, on any pull request, until a local review bound to
-    the head is posted after it by the same reviewer (the `--reviewer`
-    name), whichever agent ran it. That review then speaks: an approval
+    the head is posted after it under the same `--reviewer`
+    name. That review then speaks: an approval
     frees the merge, and a change request blocks by itself. The refusal
     names the reviewer, the commit and what ends it. Any other local review
     a push has unbound, or of a dropped commit, binds nothing and decides
@@ -774,24 +776,22 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
 - `ready` holds `pull_requests: write` alone, which is enough for the bot's own
   draft in a public repository. GitHub has been seen to refuse it in a private
   repository, and on a draft that somebody else opened.
-- `local-review` posts a reviewer's report as one comment under the fixed
-  head the merge command reads as a local review: a first line
+- `local-review` posts the one review of whoever is responsible for the
+  work, as one comment under the fixed head the merge command reads as a local review: a first line
   `**Local review (agent comment)**`, the reviewer, a line
   `**Reviewed commit:**` with the full sha given as `--commit`, then the
-  report whole. `--commit` is the commit the reviewer read. Note its full
-  id when the review starts, and never take it from HEAD when posting: a
-  mend committed after the reading was not read. Commit what the reviewer
-  is to read before the review starts: no commit id is true of uncommitted
-  work. `--reviewer` is a lowercase slug
-  (`code-expert`). Each run posts one comment; a second run posts a second,
-  and the latest by each reviewer speaks.
-  - **The verdict line.** The report ends with its one verdict line, from
+  review whole. `--commit` is the commit its writer read. Note its full
+  id when the reading starts, and never take it from HEAD when posting: a
+  mend committed after the reading was not read. Commit what is to be
+  read before the reading starts: no commit id is true of uncommitted
+  work. `--reviewer` is the name of whoever is responsible for the work, as
+  a lowercase slug, and never a reviewer's. Each run posts one comment; a
+  second run posts a second, and the latest under each name speaks.
+  - **The verdict line.** The review ends with its writer's one verdict line, from
     column zero: `**Verdict**: APPROVED`,
     `**Verdict**: APPROVED WITH SUGGESTIONS` or
-    `**Verdict**: CHANGES REQUESTED`, the code reviewer's form. A reviewer
-    whose template ends with a `**Status**:` line is briefed to end its
-    report with the one verdict line instead, since one closed set says
-    which word holds a merge.
+    `**Verdict**: CHANGES REQUESTED`. One closed set says which word holds
+    a merge.
   - **Refusals.** Before the mint it refuses (exit 3), naming what it
     found, a report that is empty; that contains the home directory, the
     checkout's absolute root, or a path the repository's machine-local-path
