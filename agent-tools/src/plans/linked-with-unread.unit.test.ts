@@ -46,7 +46,11 @@ const FILES: readonly (readonly [string, readonly string[]])[] = [
  * The files that are named, where the initiative is left out and the other plans have these links. The files
  * of the graph are these, among them the initiative where it was read in part.
  */
-function namedWith(stated: PlanningGraph['stated'], files = FILES): readonly string[] {
+const namedWith = (stated: PlanningGraph['stated'], files = FILES): readonly string[] =>
+  linkedIn(stated, files).map(({ place }) => place);
+
+/** The same, with the files that each is linked with, where more files are left out. */
+function linkedIn(stated: PlanningGraph['stated'], files = FILES, more: RunSet['unread'] = []) {
   const run: RunSet = {
     repositories: ['alpha'],
     plans: [],
@@ -59,7 +63,9 @@ function namedWith(stated: PlanningGraph['stated'], files = FILES): readonly str
         path: 'initiative.ttl',
         error: { name: 'bad-turtle', message: 'It is not Turtle.' },
         text: `:${INITIATIVE} a p:Initiative ; p:serves :${VISION} . a b`,
+        idBefore: INITIATIVE,
       },
+      ...more,
     ],
   };
   const graph: PlanningGraph = {
@@ -75,7 +81,7 @@ function namedWith(stated: PlanningGraph['stated'], files = FILES): readonly str
     wholes: new Set(),
     words: new Map(),
   };
-  return linkedWithLeftOut(run, run, graph).map(({ place }) => place);
+  return linkedWithLeftOut(run, run, graph);
 }
 
 describe('the files that are linked with one that is left out', () => {
@@ -113,6 +119,29 @@ describe('the files that are linked with one that is left out', () => {
     expect(
       namedWith([...link(STRATEGIC, SERVES, INITIATIVE), ...link(BESIDE, SERVES, VISION)]),
     ).toStrictEqual(['alpha/strategic.ttl', 'alpha/vision.ttl']);
+  });
+
+  it('are each named with the files that they are linked with, and with no other', () => {
+    const files = FILES.filter(([path]) => path !== 'strategic.ttl');
+    const strategic = {
+      repository: 'alpha',
+      path: 'strategic.ttl',
+      error: { name: 'bad-turtle', message: 'It is not Turtle.' },
+      text: `:${STRATEGIC} a p:StrategicPlan ; p:serves :${INITIATIVE} . a b`,
+      idBefore: STRATEGIC,
+    };
+    const stated = [...link(DELIVERY, SERVES, STRATEGIC), ...link(BESIDE, SERVES, INITIATIVE)];
+
+    expect(
+      linkedIn(stated, files, [strategic]).map(({ place, unread }) => [
+        place,
+        unread.map((file) => file.place),
+      ]),
+    ).toStrictEqual([
+      ['alpha/beside.ttl', ['alpha/initiative.ttl']],
+      ['alpha/delivery.ttl', ['alpha/strategic.ttl']],
+      ['alpha/vision.ttl', ['alpha/initiative.ttl']],
+    ]);
   });
 
   it('are each named once where plans serve each other in a ring', () => {

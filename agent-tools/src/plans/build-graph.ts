@@ -73,7 +73,7 @@ export interface PlanningGraph {
   readonly wholes: ReadonlySet<string>;
   /** The word that a plan has for a property, by the property's address. */
   readonly words: ReadonlyMap<string, string>;
-  /** The files with a fault of which only a part could be read. What the rules find in one of them is not told. */
+  /** The files with a fault of which only a part could be read. What the rules find in one of them is not certain. */
   readonly inPart?: readonly PlanOrigin[];
 }
 

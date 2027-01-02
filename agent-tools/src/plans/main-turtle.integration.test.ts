@@ -262,7 +262,7 @@ describe('a plan in Turtle on main', () => {
     const bad = { [`${TIERS}/plan.ttl`]: 'a b' };
     const { output } = await run(bad, bad);
 
-    expect(output).toContain('Errors (1)');
+    expect(output).toContain('Errors (at least 1)');
     expect(output.join('\n')).toMatch(
       /^- alpha\/\S+plan\.ttl: bad-turtle: .*Main, where this checkout left it, has this file so that it cannot be read.* At base: /mu,
     );
@@ -272,7 +272,7 @@ describe('a plan in Turtle on main', () => {
     const page = { [`${TIERS}/plan.md`]: '---\ntype: DeliveryPlan\n---\n' };
     const { output } = await run(page, { [`${TIERS}/plan.ttl`]: 'a b' });
 
-    expect(output).toContain('Errors (1)');
+    expect(output).toContain('Errors (at least 1)');
     expect(output.join('\n')).toMatch(
       /^- alpha\/\S+plan\.ttl: bad-turtle: .*Main, where this checkout left it, has this file .* At base: /mu,
     );
@@ -282,7 +282,7 @@ describe('a plan in Turtle on main', () => {
     const two = { ...planAt('ttl'), ...planAt('ttl', {}, `${TIERS}/copy`) };
     const { output } = await run(two, two);
 
-    expect(output).toContain('Errors (2)');
+    expect(output).toContain('Errors (at least 2)');
     expect(
       output.filter((line) =>
         /: duplicate-id: .*Main, where this checkout left it, has this file .* At base: /u.test(
@@ -295,7 +295,7 @@ describe('a plan in Turtle on main', () => {
   it('is not missed where it was a page, and is Turtle today that cannot be read', async () => {
     const { output } = await run(planAt('md'), { [`${TIERS}/plan.ttl`]: 'a b' });
 
-    expect(output).toContain('Errors (1)');
+    expect(output).toContain('Errors (at least 1)');
     expect(output.join('\n')).not.toContain('it was agreed, and is gone');
   });
 
@@ -319,7 +319,8 @@ describe('a plan in Turtle on main', () => {
     const today = { ...planAt('md'), ...planAt('ttl', { agreesTo: 'two' }) };
     const { output } = await run(planAt('md'), today);
 
-    expect(output).toContain('Errors (2)');
+    expect(output).toContain('Errors (at least 1)');
+    expect(output).toContain('Not certain until the files above are mended (1)');
     expect(output.join('\n')).toContain(`- alpha/${TIERS}/plan.md: plan-not-turtle: `);
     expect(output.join('\n')).toContain('its agreement is another');
   });
@@ -331,7 +332,7 @@ describe('a plan in Turtle on main', () => {
     const before = planAt(form);
     const { output } = await run(before, { [`${TIERS}/plan.${form}`]: text });
 
-    expect(output).toContain('Errors (1)');
+    expect(output).toContain('Errors (at least 1)');
     expect(output.join('\n')).not.toContain('it was agreed, and is gone');
   });
 
@@ -371,7 +372,7 @@ describe('an agreed plan whose file today has a fault, or whose place another ha
       '.agent/plans/turtle/terms.ttl': notTurtle(),
     });
 
-    expect(output).toContain('Errors (1)');
+    expect(output).toContain('Errors (at least 1)');
     expect(output.join('\n')).toContain(': bad-turtle: ');
     expect(output.join('\n')).not.toContain('it was agreed, and is gone');
   });
@@ -392,7 +393,7 @@ describe('an agreed plan whose file today has a fault, or whose place another ha
   it('is not missed where its own file gives it today what is no id', async () => {
     const { output } = await run(planAt('ttl'), planAt('ttl', { id: 'terms' }));
 
-    expect(output).toContain('Errors (1)');
+    expect(output).toContain('Errors (at least 1)');
     expect(output.join('\n')).toContain(': bad-id: ');
   });
 

@@ -132,7 +132,12 @@ function checkWithLink(): readonly string[] {
   symlinkSync(join(root, 'plans', 'work-plan.ttl'), join(root, 'with-link', 'work-plan.ttl'));
   const ran = check('with-link');
   return [
-    ...judge('a link in a root', ran, 1, 'Errors (2)\n- alpha/with-link/work-plan.ttl: link: '),
+    ...judge(
+      'a link in a root',
+      ran,
+      1,
+      'Errors (at least 2)\n- alpha/with-link/work-plan.ttl: link: ',
+    ),
     ...judge('a plan elsewhere in the checkout', ran, 1, FAULT),
   ];
 }

@@ -120,7 +120,7 @@ describe('a folder of records', () => {
   it('tells a plan that is a page there once, as a plan', async () => {
     const { told } = await run({ '/records/old.md': '---\ntype: WorkPlan\n---\n' });
 
-    expect(told).toContain('Errors (1)');
+    expect(told).toContain('Errors (at least 1)');
     expect(told).toContain('- alpha/records/old.md: plan-not-turtle: ');
   });
 });

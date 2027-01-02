@@ -88,11 +88,11 @@ const rulesOverLinks = ({ stated }: Ordered): ReadonlySet<string> =>
  * other files. At one depth the level decides, then the name of the file. Of one plan, what is wrong
  * in its own fields stands before what a rule finds through a link.
  */
-export function inPrintOrder(
-  faults: readonly PlanFault[],
+export function inPrintOrder<T extends PlanFault>(
+  faults: readonly T[],
   graph: Ordered,
-  lineOf: (fault: PlanFault) => string,
-): readonly PlanFault[] {
+  lineOf: (fault: T) => string,
+): readonly T[] {
   const levels = levelsOf(graph);
   const depths = depthsOf(graph);
   const overLinks = rulesOverLinks(graph);

@@ -250,9 +250,11 @@ SELECT ?plan ?title ?reason ?other ?otherTitle WHERE {
     const { exitCode, output } = await runPlans(files, '--root', 'alpha=/plans');
 
     expect(exitCode).toBe(1);
-    expect(output).toContain('Errors (3)');
     expect(output.join('\n')).toMatch(
-      /- alpha\/plans\/delivery-plan\.ttl: duplicate-id: .*\n- alpha\/plans\/its-copy\.ttl: duplicate-id: .*\n- .*work-plan\.ttl\): agreed-later: /u,
+      /^Errors \(at least 2\)\n- alpha\/plans\/delivery-plan\.ttl: duplicate-id: .*\n- alpha\/plans\/its-copy\.ttl: duplicate-id: .*\n\n/mu,
+    );
+    expect(output.join('\n')).toMatch(
+      /^Not certain until the files above are mended \(1\)\n- .*work-plan\.ttl\): agreed-later: .* \(may follow from: alpha\/plans\/delivery-plan\.ttl, alpha\/plans\/its-copy\.ttl\)$/mu,
     );
   });
 
@@ -276,7 +278,7 @@ SELECT ?plan ?title ?reason ?other ?otherTitle WHERE {
     ]);
 
     expect(exitCode).toBe(1);
-    expect(output).toContain('Errors (2)');
+    expect(output).toContain('Errors (at least 2)');
     expect(output.join('\n')).toMatch(/^- alpha\/records\/a\.md: not-utf-8: /mu);
   });
 
@@ -383,7 +385,7 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       ...comparedWithMain('alpha'),
       ...comparedWithMain('beta'),
       '',
-      'Errors (2)',
+      'Errors (at least 2)',
       expect.stringMatching(/^- alpha\/a\.ttl: unknown-key: /u),
       expect.stringMatching(/^- beta\/b\.ttl: unknown-key: /u),
     ]);

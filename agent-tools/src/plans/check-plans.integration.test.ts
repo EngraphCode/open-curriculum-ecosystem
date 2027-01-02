@@ -19,7 +19,7 @@ import {
 
 const ontology = unwrapOrThrow(readOntology(ontologyFiles));
 
-/** Each error as its rule and its file, of the two sample plans with these texts. */
+/** Each error as its rule and its file, and what is not certain, of the two sample plans with these texts. */
 const errorsOf = async (delivery: string, work: string): Promise<readonly string[]> => {
   const plans = [
     { repository: 'alpha', path: 'delivery-plan.md', text: delivery },
@@ -31,7 +31,11 @@ const errorsOf = async (delivery: string, work: string): Promise<readonly string
     NO_PLACES,
     NOW,
   );
-  return unwrapOrThrow(result).faults.map(({ rule, place }) => `${rule} at ${place}`);
+  const { faults, notCertain = [] } = unwrapOrThrow(result);
+  return [
+    ...faults.map(({ rule, place }) => `${rule} at ${place}`),
+    ...notCertain.map(({ rule, place }) => `not certain: ${rule} at ${place}`),
+  ];
 };
 const late = workPlanText({ agreedAt: '2026-01-03T09:00:00Z' });
 
@@ -42,6 +46,7 @@ const besideUnread = async (text: string | undefined, work: string) => {
     {
       repository: 'alpha',
       path: 'delivery-plan.ttl',
+      idBefore: DELIVERY_PLAN,
       error,
       ...(text !== undefined && { text }),
     },
@@ -53,8 +58,12 @@ const besideUnread = async (text: string | undefined, work: string) => {
     NO_PLACES,
     NOW,
   );
-  const { faults, linkedWithUnread } = unwrapOrThrow(result);
-  return { rules: faults.map(({ rule }) => rule), linkedWithUnread };
+  const { faults, notCertain = [], linkedWithUnread } = unwrapOrThrow(result);
+  return {
+    rules: faults.map(({ rule }) => rule),
+    notCertain: notCertain.map(({ rule }) => rule),
+    linkedWithUnread,
+  };
 };
 
 describe('a check of plans', () => {
@@ -93,7 +102,7 @@ describe('a check of plans', () => {
 
     expect(await errorsOf(delivery, late)).toStrictEqual([
       'unknown-key at alpha/delivery-plan.md',
-      'agreed-later at alpha/work/work-plan.md',
+      'not certain: agreed-later at alpha/work/work-plan.md',
     ]);
   });
 
@@ -101,12 +110,14 @@ describe('a check of plans', () => {
     const text = `:${DELIVERY_PLAN} a p:DeliveryPlan ; .`;
     const broken = late.replace(`serves: ${DELIVERY_PLAN}`, `serves: ${PROOF.replace('4', '9')}`);
 
-    expect((await besideUnread(text, late)).rules).toStrictEqual(['bad-turtle', 'agreed-later']);
-    expect((await besideUnread(text, broken)).rules).toStrictEqual([
-      'bad-turtle',
-      'links-nowhere',
-      'agreed-later',
-    ]);
+    expect(await besideUnread(text, late)).toMatchObject({
+      rules: ['bad-turtle'],
+      notCertain: ['agreed-later'],
+    });
+    expect(await besideUnread(text, broken)).toMatchObject({
+      rules: ['bad-turtle', 'links-nowhere', 'agreed-later'],
+      notCertain: [],
+    });
   });
 
   it.each([
@@ -114,7 +125,11 @@ describe('a check of plans', () => {
     ['that file leads to a part of it', `p:waitsFor :${PROOF} .`],
   ])('names a plan that is linked with a file that is left out, where %s', async (_, text) => {
     expect((await besideUnread(text, late)).linkedWithUnread).toStrictEqual([
-      { place: 'alpha/work/work-plan.md', title: 'Write the terms' },
+      {
+        place: 'alpha/work/work-plan.md',
+        title: 'Write the terms',
+        unread: [{ place: 'alpha/delivery-plan.ttl' }],
+      },
     ]);
   });
 

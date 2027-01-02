@@ -480,7 +480,7 @@ describe('a plan on main', () => {
     const onMain = { ...asOnMain, 'docs/a.md': '---\ntype: WorkPlan\n' };
     const { output } = await run({ onMain });
 
-    expect(output).toContain('Errors (2)');
+    expect(output).toContain('Errors (at least 2)');
     expect(output.join('\n')).toContain(': unreadable-on-main: ');
     expect(output.join('\n')).toContain(hadId(work));
   });

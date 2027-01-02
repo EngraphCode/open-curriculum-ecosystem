@@ -90,7 +90,7 @@ describe('a plan', () => {
     );
 
     expect(exitCode).toBe(1);
-    expect(output).toContain('Errors (2)');
+    expect(output).toContain('Errors (at least 2)');
     expect(output.join('\n')).toMatch(/^- alpha\/docs\/a\.ttl: unreadable: .*\(EACCES\)/mu);
     expect(output.join('\n')).toContain('(alpha/docs/b.ttl) at ');
   });
@@ -148,7 +148,7 @@ describe('a plan in Markdown', () => {
     const result = await run({ [file]: text });
 
     expect(result).toMatchObject({ exitCode: 1, errors: [] });
-    expect(result.output).toContain('Errors (1)');
+    expect(result.output).toContain('Errors (at least 1)');
     expect(onMarkdown(result)).toStrictEqual([
       expect.stringContaining(notTurtle(file.slice('/alpha/'.length))),
     ]);
@@ -170,7 +170,8 @@ describe('a plan in Markdown', () => {
   it('hides nothing that the rules find in the others', async () => {
     const { output } = await run({ '/alpha/docs/b.md': page, [`${PLANS}/a.ttl`]: faulty });
 
-    expect(output).toContain('Errors (2)');
+    expect(output).toContain('Errors (at least 1)');
+    expect(output).toContain('Not certain until the files above are mended (1)');
     expect(output.join('\n')).toContain('(alpha/.agent/plans/tiers/a.ttl) at ');
   });
 });
@@ -281,7 +282,7 @@ describe('a symbolic link in a checkout', () => {
       const { exitCode, output } = await run(files, { links: [link] });
 
       expect(exitCode).toBe(1);
-      expect(output).toContain('Errors (2)');
+      expect(output).toContain('Errors (at least 2)');
       expect(output.join('\n')).toMatch(
         /^- alpha(\/docs\/(?:far|a\.md)): link: \/alpha\1 is a symbolic link/mu,
       );
@@ -296,7 +297,7 @@ describe('a symbolic link in a checkout', () => {
       withSlashes(file) === link ? new TextEncoder().encode(faulty) : tree.readFile(file);
     const { output } = await run({}, { links: [link], disk: { readFile } });
 
-    expect(output).toContain('Errors (1)');
+    expect(output).toContain('Errors (at least 1)');
     expect(output.join('\n')).toMatch(/^- alpha\/.*\/work-plan\.ttl: link: /mu);
   });
 

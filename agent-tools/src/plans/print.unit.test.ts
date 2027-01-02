@@ -15,6 +15,16 @@ const fault: PlanFault = {
 /** What stands under the errors where no number is passed. */
 const NONE_TO_REVIEW = ['', 'To review (0)', 'none'];
 
+/** The same where a file could not be read whole, and nothing that was found may follow from it. */
+const NONE_KNOWN = [
+  '',
+  'To review (at least 0)',
+  'none',
+  '',
+  'Not certain until the files above are mended (0)',
+  'none',
+];
+
 describe('printCheck', () => {
   it('puts the errors under a heading, counted and in order of place', () => {
     const faults: readonly PlanFault[] = [
@@ -77,12 +87,12 @@ describe('printCheck', () => {
 
     expect(printCheck({ rulesRan: true, faults, ofReading: [unread], toReview: [] })).toStrictEqual(
       [
-        'Errors (2)',
+        'Errors (at least 2)',
         '- alpha/b.md: plan-not-turtle: it is Markdown',
         '- beta/a.md: proof-kind: the kind is on the list [kind]',
         '',
-        'Mend first what is told by plan-not-turtle. No rule sees what could not be read, so an error of another plan may follow from it.',
-        ...NONE_TO_REVIEW,
+        'Mend first what is told by plan-not-turtle. No rule sees what could not be read, so more may be wrong than is told here. An error that rests on plans with no link to such a file may still follow from it.',
+        ...NONE_KNOWN,
       ],
     );
   });
@@ -94,12 +104,12 @@ describe('printCheck', () => {
     const lines = printCheck({ rulesRan: true, faults: told, ofReading: told, toReview: [] });
 
     expect(lines.filter((line) => line.includes(' told by '))).toStrictEqual([
-      'Mend first what is told by plan-not-turtle. No rule sees what could not be read, so an error of another plan may follow from it.',
+      'Mend first what is told by plan-not-turtle. No rule sees what could not be read, so more may be wrong than is told here. An error that rests on plans with no link to such a file may still follow from it.',
       'What is told by unreadable-on-main is wrong on main, and each such error says what ends it. No rule sees what could not be read there, so an error of another plan may follow from it.',
     ]);
   });
 
-  it('names each plan that is linked with a file that could not be read whole, and changes no count', () => {
+  it('names each plan that is linked with a file that could not be read whole', () => {
     const unread = { place: 'alpha/b.md', rule: 'plan-not-turtle', message: 'it is Markdown' };
     const linkedWithUnread = [
       { place: 'alpha/c.ttl', title: 'The\nshelf' },
@@ -108,14 +118,14 @@ describe('printCheck', () => {
     const checked = { rulesRan: true, faults: [unread], ofReading: [unread], toReview: [] };
 
     expect(printCheck({ ...checked, linkedWithUnread })).toStrictEqual([
-      'Errors (1)',
+      'Errors (at least 1)',
       '- alpha/b.md: plan-not-turtle: it is Markdown',
       '',
-      'Mend first what is told by plan-not-turtle. No rule sees what could not be read, so an error of another plan may follow from it.',
-      'Each of these is linked with a file that could not be read whole, so it may have errors that are not its own, and may lack some that are:',
+      'Mend first what is told by plan-not-turtle. No rule sees what could not be read, so more may be wrong than is told here. An error that rests on plans with no link to such a file may still follow from it.',
+      'Each of these is linked with a file that could not be read whole, so what the rules find in it is not certain, and more may be wrong in it:',
       String.raw`- The\nshelf (alpha/c.ttl)`,
       '- alpha/d.ttl',
-      ...NONE_TO_REVIEW,
+      ...NONE_KNOWN,
     ]);
   });
 
@@ -125,31 +135,66 @@ describe('printCheck', () => {
     const checked = { rulesRan: true, faults: [unread], ofReading: [unread], toReview: [] };
 
     expect(printCheck({ ...checked, leftOutWhole })).toStrictEqual([
-      'Errors (1)',
+      'Errors (at least 1)',
       '- alpha/b.md: plan-not-turtle: it is Markdown',
       '',
-      'Mend first what is told by plan-not-turtle. No rule sees what could not be read, so an error of another plan may follow from it.',
+      'Mend first what is told by plan-not-turtle. No rule sees what could not be read, so more may be wrong than is told here. An error that rests on plans with no link to such a file may still follow from it.',
       'Each of these has a fault, and was left out whole, so no rule has judged it:',
       String.raw`- alpha/b\n.md`,
       '- alpha/d.ttl',
-      ...NONE_TO_REVIEW,
+      ...NONE_KNOWN,
     ]);
   });
 
-  it('names each file that was read in part, and says that nothing else that is wrong in it is told', () => {
+  it('names each file that was read in part, and says that what is found in it is not certain', () => {
     const unread = { place: 'alpha/b.ttl', rule: 'unknown-key', message: 'it has `priority`' };
     const readInPart = [{ place: 'alpha/b.ttl', title: 'The\nshelf' }];
     const checked = { rulesRan: true, faults: [unread], ofReading: [unread], toReview: [] };
 
     expect(printCheck({ ...checked, readInPart })).toStrictEqual([
-      'Errors (1)',
+      'Errors (at least 1)',
       '- alpha/b.ttl: unknown-key: it has `priority`',
       '',
-      'Mend first what is told by unknown-key. No rule sees what could not be read, so an error of another plan may follow from it.',
-      'Each of these has a fault, and was read as far as it goes, so that the other plans are judged with what it says. Nothing else that is wrong in it is told until it is mended:',
+      'Mend first what is told by unknown-key. No rule sees what could not be read, so more may be wrong than is told here. An error that rests on plans with no link to such a file may still follow from it.',
+      'Each of these has a fault, and was read as far as it goes, so that the other plans are judged with what it says. What the rules find in it is not certain until it is mended:',
       String.raw`- The\nshelf (alpha/b.ttl)`,
-      ...NONE_TO_REVIEW,
+      ...NONE_KNOWN,
     ]);
+  });
+
+  it('puts what is not certain under a heading of its own, each with the files that it may follow from', () => {
+    const unread = { place: 'alpha/b.md', rule: 'plan-not-turtle', message: 'it is Markdown' };
+    const from = { place: 'alpha/b.md' };
+    const notCertain = [
+      { ...fault, mayFollowFrom: [{ place: 'alpha/c.md', title: 'The\nshelf' }, from] },
+      {
+        place: 'beta/b.md',
+        rule: 'cap',
+        message: 'there are 13',
+        mayFollowFrom: [from],
+        asksForReview: true as const,
+      },
+    ];
+    const checked = { rulesRan: true, faults: [unread], ofReading: [unread], toReview: [] };
+
+    expect(printCheck({ ...checked, notCertain }).slice(-3)).toStrictEqual([
+      'Not certain until the files above are mended (2)',
+      String.raw`- beta/a.md: proof-kind: the kind is on the list [kind] (may follow from: The\nshelf (alpha/c.md), alpha/b.md)`,
+      '- beta/b.md: cap: asks for a review: there are 13 (may follow from: alpha/b.md)',
+    ]);
+  });
+
+  it('gives the whole count where a link that leads nowhere is all that was found in reading', () => {
+    const nowhere = { place: 'alpha/b.ttl', rule: 'links-nowhere', message: 'it leads nowhere' };
+    const lines = printCheck({
+      rulesRan: true,
+      faults: [nowhere],
+      ofReading: [nowhere],
+      toReview: [],
+    });
+
+    expect(lines).toContain('Errors (1)');
+    expect(lines.slice(-3)).toStrictEqual(NONE_TO_REVIEW);
   });
 
   it('says that no rule was run', () => {

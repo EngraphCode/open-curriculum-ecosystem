@@ -13,7 +13,7 @@ import { err, map, ok, type Result } from '@oaknational/result';
 
 import type { GitRunner } from '../../coordination/git.js';
 import type { PlanningOntology } from '../build-graph.js';
-import { checkPlans } from '../check-plans.js';
+import { checkPlans, type PlanCheck } from '../check-plans.js';
 import type { CouldNotRunError } from '../command-result.js';
 import type { PlanWithEntries } from '../entry-facts.js';
 import type { PlanFileSystem } from '../file-system.js';
@@ -53,6 +53,12 @@ async function projectIn(
   const read = await readTree(fileSystem, top, (name) => isMarkdown(name) || isTurtle(name));
   return map(read, (files) => ({ top, files: files.map((file) => file.path) }));
 }
+
+/** A line for each thing that is found, whether it is certain or not. */
+const linesOf = ({ faults, toReview, notCertain = [] }: PlanCheck): readonly string[] =>
+  [...faults, ...toReview, ...notCertain].map(
+    ({ place, rule, message }) => `${place}: ${rule}: ${message}`,
+  );
 
 /**
  * Say of each template what is wrong with it as a plan, or to be looked at, a line for each. The
@@ -94,11 +100,5 @@ export async function faultsOf(
     placesIn(new Map([[PROJECT, project.value]]), fileSystem, words, NO_GIT),
     new Date(now).toISOString(),
   );
-  return checked.ok
-    ? ok(
-        [...checked.value.faults, ...checked.value.toReview].map(
-          ({ place, rule, message }) => `${place}: ${rule}: ${message}`,
-        ),
-      )
-    : checked;
+  return map(checked, linesOf);
 }

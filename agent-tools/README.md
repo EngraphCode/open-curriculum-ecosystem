@@ -141,14 +141,18 @@ with `origin/main` alone, as it was last fetched. Until it has been fetched the 
 it, and a branch that is given is refused where it stands at another commit. A plan of today that cannot be
 read, or that is in Markdown, is an error too, which also says what is wrong with it on main. So is a file that
 the disk does not give, one that is not UTF-8, one with another ending in the folder of plans, and a symbolic link, which is
-never followed. The rules get what can be read of each such file. What they find in it is not told. Nothing else that is
-wrong in it is told either until it is mended. The print names each such file, and says of which ones no rule has judged
+never followed. The rules get what can be read of each such file. What they find in it, in each plan that is linked with it,
+and in each that stands below it at any depth, may follow from what could not be read. So it is no error: the print has it
+under "Not certain until the files above are mended", with the files that it may follow from, and the other counts then say
+"at least". The print names each such file, and says of which ones no rule has judged
 anything. Where a file read whole shares an id with another, as far as that one can be read, neither is believed and both
 are told. One refused from the start (Markdown, or Turtle with no page) is left out alone, and the shared id is not told.
 Only where Markdown has the id of an entry, a gain or the like of the file read whole are both told, and neither is believed.
-A link to an id that stands in no file, those with such a fault among them, is an error. An error of another plan may follow
-from what could not be read, so the print says which errors to mend first, and names each plan that is linked with such a
-file, or that stands below it at any depth. A file with such a fault is known by the id that its text gives its plan, and by the one that
+A link to an id that stands in no file, those with such a fault among them, is an error. While one of these gives no id, and
+main knew none at its path, nobody can say where such a link leads. So it is not certain then, and nor is what is found in
+its plan, in those below that, or of a plan that only main has. An error that rests on plans with no link to such a file may
+still follow from what could not be read, so the print says which errors to mend first, and names each plan that is linked
+with such a file, or that stands below it. A file with such a fault is known by the id that its text gives its plan, and by the one that
 its path had on main only where the text gives none: a started plan whose file holds another plan now is told as gone.
 The list of repositories and the register of requests stop the run where they cannot be read, since nobody then knows
 which plans and requests there are. `--stamp` writes into

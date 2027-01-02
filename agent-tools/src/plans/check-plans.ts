@@ -20,8 +20,18 @@ import {
 import { dataOf } from './main-facts.js';
 import type { PlaceFinder } from './find-places.js';
 import { inWords } from './in-words.js';
-import { linkedWithLeftOut, outWhole, withoutUnread } from './linked-with-unread.js';
+import { filesWithNoId, linkedWithLeftOut, outWhole, withoutUnread } from './linked-with-unread.js';
 import { readGoalsThen } from './load-run.js';
+import {
+  doubtIn,
+  followsFrom,
+  partFindings,
+  partReading,
+  withLinkNowhere,
+  type Doubt,
+  type NotCertain,
+  type Parted,
+} from './not-certain.js';
 import { fileOf, placeInFile, placesOf, type Place } from './places.js';
 import type { NoTermError } from './run-facts.js';
 import { faultsOfFiles, toLoaderFault, toUnreadFault, toUnreadOnMain } from './told-of-reading.js';
@@ -43,7 +53,7 @@ export interface PlanFault extends Place {
   readonly isOnMain?: true;
 }
 
-/** What the rules find, in its two kinds. */
+/** What the rules find and is certain, in its two kinds. */
 export interface Found {
   /** The errors. They alone decide whether plans pass. */
   readonly faults: readonly PlanFault[];
@@ -53,13 +63,15 @@ export interface Found {
 
 /** What a check of plans gives. */
 export interface PlanCheck extends Found {
+  /** What may follow from a file that could not be read whole. It decides nothing until that is mended. */
+  readonly notCertain?: readonly NotCertain<PlanFault>[];
   /** False when no graph could be made of any of the files, so that no rule was run. */
   readonly rulesRan: boolean;
   /** Those of the errors that were found in reading the files, before any rule was run. */
   readonly ofReading?: readonly PlanFault[];
   /** Each file that is linked with one that could not be read whole, so that what the rules find in it may be wrong. */
   readonly linkedWithUnread?: readonly Place[];
-  /** Each file with a fault that was read as far as it goes. What the rules find in it is not told. */
+  /** Each file with a fault that was read as far as it goes. What the rules find in it is not certain. */
   readonly readInPart?: readonly Place[];
   /** Each file with a fault that the rules were given nothing of. */
   readonly leftOutWhole?: readonly Place[];
@@ -151,24 +163,17 @@ export const valuesOfTime = (now: string): Readonly<Record<'now' | 'newestId', L
 });
 
 /**
- * Whether a finding is of no plan of today: of one that only main has, which is placed where a plan of today
- * names it, or of the rule's own query. It is then true whatever more stands in the file of its place.
- */
-function ofNoPlanOfToday({ onMain, origins }: PlanningGraph): (finding: Finding) => boolean {
-  const then = new Set(onMain.map(({ subject }) => subject.value));
-  return ({ subject, notFilled }) =>
-    notFilled === true || (then.has(subject.value) && !origins.has(subject.value));
-}
-
-/**
- * Run the rules over a graph. What they find in a file that was read in part is not told, since more may
- * stand in it. What is of no plan of today is told wherever its place is.
+ * Run the rules over a graph, and part what they find into what is certain and what may follow from a file that
+ * could not be read whole. Nothing that they find is dropped.
+ *
+ * @param doubt - From which such files a finding may follow. By itself a graph tells only which were read in part.
  */
 export async function findFaults(
   graph: PlanningGraph,
   { shapes, ruleQueries }: Pick<PlanningOntology, 'shapes' | 'ruleQueries'>,
   now?: string,
-): Promise<Result<Found, RulesError>> {
+  doubt: Doubt = doubtIn(graph),
+): Promise<Result<Parted<PlanFault>, RulesError>> {
   const found = await check({
     data: dataOf(graph),
     shapes,
@@ -178,17 +183,15 @@ export async function findFaults(
   if (!found.ok) {
     return found;
   }
-  const inPart = new Set((graph.inPart ?? []).map(fileOf));
-  const isToldAnywhere = ofNoPlanOfToday(graph);
-  const ofKind = (kind: Finding['severity']): readonly PlanFault[] =>
-    found.value
-      .filter(({ severity }) => severity === kind)
-      .flatMap((finding) =>
-        toRuleFaults(finding, graph).filter(
-          ({ place }) => !inPart.has(place) || isToldAnywhere(finding),
-        ),
-      );
-  return ok({ faults: ofKind('error'), toReview: ofKind('warning') });
+  const sourcesOf = followsFrom(graph, doubt);
+  const told = found.value.flatMap((finding) =>
+    toRuleFaults(finding, graph).map((fault) => ({
+      fault,
+      severity: finding.severity,
+      mayFollowFrom: sourcesOf(finding, fault.place),
+    })),
+  );
+  return ok(partFindings(told));
 }
 
 /**
@@ -198,8 +201,8 @@ export async function findFaults(
  * rule whose query cannot be filled is always an error.
  *
  * A file that cannot be read is an error, one also where main has it so too, and the rules are run over
- * all the others, with what can be read of that one. An error of another plan may still follow from what cannot
- * be. Each plan that is linked with such a file, or stands below it, is therefore named.
+ * all the others, with what can be read of that one. What they find in such a file, and in each plan that is linked
+ * with one or stands below it, may follow from what cannot be read. It is therefore told apart, as not certain.
  *
  * @param places - Where the places that the plans name are looked for.
  * @param now - The time that a rule may ask for, as an `xsd:dateTime`. A rule
@@ -216,21 +219,27 @@ export async function checkPlans(
   if (!built.ok) {
     return built;
   }
-  const { graph } = built.value;
-  const ofReading = toldOnce(built.value.ofReading);
+  const { graph, run } = built.value;
+  const allOfReading = toldOnce(built.value.ofReading);
+  const withNoId = filesWithNoId(runSet, run);
+  const { ofReading, notCertain } = partReading(allOfReading, withNoId);
   if (graph === undefined) {
-    return ok({ rulesRan: false, faults: ofReading, ofReading, toReview: [] });
+    return ok({ rulesRan: false, faults: ofReading, ofReading, toReview: [], notCertain });
   }
-  const found = await findFaults(graph, ontology, now);
+  const linked = linkedWithLeftOut(runSet, run, graph);
+  const nowhere = withLinkNowhere(allOfReading);
+  const doubt = doubtIn(graph, { linked, withNoId, nowhere });
+  const found = await findFaults(graph, ontology, now, doubt);
   return found.ok
     ? ok({
         rulesRan: true,
         faults: [...ofReading, ...found.value.faults],
         ofReading,
-        linkedWithUnread: linkedWithLeftOut(runSet, built.value.run, graph),
+        linkedWithUnread: linked,
         readInPart: (graph.inPart ?? []).map((file) => placeInFile(file, graph)),
-        leftOutWhole: outWhole(runSet, built.value.run, graph),
+        leftOutWhole: outWhole(runSet, run, graph),
         toReview: found.value.toReview,
+        notCertain: [...notCertain, ...found.value.notCertain],
         graph,
       })
     : found;
