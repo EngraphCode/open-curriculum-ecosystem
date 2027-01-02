@@ -31,10 +31,15 @@ const SHARED: Tree = {
 };
 
 /**
- * Run over `alpha`, where main has one page and the branch has this text at this place, or has the page no more. Git
- * calls the page moved where the text is the same.
+ * Run over `alpha`, where main has one page with the text `then`, and the branch has this text at this place, or has
+ * the page no more. Git calls the page moved where the text is the same.
  */
-async function run(onMain: string, today?: string, text = WORDS): Promise<CommandResult> {
+async function run(
+  onMain: string,
+  today?: string,
+  text = WORDS,
+  then = WORDS,
+): Promise<CommandResult> {
   const now: Tree = { ...SHARED, ...(today !== undefined && { [today]: text }) };
   const files = {
     ...ontologyTree,
@@ -48,8 +53,8 @@ async function run(onMain: string, today?: string, text = WORDS): Promise<Comman
     runGit: gitOver({
       tops: ['/alpha/'],
       files,
-      onMain: { ...SHARED, [onMain]: WORDS },
-      moved: today !== undefined && today !== onMain && text === WORDS ? { [onMain]: today } : {},
+      onMain: { ...SHARED, [onMain]: then },
+      moved: today !== undefined && today !== onMain && text === then ? { [onMain]: today } : {},
     }),
   });
 }
@@ -65,7 +70,7 @@ describe('a page that main has in the folder of plans, and that does not say tha
       expect(output).toContain('Errors (at least 1)');
       expect(output.join('\n')).toContain(`- alpha/${file}: plan-not-turtle: `);
       expect(output.join('\n')).toContain(
-        `move it out of the folder of plans. The Turtle stands at the same path but for the ending, and the Markdown file goes. Where you move one that main has too, move it, with the text that main has, to \`${OLD_PAGES}/\`, and stage it: the plans of main are compared.`,
+        `move it out of the folder of plans. The Turtle stands at the same path but for the ending, and the Markdown file goes. Where you move one that main has too, move it, with the text that main has, to \`${OLD_PAGES}/\`, leave no other new copy of it, and stage it: the plans of main are compared.`,
       );
     },
   );
@@ -76,7 +81,7 @@ describe('a page that main has in the folder of plans, and that does not say tha
     expect(exitCode).toBe(1);
     expect(output).toContain('Errors (at least 1)');
     expect(output.join('\n')).toContain(
-      `Move it, with the text that main has, to \`${OLD_PAGES}/\`, and stage it.`,
+      `Move it, with the text that main has, to \`${OLD_PAGES}/\`, leave no other new copy of it, and stage it.`,
     );
   });
 
@@ -89,7 +94,7 @@ describe('a page that main has in the folder of plans, and that does not say tha
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toContain(
-      `- alpha/${before}: unreadable-on-main: Main, where this checkout left it, has this file so that it cannot be read, so nobody can compare it with what it was. Move it, with the text that main has, to \`${OLD_PAGES}/\`, and stage it. If main`,
+      `- alpha/${before}: unreadable-on-main: Main, where this checkout left it, has this file so that it cannot be read, so nobody can compare it with what it was. Move it, with the text that main has, to \`${OLD_PAGES}/\`, leave no other new copy of it, and stage it. If main`,
     );
   });
 
@@ -109,4 +114,16 @@ describe('a page that main has elsewhere, and that does not say that it is a pla
       expect({ exitCode, errors }).toStrictEqual({ exitCode: 0, errors: [] });
     },
   );
+});
+
+describe('a page that main has elsewhere as a plan that cannot be read', () => {
+  it('is told where to go, where it was mended in its place', async () => {
+    const file = 'docs/a.md';
+    const { exitCode, output } = await run(file, file, WORDS, '---\ntype: WorkPlan\n');
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain(
+      `- alpha/${file}: unreadable-on-main: Main, where this checkout left it, has this file so that it cannot be read, so nobody can compare it with what it was. Move it, with the text that main has, to \`${OLD_PAGES}/\`, leave no other new copy of it, and stage it. If main`,
+    );
+  });
 });

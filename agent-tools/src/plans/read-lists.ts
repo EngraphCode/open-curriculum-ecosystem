@@ -101,7 +101,7 @@ const notTurtle = ({ file: { path, text }, isInFolder }: RefusedPage): Unread =>
   error: {
     name: 'plan-not-turtle',
     message: isInFolder
-      ? `${NOT_TURTLE} Write it as a plan in Turtle, or move it out of the folder of plans. The Turtle stands at the same path but for the ending, and the Markdown file goes. Where you move one that main has too, move it, with the text that main has, to \`${PASSED_OVER}\`, and stage it: the plans of main are compared.`
+      ? `${NOT_TURTLE} Write it as a plan in Turtle, or move it out of the folder of plans. The Turtle stands at the same path but for the ending, and the Markdown file goes. Where you move one that main has too, move it, with the text that main has, to \`${PASSED_OVER}\`, leave no other new copy of it, and stage it: the plans of main are compared.`
       : `${NOT_TURTLE} Write it as Turtle at the same path but for the ending, and take the Markdown file out. If it is no plan, take out of it the \`type\` or the field that only a plan has, or put an example in a code fence.`,
   },
 });

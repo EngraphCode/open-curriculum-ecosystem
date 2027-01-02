@@ -624,7 +624,7 @@ describe('a file of main that cannot be read', () => {
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toContain(
-      `and here it is gone. Move it, with the text that main has, to \`${OLD_PAGES}\`, and stage it. If main`,
+      `and here it is gone. Move it, with the text that main has, to \`${OLD_PAGES}\`, leave no other new copy of it, and stage it. If main`,
     );
   });
 
