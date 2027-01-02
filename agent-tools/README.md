@@ -127,8 +127,7 @@ its own fields before what follows from its links. So mend the first fault first
 for another or conflict with one, and with which;
 what is stated with nobody acting on it; and which proofs nobody writes yet, since they
 name no file, or one that is not there and that no plan writes. `--map` adds what serves
-what. With an error it prints only the requests, the goals that no delivery plan advances yet, and the upkeep that goes
-ahead without an agreement of its own. By itself it reads this repository's own plans. For another repository's,
+what. With an error it prints only the requests, and the goals that no delivery plan advances yet. By itself it reads this repository's own plans. For another repository's,
 give `--root <repository>=<whole path>`, with the folder that holds them.
 `--files` gives the checkout of a repository whose files the plans name. A folder that a plan names is searched to its
 bottom, among the files that git lists, and may hold no plan that was not read. No link is followed, so a link to a folder
@@ -149,14 +148,19 @@ of its last commit. Where git tells of no change there and was told to say nothi
 whether main is as committed.
 A local main that is ahead of `origin/main` is compared as a branch is, with main where it left that.
 A commit that main has only by a branch that it merged is refused where it is checked out by its id or
-as `main`, since main never stood there. Only a page of Markdown is told no more once it is moved, unchanged, to
-`records/non-compliant-plans/`, and the move counts once its new place is staged with `git add`. `--against` is for a
+as `main`, since main never stood there. Only a page of Markdown is told no more once it is moved, with the text that
+main has, to `records/non-compliant-plans/`, and the move counts once its new place is staged with `git add` and no other
+new file has that text. `--against` is for a
 repository with no remote: there it takes the branch `main`, and no other. Where there is a remote, the plans are compared
 with `origin/main` alone, as it was last fetched. Until it has been fetched the command does nothing but say how to fetch
 it, and a branch that is given is refused where it stands at another commit. A plan of today that cannot be
-read, or that is in Markdown, is an error too, which also says what is wrong with it on main. So is a file that
+read, or that is in Markdown, is an error too, which also says what is wrong with it on main. So is every page of
+Markdown in the folder of plans, a `README.md` too, also one that does not say that it is a plan: words about the plans stand
+outside that folder. So is a file that
 the disk does not give, one that is not UTF-8, one with another ending in the folder of plans, and a symbolic link, which is
-never followed. The rules get what can be read of each such file. What they find in it, in each plan that is linked with it,
+never followed. So, wherever it lies, is a file of Turtle that cannot be read, and the same data in another form (`.nt`, `.nq`,
+`.trig`, `.n3`, `.jsonld`, `.rdf` or `.owl`) that holds a plan or cannot be read. Outside the folder of plans a file with any
+other ending is not looked into. The rules get what can be read of each such file. What they find in it, in each plan that is linked with it,
 and in each that stands below it at any depth, may follow from what could not be read. So it is no error: the print has it
 under "Not certain until the files above are mended", with the files that it may follow from, and the other counts then say
 "at least". The print names each such file, and says of which ones no rule has judged
@@ -166,7 +170,9 @@ Only where Markdown has the id of an entry, a gain or the like of the file read 
 A link to an id that stands in no file, those with such a fault among them, is an error. While one of these gives no id, and
 main knew none at its path, nobody can say where such a link leads. So it is not certain then, and nor is what is found in
 its plan, in those below that, or of a plan that only main has. What is found of a plan that stands in no file that was read
-is as certain as what is found in the files that name it. An error that rests on plans with no link to such a file may
+is as certain as what is found in the files that name it. While any file
+cannot be read whole, nothing is certain that a rule finds which judges over every plan: the ontology says of a rule that it
+does, by `plan:judgesOver`. An error of another rule that rests on plans with no link to such a file may
 still follow from what could not be read, so the print says which errors to mend first, and names each plan that is linked
 with such a file, or that stands below it. A file with such a fault is known by the id that its text gives its plan, and by the one that
 its path had on main only where the text gives none: a started plan whose file holds another plan now is told as gone.

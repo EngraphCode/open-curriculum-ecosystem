@@ -22,19 +22,11 @@ import { bodyOf, SUMMARY } from './turtle-body.js';
 import { fieldsIn, LEFT_EMPTY, leaveEmpty, refuseUnplaced, type Walk } from './turtle-fields.js';
 import { wholePlan } from './turtle-gains.js';
 import { isUntyped, levelsIn, plansIn, saidIn } from './turtle-subjects.js';
-import { PLAN } from './vocabulary.js';
 
 const TURTLE = /\.ttl$/iu;
 
 /** Whether a file is Turtle, by its name. */
 export const isTurtle = (file: string): boolean => TURTLE.test(file);
-
-/**
- * Whether a text of Turtle can speak of a plan at all, before it is parsed: every term of one starts
- * with this. A plan written with a base address and a prefix relative to it would be missed. No file
- * of ours is written so.
- */
-export const speaksOfPlans = (text: string): boolean => text.includes(PLAN);
 
 /** The page of a plan, with what the file says of the plan's entries and gains, which no page has. */
 type PlanPage = Required<PlanFile>;

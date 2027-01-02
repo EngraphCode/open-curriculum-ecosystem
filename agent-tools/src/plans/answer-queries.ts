@@ -7,7 +7,7 @@
 import path from 'node:path';
 
 import { select, withGraph, type OpenGraph, type Row } from '@oaknational/graph-validate';
-import { err, map, ok, type Result } from '@oaknational/result';
+import { err, ok, type Result } from '@oaknational/result';
 
 import { withSlashes } from '../core/path-separators.js';
 import { answersOf, readUnderErrors, type Answers, type AnswersUnderErrors } from './answers.js';
@@ -24,7 +24,6 @@ import {
 import { refuseUnknownGraphs } from './named-graphs.js';
 import { LIST_NAMES, linesOfLists, listOf, type ListLines, type ListName } from './own-lists.js';
 import type { ListContext, ReadRegisters } from './plan-line.js';
-import { fileOf } from './places.js';
 import { ONTOLOGY_FOLDER, QUERY_ENDING } from './read-ontology.js';
 
 /** Where the answer queries are, from the repository's root. */
@@ -39,7 +38,6 @@ const QUERY_NAMES = [
   'idle',
   'yielded',
   'unwritten-proofs',
-  'without-an-agreement',
   'map',
 ] as const;
 
@@ -116,16 +114,11 @@ function ask(
   return known.ok ? withGraph(dataOf(graph), (open) => askEach(open, wanted)) : known;
 }
 
-const UNDER_ERRORS: readonly QueryName[] = [
-  'requests',
-  'requests-not-looked-up',
-  'without-an-agreement',
-];
+const UNDER_ERRORS: readonly QueryName[] = ['requests', 'requests-not-looked-up'];
 
 const underErrorRows = (rows: RowsOfQueries): Record<keyof AnswersUnderErrors, readonly Row[]> => ({
   requests: rows.get('requests') ?? [],
   requestsNotLookedUp: rows.get('requests-not-looked-up') ?? [],
-  withoutAgreement: rows.get('without-an-agreement') ?? [],
 });
 
 /** The answers, and the lines of each list of its own that was asked for. */
@@ -153,9 +146,8 @@ function withLists<TAnswers>(
 const NONE_READ: ReadRegisters = { registers: [], withoutRegister: [], leftOut: [] };
 
 /**
- * Ask only what is known also where a plan breaks a rule: the requests, the upkeep with no agreement of its own, and
- * each of these lists that says so of itself.
- * A plan that was read in part is not told as having none, since an agreement may stand in what was not read.
+ * Ask only what is known also where a plan breaks a rule: the requests, and each of these lists that says so
+ * of itself.
  */
 export function askUnderErrors(
   graph: PlanningGraph,
@@ -169,12 +161,7 @@ export function askUnderErrors(
     return rows;
   }
   const read = readUnderErrors(underErrorRows(rows.value), graph.origins);
-  const inPart = new Set((graph.inPart ?? []).map(fileOf));
-  const answers = map(read, ({ withoutAgreement, ...requests }) => ({
-    ...requests,
-    withoutAgreement: withoutAgreement.filter(({ plan }) => !inPart.has(plan.place)),
-  }));
-  return withLists(answers, known, rows.value, graph.origins, {
+  return withLists(read, known, rows.value, graph.origins, {
     ...registers,
     isUnderErrors: true,
   });

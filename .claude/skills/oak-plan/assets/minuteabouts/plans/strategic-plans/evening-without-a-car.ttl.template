@@ -39,7 +39,7 @@
   # p:hasCriterion (`criteria`): What is true once the plan is complete.
   # It has at least one of `criteria`, with its `id`, its `text` and its `proofs`.
   p:hasCriterion :01a2b1d5-c52a-7c3b-a3b7-ca0292b1d3f2 ;
-  # p:hasAgreement (`agreed`): The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself. Until they have agreed, leave the field out.
+  # p:hasAgreement (`agreed`): The human engineer's agreement to this plan: when it was given, and to which text. No work starts before they have agreed to its delivery plan or to its strategic plan, upkeep too. Until they have agreed, leave the field out.
   # A strategic plan has one `agreed` at most. Work goes on under a strategic plan that is agreed, and its delivery plans need no agreement of their own.
   p:hasAgreement :01a2b1d5-c52a-7e01-b45f-57125051c1cc ;
   # p:whoGains (`Who gains`): Who gains from this very piece of work, and what they can then do. Users include the people and the agents who work here.

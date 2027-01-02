@@ -44,7 +44,7 @@ The Coordinator who runs it makes it, whether the plan is done or stopped, and w
 
 **The command tells of an appetite used up, and refuses nothing for it.** Under "What has happened" it names each strategic plan under way that has started as many delivery plans as its `p:appetite` allows. Whoever runs that plan makes the step back above, and the work in hand goes on. One more delivery plan than the appetite, and an appetite that is raised, are named under "To review".
 
-A delivery plan that `p:restores` serves no bet. In place of 1 and 2 it answers the reviewer's questions that end the page on upkeep.
+A delivery plan of upkeep also answers the reviewer's questions that end the page on upkeep.
 
 ## The number of live plans goes back to three
 

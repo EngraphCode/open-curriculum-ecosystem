@@ -13,16 +13,17 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 
 | The work                                           | What it points to                                                                  |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| One repair, or what an advisory still asks for     | A work plan that `p:restores`                                                      |
-| A repair of closed steps, of two minutes at most   | A job card that `p:restores`, with a `p:state`: `open`, then `done`                |
-| A repair too large for one work plan               | A delivery plan that `p:restores`. Its work plans serve it                         |
+| One repair, or what an advisory still asks for     | A work plan, which `p:serves` a delivery plan of the same `p:workKind`                                      |
+| A repair of closed steps, of two minutes at most   | A job card, which `p:serves` a work plan of upkeep                                 |
+| A repair too large for one work plan               | A delivery plan that `p:serves` a strategic plan, and `p:restores` what it puts right. Its work plans serve it          |
 | Maintenance that a live plan's own work needs      | An ordinary work plan, which `p:serves` that delivery plan                         |
 | A batch of maintenance the size of a delivery plan | A delivery plan that `p:serves` the strategic plan it keeps, while that is open    |
-| Other maintenance of one thing                     | A work plan that `p:restores`, or a job card that does where its steps are closed  |
+| Other maintenance of one thing                     | A work plan, which `p:serves` a delivery plan of the same `p:workKind`, or a job card under one where its steps are closed |
 
-- **`p:restores` leads to one thing, by its id:** by `p:toCriterion`, one of a strategic plan that has been accepted, since the plan is `done` or a delivery plan that is `done` advanced the criterion; or by `p:toThing`, a thing in use. A thing in use is no plan. It has a page of its own in Markdown, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`. In this repository CI gives the command no such folder, and so refuses each plan that restores a thing in use, with `links-nowhere`. As long as that is so, the plan for upkeep of a thing is an older node too, small or large.
-- **A job card** for a step of a work plan that `p:restores` serves that work plan. A card that is upkeep by itself can hold no `p:hasAgreement`. For a thing in use it needs none of its own, and for a criterion it needs that of the strategic plan which holds it. The reviewer looks whether it hides new work, or is one job cut into several.
-- **A batch of maintenance** counts against the appetite of the strategic plan that it serves. It names in `p:advances` the criterion that it keeps.
+- **Upkeep stands under a plan, as all other work does.** Every delivery plan has `p:serves` and `p:advances`, and every work plan and job card has `p:serves`, whatever its `p:workKind`. If no delivery plan holds the work, write one first, under a strategic plan that the owner has agreed to. If no strategic plan can hold it, ask the owner where it belongs.
+- **`p:restores` may stand beside `p:serves`, and never in its place.** It says what the upkeep puts right or keeps, and only upkeep has it. A delivery plan for a bug fix or a critical advisory has to have it. Maintenance, a work plan and a job card may leave it out. It leads to one thing, by its id: by `p:toCriterion`, one of a strategic plan that has been accepted, since the plan is `done` or a delivery plan that is `done` advanced the criterion; or by `p:toThing`, a thing in use. A thing in use is no plan. It has a page of its own in Markdown, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`. In this repository CI gives the command no such folder, and so refuses each plan that restores a thing in use, with `links-nowhere`. As long as that is so, where it may be left out, leave it out there, and name the thing in the words of the plan. Where it may not, and there is no criterion to restore, ask the owner where the work belongs.
+- **A job card** has no `p:state`, no `p:workKind` and no `p:hasAgreement` of its own: those of the plans above it hold. The reviewer looks whether it hides new work, or is one job cut into several.
+- **A delivery plan of upkeep** counts against the appetite of the strategic plan that it serves. It names in `p:advances` the criterion that it puts right or keeps.
 - **Upkeep bigger than one delivery plan** goes to the owner. Under `tiers/` there is no standing initiative or plan for upkeep. This repository has one among its older nodes, `.agent/plans/strategic/maintenance.plan.md`, and it holds: to fix what a code analyser finds serves it.
 
 ## What is upkeep, and what is new work
@@ -39,14 +40,12 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 
 ## When it needs a yes
 
-Ending harm, a critical security risk included, waits for no plan and no agreement to one. No other upkeep starts before the owner has agreed to its strategic plan (`.agent/rules/planning-and-delivery.md`). Other upkeep with no strategic plan above it does not start: ask the owner where it belongs. Their answer alone starts nothing: the work waits until it stands under a strategic plan that they have agreed to. The table says what else it needs.
+Ending harm, a critical security risk included, waits for no plan and no agreement to one. No other upkeep starts before the owner has agreed to its strategic plan (`.agent/rules/planning-and-delivery.md`). Other upkeep with no strategic plan above it does not start: ask the owner where it belongs. Their answer alone starts nothing: the work waits until it stands under a strategic plan that they have agreed to. The command refuses upkeep that stands under no plan, and upkeep that has started with no agreement above it, whatever its `p:workKind`. It still takes an agreement to the delivery plan alone, which is no leave to start. The table says what else it needs.
 
 | The upkeep | What it needs before it starts |
 | --- | --- |
-| What is left of the answer to a critical advisory on a thing in use, once the exposure is removed | No yes of its own. An answer the size of a delivery plan has its [signed list of objectives](running-a-plan.md#the-owners-own-words) first, like any delivery plan. |
-| A bug fix or maintenance of a thing in use that is one work plan, or one job card by itself | No yes of its own. The Coordinator says first that it is upkeep, and of which class. Whoever must approve a change to the live thing still does |
-| A repair or maintenance of a criterion | The owner's `p:hasAgreement` on the strategic plan that holds the criterion |
-| Any other upkeep of a thing in use that is the size of a delivery plan | `p:hasAgreement` on the strategic plan that it serves, and its [signed list of objectives](running-a-plan.md#the-owners-own-words) |
+| A work plan or a job card, under a delivery plan whose work may start | No yes of its own. The Coordinator says first that it is upkeep, and of which class. Whoever must approve a change to the live thing still does |
+| A delivery plan, also for what is left of the answer to a critical advisory once the exposure is removed | The owner's `p:hasAgreement` on the strategic plan that it serves, and its [signed list of objectives](running-a-plan.md#the-owners-own-words) |
 
 ### In an older node
 
@@ -63,26 +62,18 @@ gh pr list --repo EngraphCode/open-curriculum-ecosystem --state all --limit 1000
   --search '"Small upkeep: goes ahead without an agreement of its own." in:body'
 ```
 
-Work that `main` has under another plan is no upkeep because its `p:workKind` was changed: it still needs the agreement.
+Another `p:workKind` frees no work from the agreement.
 
-**The list.** It is no leave to start: the check does not hold the rules in `.agent/rules/planning-and-delivery.md` yet. Under "Goes ahead without an agreement of its own" the command prints upkeep that goes ahead or has ended, with what it restores: bug fixes and maintenance of a thing in use, the answers to critical advisories on one, and maintenance of a criterion, with the strategic plan whose agreement covers it. Small maintenance that was stopped is there too. Under errors the list is printed as well, and a plan in error may be missing from it, or be on it although it is refused. It leaves out:
-
-- repairs and answers to advisories that were stopped;
-- delivery plans that were stopped or have not started;
-- repairs of a criterion, and upkeep that has a `p:hasAgreement` of its own;
-- the work of a live delivery plan;
-- upkeep in an older node, which is found by the search above.
-
-The Coordinator and the reviewer read the list, and look for new work in it, and for one job that was cut into several.
+**The Coordinator and the reviewer look through the upkeep,** in the plans by their `p:workKind` and in older nodes by the search above, for new work in it, and for one job that was cut into several. The command prints no list of it.
 
 ## What it takes
 
 Upkeep is real work, however often it comes back. **Every item takes a live place, a small one too,** until it ends. The number at which to look is four, [for a time](planning-ontology.md#a-strategic-plan-and-its-limits), and it was three before.
 
 - **An item the size of a delivery plan** takes its place by being `live`.
-- **A work plan or a job card that is upkeep by itself** takes a place that the command does not count, so the Coordinator counts it. With `--map` the command names it, with its state, under `What serves what`. It has two fixes and reruns of its own. Maintenance that a live plan needs is no item by itself: it is one of that plan's twelve.
-- **Whether the upkeep may start beside live work** is in `.agent/rules/planning-and-delivery.md`. Where other work is paused for it, that is the lowest-priority live work, at the end of the work plan or job card in hand. For upkeep the size of a delivery plan, the paused plan becomes `yielded`. It still counts against its appetite, and takes the place back when the upkeep has ended. For a smaller item the paused plan stays `live`, since the command refuses `yielded` there, and starts no job until the item has ended. It may say so in `p:hasPause`, where a record paused it.
-- But for the batch of maintenance, upkeep counts against no initiative's limits and no strategic plan's appetite.
+- **A smaller item** has the place of the delivery plan that it serves. Each work plan has two fixes and reruns of its own. Maintenance that a live plan needs is no item by itself: it is one of that plan's twelve.
+- **Whether the upkeep may start beside live work** is in `.agent/rules/planning-and-delivery.md`. Where other work is paused for it, that is the lowest-priority live work, at the end of the work plan or job card in hand. For upkeep the size of a delivery plan, the paused plan becomes `yielded`. It still counts against its appetite, and takes the place back when the upkeep has ended. For an item under a delivery plan that is `live` already, no other plan gives up its place: the paused plan stays `live`, and starts no job until the item has ended. It may say so in `p:hasPause`, where a record paused it.
+- **Upkeep counts against every limit** that other work of its size counts against, the appetite of its strategic plan too.
 
 ## The order of priority
 

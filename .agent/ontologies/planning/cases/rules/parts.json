@@ -1749,7 +1749,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\n    thing: {thing}"
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\n    thing: {thing}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1775,7 +1775,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037"
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1787,10 +1787,6 @@
               "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
               "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
-          ],
-          "also": [
-            "path-to-vision at example/work-plans/alone.md",
-            "not-agreed at example/work-plans/alone.md"
           ]
         }
       ],
@@ -1804,7 +1800,7 @@
           {
             "in": "example/work-plans/alone.md",
             "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+            "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    thing: {thing}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
           },
           {
             "in": "example/work-plans/alone.md",
@@ -1827,7 +1823,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    criterion: {yard-c}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1858,7 +1854,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\n    title: The hours.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+              "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    thing: {thing}\n    title: The hours.\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1883,7 +1879,7 @@
           {
             "in": "example/work-plans/alone.md",
             "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: bug fix\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+            "to": "kind: maintenance\nrestores:\n  - id: d0000009-0000-7000-8000-000000000137\n    thing: {thing}\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}"
           },
           {
             "in": "example/work-plans/alone.md",

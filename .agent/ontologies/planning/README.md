@@ -30,7 +30,7 @@ what each thing that a plan holds is for.
    what each thing is for. The new file has ids of its own. For a thing that you add, `pnpm agent-tools:plans --ids 1`
    prints one: use the same wherever the thing is named. Each plan names the one above it by its id.
 3. **Stamp it:** `pnpm agent-tools:plans --stamp` writes the version. Do this after each change.
-   It also writes, for a job card, whose id is made from all in it but its state and its requests, the address of the card. Take every other id
+   It also writes, for a job card, whose id is made from all in it but its requests, the address of the card. Take every other id
    from `--ids`. It refuses a new file until the title is written, and the text of each decision, criterion and proof.
 4. **Check it:** `pnpm agent-tools:plans` names each thing that is wrong, and how to mend it. With nothing wrong, it
    prints what is in progress, and which work plans wait for another or conflict with one.
@@ -90,6 +90,13 @@ These are the rules of `caps`, but for `new-work-while-yielded`, which holds no 
 Every other rule refuses. One of them holds a size too: `work-plan-under-twenty`, since a work plan of twenty minutes or
 more is split. A constraint of shape is no limit, such as at least one criterion, or one `appetite` at most.
 
+**A rule that looks past the links says so,** by `plan:judgesOver plan:everyPlan` in `rules/<family>.ttl`. What any other rule finds in
+a plan is certain unless the plan itself, one that is linked with it or one above it cannot be read whole. One rule is known to
+look past them without the mark, `goal-agreement-stays`, so what it finds can be wrong then. A rule that counts plans, follows
+a chain of them, or looks for one that no link names, can be made wrong by any file. So nothing that it finds is certain while
+there is a file that cannot be read whole. Give a rule the mark where a spoilt file that is out of reach makes it find what is
+not so, and show that by a near twin with such a file. No rule finds one that lacks the mark.
+
 **One folder of old plans is passed over,** in every repository: the Markdown in `records/non-compliant-plans/`. No list can name another.
 A plan in Turtle there is read, and refused for its place. One that `main` has as Turtle and that went there is not let off.
 The templates and the plans of the cases are no plans of a repository, and are known by their endings, `.ttl.template` and
@@ -97,8 +104,16 @@ The templates and the plans of the cases are no plans of a repository, and are k
 holds them to every rule as the plans of one project. A plan ends in `.ttl`, and a page in Markdown in `.md`, so neither is read as one. In the folder of plans a file with any other ending
 is refused, so a plan cannot be hidden there by its name. A case names a page without `.case`.
 
-**A plan that is a Markdown page is refused,** wherever it lies, by the one error `plan-not-turtle`, before any rule is run. The
-cases are still pages, and the rules are told the path of a case's page with the ending `.ttl`.
+**A plan that is a Markdown page is refused,** wherever it lies, by the one error `plan-not-turtle`, before any rule is run. In the
+folder of plans, every page of Markdown is, whatever it is called. The cases are still pages, and the rules are told the
+path of a case's page with the ending `.ttl`.
+
+**So is a plan in another form of the same data,** which is a file whose name ends in `.nt`, `.nq`, `.trig`, `.n3`, `.jsonld`, `.rdf`
+or `.owl`. In the folder of plans a file with such an ending is refused unread, as `stray-file`. Outside it, each of these is parsed
+and judged by what it says, and so is each file of Turtle, wherever it lies, however it writes its addresses. One that cannot be
+read is refused, since nobody can tell whether it holds a plan: as `bad-turtle` where it is Turtle, and else as `form-not-read`.
+No program here reads `.rdf` and `.owl`. Outside the folder of plans a file with any other ending, such as `.json` or `.turtle`,
+is not looked into.
 
 The families of the rules that are queries:
 
@@ -184,8 +199,8 @@ adds one decides. A line that is not for every class that has the property names
 rule for one property that stays: change its line.
 
 Three things are no matter of one property and one moment, and have a rule of their own. `accepted-stays` holds a plan, in
-the change that ends it, to the criteria that the main branch has. `not-agreed` asks for an agreement to new work, in
-whatever state it is, stopped too, and not to upkeep. Work that the main branch has as new work does not become upkeep by another `plan:workKind`.
+the change that ends it, to the criteria that the main branch has. `not-agreed` asks for an agreement to all work, in
+whatever state it is, stopped too, and to upkeep as to new work.
 `plan-left-main` keeps the plan itself, of every level and in every state: what is not wanted any more is `stopped`, or `retired` for
 an initiative. A job card has no such state yet, so one that the main branch has stays.
 
@@ -506,9 +521,10 @@ is made up. One that was replaced is `settled` there, and has its `plan:replaced
 surely later: where both are of one day, each needs its time. What else the file holds is not
 read. A register that is named and is not there, or cannot be read, stops the run.
 
-A public repository names no register where the requests are private. Its plans still name a request by its id. The
+A public repository names no register where the requests are private. So a plan there names a request only where each run
+that checks it also reads the register of the repository that holds it. The
 program says as `plan:readsRequestsOf` of which repositories the register was read. Where one was, a plan that names a
-request which is in none is refused. Where none was, the print gives each id that could not be looked up, with its plan.
+request which is in none is refused. Where none was, each is refused too, and the print gives its id, with its plan.
 
 The print says how many requests each register holds, and first how many of the open ones no plan that was read names, or
 only plans that were stopped or retired, also where a plan breaks a rule. A decision record counts as a plan here. That
@@ -583,7 +599,9 @@ same set stands in `also` and in `alsoAsks`. So a rule that goes back to refusin
 Where a file of the set cannot be read whole, what the rules find in it, in a plan that is linked with it, or in one below
 that, may follow from that file alone. It stands in `notCertain`, in the same form, with `, for a review` behind it where
 that is what the rule asks for. All of it is named, also the prose of a page, which in any other set only a case about prose
-has to name. What is found in a plan that has no link to such a file is refused as ever, and stands in `also`. A print, and
+has to name. What a rule finds that
+judges over every plan stands there too, wherever it finds it. What else is found in a plan that has no link to such a file is
+refused as ever, and stands in `also`. A print, and
 a set of a relation, has no `notCertain`: nothing that is not certain may be found there.
 
 Each is compared by its rule and its place alone. Where a part of the rule is there for what the message says, `says`

@@ -59,7 +59,6 @@ describe('what waits for another, and what conflicts with one', () => {
       nobodyActing: ['Stated with nobody acting (0)', 'none'],
       yielded: ['Yielded (0)', 'none'],
       unwrittenProofs: ['Proofs that nobody writes yet (0)', 'none'],
-      withoutAgreement: ['Goes ahead without an agreement of its own (0)', 'none'],
       map: ['What serves what (0)', 'none'],
     });
   });
@@ -125,26 +124,6 @@ describe('the proofs that nobody writes yet', () => {
       'Proofs that nobody writes yet (2)',
       '- The a (alpha/a.md): the `lint` of "It is found." names no file in `runs` yet',
       '- The b (alpha/b.md): the `test` of "It is lent." names no file in `runs` yet',
-    ]);
-  });
-});
-
-describe('what goes ahead without an agreement of its own', () => {
-  it('names the kind, the state, what is restored and whether that covers it, in the order of the rows', () => {
-    const restores = { thing: at('t'), thingTitle: 'The t' };
-    const { withoutAgreement } = print({
-      withoutAgreement: [
-        planRow('b', { kind: 'bug fix', state: 'done', covered: 'false', ...restores }),
-        planRow('a', { kind: 'critical advisory', state: 'open', covered: 'false', ...restores }),
-        planRow('c', { kind: 'maintenance', state: 'open', covered: 'true', ...restores }),
-      ],
-    });
-
-    expect(withoutAgreement).toStrictEqual([
-      'Goes ahead without an agreement of its own (3)',
-      '- The b (alpha/b.md): bug fix, done. It restores The t (alpha/t.md)',
-      '- The a (alpha/a.md): critical advisory, open. It restores The t (alpha/t.md)',
-      '- The c (alpha/c.md): maintenance, open. It restores The t (alpha/t.md), under the agreement to that',
     ]);
   });
 });

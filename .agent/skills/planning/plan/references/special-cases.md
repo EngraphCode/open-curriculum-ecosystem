@@ -83,7 +83,7 @@ Each finding, and each row of a register, is fixed, deleted or, rarely, given a 
 
 The runner runs each `p:command` as it stands and writes only the files that `p:writes` names, so a card says all of both.
 
-- **Of a card, only its `p:answersRequest`, and the `p:state` of a repair by itself, are ever edited:** a better card is a new file. The old one is taken out where main does not have it, and else it stays, since a card cannot be stopped yet. If one that stays writes a file that the better card writes too, stop the work plan once its delivery plan is `live`, as [ending a plan](ending-a-plan.md) says, and write a new one that holds the better card and names the stopped one in `p:conflictsWith`. Until then the work plan stays `open`.
+- **Of a card, only its `p:answersRequest` is ever edited:** a better card is a new file. The old one is taken out where main does not have it, and else it stays, since a card cannot be stopped yet. If one that stays writes a file that the better card writes too, stop the work plan once its delivery plan is `live`, as [ending a plan](ending-a-plan.md) says, and write a new one that holds the better card and names the stopped one in `p:conflictsWith`. Until then the work plan stays `open`.
 - **No two cards of one work plan write the same file.**
 - **`p:command` is the whole line,** with every argument. It runs at the root of the card's own repository, so a path in it leaves that
   repository's name off, and needs no `cd`. A path in another repository keeps the name of that one. A step that has a `p:script` runs it in its `p:command`.

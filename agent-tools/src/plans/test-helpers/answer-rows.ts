@@ -42,7 +42,6 @@ export function rowsOf(rows: Partial<AnswerRows>): AnswerRows {
     idle: [],
     yielded: [],
     unwrittenProofs: [],
-    withoutAgreement: [],
     map: [],
     ...rows,
   };

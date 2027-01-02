@@ -96,10 +96,12 @@ says what each kind of plan is for, and the shapes and rule queries say what eac
 must hold.
 
 A plan is Turtle. Every file whose name ends in `.ttl` in `tiers/`, at any depth, is
-read as a plan. A page in Markdown has no place there: words about the plans stand on
-this page, and notes go elsewhere.
+read as a plan. Every page in Markdown there is refused, whatever it is called and whatever
+it says: words about the plans stand on this page, and notes go elsewhere.
 
 A file elsewhere in the repository is a plan too, where its type is one of the six
 kinds: one in Turtle is refused for its place, and one in Markdown for its form. A template
-ends in `.ttl.template`, and is read as no plan of this repository. Only old plans in Markdown under
-`records/non-compliant-plans/` are passed over.
+ends in `.ttl.template`, and is read as no plan of this repository. The pages in Markdown
+under `records/non-compliant-plans/`, where old plans stand, are passed over, and any other page
+outside `tiers/` that gives neither such a type nor a field that only a plan has is not seen as
+a plan.

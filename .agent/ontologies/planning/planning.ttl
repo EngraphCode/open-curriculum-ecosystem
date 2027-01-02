@@ -92,7 +92,7 @@ plan:WorkPlan a owl:Class ;
 plan:JobCard a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7186-880b-cba9e776808b" ;
   rdfs:label "Job card"@en ;
-  skos:definition "A closed list of steps for near-deterministic work: one thing to recognise, and nothing to choose, so that whoever runs it needs no judgement of their own. It is decision complete and action complete: whoever runs it needs only the card and what it names, chooses nothing and starts nobody. Nothing in it is ever changed but its `state` and its `requests`, and it is replaced by another card."@en ;
+  skos:definition "A closed list of steps for near-deterministic work: one thing to recognise, and nothing to choose, so that whoever runs it needs no judgement of their own. It is decision complete and action complete: whoever runs it needs only the card and what it names, chooses nothing and starts nobody. Nothing in it is ever changed but its `requests`, and it is replaced by another card."@en ;
   rdfs:subClassOf plan:Plan ;
   plan:filePattern "^job-cards/[^/]+[.]ttl$" ;
   plan:maxLines 60 ;
@@ -300,7 +300,7 @@ plan:WorkPlanState a owl:Class ;
 plan:JobCardState a owl:Class ;
   dcterms:identifier "01a2b0fd-b000-71dd-8c47-def745b03902" ;
   rdfs:label "State of a job card"@en ;
-  skos:definition "A state that a job card can have. Only a card that is upkeep by itself has one."@en ;
+  skos:definition "A state that the main branch can have of a job card. A card has none of its own: its work plan has it."@en ;
   rdfs:subClassOf plan:State .
 
 # The states of each level.
@@ -561,7 +561,7 @@ plan:hasWording a owl:ObjectProperty ;
 plan:hasAgreement a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b97-7da2-ace1-f8e4cb98adb2" ;
   rdfs:label "agreed"@en ;
-  skos:definition "The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself. Until they have agreed, leave the field out."@en ;
+  skos:definition "The human engineer's agreement to this plan: when it was given, and to which text. No work starts before they have agreed to its delivery plan or to its strategic plan, upkeep too. Until they have agreed, leave the field out."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:Agreement ;
   rdfs:subPropertyOf plan:holds .
@@ -696,7 +696,7 @@ plan:serves a owl:ObjectProperty ;
 plan:restores a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b98-7beb-afef-bf4fd0283022" ;
   rdfs:label "restores"@en ;
-  skos:definition "What upkeep puts right or keeps, in place of `serves`: a criterion of a strategic plan, or a thing in use."@en ;
+  skos:definition "What upkeep puts right or keeps, beside `serves` and never in its place: a criterion of a strategic plan, or a thing in use."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range plan:RestoredLink ;
   rdfs:subPropertyOf plan:holds .
@@ -2003,6 +2003,24 @@ plan:meansStateBecause a owl:DatatypeProperty ;
   rdfs:domain owl:Axiom ;
   rdfs:range xsd:string .
 
+plan:judgesOver a owl:ObjectProperty ;
+  dcterms:identifier "01a2d4f3-00c3-7ac6-beda-e7566534a7f6" ;
+  rdfs:label "judges over"@en ;
+  skos:definition "What a rule judges over besides a plan and those that are linked with it. While a file there cannot be read whole, nothing that the rule finds is certain, wherever it finds it."@en ;
+  rdfs:domain rdfs:Resource ;
+  rdfs:range plan:Breadth .
+
+plan:Breadth a owl:Class ;
+  dcterms:identifier "01a2d4f3-00c3-78c9-96e5-08479e820091" ;
+  rdfs:label "Breadth"@en ;
+  skos:definition "How far a rule looks past the links of the plan in which it finds something."@en ;
+  rdfs:subClassOf plan:ListedValue .
+
+plan:everyPlan a plan:Breadth ;
+  dcterms:identifier "01a2d4f3-00c3-7c4a-b478-e89ad91c51a2" ;
+  rdfs:label "every plan"@en ;
+  skos:definition "Any file of the run may change what the rule finds in a plan, also one that no link leads to from there."@en .
+
 # ---------------- the steps from one state to another
 
 plan:AllowedStep a owl:Class ;
@@ -2147,7 +2165,7 @@ plan:workPlanReopenedToStopped a plan:AllowedStep ; dcterms:identifier "01a2b179
 plan:workPlanOpenToStopped plan:asksFor plan:renewedAgreement .
 plan:workPlanReopenedToStopped plan:asksFor plan:renewedAgreement .
 
-# The steps of a job card that is upkeep by itself. One that was done and fell short is not opened again: another card takes its place.
+# The steps of a job card that the main branch has with a `state`. One that was done and fell short is not opened again: another card takes its place.
 
 plan:jobCardNewToOpen a plan:AllowedStep ; dcterms:identifier "01a2b0fd-b000-7cd1-895b-617697dbe237" ; plan:ofLevel plan:JobCard ; plan:fromState plan:new ; plan:toState plan:open .
 plan:jobCardNewToDone a plan:AllowedStep ; dcterms:identifier "01a2b0fd-b000-7a4c-8e40-f84a61e07204" ; plan:ofLevel plan:JobCard ; plan:fromState plan:new ; plan:toState plan:done .
@@ -2257,7 +2275,7 @@ plan:servesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7223-a128-3d
   plan:whenLate "If the plan above is to be split, move only what has not started to the new one. If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are." .
 plan:restoresStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-708e-a9de-2372be9e336b" ; plan:ofProperty plan:restores ; plan:staysFrom plan:onceStarted ;
   plan:fieldName "`criterion` or `thing` in `restores`" ;
-  plan:staysBecause "What a repair restores says whether it needs an agreement, and how often one thing was repaired." ;
+  plan:staysBecause "What a repair restores says how often one thing was repaired." ;
   plan:whenLate "If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are." .
 plan:advancesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7941-a074-b7d596a34724" ; plan:ofProperty plan:advances ; plan:staysFrom plan:onceStarted ; plan:growsUntilEnded true ;
   plan:fieldName "`criterion` in `advances`" ;
@@ -2326,7 +2344,7 @@ plan:hasCheckpointStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7075-
 plan:hasStageStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7b24-b91d-0bb4a30c656c" ; plan:ofProperty plan:hasStage ; plan:staysFrom plan:never ;
   plan:staysBecause "A job may be split, added or dropped while the plan is under way. Where the human engineer agreed to the plan, the agreement covers them." .
 plan:hasStepStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7f83-a1d0-23f62da1b144" ; plan:ofProperty plan:hasStep ; plan:staysFrom plan:never ;
-  plan:staysBecause "Nothing in a job card changes but its `state` and its `requests`, which `card-never-changed` sees to." .
+  plan:staysBecause "Nothing in a job card changes but its `requests`, which `card-never-changed` sees to." .
 plan:leavesUnmetStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7c18-a4a1-1f0654a24fac" ; plan:ofProperty plan:leavesUnmet ; plan:staysFrom plan:never ;
   plan:staysBecause "That a criterion was missed may be seen only after the plan was stopped." .
 plan:waitsForStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7481-98d5-02866a64e3c9" ; plan:ofProperty plan:waitsFor ; plan:staysFrom plan:never ;
