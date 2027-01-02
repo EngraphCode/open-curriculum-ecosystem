@@ -10,14 +10,14 @@ import { ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
 import { findEveryPlan, type PlansOfRepository } from './every-plan.js';
-import { placesIn, type PlaceFinder } from './find-places.js';
+import { listCheckouts, placesIn, type PlaceFinder } from './find-places.js';
 import { idKnownOf } from './find-plans.js';
 import type { GoalFile } from './goals/read-goals.js';
 import type { GoalsOfRun } from './load-run.js';
 import { readMain, type Reading } from './main-plans.js';
 import type { OnMain } from './on-main.js';
 import { eachIdOnce } from './one-id-on-main.js';
-import { PASSED_OVER } from './plan-lists.js';
+import { LIST_PATH, PASSED_OVER } from './plan-lists.js';
 import type { ReadRegisters } from './plan-line.js';
 import type { ReadLists } from './print-lists.js';
 import type { Asked } from './read-flags.js';
@@ -103,27 +103,61 @@ const goalsOf = (all: readonly Read[]): GoalsOfRun => ({
   goalsOnMain: all.flatMap(({ main }) => main.goals),
 });
 
-/** What cannot be read as a plan in every repository, today and on main. */
-const unreadOf = (all: readonly Read[]): Pick<PlanSet, 'unread' | 'unreadOnMain'> => ({
-  unread: all.flatMap(({ unread }) => unread),
+/** A file by its name, whichever way the disk or git spells its accents. */
+const nameOf = (file: Pick<UnreadIn, 'repository' | 'path'>): string =>
+  fileOf(file).normalize('NFC');
+
+/** The files of a repository that were found before its records: its plans, those that cannot be read, and its goals, lists and register. */
+const foundBefore = ({
+  repository,
+  plans,
+  unread,
+  goals,
+  lists: { lists },
+}: Read): readonly string[] =>
+  [
+    ...[...plans, ...unread, ...goals].map(({ path }) => path),
+    LIST_PATH,
+    ...(lists.register_of_requests === undefined ? [] : [lists.register_of_requests]),
+  ].map((path) => nameOf({ repository, path }));
+
+/** What is no record in the folders of records, but for what was found as something else, or told, before. */
+function unreadRecords(all: readonly Read[], ofRecords: readonly UnreadIn[]): readonly UnreadIn[] {
+  const known = new Set(all.flatMap(foundBefore));
+  return ofRecords.filter((one) => !known.has(nameOf(one)));
+}
+
+/** What cannot be read as a plan in every repository, or as a record, today and on main. */
+const unreadOf = (
+  all: readonly Read[],
+  ofRecords: readonly UnreadIn[],
+): Pick<PlanSet, 'unread' | 'unreadOnMain'> => ({
+  unread: [...all.flatMap(({ unread }) => unread), ...unreadRecords(all, ofRecords)],
   unreadOnMain: all.flatMap(({ repository, main }) =>
     main.unread.map((one) => ({ repository, ...one })),
   ),
 });
 
-/** What cannot be read in the folders of records, but for what was found in a checkout of plans before. */
-function unreadRecords(
-  { unread }: Pick<PlanSet, 'unread'>,
-  ofRecords: readonly UnreadIn[],
-): readonly UnreadIn[] {
-  const known = new Set((unread ?? []).map(fileOf));
-  return ofRecords.filter((one) => !known.has(fileOf(one)));
+/** The top of the checkout of each repository in which the files that plans name are looked for. */
+const topsOf = (all: readonly Read[], files: Asked['files']): ReadonlyMap<string, string> =>
+  new Map([
+    ...all.map(({ repository, top }) => [repository, top] as const),
+    ...files.map(({ repository, folder }) => [repository, folder] as const),
+  ]);
+
+/** Look for the files that plans name in those checkouts, once git has listed what each holds. */
+function finderOver(
+  tops: ReadonlyMap<string, string>,
+  { fileSystem, words, runGit }: Sources,
+): Result<PlaceFinder, CouldNotRunError> {
+  const checkouts = listCheckouts(tops, runGit);
+  return checkouts.ok ? ok(placesIn(checkouts.value, fileSystem, words, runGit)) : checkouts;
 }
 
 /** The plans of every repository as one set, with the records, and with what main held of them. */
 const planSetOf = (
   all: readonly Read[],
-  records: PlanSet['records'],
+  { records, unread }: Pick<PlanSet, 'records'> & { readonly unread: readonly UnreadIn[] },
   main: PlanSet['main'],
 ): Gathered['plans'] => ({
   repositories: all.map(({ repository }) => repository),
@@ -134,7 +168,7 @@ const planSetOf = (
   ),
   main,
   ...goalsOf(all),
-  ...unreadOf(all),
+  ...unreadOf(all, unread),
 });
 
 /**
@@ -145,7 +179,6 @@ export async function gather(
   asked: Pick<Asked, 'files' | 'records'> & { readonly roots: readonly Root[] },
   sources: Sources,
 ): Promise<Result<Gathered, CouldNotRunError>> {
-  const { fileSystem } = sources;
   const found = await findEveryPlan(asked.roots, sources);
   if (!found.ok) {
     return found;
@@ -166,15 +199,13 @@ export async function gather(
   if (!onMain.ok) {
     return onMain;
   }
-  const checkouts = new Map([
-    ...all.map(({ repository, top }) => [repository, top] as const),
-    ...asked.files.map(({ repository, folder }) => [repository, folder] as const),
-  ]);
-  const plans = planSetOf(all, records.value.records, onMain.value);
-  const unread = [...(plans.unread ?? []), ...unreadRecords(plans, records.value.unread)];
+  const places = finderOver(topsOf(all, asked.files), sources);
+  if (!places.ok) {
+    return places;
+  }
   return ok({
-    plans: { ...plans, unread },
-    places: placesIn(checkouts, fileSystem, sources.words, sources.runGit),
+    plans: planSetOf(all, records.value, onMain.value),
+    places: places.value,
     lists: all.map(({ lists }) => lists),
     registers: all.flatMap(({ asked: { register } }) => register ?? []),
     withoutRegister: all.flatMap(({ repository, asked: { register } }) =>

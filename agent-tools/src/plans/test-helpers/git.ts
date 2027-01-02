@@ -27,19 +27,21 @@ export interface GitTree {
 export const endedWith = (status: number): Result<never, Error> =>
   err(Object.assign(new Error('git'), { status }));
 
-/** The commits: main's last, the one checked out, and the one where they part. */
-const COMMITS = { 'origin/main^{commit}': ok('tip\n'), 'HEAD^{commit}': ok('head\n') } as const;
-
-/** What git says of a checkout with a branch of its own and its whole history. */
+/**
+ * What git says of a checkout with a branch of its own and its whole history. The commits are main's last
+ * (`tip`), the one checked out (`head`), and the one where they part (`base`).
+ */
 const OF_A_BRANCH = {
-  ...COMMITS,
   '--is-shallow-repository': ok('false\n'),
   HEAD: ok('refs/heads/work\n'),
-  'origin/main': ok('refs/remotes/origin/main\n'),
+  'HEAD^{commit}': ok('head\n'),
+  /** Where git writes which merges wait to be committed. None does while that file is not there. */
+  MERGE_HEAD: ok('/alpha/.git/MERGE_HEAD\n'),
   'merge-base': ok('base\n'),
   'rev-list': ok('head first second\n'),
-  /** Where `origin/main` stands, or nothing where it is not known. */
-  'for-each-ref': ok('tip\n'),
+  /** Where each branch stands. */
+  'for-each-ref': ok('head refs/heads/work\ntip refs/remotes/origin/main\n'),
+  remote: ok('origin\n'),
 } as const;
 
 /** What git prints with a null after each entry. */

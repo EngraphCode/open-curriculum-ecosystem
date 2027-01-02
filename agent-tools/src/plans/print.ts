@@ -75,17 +75,26 @@ export const printDerived = (derived: PlanningGraph['derived']): readonly string
 
 const NO_RULE_RUN = 'No rule was run, and what waits for what is not known.';
 
-/** Say under the errors which to mend first, where some are of files that could not be read whole. */
+/** The name of each rule that told of these, once, or nothing where there are none. */
+const rulesOf = (faults: readonly PlanFault[]): string =>
+  [...new Set(faults.map(({ rule }) => rule))].toSorted(inOrder).join(', ');
+
+/**
+ * Say under the errors which to mend first, where some are of files that could not be read whole. What is wrong on
+ * main alone is told apart, since a mend here need not end it.
+ */
 function mendFirst(ofReading: readonly PlanFault[]): readonly string[] {
-  const names = [...new Set(ofReading.map(({ rule }) => rule))].toSorted(inOrder);
-  return names.length === 0
-    ? []
-    : [
-        '',
-        onOneLine(
-          `Mend first what is told by ${names.join(', ')}. No rule sees what could not be read, so an error of another plan may follow from it.`,
-        ),
-      ];
+  const here = rulesOf(ofReading.filter(({ isOnMain }) => isOnMain !== true));
+  const onMain = rulesOf(ofReading.filter(({ isOnMain }) => isOnMain === true));
+  const lines = [
+    here === ''
+      ? ''
+      : `Mend first what is told by ${here}. No rule sees what could not be read, so an error of another plan may follow from it.`,
+    onMain === ''
+      ? ''
+      : `What is told by ${onMain} is wrong on main, and each such error says what ends it. No rule sees what could not be read there, so an error of another plan may follow from it.`,
+  ].filter((line) => line !== '');
+  return lines.length === 0 ? [] : ['', ...lines.map(onOneLine)];
 }
 
 /** Name each file that was read in part, since nothing more that is wrong in it is told. */

@@ -92,6 +92,8 @@ const CONTEXT = {
   DeliveryPlan: `${PLAN}DeliveryPlan`,
   WorkPlan: `${PLAN}WorkPlan`,
   Request: `${PLAN}Request`,
+  DecisionRecord: `${PLAN}DecisionRecord`,
+  ThingInUse: `${PLAN}ThingInUse`,
   title: `${PLAN}title`,
   version: `${PLAN}hasVersion`,
   serves: { '@id': `${PLAN}serves`, '@type': '@id' },
@@ -153,6 +155,8 @@ const TERMS = `${PREFIXES}
 plan:DeliveryPlan a owl:Class ; rdfs:subClassOf plan:Plan .
 plan:WorkPlan a owl:Class ; rdfs:subClassOf plan:Plan .
 plan:Request a owl:Class .
+plan:DecisionRecord a owl:Class .
+plan:ThingInUse a owl:Class .
 plan:requestOpen rdfs:label "open" .
 plan:requestSettled rdfs:label "settled" .
 plan:requestForAllWork rdfs:label "holds for all work" .

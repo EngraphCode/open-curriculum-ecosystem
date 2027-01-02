@@ -153,7 +153,8 @@ function withLists<TAnswers>(
 const NONE_READ: ReadRegisters = { registers: [], withoutRegister: [], leftOut: [] };
 
 /**
- * Ask only what is known also where a plan breaks a rule: the requests, and the upkeep with no agreement of its own.
+ * Ask only what is known also where a plan breaks a rule: the requests, the upkeep with no agreement of its own, and
+ * each of these lists that says so of itself.
  * A plan that was read in part is not told as having none, since an agreement may stand in what was not read.
  */
 export function askUnderErrors(

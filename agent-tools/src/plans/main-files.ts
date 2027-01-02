@@ -6,13 +6,15 @@
 
 import { ok, type Result } from '@oaknational/result';
 
+import { gitFails, type Compared } from './ask-of-main.js';
 import type { CouldNotRunError } from './command-result.js';
-import { gitFails, type Compared } from './main-commit.js';
+import type { Stood } from './main-commit.js';
 
 /** A commit of main, with how today's files differ from it. */
 export interface Past {
   readonly compared: Compared;
   readonly commit: string;
+  readonly stood: Stood;
   /** The name that git has for what each file held, by the file's path. */
   readonly files: ReadonlyMap<string, string>;
   /** Where each file that was moved is now, by its path before. */
@@ -68,7 +70,11 @@ function changesIn(printed: string): Pick<Past, 'moved' | 'gone'> {
 }
 
 /** Read which files a commit of main had, where those are now that were moved, and which are gone. */
-export function pastOf(compared: Compared, commit: string): Result<Past, CouldNotRunError> {
+export function pastOf(
+  compared: Compared,
+  commit: string,
+  stood: Stood,
+): Result<Past, CouldNotRunError> {
   const { top, runGit } = compared;
   const listed = runGit(['ls-tree', '-r', '-z', '--full-tree', commit], top);
   if (!listed.ok) {
@@ -76,7 +82,7 @@ export function pastOf(compared: Compared, commit: string): Result<Past, CouldNo
   }
   const differs = runGit([...DIFF, commit, '--', ...MAY_HOLD_PLANS], top);
   return differs.ok
-    ? ok({ compared, commit, files: filesIn(listed.value), ...changesIn(differs.value) })
+    ? ok({ compared, commit, stood, files: filesIn(listed.value), ...changesIn(differs.value) })
     : gitFails(compared, `what changed since ${commit}`, differs.error);
 }
 

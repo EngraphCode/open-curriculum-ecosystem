@@ -16,7 +16,7 @@ import {
   type Origins,
   type PlanName,
 } from './answer-rows.js';
-import { lineOf } from './plan-line.js';
+import { lineOf, type ListContext } from './plan-line.js';
 import { section } from './print.js';
 
 export interface NotAdvanced {
@@ -36,11 +36,20 @@ export function readNotAdvanced(row: Row, origins: Origins): Result<NotAdvanced,
     : ok({ plan: plan.value, text });
 }
 
-/** Nothing is printed where each goal has a delivery plan. */
-export const printNotAdvanced = (goals: readonly NotAdvanced[]): readonly string[] =>
-  goals.length === 0
+const UNDER_ERRORS =
+  'A goal may be on this list, or missing from it, because of a plan with an error.';
+
+/** Nothing is printed where each goal has a delivery plan. Under errors that is not known, so the empty list is printed. */
+export const printNotAdvanced = (
+  goals: readonly NotAdvanced[],
+  { isUnderErrors }: Pick<ListContext, 'isUnderErrors'>,
+): readonly string[] =>
+  goals.length === 0 && !isUnderErrors
     ? []
-    : section(
-        'Goals that no delivery plan advances yet',
-        goals.map(({ plan, text }) => lineOf(plan, `"${text}"`)),
-      );
+    : [
+        ...section(
+          'Goals that no delivery plan advances yet',
+          goals.map(({ plan, text }) => lineOf(plan, `"${text}"`)),
+        ),
+        ...(isUnderErrors ? [UNDER_ERRORS] : []),
+      ];

@@ -87,6 +87,18 @@ describe('printCheck', () => {
     );
   });
 
+  it('does not say to mend first here what main alone has wrong', () => {
+    const unread = { place: 'alpha/b.md', rule: 'plan-not-turtle', message: 'it is Markdown' };
+    const onMain = { place: 'alpha/c.md', rule: 'unreadable-on-main', message: 'it is bad' };
+    const told = [unread, { ...onMain, isOnMain: true as const }];
+    const lines = printCheck({ rulesRan: true, faults: told, ofReading: told, toReview: [] });
+
+    expect(lines.filter((line) => line.includes(' told by '))).toStrictEqual([
+      'Mend first what is told by plan-not-turtle. No rule sees what could not be read, so an error of another plan may follow from it.',
+      'What is told by unreadable-on-main is wrong on main, and each such error says what ends it. No rule sees what could not be read there, so an error of another plan may follow from it.',
+    ]);
+  });
+
   it('names each plan that is linked with a file that could not be read whole, and changes no count', () => {
     const unread = { place: 'alpha/b.md', rule: 'plan-not-turtle', message: 'it is Markdown' };
     const linkedWithUnread = [

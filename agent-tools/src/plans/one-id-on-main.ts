@@ -77,7 +77,7 @@ const refuse = (twice: ReadonlyMap<string, readonly Held[]>): Result<never, Coul
   return err({
     name: 'one-id-twice-on-main',
     message: onOneLine(
-      `Main has one id in more than one repository, so what it held of the two would be read as one plan: ${each.join('; ')}. Give one of them an id of its own there, or take it out.`,
+      `Main, at the commits that the plans are compared with, has one id in more than one repository, so what it held of the two would be read as one plan: ${each.join('; ')}. On main, give one of them an id of its own, or take it out. If that has been done since, merge it into what is checked out or, on main itself, wait for the next merge.`,
     ),
   });
 };

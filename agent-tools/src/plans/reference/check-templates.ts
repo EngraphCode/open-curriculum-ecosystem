@@ -9,7 +9,7 @@
 
 import path from 'node:path';
 
-import { err, ok, type Result } from '@oaknational/result';
+import { err, map, ok, type Result } from '@oaknational/result';
 
 import type { GitRunner } from '../../coordination/git.js';
 import type { PlanningOntology } from '../build-graph.js';
@@ -17,11 +17,13 @@ import { checkPlans } from '../check-plans.js';
 import type { CouldNotRunError } from '../command-result.js';
 import type { PlanWithEntries } from '../entry-facts.js';
 import type { PlanFileSystem } from '../file-system.js';
-import { placesIn } from '../find-places.js';
+import { placesIn, type ListedCheckout } from '../find-places.js';
+import { isMarkdown } from '../find-plans.js';
 import { planWordsOf } from '../plan-words.js';
 import { planIn } from '../read-roots.js';
+import { readTree } from '../read-tree.js';
 import { readTurtle } from '../read-turtle.js';
-import { pageAsRead } from '../turtle-page.js';
+import { isTurtle, pageAsRead } from '../turtle-page.js';
 import {
   planPath,
   PLANS_FOLDER,
@@ -39,8 +41,18 @@ export interface Checking {
   readonly now: number;
 }
 
-/** The made-up project is in no git, so it holds nothing at any commit. */
+/** The made-up project is in no git, so it holds nothing at any commit, and the disk lists its files. */
 const NO_GIT: GitRunner = () => err(new Error('The made-up project is in no git.'));
+
+/** The made-up project, with each file of it that could hold a plan. No template is one, by its ending. */
+async function projectIn(
+  cwd: string,
+  fileSystem: PlanFileSystem,
+): Promise<Result<ListedCheckout, CouldNotRunError>> {
+  const top = path.join(cwd, PROJECT_FOLDER);
+  const read = await readTree(fileSystem, top, (name) => isMarkdown(name) || isTurtle(name));
+  return map(read, (files) => ({ top, files: files.map((file) => file.path) }));
+}
 
 /**
  * Say of each template what is wrong with it as a plan, or to be looked at, a line for each. The
@@ -72,10 +84,14 @@ export async function faultsOf(
     return ok(unread);
   }
   const only = { repository: PROJECT, readWith: [PROJECT] };
+  const project = await projectIn(cwd, fileSystem);
+  if (!project.ok) {
+    return project;
+  }
   const checked = await checkPlans(
     { repositories: [PROJECT], plans, records: [], main: [], lists: { today: [only], onMain: [] } },
     ontology,
-    placesIn(new Map([[PROJECT, path.join(cwd, PROJECT_FOLDER)]]), fileSystem, words, NO_GIT),
+    placesIn(new Map([[PROJECT, project.value]]), fileSystem, words, NO_GIT),
     new Date(now).toISOString(),
   );
   return checked.ok

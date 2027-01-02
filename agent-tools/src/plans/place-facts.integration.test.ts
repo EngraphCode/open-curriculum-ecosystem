@@ -29,7 +29,7 @@ const ontology = unwrap(
 );
 
 const places = placesIn(
-  new Map([['alpha', '/work/alpha']]),
+  new Map([['alpha', { top: '/work/alpha', files: [] }]]),
   treeOf({
     '/work/alpha/lab/tools/one.ts': '',
     '/work/alpha/lab/two words.md': '',

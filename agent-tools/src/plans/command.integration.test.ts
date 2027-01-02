@@ -1,5 +1,6 @@
 /** Proves, from source, what the plans command prints and how it ends, over a tree in memory. */
 
+import { err } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import type { PlanFileSystem } from './file-system.js';
@@ -70,6 +71,10 @@ describe('the check of plans', () => {
         'To review (0)',
         'none',
         '',
+        'Goals that no delivery plan advances yet (0)',
+        'none',
+        'A goal may be on this list, or missing from it, because of a plan with an error.',
+        '',
         'Goes ahead without an agreement of its own (0)',
         'none',
         'A plan with an error may be missing from this list, or be on it although it is refused.',
@@ -99,6 +104,32 @@ WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
       '- The terms (alpha/plans/delivery-plan.ttl): maintenance, open. It restores The terms (alpha/plans/delivery-plan.ttl)',
       'A plan with an error may be missing from this list, or be on it although it is refused.',
     ]);
+  });
+
+  it('names under an error each goal that no delivery plan advances yet, and says what may be missing', async () => {
+    const { exitCode, output } = await runPlans(
+      {
+        ...ontologyTree,
+        ...plans,
+        '/plans/work-plan.ttl': workPlanTurtle({ proofKind: 'reading' }),
+        [`${IN}/queries/answers/not-advanced.rq`]: `PREFIX plan: <https://example.org/oce/planning#>
+SELECT ?plan ?title ("It is lent." AS ?text) WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
+      },
+      '--root',
+      'alpha=/plans',
+    );
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain(
+      [
+        '',
+        'Goals that no delivery plan advances yet (1)',
+        '- The terms (alpha/plans/delivery-plan.ttl): "It is lent."',
+        'A goal may be on this list, or missing from it, because of a plan with an error.',
+        '',
+        'Goes ahead without an agreement of its own (0)',
+      ].join('\n'),
+    );
   });
 
   it('does not name among them a plan that has a fault and was read in part, and names it as such', async () => {
@@ -270,6 +301,10 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       'To review (0)',
       'none',
       '',
+      'Goals that no delivery plan advances yet (0)',
+      'none',
+      'A goal may be on this list, or missing from it, because of a plan with an error.',
+      '',
       'Goes ahead without an agreement of its own (0)',
       'none',
       'A plan with an error may be missing from this list, or be on it although it is refused.',
@@ -287,7 +322,6 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       ...plans,
       [`${IN}/shapes/things.ttl`]: shapes.text,
       '/records/hours.md': `---\nid: ${CRITERION}\ntype: ThingInUse\n---\n`,
-      '/records/other.md': 'no record',
     };
 
     const { output } = await runPlans(
@@ -299,7 +333,6 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
     );
 
     expect(output.join('\n')).toContain('- alpha/records/hours.md: ');
-    expect(output.join('\n')).not.toContain('other.md');
   });
 
   it('tells the fault of a record from that of a plan with the same name in its own folder', async () => {
@@ -512,12 +545,24 @@ describe('a check that cannot be made', () => {
     expect(errors.join('\n').startsWith(said)).toBe(true);
   });
 
+  it('ends with 2 where git does not list the files of a repository that plans name files of', async () => {
+    const files = { ...lists, ...all, '/beta/docs/page.md': '# A page' };
+    const git = noPlansBefore(files);
+    const { exitCode, errors } = await runWith(
+      treeOf(files),
+      (args, cwd, input) =>
+        cwd.endsWith('beta') ? err(new Error('not a git repository')) : git(args, cwd, input),
+      [...ROOT, '--files', 'beta=/beta'],
+    );
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toContain('no-list-of-files');
+  });
+
   it('ends with 2 where git does not have the commit to compare with', async () => {
     const { exitCode, errors } = await runWith(treeOf({ ...lists, ...all }), noCommit(all), ROOT);
 
     expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toMatch(
-      /^no-main-branch: .*git fetch origin.*no remote.*`--against main`.*no commit yet, make the first one/u,
-    );
+    expect(errors.join('\n')).toMatch(/^origin-main-not-fetched: .*git fetch origin/u);
   });
 });

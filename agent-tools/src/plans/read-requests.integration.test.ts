@@ -161,6 +161,10 @@ describe('the register of requests', () => {
       'Requests (1)',
       '- alpha: of the 1 open, 1 is named by no plan that was read, or only by plans that were stopped or retired. Of the others, 0 hold for all work and 0 are settled',
       '',
+      'Goals that no delivery plan advances yet (0)',
+      'none',
+      'A goal may be on this list, or missing from it, because of a plan with an error.',
+      '',
       'Goes ahead without an agreement of its own (0)',
       'none',
       'A plan with an error may be missing from this list, or be on it although it is refused.',
@@ -196,7 +200,7 @@ describe('the register of requests', () => {
   it.each([
     ['is counted', [], '\n\nIn progress', 'test'],
     ['is listed', ['--requests'], '\n\nIn progress', 'test'],
-    ['is counted under errors', [], '\n\nGoes ahead', 'reading'],
+    ['is counted under errors', [], '\n\nGoals that no delivery plan advances yet (0)', 'reading'],
   ])('names the folder that is passed over, where it %s', async (_, argv, next, proofKind) => {
     const naming = `title: Lend one tool\nrequests:\n  - id: ${id(50)}\n    request: ${id(10)}\n`;
 

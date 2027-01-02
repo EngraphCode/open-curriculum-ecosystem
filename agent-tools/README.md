@@ -112,18 +112,32 @@ its own fields before what follows from its links. So mend the first fault first
 for another or conflict with one, and with which;
 what is stated with nobody acting on it; and which proofs nobody writes yet, since they
 name no file, or one that is not there and that no plan writes. `--map` adds what serves
-what. By itself it reads this repository's own plans. For another repository's,
+what. With an error it prints only the requests, the goals that no delivery plan advances yet, and the upkeep that goes
+ahead without an agreement of its own. By itself it reads this repository's own plans. For another repository's,
 give `--root <repository>=<whole path>`, with the folder that holds them.
-`--files` gives the checkout of a repository whose files the plans name, and
-`--records` a folder of decision records or things in use. The command compares
-the plans with those of `origin/main` where the branch left it, and prints that commit. A plan there in an older
+`--files` gives the checkout of a repository whose files the plans name. A folder that a plan names is searched to its
+bottom, among the files that git lists, and may hold no plan that was not read. No link is followed, so a link to a folder
+counts as such a plan, and so does each place behind it.
+`--records` gives a folder of decision records or things in use. Each file there is one of these, as a page of Markdown or
+as Turtle, or is refused, also a `README.md`, and a page with a second record further down. Three things are passed over:
+`.DS_Store`, which macOS makes by itself; what is neither Turtle nor a record in `records/non-compliant-plans/`, since the
+human engineer had that one folder left out of the check; and a file that the run reads as something else, such as a plan.
+The command compares
+the plans with those of `origin/main` where the branch left it, and prints that commit. A merge that waits to be committed
+counts as made, of however many branches. A plan there in an older
 form is read as far as it goes, and the print names what could not be compared. One that cannot be read there is
 an error, also once it is mended here, since nobody can compare it with what it was. If main has been mended since, merge
 main into the branch. On main itself the plans are compared with those before its last merge, so there the error ends with
-the next merge after the mend. Only a page of Markdown is told no more once it is moved, unchanged, to
+the next merge after the mend. While a file that git tracks is changed there and in no commit, they are compared with those
+of its last commit. A file that git was told to say nothing of (`git update-index --assume-unchanged` or
+`--skip-worktree`) counts as changed there, since git hides it if it is.
+A local main that is ahead of `origin/main` is compared as a branch is, with main where it left that.
+A commit that main has only by a branch that it merged is refused where it is checked out by its id or
+as `main`, since main never stood there. Only a page of Markdown is told no more once it is moved, unchanged, to
 `records/non-compliant-plans/`, and the move counts once its new place is staged with `git add`. `--against` is for a
-repository with no remote: it takes main by the name of its branch. Where `origin/main` is known, a branch that stands at
-another commit is refused. Where it is not, any branch is taken, also one at an older commit of main. A plan of today that cannot be
+repository with no remote: there it takes the branch `main`, and no other. Where there is a remote, the plans are compared
+with `origin/main` alone, as it was last fetched. Until it has been fetched the command does nothing but say how to fetch
+it, and a branch that is given is refused where it stands at another commit. A plan of today that cannot be
 read, or that is in Markdown, is an error too, which also says what is wrong with it on main. So is a file that
 the disk does not give, one that is not UTF-8, one with another ending in the folder of plans, and a symbolic link, which is
 never followed. The rules get what can be read of each such file. What they find in it is not told. Nothing else that is

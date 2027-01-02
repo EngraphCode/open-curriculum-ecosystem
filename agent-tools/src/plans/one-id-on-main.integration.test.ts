@@ -39,6 +39,7 @@ const beta: Tree = { [LISTS]: lists, [WORK_FILE]: own };
 const ON_MAIN_ITSELF: Says = {
   'HEAD^{commit}': ok('tip\n'),
   'merge-base': ok('tip\n'),
+  'rev-list': ok('tip first second\n'),
   HEAD: ok('refs/heads/main\n'),
 };
 
@@ -92,6 +93,7 @@ describe('one id on main in two repositories', () => {
       /^one-id-twice-on-main: .*alpha\/.agent\/plans\/tiers\/work-plan\.ttl and beta\/.agent\/plans\/tiers\/work-plan\.ttl/u,
     );
     expect(errors.join('\n')).toContain(id);
+    expect(errors.join('\n')).toContain('merge it into what is checked out');
     expect(errors.join('\n')).not.toContain('--against');
   });
 

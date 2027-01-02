@@ -27,6 +27,8 @@ interface ToldOfFile {
   readonly rule: string;
   readonly message: string;
   readonly field?: string;
+  /** True where it is the file as main has it. */
+  readonly isOnMain?: true;
 }
 
 /** The faults of files, or the one that belongs to no file. */
@@ -57,10 +59,9 @@ export function toLoaderFault(error: FaultOfFile): OfReading<ToldOfFile> {
     rule: name,
     message: name === 'bad-id' ? `${message} ${HOW_TO_WRITE_AN_ID}` : message,
   };
-  return {
-    fault: key === undefined ? fault : { ...fault, field: key },
-    ...('isOnMain' in error && { placeNowOfMain: place }),
-  };
+  return 'isOnMain' in error
+    ? { fault: { ...fault, isOnMain: true }, placeNowOfMain: place }
+    : { fault: key === undefined ? fault : { ...fault, field: key } };
 }
 
 /** What is said of a file that is no plan as it stands. */
@@ -72,6 +73,6 @@ export const toUnreadFault = ({ error: { name, message }, ...file }: UnreadIn): 
 
 /** The same for a file of main, with where that file is today. */
 export const toUnreadOnMain = (file: UnreadIn): OfReading<ToldOfFile> => ({
-  fault: toUnreadFault(file),
+  fault: { ...toUnreadFault(file), isOnMain: true },
   placeNowOfMain: fileOf({ ...file, path: file.pathNow ?? file.path }),
 });

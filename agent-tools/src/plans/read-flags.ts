@@ -38,7 +38,8 @@ delivery plan advances yet; which proofs nobody writes yet, since they name no
 file; and the upkeep that goes ahead, or has
 ended, without an agreement of its own, with what it restores: small bug fixes, answers to critical
 advisories, small maintenance, also where it was stopped, and maintenance of a criterion, with
-whether the agreement to the strategic plan above covers it. That list is printed under errors too.
+whether the agreement to the strategic plan above covers it. That list and the one of the goals are
+printed under errors too.
 A root is a folder of plans. A plan is a file in it, at any depth, whose name ends in .ttl,
 since a plan is Turtle. A README.md with words about the plans is passed over, and so is a .DS_Store. Any
 other file in a root is refused, and so is a plan in Markdown, wherever it lies. A Turtle file
@@ -61,12 +62,18 @@ Options (none is required):
   --files <repository>=<checkout>  The checkout of another repository, in which the files that the
                                    plans name are looked for. That of each root is found by itself.
   --records <repository>=<folder>  A folder that holds decision records or things in use of a
-                                   repository. May be given more than once.
+                                   repository, each a page of Markdown or Turtle. Any other file in
+                                   it is refused, but for .DS_Store, what is neither Turtle nor a
+                                   record in records/non-compliant-plans/, and what is read as
+                                   something else, such as a plan. May be given more than once.
   --against <branch>               Main, by the name of its branch: main, where the repository has no
-                                   remote. Where ${MAIN} is known, it has to be at the same commit.
+                                   remote, and no other there. Where it has one, ${MAIN} has to
+                                   be fetched, and a branch that is given to be at the same commit.
                                    The plans are compared with those at the commit where the branch
                                    that is checked out left it or, on main itself, at the commit
-                                   before the merge. Default: ${MAIN}
+                                   before the merge, whatever branch is given. While a file that git
+                                   tracks is changed there and in no commit, it is the last commit of
+                                   main. Default: ${MAIN}
   --requests                       Print every request too, in the words that it was asked in: first the
                                    open ones that no plan that was read names, or only plans that were
                                    stopped or retired, then those that a plan or a decision record
