@@ -2667,7 +2667,8 @@
               "to": "state: met\n"
             }
           ],
-          "also": ["enters-with-nothing at example/initiatives/more.md"]
+          "also": ["enters-with-nothing at example/initiatives/more.md",
+"step-not-declared at example/initiatives/more.md"]
         },
         {
           "at": ["example/initiatives/more.md"],
@@ -2930,7 +2931,8 @@
           ],
           "says": {
             "example/strategic-plans/first-loans.md": "This plan is now `done`, and it holds no agreement of the human engineer. No plan of its level comes to that state without one, and that the main branch already has the plan does not count as one. Ask them, or find where they agreed. Until then, start no more work under the plan, and halt what should not go on. If they agree, write that in `agreed`, with a new `id` from `pnpm agent-tools:plans --ids 1`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`. If not, an active strategic plan becomes a `sketch` or, if a plan under it has started, `stopped` once all under it have ended, and an active initiative `inactive`."
-          }
+          },
+"also": ["step-not-declared at example/strategic-plans/first-loans.md"]
         }
       ],
       "twins": [
@@ -3347,7 +3349,8 @@
               "agree": "example/initiatives/more.md"
             }
           ],
-          "also": ["enters-with-nothing at example/initiatives/more.md"]
+          "also": ["enters-with-nothing at example/initiatives/more.md",
+"step-not-declared at example/initiatives/more.md"]
         },
         [
           {
@@ -3438,27 +3441,7 @@
             "mainHeldThis": true
           }
         ],
-        [
-          {
-            "do": "all the work under the first loans is done"
-          },
-          {
-            "agree": "example/strategic-plans/first-loans.md"
-          },
-          {
-            "in": "example/strategic-plans/first-loans.md",
-            "from": "state: active\n",
-            "to": "state: live\n"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/strategic-plans/first-loans.md",
-            "from": "state: live\n",
-            "to": "state: done\n"
-          }
-        ],
+        {"changes": [{"do": "all the work under the first loans is done"}, {"agree": "example/strategic-plans/first-loans.md"}, {"in": "example/strategic-plans/first-loans.md", "from": "state: active\n", "to": "state: live\n"}, {"mainHeldThis": true}, {"in": "example/strategic-plans/first-loans.md", "from": "state: live\n", "to": "state: done\n"}], "also": ["step-not-declared at example/strategic-plans/first-loans.md"]},
         [
           {
             "copy": "example/strategic-plans/first-loans.md",

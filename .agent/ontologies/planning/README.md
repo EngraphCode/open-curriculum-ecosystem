@@ -137,6 +137,8 @@ rule and one state, so a state that is added needs a reason too. The rule `state
 
 Each step from one state to another that a plan may take is a `plan:AllowedStep` in `planning.ttl`, from `plan:new` too.
 The rule `step-not-declared` refuses every other: a step is allowed by a line there, and by no change of a rule.
+Where the main branch has a plan with no `state`, or with one that its level does not have, the plan is asked as a new one. So a
+wrong state can be put right, and may take two changes: no plan goes from one straight to an end that a new plan may not have.
 No initiative, strategic plan or delivery plan ends in the change that brings it in. A work plan and a job card may.
 
 ## A plan whose work is paused
