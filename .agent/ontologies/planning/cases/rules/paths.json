@@ -377,6 +377,10 @@
             "to": "  - another/shelf/list.md\n"
           },
           {
+            "plansOf": "another",
+            "lieIn": ".agent/plans/turtle/"
+          },
+          {
             "repository": "another"
           },
           {
@@ -396,7 +400,7 @@
         {
           "at": ["example/work-plans/label.md"],
           "says": {
-            "example/work-plans/label.md": "The field `documents: path` leads to `example/records/non-compliant-plans/labels.md`, and that is no plan in the folder of plans of a repository that was read, or it holds a plan that is not. A plan names only plans that are there. Name the one that holds this now, or take the field out. No link is followed. If one is at, in or above this place, put the folder itself there, or take the link out."
+            "example/work-plans/label.md": "The field `documents: path` leads to `example/records/non-compliant-plans/labels.md`, and that is no plan in the folder of plans of the repository that this plan stands in, or it holds a plan that is not. A plan names only plans that are there. Name the one that holds this now, or take the field out. A change to a plan of another repository is planned in that repository. No link is followed. If one is at, in or above this place, put the folder itself there, or take the link out."
           },
           "changes": [
             {
@@ -412,7 +416,7 @@
         {
           "at": ["example/work-plans/list.md"],
           "says": {
-            "example/work-plans/list.md": "The field `writes` leads to `example/records/non-compliant-plans`, and that is no plan in the folder of plans of a repository that was read, or it holds a plan that is not. A plan names only plans that are there. Name the one that holds this now, or take the field out. No link is followed. If one is at, in or above this place, put the folder itself there, or take the link out."
+            "example/work-plans/list.md": "The field `writes` leads to `example/records/non-compliant-plans`, and that is no plan in the folder of plans of the repository that this plan stands in, or it holds a plan that is not. A plan names only plans that are there. Name the one that holds this now, or take the field out. A change to a plan of another repository is planned in that repository. No link is followed. If one is at, in or above this place, put the folder itself there, or take the link out."
           },
           "changes": [
             {
@@ -425,7 +429,7 @@
         {
           "at": ["example/.agent/plans/turtle/work-plans/list.md"],
           "says": {
-            "example/.agent/plans/turtle/work-plans/list.md": "The field `find_first: path` leads to `example/.agent/plans/tiers/work-plans/list.md`, and that is no plan in the folder of plans of a repository that was read, or it holds a plan that is not. A plan names only plans that are there. Name the one that holds this now, or take the field out. No link is followed. If one is at, in or above this place, put the folder itself there, or take the link out."
+            "example/.agent/plans/turtle/work-plans/list.md": "The field `find_first: path` leads to `example/.agent/plans/tiers/work-plans/list.md`, and that is no plan in the folder of plans of the repository that this plan stands in, or it holds a plan that is not. A plan names only plans that are there. Name the one that holds this now, or take the field out. A change to a plan of another repository is planned in that repository. No link is followed. If one is at, in or above this place, put the folder itself there, or take the link out."
           },
           "changes": [
             {
@@ -635,6 +639,126 @@
               "to": "title: Label the shelf\ndocuments:\n  - id: {new1}\n    path: example/docs/old-labels.md\n"
             }
           ]
+        },
+        {
+          "at": ["example/work-plans/label.md"],
+          "says": {
+            "example/work-plans/label.md": "The field `documents: path` leads to `another/.agent/plans/turtle/planning-vision.md`, and that is no plan in the folder of plans of the repository that this plan stands in, or it holds a plan that is not. A plan names only plans that are there. Name the one that holds this now, or take the field out. A change to a plan of another repository is planned in that repository. No link is followed. If one is at, in or above this place, put the folder itself there, or take the link out."
+          },
+          "changes": [
+            {
+              "do": "another repository is read, and keeps its plans in a folder"
+            },
+            {
+              "place": "another/.agent/plans/turtle/planning-vision.md"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "title: Label the shelf\n",
+              "to": "title: Label the shelf\ndocuments:\n  - id: {new4}\n    path: another/.agent/plans/turtle/planning-vision.md\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "do": "another repository is read, and keeps its plans in a folder"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - example/shelf/list.md\n",
+              "to": "  - example/shelf/list.md\n  - another/.agent/plans/turtle/work-plans/new.md\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "do": "another repository is read, and keeps its plans in a folder"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - example/shelf/list.md\n",
+              "to": "  - example/shelf/list.md\n  - another/.Agent/Plans/Turtle/work-plans/new.md\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "do": "another repository is read, and keeps its plans in a folder"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - example/shelf/list.md\n",
+              "to": "  - example/shelf/list.md\n  - another/.agent/\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "do": "another repository is read, and keeps its plans in a folder"
+            },
+            {
+              "place": "another/.agent/plans/turtle/page.test.ts"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "runs: example/tests/page.test.ts",
+              "to": "runs: another/.agent/plans/turtle/page.test.ts"
+            }
+          ]
+        },
+        {
+          "at": [
+            "another/.agent/plans/turtle/work-plans/label.md",
+            "example/delivery-plans/shelf.md",
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "do": "another repository is read, and keeps its plans in a folder"
+            },
+            {
+              "move": "example/work-plans/label.md",
+              "to": "another/work-plans/label.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWait)",
+            "in no plan (https://example.org/oce/planning#bWait)",
+            "in no plan (https://example.org/oce/planning#cWait)",
+            "in no plan (https://example.org/oce/planning#dWait)",
+            "in no plan (https://example.org/oce/planning#eWait)",
+            "in no plan (https://example.org/oce/planning#fWait)",
+            "in no plan (https://example.org/oce/planning#aNoWait)"
+          ],
+          "says": {
+            "in no plan (https://example.org/oce/planning#aWait)": "The field `first thing` leads to `initiatives/lending.ttl` in the repository `another`, and that is no plan in the folder of plans of the repository that this plan stands in, or it holds a plan that is not. A plan names only plans that are there. Name the one that holds this now, or take the field out. A change to a plan of another repository is planned in that repository. No link is followed. If one is at, in or above this place, put the folder itself there, or take the link out."
+          },
+          "changes": [
+            {
+              "do": "another repository is read, and keeps its plans in a folder"
+            },
+            {
+              "do": "another repository has an initiative of its own"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:ToldWait a owl:Class ;",
+              "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait plan:aWait , plan:bWait , plan:cWait ; plan:tellsNoWait plan:aNoWait .\nplan:bEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book-c}> ; plan:ofField plan:text ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait plan:dWait , plan:eWait .\nplan:cEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book-p}> ; plan:ofField plan:shows ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait plan:fWait .\n<https://example.org/oce/planning/{new5}> a plan:Entry ; plan:entryOf <https://example.org/oce/planning/b000000b-0000-7000-8000-000000000004> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" .\nplan:aWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/b000000b-0000-7000-8000-000000000004> ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\nplan:bWait a plan:ToldWait ; plan:firstThing plan:withinPlan ; plan:firstWithin <https://example.org/oce/planning/b000000b-0000-7000-8000-000000000004> ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\nplan:cWait a plan:ToldWait ; plan:firstThing plan:outsideEvent ; plan:thenThing plan:withinPlan ; plan:thenWithin <https://example.org/oce/planning/b000000b-0000-7000-8000-000000000004> ; plan:holdsBack plan:toStart .\nplan:dWait a plan:ToldWait ; plan:firstThing plan:outsideEvent ; plan:thenThing <https://example.org/oce/planning/b000000b-0000-7000-8000-000000000006> ; plan:holdsBack plan:toStart .\nplan:eWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/b000000b-0000-7000-8000-000000000007> ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\nplan:fWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new5}> ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\nplan:aNoWait a plan:ToldNoWait ; plan:firstThing <https://example.org/oce/planning/b000000b-0000-7000-8000-000000000004> ; plan:thenThing plan:outsideEvent .\n\nplan:ToldWait a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [
@@ -715,6 +839,54 @@
             "in": "example/work-plans/label.md",
             "from": "title: Label the shelf\n",
             "to": "title: Label the shelf\ndocuments:\n  - id: {new1}\n    path: example/docs/old-labels.md\n"
+          }
+        ],
+        [
+          {
+            "do": "another repository is read, and keeps its plans in a folder"
+          },
+          {
+            "do": "another repository has an initiative of its own"
+          },
+          {
+            "place": "example/planning-vision.md"
+          },
+          {
+            "place": "another/docs/guide.md"
+          },
+          {
+            "place": "another/.agent/plans/README.md"
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "title: Label the shelf\n",
+            "to": "title: Label the shelf\ndocuments:\n  - id: {new4}\n    path: example/planning-vision.md\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\ndocuments:\n  - id: {new6}\n    path: another/docs/guide.md\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "title: Put up the sign\n",
+            "to": "title: Put up the sign\ndocuments:\n  - id: {new7}\n    path: another/.agent/plans/README.md\n"
+          }
+        ],
+        [
+          {
+            "do": "another repository is read, and keeps its plans in a folder"
+          },
+          {
+            "do": "another repository has an initiative of its own"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:ToldWait a owl:Class ;",
+            "to": "plan:anEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait plan:aWait , plan:bWait , plan:cWait ; plan:tellsNoWait plan:aNoWait .\nplan:bEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book-c}> ; plan:ofField plan:text ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait plan:dWait , plan:eWait .\nplan:cEntry a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{book-p}> ; plan:ofField plan:shows ; plan:place 1 ; plan:text \"Nobody can find it.\" ; plan:tellsWait plan:fWait .\n<https://example.org/oce/planning/{new5}> a plan:Entry ; plan:entryOf <https://example.org/oce/planning/{init}> ; plan:ofField plan:why ; plan:place 1 ; plan:text \"Nobody can find it.\" .\nplan:aWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{init}> ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\nplan:bWait a plan:ToldWait ; plan:firstThing plan:withinPlan ; plan:firstWithin <https://example.org/oce/planning/{init}> ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\nplan:cWait a plan:ToldWait ; plan:firstThing plan:outsideEvent ; plan:thenThing plan:withinPlan ; plan:thenWithin <https://example.org/oce/planning/{init}> ; plan:holdsBack plan:toStart .\nplan:dWait a plan:ToldWait ; plan:firstThing plan:outsideEvent ; plan:thenThing <https://example.org/oce/planning/{init-c}> ; plan:holdsBack plan:toStart .\nplan:eWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{init-p}> ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\nplan:fWait a plan:ToldWait ; plan:firstThing <https://example.org/oce/planning/{new5}> ; plan:thenThing plan:outsideEvent ; plan:holdsBack plan:toStart .\nplan:aNoWait a plan:ToldNoWait ; plan:firstThing <https://example.org/oce/planning/{init}> ; plan:thenThing plan:outsideEvent .\n\nplan:ToldWait a owl:Class ;"
+          },
+          {
+            "stampOntology": true
           }
         ]
       ]
@@ -1446,11 +1618,11 @@
               "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
               "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
             },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
-},
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+            },
             {
               "in": "example/work-plans/more-1.md",
               "from": "plan: {shelf}",
@@ -1641,9 +1813,9 @@
           {
             "remove": "example/delivery-plans/book.md"
           },
-{
-"remove": "example/work-plans/loans.md"
-},
+          {
+            "remove": "example/work-plans/loans.md"
+          },
           {
             "mainHeldThis": true
           },
@@ -2566,6 +2738,39 @@
         "in": "example/strategic-plans/yard.md",
         "from": "plan: {init}",
         "to": "plan: b000000a-0000-7000-8000-000000000004"
+      }
+    ],
+    "another repository is read, and keeps its plans in a folder": [
+      {
+        "repository": "another"
+      },
+      {
+        "plansOf": "another",
+        "lieIn": ".agent/plans/turtle/"
+      },
+      {
+        "write": "another/planning-vision.md",
+        "text": "---\nid: {new1}\nversion: 01a2b941-3aee-7653-80f2-0bdd7d9760f2\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b941-3aee-7585-80f2-0bdd7d9760f2\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n\n## Who gains\n\n- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n"
+      },
+      {
+        "listOf": "example",
+        "readWith": ["example", "another"]
+      },
+      {
+        "listOf": "another",
+        "readWith": ["another", "example"]
+      }
+    ],
+    "another repository has an initiative of its own": [
+      {
+        "copy": "example/initiatives/borrowing.md",
+        "to": "another/initiatives/lending.md",
+        "title": "Neighbours lend"
+      },
+      {
+        "in": "another/initiatives/lending.md",
+        "from": "plan: {vision}",
+        "to": "plan: {new1}"
       }
     ]
   }

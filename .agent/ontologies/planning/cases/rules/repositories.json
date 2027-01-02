@@ -446,6 +446,12 @@
               "from": "criteria:\n",
               "to": "shares_interface_with:\n  - id: {new4}\n    plan: {label}\ncriteria:\n"
             }
+          ],
+          "also": [
+            "plan-not-in-folder at another/work-plans/label.md",
+            "plan-not-in-folder at example/delivery-plans/shelf.md",
+            "plan-not-in-folder at example/work-plans/list.md",
+            "plan-not-in-folder at example/work-plans/sign.md"
           ]
         },
         {
@@ -466,6 +472,12 @@
               "from": "criteria:\n",
               "to": "conflicts_with:\n  - id: {new4}\n    plan: {label}\ncriteria:\n"
             }
+          ],
+          "also": [
+            "plan-not-in-folder at another/work-plans/label.md",
+            "plan-not-in-folder at example/delivery-plans/shelf.md",
+            "plan-not-in-folder at example/work-plans/list.md",
+            "plan-not-in-folder at example/work-plans/sign.md"
           ]
         },
         {
@@ -485,6 +497,11 @@
               "listOf": "another",
               "readWith": ["another"]
             }
+          ],
+          "also": [
+            "plan-not-in-folder at another/work-plans/label.md",
+            "plan-not-in-folder at example/delivery-plans/shelf.md",
+            "plan-not-in-folder at example/work-plans/list.md"
           ]
         },
         {
@@ -522,7 +539,8 @@
               "from": "kind: new work\nserves:\n  - id: b000000b-0000-7000-8000-000000000037\n    plan: {shelf}",
               "to": "kind: maintenance\nrestores:\n  - id: b000000b-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
             }
-          ]
+          ],
+          "also": ["plan-not-in-folder at another/work-plans/alone.md"]
         },
         {
           "at": ["another/work-plans/alone.md"],
@@ -543,22 +561,32 @@
               "to": "kind: maintenance\nrestores:\n  - id: b000000b-0000-7000-8000-000000000037\n    criterion: {yard-c}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
             }
           ],
-          "also": ["ended-with-unmet at example/strategic-plans/yard.md"]
+          "also": [
+            "ended-with-unmet at example/strategic-plans/yard.md",
+            "plan-not-in-folder at another/work-plans/alone.md"
+          ]
         }
       ],
       "twins": [
-        [
-          {
-            "do": "another repository is read"
-          },
-          {
-            "do": "the job of the label is planned in another repository"
-          },
-          {
-            "listOf": "example",
-            "readWith": ["example", "another"]
-          }
-        ]
+        {
+          "changes": [
+            {
+              "do": "another repository is read"
+            },
+            {
+              "do": "the job of the label is planned in another repository"
+            },
+            {
+              "listOf": "example",
+              "readWith": ["example", "another"]
+            }
+          ],
+          "also": [
+            "plan-not-in-folder at another/work-plans/label.md",
+            "plan-not-in-folder at example/delivery-plans/shelf.md",
+            "plan-not-in-folder at example/work-plans/list.md"
+          ]
+        }
       ]
     }
   ]

@@ -88,7 +88,8 @@
               "from": "    plan: {vision}\n",
               "to": "    plan: {new1}\n"
             }
-          ]
+          ],
+          "also": ["plan-not-in-folder at example/initiatives/borrowing.md"]
         }
       ],
       "twins": [
@@ -309,6 +310,10 @@
           "changes": [
             {
               "do": "another repository is read, and has its vision"
+            },
+            {
+              "plansOf": "another",
+              "lieIn": ".agent/plans/turtle/"
             },
             {
               "in": "example/opening-hours.md",

@@ -98,9 +98,9 @@
       {
         "remove": "example/delivery-plans/book.md"
       },
-{
-"remove": "example/work-plans/loans.md"
-},
+      {
+        "remove": "example/work-plans/loans.md"
+      },
       {
         "in": "example/work-plans/list.md",
         "from": "state: open\n",
@@ -459,9 +459,9 @@
           {
             "remove": "example/delivery-plans/book.md"
           },
-{
-"remove": "example/work-plans/loans.md"
-}
+          {
+            "remove": "example/work-plans/loans.md"
+          }
         ],
         [
           {
@@ -1251,7 +1251,8 @@
           ],
           "also": [
             "initiative-vision-elsewhere at example/initiatives/borrowing.md",
-            "agreement-replaced at example/initiatives/borrowing.md"
+            "agreement-replaced at example/initiatives/borrowing.md",
+            "plan-not-in-folder at example/initiatives/borrowing.md"
           ]
         },
         {
@@ -1318,11 +1319,11 @@
             "from": "kind: new work\n",
             "to": "kind: maintenance\n"
           },
-{
-"in": "example/work-plans/loans.md",
-"from": "kind: new work\n",
-"to": "kind: maintenance\n"
-},
+          {
+            "in": "example/work-plans/loans.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          },
           {
             "in": "example/delivery-plans/book.md",
             "from": "serves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",

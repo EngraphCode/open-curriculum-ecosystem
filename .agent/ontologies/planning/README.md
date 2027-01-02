@@ -303,17 +303,20 @@ that looks for the place passes over a path that is wrong, so that a person is t
 ## A plan names only plans that are in the folder of plans
 
 `plan-not-in-folder` refuses a field of any plan, also of one that has ended, that leads to a plan which is not in the
-folder of plans of a repository that is read. It looks at each `plan:path`, `plan:runs`, `plan:script` and `plan:writes`, at each link to a
+folder of plans of its own repository. A plan of another repository is refused too, also where that repository is read: work on it is
+planned there. The rule looks at each `plan:path`, `plan:runs`, `plan:script` and `plan:writes`, at each link to a
 plan or to a criterion, and at the addresses in a wait that an entry tells, and its message says the field and where it leads.
 
 - **By a path,** a plan is known to lie elsewhere where the place holds a plan that was not read, in whichever folder and of whichever
   repository whose files are looked in, which the program says as `plan:holdsPlanNotRead`; where the path leads into a folder of
-  `.agent/plans/` that is not the folder of plans; or where it leads to a plan that was read from another place. So a file that is gone is
+  `.agent/plans/` that is not the folder of plans; or where it leads to a plan that was read from another place. So is a place in the folder of plans
+  of another repository that is read, and a folder that holds that folder. So a file that is gone is
   refused too, and so is a page in such a folder that is no plan. A file at the top of `.agent/plans/`, such as its README, is let pass.
   A folder is looked at to its bottom, among the files that git lists. No link is followed, so a place is refused too where a link
   to a folder, or one that a plan could be read by, is at, in or above it.
 - **By an id,** a link to a plan that was not read is refused before the rules run, as `links-nowhere`. This rule refuses a
-  link to a plan that was read from elsewhere, and an id in `plan:firstThing` or `plan:thenThing` that nothing has.
+  link to a plan that was read from elsewhere or stands in another repository, a wait for such a plan, for a part of it or for an entry
+  of it, and an id in `plan:firstThing` or `plan:thenThing` that nothing has.
 
 `plan:readsPlansIn` says which folders of plans were read, in the form of a `plan:placeKey`. What the rule does not see is
 a plan that is only spoken of in the words of an entry, or in a command.
@@ -394,8 +397,8 @@ Beside `plan:withinPlan` the wait itself has the id of that plan or job card, on
 A wait inside one plan names the same plan at both ends, so a query for chains between plans has to leave such a wait out.
 
 The rule `told-within-plan` refuses the value with no id, an id beside any other value, and an address that is no plan
-or job card that the check reads, such as that of a criterion. A plan of another repository is read only where the check is
-given that repository as a root.
+or job card that the check reads, such as that of a criterion. That plan stands in the repository of the plan that
+tells the wait: `plan-not-in-folder` refuses any other.
 
 `told-end-declared` refuses a `plan:firstThing` or a `plan:thenThing` that is neither a declared `plan:WaitEnd` nor the id of a
 thing in a plan, the base of the plans with a UUIDv7: a misspelt end, an address of another site, or an id with more after it. An id

@@ -376,201 +376,201 @@
         "to": "example/delivery-plans/more-1.md",
         "title": "More of it 1"
       },
-{
-"copy": "example/work-plans/loans.md",
-"to": "example/work-plans/more-1.md",
-"title": "The job of more-1"
-},
-{
-"in": "example/work-plans/more-1.md",
-"from": "plan: {book}",
-"to": "plan: b000000a-0000-7000-8000-00000000002a"
-},
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
-"to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-00000000005b\n"
-},
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-00000000005b\n"
-},
+      {
+        "copy": "example/work-plans/loans.md",
+        "to": "example/work-plans/more-1.md",
+        "title": "The job of more-1"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "plan: {book}",
+        "to": "plan: b000000a-0000-7000-8000-00000000002a"
+      },
+      {
+        "in": "example/delivery-plans/more-1.md",
+        "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
+        "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-00000000005b\n"
+      },
+      {
+        "in": "example/delivery-plans/more-1.md",
+        "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+        "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-00000000005b\n"
+      },
       {
         "copy": "example/delivery-plans/book.md",
         "to": "example/delivery-plans/more-2.md",
         "title": "More of it 2"
       },
-{
-"copy": "example/work-plans/loans.md",
-"to": "example/work-plans/more-2.md",
-"title": "The job of more-2"
-},
-{
-"in": "example/work-plans/more-2.md",
-"from": "plan: {book}",
-"to": "plan: b000000c-0000-7000-8000-00000000002a"
-},
-{
-"in": "example/delivery-plans/more-2.md",
-"from": "      id: b000000c-0000-7000-8000-000000000053\n      plan: {loans}\n",
-"to": "      id: b000000c-0000-7000-8000-000000000053\n      plan: b000000d-0000-7000-8000-00000000005b\n"
-},
-{
-"in": "example/delivery-plans/more-2.md",
-"from": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: b000000d-0000-7000-8000-00000000005b\n"
-},
+      {
+        "copy": "example/work-plans/loans.md",
+        "to": "example/work-plans/more-2.md",
+        "title": "The job of more-2"
+      },
+      {
+        "in": "example/work-plans/more-2.md",
+        "from": "plan: {book}",
+        "to": "plan: b000000c-0000-7000-8000-00000000002a"
+      },
+      {
+        "in": "example/delivery-plans/more-2.md",
+        "from": "      id: b000000c-0000-7000-8000-000000000053\n      plan: {loans}\n",
+        "to": "      id: b000000c-0000-7000-8000-000000000053\n      plan: b000000d-0000-7000-8000-00000000005b\n"
+      },
+      {
+        "in": "example/delivery-plans/more-2.md",
+        "from": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+        "to": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: b000000d-0000-7000-8000-00000000005b\n"
+      },
       {
         "copy": "example/delivery-plans/book.md",
         "to": "example/delivery-plans/more-3.md",
         "title": "More of it 3"
       },
-{
-"copy": "example/work-plans/loans.md",
-"to": "example/work-plans/more-3.md",
-"title": "The job of more-3"
-},
-{
-"in": "example/work-plans/more-3.md",
-"from": "plan: {book}",
-"to": "plan: b000000e-0000-7000-8000-00000000002a"
-},
-{
-"in": "example/delivery-plans/more-3.md",
-"from": "      id: b000000e-0000-7000-8000-000000000053\n      plan: {loans}\n",
-"to": "      id: b000000e-0000-7000-8000-000000000053\n      plan: b000000f-0000-7000-8000-00000000005b\n"
-},
-{
-"in": "example/delivery-plans/more-3.md",
-"from": "          - id: b000000e-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000e-0000-7000-8000-00000000005a\n            plan: b000000f-0000-7000-8000-00000000005b\n"
-},
+      {
+        "copy": "example/work-plans/loans.md",
+        "to": "example/work-plans/more-3.md",
+        "title": "The job of more-3"
+      },
+      {
+        "in": "example/work-plans/more-3.md",
+        "from": "plan: {book}",
+        "to": "plan: b000000e-0000-7000-8000-00000000002a"
+      },
+      {
+        "in": "example/delivery-plans/more-3.md",
+        "from": "      id: b000000e-0000-7000-8000-000000000053\n      plan: {loans}\n",
+        "to": "      id: b000000e-0000-7000-8000-000000000053\n      plan: b000000f-0000-7000-8000-00000000005b\n"
+      },
+      {
+        "in": "example/delivery-plans/more-3.md",
+        "from": "          - id: b000000e-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+        "to": "          - id: b000000e-0000-7000-8000-00000000005a\n            plan: b000000f-0000-7000-8000-00000000005b\n"
+      },
       {
         "copy": "example/delivery-plans/book.md",
         "to": "example/delivery-plans/more-4.md",
         "title": "More of it 4"
       },
-{
-"copy": "example/work-plans/loans.md",
-"to": "example/work-plans/more-4.md",
-"title": "The job of more-4"
-},
-{
-"in": "example/work-plans/more-4.md",
-"from": "plan: {book}",
-"to": "plan: b0000010-0000-7000-8000-00000000002a"
-},
-{
-"in": "example/delivery-plans/more-4.md",
-"from": "      id: b0000010-0000-7000-8000-000000000053\n      plan: {loans}\n",
-"to": "      id: b0000010-0000-7000-8000-000000000053\n      plan: b0000011-0000-7000-8000-00000000005b\n"
-},
-{
-"in": "example/delivery-plans/more-4.md",
-"from": "          - id: b0000010-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b0000010-0000-7000-8000-00000000005a\n            plan: b0000011-0000-7000-8000-00000000005b\n"
-},
+      {
+        "copy": "example/work-plans/loans.md",
+        "to": "example/work-plans/more-4.md",
+        "title": "The job of more-4"
+      },
+      {
+        "in": "example/work-plans/more-4.md",
+        "from": "plan: {book}",
+        "to": "plan: b0000010-0000-7000-8000-00000000002a"
+      },
+      {
+        "in": "example/delivery-plans/more-4.md",
+        "from": "      id: b0000010-0000-7000-8000-000000000053\n      plan: {loans}\n",
+        "to": "      id: b0000010-0000-7000-8000-000000000053\n      plan: b0000011-0000-7000-8000-00000000005b\n"
+      },
+      {
+        "in": "example/delivery-plans/more-4.md",
+        "from": "          - id: b0000010-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+        "to": "          - id: b0000010-0000-7000-8000-00000000005a\n            plan: b0000011-0000-7000-8000-00000000005b\n"
+      },
       {
         "copy": "example/delivery-plans/book.md",
         "to": "example/delivery-plans/more-5.md",
         "title": "More of it 5"
       },
-{
-"copy": "example/work-plans/loans.md",
-"to": "example/work-plans/more-5.md",
-"title": "The job of more-5"
-},
-{
-"in": "example/work-plans/more-5.md",
-"from": "plan: {book}",
-"to": "plan: b0000012-0000-7000-8000-00000000002a"
-},
-{
-"in": "example/delivery-plans/more-5.md",
-"from": "      id: b0000012-0000-7000-8000-000000000053\n      plan: {loans}\n",
-"to": "      id: b0000012-0000-7000-8000-000000000053\n      plan: b0000013-0000-7000-8000-00000000005b\n"
-},
-{
-"in": "example/delivery-plans/more-5.md",
-"from": "          - id: b0000012-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b0000012-0000-7000-8000-00000000005a\n            plan: b0000013-0000-7000-8000-00000000005b\n"
-},
+      {
+        "copy": "example/work-plans/loans.md",
+        "to": "example/work-plans/more-5.md",
+        "title": "The job of more-5"
+      },
+      {
+        "in": "example/work-plans/more-5.md",
+        "from": "plan: {book}",
+        "to": "plan: b0000012-0000-7000-8000-00000000002a"
+      },
+      {
+        "in": "example/delivery-plans/more-5.md",
+        "from": "      id: b0000012-0000-7000-8000-000000000053\n      plan: {loans}\n",
+        "to": "      id: b0000012-0000-7000-8000-000000000053\n      plan: b0000013-0000-7000-8000-00000000005b\n"
+      },
+      {
+        "in": "example/delivery-plans/more-5.md",
+        "from": "          - id: b0000012-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+        "to": "          - id: b0000012-0000-7000-8000-00000000005a\n            plan: b0000013-0000-7000-8000-00000000005b\n"
+      },
       {
         "copy": "example/delivery-plans/book.md",
         "to": "example/delivery-plans/more-6.md",
         "title": "More of it 6"
       },
-{
-"copy": "example/work-plans/loans.md",
-"to": "example/work-plans/more-6.md",
-"title": "The job of more-6"
-},
-{
-"in": "example/work-plans/more-6.md",
-"from": "plan: {book}",
-"to": "plan: b0000014-0000-7000-8000-00000000002a"
-},
-{
-"in": "example/delivery-plans/more-6.md",
-"from": "      id: b0000014-0000-7000-8000-000000000053\n      plan: {loans}\n",
-"to": "      id: b0000014-0000-7000-8000-000000000053\n      plan: b0000015-0000-7000-8000-00000000005b\n"
-},
-{
-"in": "example/delivery-plans/more-6.md",
-"from": "          - id: b0000014-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b0000014-0000-7000-8000-00000000005a\n            plan: b0000015-0000-7000-8000-00000000005b\n"
-},
+      {
+        "copy": "example/work-plans/loans.md",
+        "to": "example/work-plans/more-6.md",
+        "title": "The job of more-6"
+      },
+      {
+        "in": "example/work-plans/more-6.md",
+        "from": "plan: {book}",
+        "to": "plan: b0000014-0000-7000-8000-00000000002a"
+      },
+      {
+        "in": "example/delivery-plans/more-6.md",
+        "from": "      id: b0000014-0000-7000-8000-000000000053\n      plan: {loans}\n",
+        "to": "      id: b0000014-0000-7000-8000-000000000053\n      plan: b0000015-0000-7000-8000-00000000005b\n"
+      },
+      {
+        "in": "example/delivery-plans/more-6.md",
+        "from": "          - id: b0000014-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+        "to": "          - id: b0000014-0000-7000-8000-00000000005a\n            plan: b0000015-0000-7000-8000-00000000005b\n"
+      },
       {
         "copy": "example/delivery-plans/book.md",
         "to": "example/delivery-plans/more-7.md",
         "title": "More of it 7"
       },
-{
-"copy": "example/work-plans/loans.md",
-"to": "example/work-plans/more-7.md",
-"title": "The job of more-7"
-},
-{
-"in": "example/work-plans/more-7.md",
-"from": "plan: {book}",
-"to": "plan: b0000016-0000-7000-8000-00000000002a"
-},
-{
-"in": "example/delivery-plans/more-7.md",
-"from": "      id: b0000016-0000-7000-8000-000000000053\n      plan: {loans}\n",
-"to": "      id: b0000016-0000-7000-8000-000000000053\n      plan: b0000017-0000-7000-8000-00000000005b\n"
-},
-{
-"in": "example/delivery-plans/more-7.md",
-"from": "          - id: b0000016-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b0000016-0000-7000-8000-00000000005a\n            plan: b0000017-0000-7000-8000-00000000005b\n"
-},
+      {
+        "copy": "example/work-plans/loans.md",
+        "to": "example/work-plans/more-7.md",
+        "title": "The job of more-7"
+      },
+      {
+        "in": "example/work-plans/more-7.md",
+        "from": "plan: {book}",
+        "to": "plan: b0000016-0000-7000-8000-00000000002a"
+      },
+      {
+        "in": "example/delivery-plans/more-7.md",
+        "from": "      id: b0000016-0000-7000-8000-000000000053\n      plan: {loans}\n",
+        "to": "      id: b0000016-0000-7000-8000-000000000053\n      plan: b0000017-0000-7000-8000-00000000005b\n"
+      },
+      {
+        "in": "example/delivery-plans/more-7.md",
+        "from": "          - id: b0000016-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+        "to": "          - id: b0000016-0000-7000-8000-00000000005a\n            plan: b0000017-0000-7000-8000-00000000005b\n"
+      },
       {
         "copy": "example/delivery-plans/book.md",
         "to": "example/delivery-plans/more-8.md",
         "title": "More of it 8"
       },
-{
-"copy": "example/work-plans/loans.md",
-"to": "example/work-plans/more-8.md",
-"title": "The job of more-8"
-},
-{
-"in": "example/work-plans/more-8.md",
-"from": "plan: {book}",
-"to": "plan: b0000018-0000-7000-8000-00000000002a"
-},
-{
-"in": "example/delivery-plans/more-8.md",
-"from": "      id: b0000018-0000-7000-8000-000000000053\n      plan: {loans}\n",
-"to": "      id: b0000018-0000-7000-8000-000000000053\n      plan: b0000019-0000-7000-8000-00000000005b\n"
-},
-{
-"in": "example/delivery-plans/more-8.md",
-"from": "          - id: b0000018-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b0000018-0000-7000-8000-00000000005a\n            plan: b0000019-0000-7000-8000-00000000005b\n"
-}
+      {
+        "copy": "example/work-plans/loans.md",
+        "to": "example/work-plans/more-8.md",
+        "title": "The job of more-8"
+      },
+      {
+        "in": "example/work-plans/more-8.md",
+        "from": "plan: {book}",
+        "to": "plan: b0000018-0000-7000-8000-00000000002a"
+      },
+      {
+        "in": "example/delivery-plans/more-8.md",
+        "from": "      id: b0000018-0000-7000-8000-000000000053\n      plan: {loans}\n",
+        "to": "      id: b0000018-0000-7000-8000-000000000053\n      plan: b0000019-0000-7000-8000-00000000005b\n"
+      },
+      {
+        "in": "example/delivery-plans/more-8.md",
+        "from": "          - id: b0000018-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+        "to": "          - id: b0000018-0000-7000-8000-00000000005a\n            plan: b0000019-0000-7000-8000-00000000005b\n"
+      }
     ],
     "the second repair and the shelf conflict": [
       {
@@ -607,11 +607,11 @@
         "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
         "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
       },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
-},
+      {
+        "in": "example/delivery-plans/more-1.md",
+        "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+        "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+      },
       {
         "in": "example/work-plans/more-1.md",
         "from": "plan: {shelf}",
@@ -648,26 +648,26 @@
               "to": "example/delivery-plans/more-9.md",
               "title": "More of it 9"
             },
-{
-"copy": "example/work-plans/loans.md",
-"to": "example/work-plans/more-9.md",
-"title": "The job of more-9"
-},
-{
-"in": "example/work-plans/more-9.md",
-"from": "plan: {book}",
-"to": "plan: b000001a-0000-7000-8000-00000000002a"
-},
-{
-"in": "example/delivery-plans/more-9.md",
-"from": "      id: b000001a-0000-7000-8000-000000000053\n      plan: {loans}\n",
-"to": "      id: b000001a-0000-7000-8000-000000000053\n      plan: b000001b-0000-7000-8000-00000000005b\n"
-},
-{
-"in": "example/delivery-plans/more-9.md",
-"from": "          - id: b000001a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000001a-0000-7000-8000-00000000005a\n            plan: b000001b-0000-7000-8000-00000000005b\n"
-}
+            {
+              "copy": "example/work-plans/loans.md",
+              "to": "example/work-plans/more-9.md",
+              "title": "The job of more-9"
+            },
+            {
+              "in": "example/work-plans/more-9.md",
+              "from": "plan: {book}",
+              "to": "plan: b000001a-0000-7000-8000-00000000002a"
+            },
+            {
+              "in": "example/delivery-plans/more-9.md",
+              "from": "      id: b000001a-0000-7000-8000-000000000053\n      plan: {loans}\n",
+              "to": "      id: b000001a-0000-7000-8000-000000000053\n      plan: b000001b-0000-7000-8000-00000000005b\n"
+            },
+            {
+              "in": "example/delivery-plans/more-9.md",
+              "from": "          - id: b000001a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000001a-0000-7000-8000-00000000005a\n            plan: b000001b-0000-7000-8000-00000000005b\n"
+            }
           ],
           "asksAt": ["example/strategic-plans/first-loans.md"]
         }
@@ -689,17 +689,16 @@
             "to": "example/work-plans/more-1.md",
             "title": "The job of more-1"
           },
-          
           {
             "in": "example/delivery-plans/more-1.md",
             "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
             "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
           },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
-},
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+            "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+          },
           {
             "in": "example/work-plans/more-1.md",
             "from": "plan: {shelf}",
@@ -730,17 +729,16 @@
             "to": "example/work-plans/more-2.md",
             "title": "The job of more-2"
           },
-          
           {
             "in": "example/delivery-plans/more-2.md",
             "from": "      id: b000000c-0000-7000-8000-000000000053\n      plan: {loans}\n",
             "to": "      id: b000000c-0000-7000-8000-000000000053\n      plan: b000000d-0000-7000-8000-000000000018\n"
           },
-{
-"in": "example/delivery-plans/more-2.md",
-"from": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: b000000d-0000-7000-8000-000000000018\n"
-},
+          {
+            "in": "example/delivery-plans/more-2.md",
+            "from": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+            "to": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: b000000d-0000-7000-8000-000000000018\n"
+          },
           {
             "in": "example/work-plans/more-2.md",
             "from": "plan: {shelf}",
@@ -801,17 +799,16 @@
             "to": "example/work-plans/more-1.md",
             "title": "The job of more-1"
           },
-          
           {
             "in": "example/delivery-plans/more-1.md",
             "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
             "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
           },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
-},
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+            "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+          },
           {
             "in": "example/work-plans/more-1.md",
             "from": "plan: {shelf}",
@@ -855,11 +852,11 @@
               "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
               "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
             },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
-},
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+            },
             {
               "in": "example/work-plans/more-1.md",
               "from": "plan: {shelf}",
@@ -918,11 +915,11 @@
               "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
               "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
             },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
-},
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+            },
             {
               "in": "example/work-plans/more-1.md",
               "from": "plan: {shelf}",
@@ -979,11 +976,11 @@
               "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
               "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
             },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
-},
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+            },
             {
               "in": "example/work-plans/more-1.md",
               "from": "plan: {shelf}",
@@ -1033,11 +1030,11 @@
               "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
               "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
             },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
-},
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+            },
             {
               "in": "example/work-plans/more-1.md",
               "from": "plan: {shelf}",
@@ -1086,11 +1083,11 @@
               "from": "      id: b000000c-0000-7000-8000-000000000053\n      plan: {loans}\n",
               "to": "      id: b000000c-0000-7000-8000-000000000053\n      plan: b000000d-0000-7000-8000-000000000018\n"
             },
-{
-"in": "example/delivery-plans/more-2.md",
-"from": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: b000000d-0000-7000-8000-000000000018\n"
-},
+            {
+              "in": "example/delivery-plans/more-2.md",
+              "from": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: b000000d-0000-7000-8000-000000000018\n"
+            },
             {
               "in": "example/work-plans/more-2.md",
               "from": "plan: {shelf}",
@@ -1153,11 +1150,11 @@
               "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
               "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
             },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
-},
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+            },
             {
               "in": "example/work-plans/more-1.md",
               "from": "plan: {shelf}",
@@ -1200,17 +1197,16 @@
             "to": "example/work-plans/more-1.md",
             "title": "The job of more-1"
           },
-          
           {
             "in": "example/delivery-plans/more-1.md",
             "from": "      id: b000000a-0000-7000-8000-000000000053\n      plan: {loans}\n",
             "to": "      id: b000000a-0000-7000-8000-000000000053\n      plan: b000000b-0000-7000-8000-000000000018\n"
           },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
-},
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+            "to": "          - id: b000000a-0000-7000-8000-00000000005a\n            plan: b000000b-0000-7000-8000-000000000018\n"
+          },
           {
             "in": "example/work-plans/more-1.md",
             "from": "plan: {shelf}",
@@ -1430,11 +1426,11 @@
               "from": "      id: b000000c-0000-7000-8000-000000000053\n      plan: {loans}\n",
               "to": "      id: b000000c-0000-7000-8000-000000000053\n      plan: b000000d-0000-7000-8000-000000000018\n"
             },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: b000000d-0000-7000-8000-000000000018\n"
-},
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: b000000d-0000-7000-8000-000000000018\n"
+            },
             {
               "in": "example/work-plans/more-1.md",
               "from": "plan: {shelf}",
@@ -1495,11 +1491,11 @@
               "from": "      id: b000000f-0000-7000-8000-000000000053\n      plan: {loans}\n",
               "to": "      id: b000000f-0000-7000-8000-000000000053\n      plan: b0000010-0000-7000-8000-000000000018\n"
             },
-{
-"in": "example/delivery-plans/more-2.md",
-"from": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: b0000010-0000-7000-8000-000000000018\n"
-},
+            {
+              "in": "example/delivery-plans/more-2.md",
+              "from": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: b0000010-0000-7000-8000-000000000018\n"
+            },
             {
               "in": "example/work-plans/more-2.md",
               "from": "plan: {shelf}",
@@ -1560,11 +1556,11 @@
               "from": "      id: b0000012-0000-7000-8000-000000000053\n      plan: {loans}\n",
               "to": "      id: b0000012-0000-7000-8000-000000000053\n      plan: b0000013-0000-7000-8000-000000000018\n"
             },
-{
-"in": "example/delivery-plans/more-3.md",
-"from": "          - id: b0000012-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b0000012-0000-7000-8000-00000000005a\n            plan: b0000013-0000-7000-8000-000000000018\n"
-},
+            {
+              "in": "example/delivery-plans/more-3.md",
+              "from": "          - id: b0000012-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b0000012-0000-7000-8000-00000000005a\n            plan: b0000013-0000-7000-8000-000000000018\n"
+            },
             {
               "in": "example/work-plans/more-3.md",
               "from": "plan: {shelf}",
@@ -1625,11 +1621,11 @@
               "from": "      id: b0000015-0000-7000-8000-000000000053\n      plan: {loans}\n",
               "to": "      id: b0000015-0000-7000-8000-000000000053\n      plan: b0000016-0000-7000-8000-000000000018\n"
             },
-{
-"in": "example/delivery-plans/more-4.md",
-"from": "          - id: b0000015-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b0000015-0000-7000-8000-00000000005a\n            plan: b0000016-0000-7000-8000-000000000018\n"
-},
+            {
+              "in": "example/delivery-plans/more-4.md",
+              "from": "          - id: b0000015-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b0000015-0000-7000-8000-00000000005a\n            plan: b0000016-0000-7000-8000-000000000018\n"
+            },
             {
               "in": "example/work-plans/more-4.md",
               "from": "plan: {shelf}",
@@ -1668,7 +1664,11 @@
               "to": "another/delivery-plans/more-4.md"
             }
           ],
-          "asksAt": ["all plans"]
+          "asksAt": ["all plans"],
+          "also": [
+            "plan-not-in-folder at another/delivery-plans/more-4.md",
+            "plan-not-in-folder at example/work-plans/more-4.md"
+          ]
         }
       ],
       "twins": [
@@ -1708,11 +1708,11 @@
             "from": "      id: b000000c-0000-7000-8000-000000000053\n      plan: {loans}\n",
             "to": "      id: b000000c-0000-7000-8000-000000000053\n      plan: b000000d-0000-7000-8000-000000000018\n"
           },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: b000000d-0000-7000-8000-000000000018\n"
-},
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+            "to": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: b000000d-0000-7000-8000-000000000018\n"
+          },
           {
             "in": "example/work-plans/more-1.md",
             "from": "plan: {shelf}",
@@ -1773,11 +1773,11 @@
             "from": "      id: b000000f-0000-7000-8000-000000000053\n      plan: {loans}\n",
             "to": "      id: b000000f-0000-7000-8000-000000000053\n      plan: b0000010-0000-7000-8000-000000000018\n"
           },
-{
-"in": "example/delivery-plans/more-2.md",
-"from": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: b0000010-0000-7000-8000-000000000018\n"
-},
+          {
+            "in": "example/delivery-plans/more-2.md",
+            "from": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+            "to": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: b0000010-0000-7000-8000-000000000018\n"
+          },
           {
             "in": "example/work-plans/more-2.md",
             "from": "plan: {shelf}",
@@ -1838,11 +1838,11 @@
             "from": "      id: b0000012-0000-7000-8000-000000000053\n      plan: {loans}\n",
             "to": "      id: b0000012-0000-7000-8000-000000000053\n      plan: b0000013-0000-7000-8000-000000000018\n"
           },
-{
-"in": "example/delivery-plans/more-3.md",
-"from": "          - id: b0000012-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b0000012-0000-7000-8000-00000000005a\n            plan: b0000013-0000-7000-8000-000000000018\n"
-},
+          {
+            "in": "example/delivery-plans/more-3.md",
+            "from": "          - id: b0000012-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+            "to": "          - id: b0000012-0000-7000-8000-00000000005a\n            plan: b0000013-0000-7000-8000-000000000018\n"
+          },
           {
             "in": "example/work-plans/more-3.md",
             "from": "plan: {shelf}",
@@ -1916,11 +1916,11 @@
               "from": "      id: b000000c-0000-7000-8000-000000000053\n      plan: {loans}\n",
               "to": "      id: b000000c-0000-7000-8000-000000000053\n      plan: b000000d-0000-7000-8000-000000000018\n"
             },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: b000000d-0000-7000-8000-000000000018\n"
-},
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: b000000d-0000-7000-8000-000000000018\n"
+            },
             {
               "in": "example/work-plans/more-1.md",
               "from": "plan: {shelf}",
@@ -1981,11 +1981,11 @@
               "from": "      id: b000000f-0000-7000-8000-000000000053\n      plan: {loans}\n",
               "to": "      id: b000000f-0000-7000-8000-000000000053\n      plan: b0000010-0000-7000-8000-000000000018\n"
             },
-{
-"in": "example/delivery-plans/more-2.md",
-"from": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: b0000010-0000-7000-8000-000000000018\n"
-},
+            {
+              "in": "example/delivery-plans/more-2.md",
+              "from": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: b0000010-0000-7000-8000-000000000018\n"
+            },
             {
               "in": "example/work-plans/more-2.md",
               "from": "plan: {shelf}",
@@ -2039,7 +2039,8 @@
               "to": "another/strategic-plans/more-9.md"
             }
           ],
-          "asksAt": ["all plans"]
+          "asksAt": ["all plans"],
+          "also": ["plan-not-in-folder at another/strategic-plans/more-9.md"]
         },
         {
           "changes": [
@@ -2078,11 +2079,11 @@
               "from": "      id: b000000c-0000-7000-8000-000000000053\n      plan: {loans}\n",
               "to": "      id: b000000c-0000-7000-8000-000000000053\n      plan: b000000d-0000-7000-8000-000000000018\n"
             },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: b000000d-0000-7000-8000-000000000018\n"
-},
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: b000000d-0000-7000-8000-000000000018\n"
+            },
             {
               "in": "example/work-plans/more-1.md",
               "from": "plan: {shelf}",
@@ -2143,11 +2144,11 @@
               "from": "      id: b000000f-0000-7000-8000-000000000053\n      plan: {loans}\n",
               "to": "      id: b000000f-0000-7000-8000-000000000053\n      plan: b0000010-0000-7000-8000-000000000018\n"
             },
-{
-"in": "example/delivery-plans/more-2.md",
-"from": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: b0000010-0000-7000-8000-000000000018\n"
-},
+            {
+              "in": "example/delivery-plans/more-2.md",
+              "from": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: b0000010-0000-7000-8000-000000000018\n"
+            },
             {
               "in": "example/work-plans/more-2.md",
               "from": "plan: {shelf}",
@@ -2206,174 +2207,178 @@
               "to": "state: active\npaused:\n  - id: {new9}\n    on: 2026-01-09\n    path: example/docs/guide.md\n"
             }
           ],
-          "asksAt": ["all plans"]
+          "asksAt": ["all plans"],
+          "also": ["plan-not-in-folder at another/strategic-plans/more-9.md"]
         }
       ],
       "twins": [
-        [
-          {
-            "copy": "example/initiatives/borrowing.md",
-            "to": "example/initiatives/more-1.md",
-            "title": "Neighbours lend 1"
-          },
-          {
-            "copy": "example/strategic-plans/first-loans.md",
-            "to": "example/strategic-plans/more-1.md",
-            "title": "More loans 1"
-          },
-          {
-            "in": "example/strategic-plans/more-1.md",
-            "from": "plan: {init}",
-            "to": "plan: b000000a-0000-7000-8000-000000000004"
-          },
-          {
-            "copy": "example/delivery-plans/book.md",
-            "to": "example/delivery-plans/more-1.md",
-            "title": "More of it 1"
-          },
-          {
-            "copy": "example/work-plans/label.md",
-            "to": "example/work-plans/more-1.md",
-            "title": "The job of more-1"
-          },
-          {
-            "in": "example/delivery-plans/more-1.md",
-            "from": "state: written\nkind: new work",
-            "to": "state: live\nkind: new work"
-          },
-          {
-            "in": "example/delivery-plans/more-1.md",
-            "from": "      id: b000000c-0000-7000-8000-000000000053\n      plan: {loans}\n",
-            "to": "      id: b000000c-0000-7000-8000-000000000053\n      plan: b000000d-0000-7000-8000-000000000018\n"
-          },
-{
-"in": "example/delivery-plans/more-1.md",
-"from": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: b000000d-0000-7000-8000-000000000018\n"
-},
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "plan: {shelf}",
-            "to": "plan: b000000c-0000-7000-8000-00000000002a"
-          },
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
-            "to": "  - example/shelf/more-1.md"
-          },
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "b000000d-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
-            "to": "b000000d-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
-          },
-          {
-            "in": "example/work-plans/more-1.md",
-            "from": "state: done",
-            "to": "state: open"
-          },
-          {
-            "in": "example/delivery-plans/more-1.md",
-            "from": "plan: {strat}",
-            "to": "plan: b000000b-0000-7000-8000-000000000009"
-          },
-          {
-            "in": "example/delivery-plans/more-1.md",
-            "from": "criterion: {strat-c2}",
-            "to": "criterion: b000000b-0000-7000-8000-00000000000d"
-          },
-          {
-            "copy": "example/strategic-plans/first-loans.md",
-            "to": "example/strategic-plans/more-2.md",
-            "title": "More loans 2"
-          },
-          {
-            "in": "example/strategic-plans/more-2.md",
-            "from": "plan: {init}",
-            "to": "plan: b000000a-0000-7000-8000-000000000004"
-          },
-          {
-            "copy": "example/delivery-plans/book.md",
-            "to": "example/delivery-plans/more-2.md",
-            "title": "More of it 2"
-          },
-          {
-            "copy": "example/work-plans/label.md",
-            "to": "example/work-plans/more-2.md",
-            "title": "The job of more-2"
-          },
-          {
-            "in": "example/delivery-plans/more-2.md",
-            "from": "state: written\nkind: new work",
-            "to": "state: live\nkind: new work"
-          },
-          {
-            "in": "example/delivery-plans/more-2.md",
-            "from": "      id: b000000f-0000-7000-8000-000000000053\n      plan: {loans}\n",
-            "to": "      id: b000000f-0000-7000-8000-000000000053\n      plan: b0000010-0000-7000-8000-000000000018\n"
-          },
-{
-"in": "example/delivery-plans/more-2.md",
-"from": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: {loans}\n",
-"to": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: b0000010-0000-7000-8000-000000000018\n"
-},
-          {
-            "in": "example/work-plans/more-2.md",
-            "from": "plan: {shelf}",
-            "to": "plan: b000000f-0000-7000-8000-00000000002a"
-          },
-          {
-            "in": "example/work-plans/more-2.md",
-            "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
-            "to": "  - example/shelf/more-2.md"
-          },
-          {
-            "in": "example/work-plans/more-2.md",
-            "from": "b0000010-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
-            "to": "b0000010-0000-7000-8000-000000000035\n    path: example/shelf/more-2.md"
-          },
-          {
-            "in": "example/work-plans/more-2.md",
-            "from": "state: done",
-            "to": "state: open"
-          },
-          {
-            "in": "example/delivery-plans/more-2.md",
-            "from": "plan: {strat}",
-            "to": "plan: b000000e-0000-7000-8000-000000000009"
-          },
-          {
-            "in": "example/delivery-plans/more-2.md",
-            "from": "criterion: {strat-c2}",
-            "to": "criterion: b000000e-0000-7000-8000-00000000000d"
-          },
-          {
-            "copy": "example/strategic-plans/first-loans.md",
-            "to": "example/strategic-plans/more-3.md",
-            "title": "More loans 3"
-          },
-          {
-            "copy": "example/strategic-plans/first-loans.md",
-            "to": "example/strategic-plans/more-4.md",
-            "title": "More loans 4"
-          },
-          {
-            "copy": "example/strategic-plans/first-loans.md",
-            "to": "example/strategic-plans/more-9.md",
-            "title": "More loans 9"
-          },
-          {
-            "in": "example/strategic-plans/more-9.md",
-            "from": "state: active",
-            "to": "state: sketch"
-          },
-          {
-            "do": "another repository is read with this one, and each names the other"
-          },
-          {
-            "move": "example/strategic-plans/more-9.md",
-            "to": "another/strategic-plans/more-9.md"
-          }
-        ]
+        {
+          "changes": [
+            {
+              "copy": "example/initiatives/borrowing.md",
+              "to": "example/initiatives/more-1.md",
+              "title": "Neighbours lend 1"
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-1.md",
+              "title": "More loans 1"
+            },
+            {
+              "in": "example/strategic-plans/more-1.md",
+              "from": "plan: {init}",
+              "to": "plan: b000000a-0000-7000-8000-000000000004"
+            },
+            {
+              "copy": "example/delivery-plans/book.md",
+              "to": "example/delivery-plans/more-1.md",
+              "title": "More of it 1"
+            },
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/more-1.md",
+              "title": "The job of more-1"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "state: written\nkind: new work",
+              "to": "state: live\nkind: new work"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "      id: b000000c-0000-7000-8000-000000000053\n      plan: {loans}\n",
+              "to": "      id: b000000c-0000-7000-8000-000000000053\n      plan: b000000d-0000-7000-8000-000000000018\n"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000c-0000-7000-8000-00000000005a\n            plan: b000000d-0000-7000-8000-000000000018\n"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "plan: {shelf}",
+              "to": "plan: b000000c-0000-7000-8000-00000000002a"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/more-1.md"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "b000000d-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+              "to": "b000000d-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "state: done",
+              "to": "state: open"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "plan: {strat}",
+              "to": "plan: b000000b-0000-7000-8000-000000000009"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "criterion: {strat-c2}",
+              "to": "criterion: b000000b-0000-7000-8000-00000000000d"
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-2.md",
+              "title": "More loans 2"
+            },
+            {
+              "in": "example/strategic-plans/more-2.md",
+              "from": "plan: {init}",
+              "to": "plan: b000000a-0000-7000-8000-000000000004"
+            },
+            {
+              "copy": "example/delivery-plans/book.md",
+              "to": "example/delivery-plans/more-2.md",
+              "title": "More of it 2"
+            },
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/more-2.md",
+              "title": "The job of more-2"
+            },
+            {
+              "in": "example/delivery-plans/more-2.md",
+              "from": "state: written\nkind: new work",
+              "to": "state: live\nkind: new work"
+            },
+            {
+              "in": "example/delivery-plans/more-2.md",
+              "from": "      id: b000000f-0000-7000-8000-000000000053\n      plan: {loans}\n",
+              "to": "      id: b000000f-0000-7000-8000-000000000053\n      plan: b0000010-0000-7000-8000-000000000018\n"
+            },
+            {
+              "in": "example/delivery-plans/more-2.md",
+              "from": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: {loans}\n",
+              "to": "          - id: b000000f-0000-7000-8000-00000000005a\n            plan: b0000010-0000-7000-8000-000000000018\n"
+            },
+            {
+              "in": "example/work-plans/more-2.md",
+              "from": "plan: {shelf}",
+              "to": "plan: b000000f-0000-7000-8000-00000000002a"
+            },
+            {
+              "in": "example/work-plans/more-2.md",
+              "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/more-2.md"
+            },
+            {
+              "in": "example/work-plans/more-2.md",
+              "from": "b0000010-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+              "to": "b0000010-0000-7000-8000-000000000035\n    path: example/shelf/more-2.md"
+            },
+            {
+              "in": "example/work-plans/more-2.md",
+              "from": "state: done",
+              "to": "state: open"
+            },
+            {
+              "in": "example/delivery-plans/more-2.md",
+              "from": "plan: {strat}",
+              "to": "plan: b000000e-0000-7000-8000-000000000009"
+            },
+            {
+              "in": "example/delivery-plans/more-2.md",
+              "from": "criterion: {strat-c2}",
+              "to": "criterion: b000000e-0000-7000-8000-00000000000d"
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-3.md",
+              "title": "More loans 3"
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-4.md",
+              "title": "More loans 4"
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-9.md",
+              "title": "More loans 9"
+            },
+            {
+              "in": "example/strategic-plans/more-9.md",
+              "from": "state: active",
+              "to": "state: sketch"
+            },
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "move": "example/strategic-plans/more-9.md",
+              "to": "another/strategic-plans/more-9.md"
+            }
+          ],
+          "also": ["plan-not-in-folder at another/strategic-plans/more-9.md"]
+        }
       ]
     },
     {
