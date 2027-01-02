@@ -6,8 +6,7 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   ?subject plan:hasCriterion ?criterion .
-  ?criterion plan:text ?text ;
-    plan:hasProof ?proof .
+  ?criterion plan:hasProof ?proof .
   ?proof plan:proofKind ?kind .
   ?kind rdfs:label ?word .
   BIND(?kind IN (plan:test, plan:lint, plan:tool) AS ?run)
@@ -15,12 +14,16 @@ WHERE {
   OPTIONAL { ?proof plan:runs ?file }
   OPTIONAL { ?proof plan:command ?line }
   OPTIONAL { ?subject a ?job . FILTER(?job = plan:WorkPlan) }
+  # The words of the criterion are asked for to name it alone, so a criterion without any is judged too. Where its text stands in entries, the first names it. One text is there for the pages of the cases, and goes with them.
+  OPTIONAL { ?criterion plan:text ?text }
+  OPTIONAL { ?entry plan:entryOf ?criterion ; plan:ofField plan:text ; plan:place 1 ; plan:text ?opening }
+  BIND(COALESCE(CONCAT("The criterion \"", COALESCE(?text, ?opening), "\""), "A criterion with no text") AS ?named)
   BIND(BOUND(?file) AS ?given)
   BIND(BOUND(?line) AS ?told)
   BIND(BOUND(?job) AS ?isJob)
   FILTER(((?given || ?told) && !?run) || (?run && !?given))
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("The criterion \"", ?text, "\" has a proof of kind `", STR(?word), "`", IF(!?run,
+  BIND(CONCAT(?named, " has a proof of kind `", STR(?word), "`", IF(!?run,
     CONCAT(" with `", IF(?given, "runs", "command"), "`, and somebody makes that proof by looking, so nothing is run for it. Take that field out, or where a program gives the answer, give the `kind` of that program: `test`, `lint` or `tool`."),
     IF(?isJob,
       " with no `runs`, so nobody can see which check has to be in place before the rest of the work. Give in `runs` the file that is run, and if it is still to be made, name it in `writes` too.",
